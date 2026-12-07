@@ -2,10 +2,10 @@
 id: prerequisite-gpu.md
 label: GPU requirements
 related_key: GPU
-summary: Découvrez les préparatifs nécessaires avant d'installer Milvus avec un GPU.
-title: Configuration requise pour l'installation de Milvus avec prise en charge GPU
+summary: Learn the necessary preparations before installing Milvus with GPU.
+title: Requirements for Installing Milvus with GPU
 ---
-<h1 id="Requirements-for-Installing-Milvus-with-GPU" class="common-anchor-header">Configuration requise pour l'installation de Milvus avec prise en charge GPU<button data-href="#Requirements-for-Installing-Milvus-with-GPU" class="anchor-icon" translate="no">
+<h1 id="Requirements-for-Installing-Milvus-with-GPU" class="common-anchor-header">Requirements for Installing Milvus with GPU<button data-href="#Requirements-for-Installing-Milvus-with-GPU" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,8 +20,8 @@ title: Configuration requise pour l'installation de Milvus avec prise en charge 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Cette page répertorie la configuration matérielle et logicielle requise pour configurer Milvus avec prise en charge du GPU.</p>
-<h2 id="Compute-capability" class="common-anchor-header">Capacité de calcul<button data-href="#Compute-capability" class="anchor-icon" translate="no">
+    </button></h1><p>This page lists the hardware and software requirements to set up Milvus with GPU support.</p>
+<h2 id="Compute-capability" class="common-anchor-header">Compute capability<button data-href="#Compute-capability" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,9 +36,9 @@ title: Configuration requise pour l'installation de Milvus avec prise en charge 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>L'image GPU Milvus <code translate="no">milvusdb/milvus:v3.0.7-gpu</code> est conçue pour les cartes graphiques dotées d'une capacité de calcul de 7,0, 7,5, 8,0, 8,6, 9,0, 10,0 ou 12,0. Votre carte graphique doit disposer de l’une de ces capacités de calcul, ou d’une capacité de calcul plus récente capable d’exécuter du code conçu pour l’une d’entre elles, comme 8.9 ou 12.1. Pour plus de détails, consultez la section « <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html#binary-compatibility">Compatibilité binaire</a> et <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html#family-specific-features">fonctionnalités spécifiques à chaque famille</a> ».</p>
-<p>Pour vérifier si votre carte graphique répond à cette exigence, consultez la section « <a href="https://developer.nvidia.com/cuda-gpus">Capacité de calcul de votre GPU</a> » sur le site Web des développeurs NVIDIA.</p>
-<h2 id="NVIDIA-driver" class="common-anchor-header">Pilote NVIDIA<button data-href="#NVIDIA-driver" class="anchor-icon" translate="no">
+    </button></h2><p>The Milvus GPU image <code translate="no">milvusdb/milvus:v3.0.7-gpu</code> is built for GPU devices with compute capability 7.0, 7.5, 8.0, 8.6, 9.0, 10.0, or 12.0. Your GPU device must have one of these compute capabilities, or a later compute capability that can run code built for one of them, such as 8.9 or 12.1. For details, see <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html#binary-compatibility">Binary Compatibility</a> and <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html#family-specific-features">Family-Specific Features</a>.</p>
+<p>To check whether your GPU device suffices the requirement, check <a href="https://developer.nvidia.com/cuda-gpus">Your GPU Compute Capability</a> on the NVIDIA developer website.</p>
+<h2 id="NVIDIA-driver" class="common-anchor-header">NVIDIA driver<button data-href="#NVIDIA-driver" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -53,15 +53,15 @@ title: Configuration requise pour l'installation de Milvus avec prise en charge 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Votre hôte doit exécuter l’une des <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/supported-platforms.html">distributions Linux prises en charge par le NVIDIA Container Toolkit</a> et disposer du pilote NVIDIA installé pour votre carte graphique.</p>
-<p>L’image GPU Milvus <code translate="no">milvusdb/milvus:v3.0.7-gpu</code> est basée sur CUDA 12.9 Update 1. Son paramètre « <code translate="no">NVIDIA_REQUIRE_CUDA</code> » nécessite la version <code translate="no">cuda&gt;=12.9</code>; le pilote NVIDIA doit donc prendre en charge CUDA 12.9 ou une version ultérieure. Pour CUDA 12.9 Update 1, NVIDIA indique la version 575.57.08 ou ultérieure du pilote sous Linux x86_64. Pour connaître les versions de pilote correspondant à chaque version de CUDA, consultez <a href="https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#cuda-driver">les notes de mise à jour du CUDA Toolkit</a>.</p>
-<p>Ce même paramètre accepte également les pilotes des branches 535, 550, 560, 565 et 570 sur certaines marques de GPU, mais pas sur les GPU GeForce ou Titan. Avec ces pilotes, l’image repose sur <a href="https://docs.nvidia.com/deploy/cuda-compatibility/forward-compatibility.html">la compatibilité ascendante de CUDA</a>, que NVIDIA ne prend en charge que sur les GPU NVIDIA Data Center, certaines références NGC Server Ready des cartes RTX et les cartes Jetson. Si le pilote ne répond pas à ces exigences, le NVIDIA Container Toolkit signale une erreur « <code translate="no">unsatisfied condition</code> » et ne configure pas le GPU pour le conteneur.</p>
-<p>Pour les utilisateurs d’Ubuntu 22.04, vous pouvez installer le pilote à l’aide de la commande suivante :</p>
+    </button></h2><p>Your host must run one of the <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/supported-platforms.html">Linux distributions supported by the NVIDIA Container Toolkit</a> and have the NVIDIA driver for your GPU device installed.</p>
+<p>The Milvus GPU image <code translate="no">milvusdb/milvus:v3.0.7-gpu</code> is based on CUDA 12.9 Update 1. Its <code translate="no">NVIDIA_REQUIRE_CUDA</code> setting requires <code translate="no">cuda&gt;=12.9</code>, so the NVIDIA driver must support CUDA 12.9 or later. For CUDA 12.9 Update 1, NVIDIA lists driver version 575.57.08 or later on Linux x86_64. For the driver versions of each CUDA release, see the <a href="https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#cuda-driver">CUDA Toolkit release notes</a>.</p>
+<p>The same setting also accepts drivers from the 535, 550, 560, 565, and 570 branches on some GPU brands, but not on GeForce or Titan GPUs. With these drivers, the image relies on <a href="https://docs.nvidia.com/deploy/cuda-compatibility/forward-compatibility.html">CUDA forward compatibility</a>, which NVIDIA supports only on NVIDIA Data Center GPUs, select NGC Server Ready SKUs of RTX cards, and Jetson boards. If the driver does not meet these requirements, the NVIDIA Container Toolkit reports an <code translate="no">unsatisfied condition</code> error and does not set up the GPU for the container.</p>
+<p>For Ubuntu 22.04 users, you can install the driver with the following command:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> apt install --no-install-recommends nvidia-headless-580 nvidia-utils-580</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Les GPU dotés d’une capacité de calcul de 10,0 ou 12,0 (Blackwell) ne sont pris en charge que par les modules open source du pilote NVIDIA. Pour ces GPU, installez <code translate="no">nvidia-headless-580-open</code> au lieu de <code translate="no">nvidia-headless-580</code>. Les modules open source du noyau ne prennent pas en charge les GPU antérieurs à Turing (capacité de calcul 7,5), tels que Volta (7,0) ; conservez donc <code translate="no">nvidia-headless-580</code> pour ceux-ci.</p>
-<p>Pour les autres distributions Linux, consultez le <a href="https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/index.html">Guide d’installation du pilote NVIDIA</a>.</p>
-<p>Vous pouvez vérifier si le pilote a été correctement installé en exécutant la commande suivante. La sortie affiche la version du pilote installé.</p>
+<p>GPUs with compute capability 10.0 or 12.0 (Blackwell) are supported only by the open kernel modules of the NVIDIA driver. For these GPUs, install <code translate="no">nvidia-headless-580-open</code> instead of <code translate="no">nvidia-headless-580</code>. The open kernel modules do not support GPUs older than Turing (compute capability 7.5), such as Volta (7.0), so keep <code translate="no">nvidia-headless-580</code> for those.</p>
+<p>For other Linux distributions, refer to the <a href="https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/index.html">NVIDIA Driver Installation Guide</a>.</p>
+<p>You can check whether the driver has been installed correctly by running the following command. The output shows the version of the installed driver.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">modinfo nvidia | grep <span class="hljs-string">&quot;^version&quot;</span></span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="NVIDIA-Container-Toolkit" class="common-anchor-header">NVIDIA Container Toolkit<button data-href="#NVIDIA-Container-Toolkit" class="anchor-icon" translate="no">
@@ -79,14 +79,14 @@ title: Configuration requise pour l'installation de Milvus avec prise en charge 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Installez le NVIDIA Container Toolkit en suivant les étapes correspondant à votre distribution Linux dans le <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html">guide d’installation du NVIDIA Container Toolkit</a>.</p>
-<p>Si vous installez Milvus avec Docker Compose, configurez Docker pour qu’il utilise le NVIDIA Container Runtime, redémarrez le démon Docker, puis exécutez une charge de travail d’exemple pour vérifier que les conteneurs peuvent accéder au GPU :</p>
+    </button></h2><p>Install the NVIDIA Container Toolkit by following the steps for your Linux distribution in the <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html">NVIDIA Container Toolkit installation guide</a>.</p>
+<p>If you install Milvus with Docker Compose, configure Docker to use the NVIDIA Container Runtime, restart the Docker daemon, and then run a sample workload to check that containers can access the GPU:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> nvidia-ctk runtime configure --runtime=docker</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> systemctl restart docker</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker run --<span class="hljs-built_in">rm</span> --runtime=nvidia --gpus all ubuntu nvidia-smi</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>La dernière commande exécute ` <code translate="no">nvidia-smi</code> ` dans un conteneur et affiche des informations sur les périphériques GPU présents sur l’hôte. Si vous installez Milvus sur Kubernetes, préparez plutôt vos nœuds de travail GPU comme décrit dans la FAQ à la fin de cette page.</p>
-<h2 id="Software-requirements" class="common-anchor-header">Configuration logicielle requise<button data-href="#Software-requirements" class="anchor-icon" translate="no">
+<p>The last command runs <code translate="no">nvidia-smi</code> in a container and prints information about the GPU devices on the host. If you install Milvus on Kubernetes, prepare your GPU worker nodes as described in the FAQs at the end of this page instead.</p>
+<h2 id="Software-requirements" class="common-anchor-header">Software requirements<button data-href="#Software-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -101,21 +101,21 @@ title: Configuration requise pour l'installation de Milvus avec prise en charge 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Les prérequis de cette section et de la FAQ ci-dessous s’appliquent lorsque vous installez Milvus avec prise en charge du GPU sur Kubernetes à l’aide de Helm.</p>
-<p>Il est recommandé d’exécuter le cluster Kubernetes sur des plateformes Linux.</p>
+    </button></h2><p>The requirements in this section and the FAQs below apply when you install Milvus with GPU support on Kubernetes using Helm.</p>
+<p>It is recommended that you run the Kubernetes cluster on Linux platforms.</p>
 <ul>
-<li>kubectl est l’outil en ligne de commande de Kubernetes. Utilisez une version de kubectl dont la version mineure ne diffère pas de plus d’une version de celle de votre cluster. L’utilisation de la dernière version de kubectl permet d’éviter des problèmes imprévus.</li>
-<li>minikube est requis pour exécuter un cluster Kubernetes en local. minikube nécessite Docker comme dépendance. Assurez-vous d’installer Docker avant d’installer Milvus à l’aide de Helm. Consultez la section « <a href="https://docs.docker.com/get-docker">Obtenir Docker</a> » pour plus d’informations.</li>
+<li>kubectl is the command-line tool for Kubernetes. Use a kubectl version that is within one minor version difference of your cluster. Using the latest version of kubectl helps avoid unforeseen issues.</li>
+<li>minikube is required when running Kubernetes cluster locally. minikube requires Docker as a dependency. Ensure that you install Docker before installing Milvus using Helm. See <a href="https://docs.docker.com/get-docker">Get Docker</a> for more information.</li>
 </ul>
 <table>
 <thead>
-<tr><th>Système d’exploitation</th><th>Logiciels</th><th>Remarque</th></tr>
+<tr><th>Operating system</th><th>Software</th><th>Note</th></tr>
 </thead>
 <tbody>
-<tr><td>Plateformes Linux</td><td><ul><li>Kubernetes 1.16 ou version ultérieure</li><li>kubectl</li><li>Helm 3.0.0 ou version ultérieure</li><li>minikube (pour Milvus en mode autonome)</li><li>Docker 19.03 ou version ultérieure (pour Milvus en mode autonome)</li></ul></td><td>Consultez <a href="https://helm.sh/docs/">la documentation Helm</a> pour plus d'informations.</td></tr>
+<tr><td>Linux platforms</td><td><ul><li>Kubernetes 1.16 or later</li><li>kubectl</li><li>Helm 3.0.0 or later</li><li>minikube (for Milvus standalone)</li><li>Docker 19.03 or later (for Milvus standalone)</li></ul></td><td>See <a href="https://helm.sh/docs/">Helm Docs</a> for more information.</td></tr>
 </tbody>
 </table>
-<h2 id="FAQs" class="common-anchor-header">Foire aux questions<button data-href="#FAQs" class="anchor-icon" translate="no">
+<h2 id="FAQs" class="common-anchor-header">FAQs<button data-href="#FAQs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -130,7 +130,7 @@ title: Configuration requise pour l'installation de Milvus avec prise en charge 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="common-anchor-header">Comment puis-je démarrer un cluster K8s localement à des fins de test ?<button data-href="#How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="anchor-icon" translate="no">
+    </button></h2><h3 id="How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="common-anchor-header">How can I start a K8s cluster locally for test purposes?<button data-href="#How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -145,26 +145,26 @@ title: Configuration requise pour l'installation de Milvus avec prise en charge 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Vous pouvez utiliser des outils tels que <a href="https://minikube.sigs.k8s.io/docs/">minikube</a>, <a href="https://kind.sigs.k8s.io/">kind</a> et <a href="https://kubernetes.io/docs/reference/setup-tools/kubeadm/">Kubeadm</a> pour configurer rapidement un cluster Kubernetes en local. La procédure suivante utilise minikube à titre d'exemple.</p>
+    </button></h3><p>You can use tools like <a href="https://minikube.sigs.k8s.io/docs/">minikube</a>, <a href="https://kind.sigs.k8s.io/">kind</a>, and <a href="https://kubernetes.io/docs/reference/setup-tools/kubeadm/">Kubeadm</a>, to quickly set up a Kubernetes cluster locally. The following procedure uses minikube as an example.</p>
 <ol>
-<li>Télécharger minikube</li>
+<li>Download minikube</li>
 </ol>
-<p>Rendez-vous sur la page <a href="https://minikube.sigs.k8s.io/docs/start/">« Get Started</a> », vérifiez que vous remplissez les conditions énumérées dans la section <strong>« What you’ll need</strong> », cliquez sur les boutons correspondant à votre plateforme cible, puis copiez les commandes pour télécharger et installer le binaire.</p>
+<p>Go to the <a href="https://minikube.sigs.k8s.io/docs/start/">Get Started</a> page, check whether you have met the conditions listed in the <strong>What you’ll need</strong> section, click on the buttons that describe your target platform, and copy the commands to download and install the binary.</p>
 <ol start="2">
-<li>Démarrer un cluster K8s à l’aide de minikube</li>
+<li>Start a K8s cluster using minikube</li>
 </ol>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">minikube start</span>
 <button class="copy-code-btn"></button></code></pre>
 <ol start="3">
-<li>Vérifier l’état du cluster K8s</li>
+<li>Check the status of the K8s cluster</li>
 </ol>
-<p>Vous pouvez vérifier l’état du cluster K8s installé à l’aide de la commande suivante.</p>
+<p>You can check the status of the K8s cluster installed using the following command.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl cluster-info</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Assurez-vous de pouvoir accéder au cluster K8s via <code translate="no">kubectl</code>. Si vous n’avez pas installé <code translate="no">kubectl</code> localement, consultez la section « <a href="https://minikube.sigs.k8s.io/docs/handbook/kubectl/">Utiliser kubectl dans minikube</a> ».</p>
+<p>Ensure that you can access the K8s cluster via <code translate="no">kubectl</code>. If you have not installed <code translate="no">kubectl</code> locally, see <a href="https://minikube.sigs.k8s.io/docs/handbook/kubectl/">Use kubectl inside minikube</a>.</p>
 </div>
-<h3 id="How-can-I-start-a-K8s-cluster-with-GPU-worker-nodes" class="common-anchor-header">Comment démarrer un cluster K8s avec des nœuds de travail équipés de GPU ?<button data-href="#How-can-I-start-a-K8s-cluster-with-GPU-worker-nodes" class="anchor-icon" translate="no">
+<h3 id="How-can-I-start-a-K8s-cluster-with-GPU-worker-nodes" class="common-anchor-header">How can I start a K8s cluster with GPU worker nodes?<button data-href="#How-can-I-start-a-K8s-cluster-with-GPU-worker-nodes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -179,16 +179,16 @@ title: Configuration requise pour l'installation de Milvus avec prise en charge 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Si vous préférez utiliser des nœuds de travail équipés de GPU, vous pouvez suivre les étapes ci-dessous pour créer un cluster K8s avec des nœuds de travail GPU. Nous vous recommandons d’installer Milvus sur un cluster K8s avec des nœuds de travail GPU et d’utiliser la classe de stockage par défaut fournie.</p>
+    </button></h3><p>If you prefer to use GPU-enabled worker nodes, you can follow the steps below to create a K8s cluster with GPU worker nodes. We recommend installing Milvus on a K8s cluster with GPU worker nodes and using the default storage class provisioned.</p>
 <ol>
-<li>Préparation des nœuds de travail GPU</li>
+<li>Prepare GPU worker nodes</li>
 </ol>
-<p>Pour utiliser des nœuds de travail équipés d’un GPU, suivez les étapes décrites dans la section « <a href="https://github.com/NVIDIA/k8s-device-plugin#preparing-your-gpu-nodes">Préparer vos nœuds GPU</a> ».</p>
+<p>To use GPU-enabled worker nodes, follow steps in <a href="https://github.com/NVIDIA/k8s-device-plugin#preparing-your-gpu-nodes">Prepare your GPU nodes</a>.</p>
 <ol start="2">
-<li>Activer la prise en charge des GPU sur K8s</li>
+<li>Enable GPU support on K8s</li>
 </ol>
-<p>Déployez le <strong>plugin nvidia-device-plugin</strong> avec Helm en suivant <a href="https://github.com/NVIDIA/k8s-device-plugin#deployment-via-helm">ces étapes</a>.</p>
-<p>Une fois la configuration terminée, affichez les ressources GPU à l'aide de la commande suivante. Remplacez « <code translate="no">&lt;gpu-worker-node&gt;</code> » par le nom réel du nœud.</p>
+<p>Deploy the <strong>nvidia-device-plugin</strong> with Helm by following <a href="https://github.com/NVIDIA/k8s-device-plugin#deployment-via-helm">these steps</a>.</p>
+<p>After setting up, view the GPU resources with the following command. Replace <code translate="no">&lt;gpu-worker-node&gt;</code> with the actual node name.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">  $ </span><span class="language-bash">kubectl describe node &lt;gpu-worker-node&gt;</span>
 
   Capacity:

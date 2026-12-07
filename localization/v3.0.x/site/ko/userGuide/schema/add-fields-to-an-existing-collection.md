@@ -1,7 +1,9 @@
 ---
 id: add-fields-to-an-existing-collection.md
 title: Alter Collection Schema
-summary: 사용자 정의 필드 또는 함수와 이에 따라 생성된 벡터 필드를 추가하거나 삭제하여 기존 컬렉션 스키마를 수정합니다.
+summary: >-
+  Alter an existing collection schema by adding or dropping user-defined fields
+  or Functions with their generated vector fields.
 ---
 <h1 id="Alter-Collection-Schema" class="common-anchor-header">Alter Collection Schema<button data-href="#Alter-Collection-Schema" class="anchor-icon" translate="no">
       <svg translate="no"

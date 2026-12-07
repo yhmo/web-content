@@ -2,8 +2,10 @@
 id: cohere-ranker.md
 title: Cohere RankerCompatible with Milvus 2.6.x
 summary: >-
-  Cohere Ranker는 Cohere의 강력한 재순위 지정 모델을 활용하여 의미론적 재순위 지정을 통해 검색 관련성을 높입니다. 이
-  솔루션은 견고한 API 인프라와 운영 환경에 최적화된 성능을 바탕으로 엔터프라이즈급 재순위 지정 기능을 제공합니다.
+  The Cohere Ranker leverages Cohere's powerful rerank models to enhance search
+  relevance through semantic reranking. It provides enterprise-grade reranking
+  capabilities with robust API infrastructure and optimized performance for
+  production environments.
 beta: Milvus 2.6.x
 ---
 <h1 id="Cohere-Ranker" class="common-anchor-header">Cohere Ranker<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.x</span><button data-href="#Cohere-Ranker" class="anchor-icon" translate="no">
@@ -21,15 +23,15 @@ beta: Milvus 2.6.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Cohere Ranker는 <a href="https://cohere.com/">Cohere의</a> 강력한 재순위 지정 모델을 활용하여 의미론적 재순위 지정을 통해 검색 관련성을 향상시킵니다. 이 솔루션은 견고한 API 인프라와 운영 환경에 최적화된 성능을 바탕으로 엔터프라이즈급 재순위 지정 기능을 제공합니다.</p>
-<p>Cohere Ranker는 특히 다음과 같은 기능이 필요한 애플리케이션에 유용합니다:</p>
+    </button></h1><p>The Cohere Ranker leverages <a href="https://cohere.com/">Cohere’s</a> powerful rerank models to enhance search relevance through semantic reranking. It provides enterprise-grade reranking capabilities with robust API infrastructure and optimized performance for production environments.</p>
+<p>Cohere Ranker is particularly valuable for applications requiring:</p>
 <ul>
-<li><p>최첨단 재순위 지정 모델을 통한 고품질의 의미론적 이해</p></li>
-<li><p>프로덕션 워크로드를 위한 엔터프라이즈급 안정성 및 확장성</p></li>
-<li><p>다양한 콘텐츠 유형에 걸친 다국어 재순위 지정 기능</p></li>
-<li><p>내장된 속도 제한 및 오류 처리 기능을 통한 일관된 API 성능</p></li>
+<li><p>High-quality semantic understanding with state-of-the-art rerank models</p></li>
+<li><p>Enterprise-grade reliability and scalability for production workloads</p></li>
+<li><p>Multilingual reranking capabilities across diverse content types</p></li>
+<li><p>Consistent API performance with built-in rate limiting and error handling</p></li>
 </ul>
-<h2 id="Prerequisites" class="common-anchor-header">필수 조건<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+<h2 id="Prerequisites" class="common-anchor-header">Prerequisites<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -44,16 +46,16 @@ beta: Milvus 2.6.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus에 Cohere Ranker를 구현하기 전에 다음 사항이 준비되어 있는지 확인하십시오:</p>
+    </button></h2><p>Before implementing Cohere Ranker in Milvus, ensure you have:</p>
 <ul>
-<li><p>재순위 지정할 텍스트가 포함된 ‘ <code translate="no">VARCHAR</code> ’ 필드가 있는 Milvus 컬렉션</p></li>
-<li><p>재순위 지정 모델에 대한 액세스 권한이 있는 유효한 Cohere API 키. API 자격 증명을 얻으려면 <a href="https://dashboard.cohere.com/">Cohere 플랫폼에</a> 가입하십시오. 다음 방법 중 하나를 사용할 수 있습니다:</p>
+<li><p>A Milvus collection with a <code translate="no">VARCHAR</code> field containing the text to be reranked</p></li>
+<li><p>A valid Cohere API key with access to reranking models. Sign up at <a href="https://dashboard.cohere.com/">Cohere’s platform</a> to obtain your API credentials. You can either:</p>
 <ul>
-<li><p><code translate="no">COHERE_API_KEY</code> 환경 변수를 설정하거나,</p></li>
-<li><p><a href="/docs/ko/cohere-ranker.md#Create-a-Cohere-ranker-function">랭커 구성</a>의 ` <code translate="no">credential</code> `에 API 키를 직접 지정</p></li>
+<li><p>Set the <code translate="no">COHERE_API_KEY</code> environment variable, or</p></li>
+<li><p>Specify the API key directly in the <code translate="no">credential</code> of the <a href="/docs/ko/cohere-ranker.md#Create-a-Cohere-ranker-function">ranker configuration</a></p></li>
 </ul></li>
 </ul>
-<h2 id="Create-a-Cohere-ranker-function" class="common-anchor-header">Cohere 랭커 함수 생성<button data-href="#Create-a-Cohere-ranker-function" class="anchor-icon" translate="no">
+<h2 id="Create-a-Cohere-ranker-function" class="common-anchor-header">Create a Cohere ranker function<button data-href="#Create-a-Cohere-ranker-function" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -68,13 +70,13 @@ beta: Milvus 2.6.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus 애플리케이션에서 Cohere Ranker를 사용하려면, 재순위가 어떻게 작동해야 하는지 지정하는 Function 객체를 생성하십시오. 이 함수는 결과 순위를 향상시키기 위해 Milvus 검색 작업에 전달됩니다.</p>
+    </button></h2><p>To use Cohere Ranker in your Milvus application, create a Function object that specifies how the reranking should operate. This function will be passed to Milvus search operations to enhance result ranking.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, Function, FunctionType
 
@@ -224,7 +226,7 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Cohere-ranker-specific-parameters" class="common-anchor-header">Cohere 랭커 전용 매개변수<button data-href="#Cohere-ranker-specific-parameters" class="anchor-icon" translate="no">
+<h3 id="Cohere-ranker-specific-parameters" class="common-anchor-header">Cohere ranker-specific parameters<button data-href="#Cohere-ranker-specific-parameters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -239,61 +241,61 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>다음 매개변수는 Cohere 랭커에 특화된 것입니다:</p>
+    </button></h3><p>The following parameters are specific to the Cohere ranker:</p>
 <table>
    <tr>
-     <th><p><strong>매개변수</strong></p></th>
-     <th><p><strong>필수?</strong></p></th>
-     <th><p><strong>설명</strong></p></th>
-     <th><p><strong>값 / 예시</strong></p></th>
+     <th><p><strong>Parameter</strong></p></th>
+     <th><p><strong>Required?</strong></p></th>
+     <th><p><strong>Description</strong></p></th>
+     <th><p><strong>Value / Example</strong></p></th>
    </tr>
    <tr>
      <td><p><code translate="no">reranker</code></p></td>
-     <td><p>예</p></td>
-     <td><p>모델 재순위를 활성화하려면 <code translate="no">"model"</code> 로 설정해야 합니다.</p></td>
+     <td><p>Yes</p></td>
+     <td><p>Must be set to <code translate="no">"model"</code> to enable model reranking.</p></td>
      <td><p><code translate="no">"model"</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">provider</code></p></td>
-     <td><p>예</p></td>
-     <td><p>재순위 지정에 사용할 모델 서비스 제공자입니다.</p></td>
+     <td><p>Yes</p></td>
+     <td><p>The model service provider to use for reranking.</p></td>
      <td><p><code translate="no">"cohere"</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">model_name</code></p></td>
-     <td><p>예</p></td>
-     <td><p>Cohere 플랫폼에서 지원되는 모델 중 사용할 Cohere 재순위 지정 모델입니다.</p><p>사용 가능한 재순위 지정 모델 목록은 <a href="https://docs.cohere.com/docs/rerank">Cohere 문서를</a> 참조하십시오.</p></td>
+     <td><p>Yes</p></td>
+     <td><p>The Cohere rerank model to use from supported models on Cohere platform.</p><p>For a list of rerank models available, refer to <a href="https://docs.cohere.com/docs/rerank">Cohere documentation</a>.</p></td>
      <td><p><code translate="no">"rerank-english-v3.0"</code>, <code translate="no">"rerank-multilingual-v3.0"</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">queries</code></p></td>
-     <td><p>예</p></td>
-     <td><p>재순위 지정 모델이 관련성 점수를 계산하는 데 사용하는 쿼리 문자열 목록입니다. 쿼리 문자열의 개수는 검색 작업에 포함된 쿼리의 개수와 정확히 일치해야 합니다(텍스트 대신 쿼리 벡터를 사용하는 경우에도 마찬가지). 그렇지 않으면 오류가 발생합니다.</p></td>
-     <td><p><em>["검색 쿼리"]</em></p></td>
+     <td><p>Yes</p></td>
+     <td><p>List of query strings used by the rerank model to calculate relevance scores. The number of query strings must match exactly the number of queries in your search operation (even when using query vectors instead of text), otherwise an error will be reported.</p></td>
+     <td><p><em>["search query"]</em></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">max_client_batch_size</code></p></td>
-     <td><p>아니요</p></td>
-     <td><p>모델 서비스가 모든 데이터를 한 번에 처리하지 못할 수 있으므로, 이 설정은 여러 요청에 걸쳐 모델 서비스에 액세스할 때의 배치 크기를 지정합니다.</p></td>
-     <td><p><code translate="no">128</code> (기본값)</p></td>
+     <td><p>No</p></td>
+     <td><p>Since model services may not process all data at once, this sets the batch size for accessing the model service in multiple requests.</p></td>
+     <td><p><code translate="no">128</code> (default)</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">max_tokens_per_doc</code></p></td>
-     <td><p>아니요</p></td>
-     <td><p>문서당 최대 토큰 수입니다. 긴 문서는 지정된 토큰 수로 자동 잘립니다.</p></td>
-     <td><p><code translate="no">4096</code> (기본값)</p></td>
+     <td><p>No</p></td>
+     <td><p>Maximum number of tokens per document. Long documents will be automatically truncated to the specified number of tokens.</p></td>
+     <td><p><code translate="no">4096</code> (default)</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">credential</code></p></td>
-     <td><p>아니요</p></td>
-     <td><p>Cohere API 서비스에 액세스하기 위한 인증 정보입니다. 지정하지 않으면 시스템에서 <code translate="no">COHERE_API_KEY</code> 환경 변수를 확인합니다.</p></td>
+     <td><p>No</p></td>
+     <td><p>Authentication credential for accessing Cohere API services. If not specified, the system will look for the <code translate="no">COHERE_API_KEY</code> environment variable.</p></td>
      <td><p><em>"your-cohere-api-key"</em></p></td>
    </tr>
 </table>
 <div class="alert note">
-<p>모든 모델 랭커에 공통으로 적용되는 일반 매개변수(예: <code translate="no">provider</code>, <code translate="no">queries</code>)에 대해서는 <a href="/docs/ko/model-ranker-overview.md#Create-a-model-ranker">모델 랭커 생성을</a> 참조하십시오.</p>
+<p>For general parameters shared across all model rankers (e.g., <code translate="no">provider</code>, <code translate="no">queries</code>), refer to <a href="/docs/ko/model-ranker-overview.md#Create-a-model-ranker">Create a model ranker</a>.</p>
 </div>
-<h2 id="Apply-to-standard-vector-search" class="common-anchor-header">표준 벡터 검색에 적용<button data-href="#Apply-to-standard-vector-search" class="anchor-icon" translate="no">
+<h2 id="Apply-to-standard-vector-search" class="common-anchor-header">Apply to standard vector search<button data-href="#Apply-to-standard-vector-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -308,13 +310,13 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Cohere Ranker를 표준 벡터 검색에 적용하려면:</p>
+    </button></h2><p>To apply Cohere Ranker to a standard vector search:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Execute search with Cohere reranking</span>
 results = client.search(

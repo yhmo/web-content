@@ -2,8 +2,8 @@
 id: ngram.md
 title: NGRAM
 summary: >-
-  Используйте NGRAM для фильтров типа LIKE и подходящих регулярных выражений в
-  полях типа VARCHAR и строковых путях JSON.
+  Use NGRAM for LIKE and eligible regex filters on VARCHAR fields and JSON
+  string paths.
 ---
 <h1 id="NGRAM" class="common-anchor-header">NGRAM<button data-href="#NGRAM" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,9 +20,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">NGRAM</code> ускоряет работу фильтров LIKE и подходящих регулярных выражений в полях <code translate="no">VARCHAR</code> и строковых путях JSON. Он использует последовательности символов для сужения круга совпадающих объектов; некоторые шаблоны требуют проверки исходных значений.</p>
-<p>Используйте его для фильтров по префиксам, суффиксам, подстрокам, подстановочным знакам или регулярным выражениям с подходящим буквальным текстом, например <code translate="no">title LIKE &quot;%vector%&quot;</code> или <code translate="no">message =~ &quot;error.*timeout&quot;</code>. Синтаксис см. в разделе <a href="/docs/ru/pattern-matching.md">«Сопоставление шаблонов</a>».</p>
-<h2 id="Overview" class="common-anchor-header">Обзор<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">NGRAM</code> accelerates LIKE and eligible regex filters on <code translate="no">VARCHAR</code> fields and JSON string paths. It uses character sequences to narrow matching entities; some patterns require checking the original values.</p>
+<p>Use it for prefix, suffix, substring, wildcard, or regex filters with usable literal text, such as <code translate="no">title LIKE &quot;%vector%&quot;</code> or <code translate="no">message =~ &quot;error.*timeout&quot;</code>. For syntax, see <a href="/docs/ru/pattern-matching.md">Pattern Matching</a>.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -37,7 +37,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">Поддерживаемые типы данных<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">Supported data types<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -52,11 +52,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">VARCHAR</code> поля и пути JSON, приведенные к типу <code translate="no">VARCHAR</code>. Для путей JSON требуются <code translate="no">json_path</code> и <code translate="no">json_cast_type</code>; см. раздел <a href="/docs/ru/json-indexing.md">«Индексирование JSON</a>».</p>
+    </button></h3><p><code translate="no">VARCHAR</code> fields and JSON paths cast to <code translate="no">VARCHAR</code>. JSON paths require <code translate="no">json_path</code> and <code translate="no">json_cast_type</code>; see <a href="/docs/ru/json-indexing.md">JSON Indexing</a>.</p>
 <p><a id="Queries-accelerated-by-NGRAM"></a></p>
 <p><a id="Supported-filters"></a></p>
 <p><a id="Filter-expression-examples"></a></p>
-<h3 id="Filter-acceleration" class="common-anchor-header">Ускорение фильтрации<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
+<h3 id="Filter-acceleration" class="common-anchor-header">Filter acceleration<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -71,26 +71,26 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Запрос должен быть направлен на индексированное поле или путь JSON. Примеры иллюстрируют каждый шаблон; ускорение зависит от условий, указанных в последнем столбце:</p>
+    </button></h3><p>The query must target the indexed field or JSON path. The examples illustrate each pattern; acceleration depends on the conditions in the last column:</p>
 <table>
 <thead>
-<tr><th>Шаблон</th><th>Пример выражения</th><th>Условия ускорения и поведение</th></tr>
+<tr><th>Pattern</th><th>Example expression</th><th>Acceleration conditions and behavior</th></tr>
 </thead>
 <tbody>
-<tr><td>Литерал префикса или суффикса</td><td><code translate="no">text LIKE &quot;database%&quot;</code> или <code translate="no">text LIKE &quot;%database&quot;</code></td><td>Требуется не менее <code translate="no">min_gram</code> символов; сначала находят кандидаты, затем проверяются исходные значения.</td></tr>
-<tr><td>Литерал подстроки</td><td><code translate="no">text LIKE &quot;%database%&quot;</code></td><td>Требует не менее <code translate="no">min_gram</code> символов. Возвращает точные совпадения в пределах <code translate="no">[min_gram, max_gram]</code>; более длинные литералы генерируют кандидаты для повторной проверки.</td></tr>
-<tr><td>Общий оператор LIKE</td><td><code translate="no">text LIKE &quot;%st%um%&quot;</code></td><td>Находит кандидаты, если каждый непустой фрагмент литерала соответствует <code translate="no">min_gram</code>, а затем проверяет исходные значения.</td></tr>
-<tr><td>Регулярное выражение</td><td><code translate="no">text =~ &quot;error.*timeout&quot;</code></td><td>Находит кандидаты, если можно извлечь подходящие литералы, а затем проверяет полное регулярное выражение.</td></tr>
+<tr><td>Prefix or suffix literal</td><td><code translate="no">text LIKE &quot;database%&quot;</code> or <code translate="no">text LIKE &quot;%database&quot;</code></td><td>Requires at least <code translate="no">min_gram</code> characters; finds candidates, then checks original values.</td></tr>
+<tr><td>Substring literal</td><td><code translate="no">text LIKE &quot;%database%&quot;</code></td><td>Requires at least <code translate="no">min_gram</code> characters. Returns exact matches within <code translate="no">[min_gram, max_gram]</code>; longer literals produce candidates for rechecking.</td></tr>
+<tr><td>General LIKE</td><td><code translate="no">text LIKE &quot;%st%um%&quot;</code></td><td>Finds candidates when each non-empty literal fragment meets <code translate="no">min_gram</code>, then checks original values.</td></tr>
+<tr><td>Regex</td><td><code translate="no">text =~ &quot;error.*timeout&quot;</code></td><td>Finds candidates when suitable literals can be extracted, then checks the full regex.</td></tr>
 </tbody>
 </table>
-<p>Для индексированного пути JSON-строки используйте путь в выражении, например <code translate="no">json_field[&quot;body&quot;] LIKE &quot;%database%&quot;</code>. См. раздел <a href="/docs/ru/pattern-matching.md#Common-LIKE-patterns">«Сопоставление шаблонов»</a> для примеров использования LIKE и <a href="/docs/ru/pattern-matching.md#Common-regex-patterns">регулярных выражений</a>.</p>
-<p>При отсутствии подходящих литералов Milvus сканирует данные. <code translate="no">NGRAM</code> обеспечивает поиск по шаблону, а не прямой поиск по равенству, принадлежности или диапазону. Эти правила применяются после <a href="/docs/ru/pattern-matching.md#Accelerate-pattern-matching-with-indexes">упрощений при планировании запроса</a>.</p>
+<p>For an indexed JSON string path, use the path in the expression, such as <code translate="no">json_field[&quot;body&quot;] LIKE &quot;%database%&quot;</code>. See <a href="/docs/ru/pattern-matching.md#Common-LIKE-patterns">Pattern Matching</a> for LIKE examples and <a href="/docs/ru/pattern-matching.md#Common-regex-patterns">regex examples</a>.</p>
+<p>Without suitable literals, Milvus scans the data. <code translate="no">NGRAM</code> provides pattern lookup, not direct equality, membership, or range lookup. These rules apply after <a href="/docs/ru/pattern-matching.md#Accelerate-pattern-matching-with-indexes">query-planning simplifications</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>Это возможности индекса, а не ограничения на допустимые выражения фильтра. См. <a href="/docs/ru/scalar_index.md#Filter-execution">раздел «Скалярный индекс»</a> для ознакомления с общими ограничениями поиска. Информацию о тестах <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code> и NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>) см. в разделе <a href="/docs/ru/basic-operators.md">«Основные операторы</a>».</p>
+<p>These are index capabilities, not limits on valid filter expressions. See <a href="/docs/ru/scalar_index.md#Filter-execution">Scalar Index</a> for shared lookup constraints. For <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, and NULL tests (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), see <a href="/docs/ru/basic-operators.md">Basic Operators</a>.</p>
 </blockquote>
 </div>
-<h3 id="Usage-notes" class="common-anchor-header">Примечания по использованию<button data-href="#Usage-notes" class="anchor-icon" translate="no">
+<h3 id="Usage-notes" class="common-anchor-header">Usage notes<button data-href="#Usage-notes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -105,11 +105,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Декомпозиция N-грамм осуществляется на уровне символов, не зависит от языка и включает пробелы и знаки препинания. При этом сохраняется регистр. Более широкие диапазоны грамм дают больше грамм и более объёмные индексы; при ограниченном объёме памяти для больших списков записей рекомендуется <a href="/docs/ru/mmap.md">использовать mmap</a>. Для рабочих нагрузок, использующих исключительно <code translate="no">VARCHAR</code>(Milvus 3.0.7 или более поздние версии), где важно точное привязанное сопоставление <code translate="no">LIKE</code> без повторной проверки кандидатов, сравните <a href="/docs/ru/fmindex.md">с FMINDEX</a>.</p>
+    </button></h3><p>N-gram decomposition is character-based, language-agnostic, and includes whitespace and punctuation. It preserves case. Wider gram ranges produce more grams and larger indexes; consider <a href="/docs/ru/mmap.md">mmap</a> for large posting lists when memory is tight. For <code translate="no">VARCHAR</code>-only workloads (Milvus 3.0.7 or later) where exact anchored <code translate="no">LIKE</code> matching without candidate rechecking matters, compare <a href="/docs/ru/fmindex.md">FMINDEX</a>.</p>
 <div class="alert note">
-<p>Шаблоны регулярных выражений без фиксированных литералов, такие как <code translate="no">[a-z]+</code>, могут переходить на сканирование. Шаблоны, нечувствительные к регистру, с <code translate="no">(?i)</code> также могут пропускать оптимизацию <code translate="no">NGRAM</code>. При проверке кандидатов используется полный шаблон RE2 с сохранением результатов сопоставления регулярного выражения.</p>
+<p>Regex patterns without fixed literals, such as <code translate="no">[a-z]+</code>, can fall back to scanning. Case-insensitive patterns with <code translate="no">(?i)</code> may also skip <code translate="no">NGRAM</code> optimization. Candidate verification uses the full RE2 pattern, preserving the regex’s match results.</p>
 </div>
-<h3 id="Memory-considerations" class="common-anchor-header">Соображения, касающиеся памяти<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
+<h3 id="Memory-considerations" class="common-anchor-header">Memory considerations<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -124,15 +124,15 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Для приблизительной оценки объёма загруженной памяти используйте <code translate="no">S</code> байт, где <code translate="no">S</code> — это размер построенного индекса до сжатия при хранении. Получите <code translate="no">S</code>, построив индекс на репрезентативных данных; размер исходного текста не является подходящим заменителем. Диапазоны граммов и распределение данных влияют на размер построенного индекса.</p>
-<p>Эти приблизительные оценки относятся к памяти, занимаемой загруженным индексом, при отключенном отображении памяти. Рассчитайте их для каждого сегмента, а затем суммируйте по загруженным сегментам и репликам.</p>
+    </button></h3><p>For a rough loaded-memory estimate, use <code translate="no">S</code> bytes, where <code translate="no">S</code> is the built index size before storage compression. Obtain <code translate="no">S</code> by building on representative data; raw text size is not a substitute. Gram ranges and data distribution affect the built size.</p>
+<p>These rough estimates cover loaded index memory with memory mapping disabled. Calculate them per segment, then sum across loaded segments and replicas.</p>
 <div class="alert note">
 <blockquote>
-<p>Предусмотрите дополнительную память для загруженных данных полей, векторных индексов, накладных расходов на коллекции и индексы, а также для временных выделений памяти. Проверьте результаты с помощью репрезентативных данных и запросов; массивы, JSON, старые форматы индексов и отображение памяти требуют отдельного измерения.</p>
+<p>Allow extra memory for loaded field data, vector indexes, collection and index overhead, and temporary allocations. Validate with representative data and queries; arrays, JSON, older index formats, and memory mapping require separate measurement.</p>
 </blockquote>
 </div>
 <p><a id="How-it-works"></a></p>
-<h3 id="How-NGRAM-works" class="common-anchor-header">Как работает NGRAM<button data-href="#How-NGRAM-works" class="anchor-icon" translate="no">
+<h3 id="How-NGRAM-works" class="common-anchor-header">How NGRAM works<button data-href="#How-NGRAM-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -150,39 +150,39 @@ summary: >-
     </button></h3><p><a id="Phase-1-Build-the-index"></a>
 <a id="Phase-2-Accelerate-queries"></a></p>
 <p><details>
-<summary><strong>Ознакомьтесь с процессом построения и запроса</strong></summary></p>
-<p>n-грамма — это перекрывающаяся последовательность символов. При использовании <code translate="no">n=3</code> выражение <code translate="no">&quot;Milvus&quot;</code> дает результаты <code translate="no">&quot;Mil&quot;</code>, <code translate="no">&quot;ilv&quot;</code>, <code translate="no">&quot;lvu&quot;</code> и <code translate="no">&quot;vus&quot;</code>.</p>
-<p><strong>Этап 1: Построение индекса</strong></p>
-<p>Для каждой строки сгенерируйте грамы любой длины, начиная с <code translate="no">min_gram</code> и заканчивая <code translate="no">max_gram</code> включительно. С <code translate="no">min_gram=2</code> и <code translate="no">max_gram=3</code> <code translate="no">&quot;AI database&quot;</code> генерирует 2-грамы, такие как <code translate="no">AI</code>, <code translate="no">I_</code>, <code translate="no">_d</code> и <code translate="no">da</code>, а также 3-грамы, такие как <code translate="no">AI_</code>, <code translate="no">I_d</code>, <code translate="no">_da</code> и <code translate="no">dat</code>. Здесь <code translate="no">_</code> обозначает пробел:</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/build-ngram-index.png" alt="Build Ngram Index" class="doc-image" id="build-ngram-index" /> 
-   <span>Создание индекса N-грамм</span>
-  
- </span></p>
-<p>Сопоставьте каждый грам с идентификаторами сущностей, в которых он встречается. Например, если фраза « <code translate="no">&quot;AI&quot;</code> » встречается в сущностях 1, 5, 6, 8 и 9, сохраните <code translate="no">{&quot;AI&quot;: [1, 5, 6, 8, 9]}</code>:</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/build-ngram-index-2.png" alt="Build Ngram Index 2" class="doc-image" id="build-ngram-index-2" /> 
-   <span>Создание индекса N-грамм 2</span>
-  
- </span></p>
-<p><strong>Этап 2: Ускорение запросов</strong></p>
-<p>Извлеките литеральный текст из шаблона LIKE или подходящего шаблона регулярного выражения. Например, выражение « <code translate="no">&quot;%database%&quot;</code> » дает « <code translate="no">database</code> », а выражение « <code translate="no">&quot;error.*timeout&quot;</code> » содержит « <code translate="no">error</code> » и « <code translate="no">timeout</code> ». Для литерала длиной « <code translate="no">L</code> »:</p>
+<summary><strong>View the build and query process</strong></summary></p>
+<p>An n-gram is an overlapping sequence of characters. With <code translate="no">n=3</code>, <code translate="no">&quot;Milvus&quot;</code> produces <code translate="no">&quot;Mil&quot;</code>, <code translate="no">&quot;ilv&quot;</code>, <code translate="no">&quot;lvu&quot;</code>, and <code translate="no">&quot;vus&quot;</code>.</p>
+<p><strong>Phase 1: Build the index</strong></p>
+<p>For each string, generate grams of every length from <code translate="no">min_gram</code> through <code translate="no">max_gram</code>, inclusive. With <code translate="no">min_gram=2</code> and <code translate="no">max_gram=3</code>, <code translate="no">&quot;AI database&quot;</code> produces 2-grams such as <code translate="no">AI</code>, <code translate="no">I_</code>, <code translate="no">_d</code>, and <code translate="no">da</code>, and 3-grams such as <code translate="no">AI_</code>, <code translate="no">I_d</code>, <code translate="no">_da</code>, and <code translate="no">dat</code>. Here, <code translate="no">_</code> represents a space:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/build-ngram-index.png" alt="Build Ngram Index" class="doc-image" id="build-ngram-index" />
+    <span>Build Ngram Index</span>
+  </span>
+</p>
+<p>Map each gram to the entity IDs containing it. For example, if <code translate="no">&quot;AI&quot;</code> occurs in entities 1, 5, 6, 8, and 9, store <code translate="no">{&quot;AI&quot;: [1, 5, 6, 8, 9]}</code>:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/build-ngram-index-2.png" alt="Build Ngram Index 2" class="doc-image" id="build-ngram-index-2" />
+    <span>Build Ngram Index 2</span>
+  </span>
+</p>
+<p><strong>Phase 2: Accelerate queries</strong></p>
+<p>Extract literal text from the LIKE or eligible regex pattern. For example, <code translate="no">&quot;%database%&quot;</code> yields <code translate="no">database</code>, and <code translate="no">&quot;error.*timeout&quot;</code> contains <code translate="no">error</code> and <code translate="no">timeout</code>. For a literal of length <code translate="no">L</code>:</p>
 <ul>
-<li>Если <code translate="no">L &lt; min_gram</code>, индекс не может использоваться в литерале.</li>
-<li>Если <code translate="no">min_gram ≤ L ≤ max_gram</code>, ищите литерал как один грам.</li>
-<li>Если <code translate="no">L &gt; max_gram</code>, разбить его на перекрывающиеся граммы длиной <code translate="no">max_gram</code>.</li>
+<li>If <code translate="no">L &lt; min_gram</code>, the literal cannot use the index.</li>
+<li>If <code translate="no">min_gram ≤ L ≤ max_gram</code>, look up the literal as one gram.</li>
+<li>If <code translate="no">L &gt; max_gram</code>, split it into overlapping <code translate="no">max_gram</code>-length grams.</li>
 </ul>
-<p>Объедините списки сущностей грамм, чтобы найти кандидаты, а затем примените исходный фильтр, если требуется повторная проверка. Простой литерал подстроки в пределах <code translate="no">[min_gram, max_gram]</code> возвращает точные совпадения без повторной проверки:</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/accelerate-queries.png" alt="Accelerate Queries" class="doc-image" id="accelerate-queries" /> 
-   <span>Ускорение запросов</span>
-  
- </span></p>
+<p>Intersect the grams’ entity lists to find candidates, then apply the original filter when rechecking is required. A simple substring literal within <code translate="no">[min_gram, max_gram]</code> returns exact matches without rechecking:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/accelerate-queries.png" alt="Accelerate Queries" class="doc-image" id="accelerate-queries" />
+    <span>Accelerate Queries</span>
+  </span>
+</p>
 <p></details></p>
-<h2 id="Create-an-NGRAM-index" class="common-anchor-header">Создание индекса NGRAM<button data-href="#Create-an-NGRAM-index" class="anchor-icon" translate="no">
+<h2 id="Create-an-NGRAM-index" class="common-anchor-header">Create an NGRAM index<button data-href="#Create-an-NGRAM-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -197,18 +197,18 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Вы можете создать индекс NGRAM для поля <code translate="no">VARCHAR</code> или для конкретного пути внутри поля <code translate="no">JSON</code>. Укажите как <code translate="no">min_gram</code>, так и <code translate="no">max_gram</code> в виде положительных целых чисел, при этом <code translate="no">min_gram &lt;= max_gram</code>.</p>
-<p>Эти параметры управляют индексированными последовательностями символов. Для их изменения необходимо перестроить индекс:</p>
+    </button></h2><p>You can create an NGRAM index on a <code translate="no">VARCHAR</code> field or on a specific path inside a <code translate="no">JSON</code> field. Specify both <code translate="no">min_gram</code> and <code translate="no">max_gram</code> as positive integers, with <code translate="no">min_gram &lt;= max_gram</code>.</p>
+<p>The parameters control the indexed character sequences. Rebuild the index to change them:</p>
 <table>
 <thead>
-<tr><th>Параметр</th><th>Значение</th></tr>
+<tr><th>Parameter</th><th>Meaning</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">min_gram</code></td><td>Минимальная длина последовательности в символах. Этот параметр также задает минимальную длину литерала, для которого можно использовать индекс.</td></tr>
-<tr><td><code translate="no">max_gram</code></td><td>Максимальная длина последовательности в символах. Более длинные литералы запроса разбиваются на перекрывающиеся последовательности этой длины.</td></tr>
+<tr><td><code translate="no">min_gram</code></td><td>Minimum sequence length in characters. It also sets the minimum literal length that can use the index.</td></tr>
+<tr><td><code translate="no">max_gram</code></td><td>Maximum sequence length in characters. Longer query literals are split into overlapping sequences of this length.</td></tr>
 </tbody>
 </table>
-<h3 id="Example-1-Create-on-a-VARCHAR-field" class="common-anchor-header">Пример 1: Создание для поля типа VARCHAR<button data-href="#Example-1-Create-on-a-VARCHAR-field" class="anchor-icon" translate="no">
+<h3 id="Example-1-Create-on-a-VARCHAR-field" class="common-anchor-header">Example 1: Create on a VARCHAR field<button data-href="#Example-1-Create-on-a-VARCHAR-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -223,15 +223,15 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Для поля типа ` <code translate="no">VARCHAR</code> ` достаточно просто указать ` <code translate="no">field_name</code> ` и настроить параметры ` <code translate="no">min_gram</code> ` и ` <code translate="no">max_gram</code>`.</p>
+    </button></h3><p>For a <code translate="no">VARCHAR</code> field, you simply specify the <code translate="no">field_name</code> and configure <code translate="no">min_gram</code> and <code translate="no">max_gram</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -383,8 +383,8 @@ curl --request POST \
     ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Эта конфигурация генерирует 2-граммы и 3-граммы для каждой строки в <code translate="no">text</code> и сохраняет их в инвертированном индексе.</p>
-<h3 id="Example-2-Create-on-a-JSON-path" class="common-anchor-header">Пример 2: Создание по пути JSON<button data-href="#Example-2-Create-on-a-JSON-path" class="anchor-icon" translate="no">
+<p>This configuration generates 2-grams and 3-grams for each string in <code translate="no">text</code> and stores them in the inverted index.</p>
+<h3 id="Example-2-Create-on-a-JSON-path" class="common-anchor-header">Example 2: Create on a JSON path<button data-href="#Example-2-Create-on-a-JSON-path" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -399,15 +399,15 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Для пути JSON используйте преобразование <code translate="no">VARCHAR</code> (без учета регистра) и приведенные ниже настройки граммов. Требования к пути и преобразованию см. в разделе <a href="/docs/ru/json-indexing.md#Index-requirements">«Индексирование JSON</a> ».</p>
+    </button></h3><p>For a JSON path, use a <code translate="no">VARCHAR</code> cast (case-insensitive) and the gram settings below. See <a href="/docs/ru/json-indexing.md#Index-requirements">JSON Indexing</a> for path and cast requirements.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Assume you have defined a JSON field named &quot;json_field&quot; in your collection schema, with a JSON path named &quot;body&quot;</span>
 
@@ -535,8 +535,8 @@ status = client-&gt;<span class="hljs-built_in">CreateIndex</span>(create_reques
     ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>При этом <code translate="no">json_field[&quot;body&quot;]</code> индексируется как значение типа <code translate="no">VARCHAR</code> с использованием подстрок длиной от 2 до 4 символов. Другие варианты путей см. в разделе <a href="/docs/ru/json-indexing.md">«Индексирование JSON</a>».</p>
-<h2 id="Drop-an-index" class="common-anchor-header">Удаление индекса<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
+<p>This indexes <code translate="no">json_field[&quot;body&quot;]</code> as a <code translate="no">VARCHAR</code> value using substrings of length 2 to 4. For other path options, see <a href="/docs/ru/json-indexing.md">JSON Indexing</a>.</p>
+<h2 id="Drop-an-index" class="common-anchor-header">Drop an index<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -551,20 +551,20 @@ status = client-&gt;<span class="hljs-built_in">CreateIndex</span>(create_reques
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Используйте метод ` <code translate="no">drop_index()</code> ` для удаления существующего индекса из коллекции.</p>
+    </button></h2><p>Use the <code translate="no">drop_index()</code> method to remove an existing index from a collection.</p>
 <div class="alert note">
 <blockquote>
-<p>Требования к версии при удалении скалярного индекса см. в разделе <a href="/docs/ru/scalar_index.md#Drop-index-compatibility">«Скалярный индекс</a>».</p>
+<p>For release requirements when dropping a scalar index, see <a href="/docs/ru/scalar_index.md#Drop-index-compatibility">Scalar Index</a>.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_index(
     collection_name=<span class="hljs-string">&quot;Documents&quot;</span>,   <span class="hljs-comment"># Name of the collection</span>
@@ -615,7 +615,7 @@ err = cli.DropIndex(ctx, milvusclient.NewDropIndexOption(<span class="hljs-strin
     &quot;indexName&quot;: &quot;ngram_index&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Best-practices" class="common-anchor-header">Рекомендации<button data-href="#Best-practices" class="anchor-icon" translate="no">
+<h2 id="Best-practices" class="common-anchor-header">Best practices<button data-href="#Best-practices" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -631,14 +631,14 @@ err = cli.DropIndex(ctx, milvusclient.NewDropIndexOption(<span class="hljs-strin
         ></path>
       </svg>
     </button></h2><ul>
-<li><p><strong>Используйте методы ` <code translate="no">min_gram</code> ` и ` <code translate="no">max_gram</code> ` для настройки поведения поиска</strong></p>
+<li><p><strong>Choose <code translate="no">min_gram</code> and <code translate="no">max_gram</code> to match search behavior</strong></p>
 <ul>
-<li><p>Начните с <code translate="no">min_gram=2</code> и <code translate="no">max_gram=3</code>.</p></li>
-<li><p>Установите значение <code translate="no">min_gram</code> равным самому короткому литералу, который, по вашему мнению, могут ввести пользователи.</p></li>
-<li><p>Установите значение <code translate="no">max_gram</code>, близкое к типичной длине значимых подстрок; более высокое значение <code translate="no">max_gram</code> улучшает фильтрацию, но увеличивает объем занимаемого пространства.</p></li>
+<li><p>Start with <code translate="no">min_gram=2</code>, <code translate="no">max_gram=3</code>.</p></li>
+<li><p>Set <code translate="no">min_gram</code> to the shortest literal you expect users to type.</p></li>
+<li><p>Set <code translate="no">max_gram</code> near the typical length of meaningful substrings; larger <code translate="no">max_gram</code> improves filtering but increases space.</p></li>
 </ul></li>
-<li><p><strong>Избегайте грамм с низкой селективностью</strong></p>
-<p>Очень повторяющиеся шаблоны (например, <code translate="no">&quot;aaaaaa&quot;</code>) обеспечивают слабую фильтрацию и могут дать ограниченный эффект.</p></li>
-<li><p><strong>Нормализуйте данные последовательно</strong></p>
-<p>Применяйте одинаковую нормализацию к импортируемому тексту и литералам запросов (например, преобразование в нижний регистр, обрезание), если это необходимо для вашего сценария использования.</p></li>
+<li><p><strong>Avoid low-selectivity grams</strong></p>
+<p>Highly repetitive patterns (e.g., <code translate="no">&quot;aaaaaa&quot;</code>) provide weak filtering and may yield limited gains.</p></li>
+<li><p><strong>Normalize consistently</strong></p>
+<p>Apply the same normalization to ingested text and query literals (e.g., lowercasing, trimming) if your use case needs it.</p></li>
 </ul>

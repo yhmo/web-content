@@ -2,8 +2,8 @@
 id: stl-sort.md
 title: STL_SORT
 summary: >-
-  Verwenden Sie STL_SORT für die Wertesuche, die Bereichsfilterung und den
-  Abgleich von Zeichenfolgenpräfixen in kompatiblen Feldern.
+  Use STL_SORT for value lookups, range filtering, and string prefix matching on
+  compatible fields.
 ---
 <h1 id="STLSORT" class="common-anchor-header">STL_SORT<button data-href="#STLSORT" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,8 +20,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">STL_SORT</code> speichert Werte in sortierter Reihenfolge, um die Suche nach Werten, Bereichsfilter und den Abgleich von Zeichenfolgenpräfixen zu beschleunigen.</p>
-<h2 id="Overview" class="common-anchor-header">Übersicht<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">STL_SORT</code> stores values in sorted order to accelerate value lookups, range filters, and string prefix matching.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,7 +36,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">Unterstützte Datentypen<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">Supported data types<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -52,15 +52,15 @@ summary: >-
         ></path>
       </svg>
     </button></h3><ul>
-<li><p>Numerische Felder (z. B. „ <code translate="no">INT8</code> “, „ <code translate="no">INT16</code> “, „ <code translate="no">INT32</code> “, „ <code translate="no">INT64</code> “, „ <code translate="no">FLOAT</code> “, „ <code translate="no">DOUBLE</code> “). Weitere Informationen finden Sie unter <a href="/docs/de/number.md">„Boolean &amp; Number</a>“.</p></li>
-<li><p><code translate="no">VARCHAR</code> Felder. Weitere Informationen finden Sie unter <a href="/docs/de/string.md">„String-Feld</a>“.</p></li>
-<li><p><code translate="no">TIMESTAMPTZ</code> Felder. Weitere Informationen finden Sie unter <a href="/docs/de/timestamptz-field.md">„TIMESTAMPTZ-Feld</a>“.</p></li>
+<li><p>Numeric fields (e.g., <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>). For details, refer to <a href="/docs/de/number.md">Boolean & Number</a>.</p></li>
+<li><p><code translate="no">VARCHAR</code> fields. For details, refer to <a href="/docs/de/string.md">String Field</a>.</p></li>
+<li><p><code translate="no">TIMESTAMPTZ</code> fields. For details, refer to <a href="/docs/de/timestamptz-field.md">TIMESTAMPTZ Field</a>.</p></li>
 </ul>
-<p>Für numerische, VARCHAR- oder TIMESTAMPTZ-Unterfelder in einem StructArray siehe <a href="/docs/de/index-structarray-fields.md#Create-scalar-indexes">„StructArray-Felder indizieren</a>“. Gewöhnliche ARRAY-Felder unterstützen keine „ <code translate="no">STL_SORT</code> “; siehe <a href="/docs/de/array_data_type.md#Array-index-support">„Array-Indexunterstützung“</a> für deren Indexoptionen.</p>
-<p>JSON-Pfade, die in „ <code translate="no">DOUBLE</code> “ oder „ <code translate="no">VARCHAR</code> “ umgewandelt werden, unterstützen „ <code translate="no">STL_SORT</code> “, nachdem die <a href="/docs/de/json-indexing.md#Index-requirements">JSON-Indizierung</a> ab Version <a href="/docs/de/json-indexing.md#Index-requirements">3.0 aktiviert wurde</a>.</p>
+<p>For numeric, VARCHAR, or TIMESTAMPTZ subfields in a StructArray, see <a href="/docs/de/index-structarray-fields.md#Create-scalar-indexes">Index StructArray Fields</a>. Ordinary ARRAY fields do not support <code translate="no">STL_SORT</code>; see <a href="/docs/de/array_data_type.md#Array-index-support">Array index support</a> for their index choices.</p>
+<p>JSON paths cast to <code translate="no">DOUBLE</code> or <code translate="no">VARCHAR</code> support <code translate="no">STL_SORT</code> after the <a href="/docs/de/json-indexing.md#Index-requirements">3.0 JSON index opt-in setup</a>.</p>
 <p><a id="Queries-accelerated-by-STLSORT"></a></p>
 <p><a id="Supported-filters"></a></p>
-<h3 id="Filter-acceleration" class="common-anchor-header">Filterbeschleunigung<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
+<h3 id="Filter-acceleration" class="common-anchor-header">Filter acceleration<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -75,21 +75,21 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Ein „ <code translate="no">STL_SORT</code> “-Index kann bei der Auswertung der folgenden Bedingungen helfen, vorbehaltlich der Feld- und Typumwandlungskompatibilität:</p>
+    </button></h3><p>An <code translate="no">STL_SORT</code> index can help evaluate the following conditions, subject to field and cast compatibility:</p>
 <ul>
-<li>Gleichheit (<code translate="no">==</code>, <code translate="no">!=</code>) und Zugehörigkeit (<code translate="no">in</code>, <code translate="no">not in</code>).</li>
-<li>Bereiche: ` <code translate="no">&lt;</code>`, ` <code translate="no">&lt;=</code>`, ` <code translate="no">&gt;</code>`, ` <code translate="no">&gt;=</code>`, einschließlich Intervalle wie ` <code translate="no">10 &lt;= price &lt; 50</code>`.</li>
-<li>VARCHAR-Präfixabgleich, z. B. <code translate="no">name LIKE &quot;abc%&quot;</code>.</li>
-<li>Vergleiche anhand zulässiger JSON-Skalarpfade. Siehe <a href="/docs/de/json-indexing.md#Supported-filters">JSON-Filter</a>.</li>
+<li>Equality (<code translate="no">==</code>, <code translate="no">!=</code>) and membership (<code translate="no">in</code>, <code translate="no">not in</code>).</li>
+<li>Ranges: <code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>, including intervals such as <code translate="no">10 &lt;= price &lt; 50</code>.</li>
+<li>VARCHAR prefix matching, such as <code translate="no">name LIKE &quot;abc%&quot;</code>.</li>
+<li>Comparisons on eligible JSON scalar paths. See <a href="/docs/de/json-indexing.md#Supported-filters">JSON filters</a>.</li>
 </ul>
-<p>Bei Suffix-, Teilzeichenfolgen-, allgemeinen LIKE- und Regex-Filtern kann Milvus das Muster anhand der im Index gespeicherten Zeichenfolgen auswerten. Dies kann den Zugriff auf viele verschiedene Zeichenfolgen erfordern. Siehe <a href="/docs/de/pattern-matching.md">Musterabgleich</a> für Syntax- und Planungsvereinfachungen.</p>
+<p>For suffix, substring, general LIKE, and regex filters, Milvus can evaluate the pattern against strings stored in the index. This can require visiting many distinct strings. See <a href="/docs/de/pattern-matching.md">Pattern Matching</a> for syntax and planning simplifications.</p>
 <div class="alert note">
 <blockquote>
-<p>Dies sind Indexfunktionen, keine Einschränkungen für gültige Filterausdrücke. Siehe <a href="/docs/de/scalar_index.md#Filter-execution">Skalarindex</a> für gemeinsame Suchbeschränkungen. Für „ <code translate="no">AND</code> “, „ <code translate="no">OR</code> “, „ <code translate="no">NOT</code> “ und NULL-Prüfungen (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>) siehe <a href="/docs/de/basic-operators.md">Grundlegende Operatoren</a>.</p>
+<p>These are index capabilities, not limits on valid filter expressions. See <a href="/docs/de/scalar_index.md#Filter-execution">Scalar Index</a> for shared lookup constraints. For <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, and NULL tests (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), see <a href="/docs/de/basic-operators.md">Basic Operators</a>.</p>
 </blockquote>
 </div>
 <p><a id="Usage-notes"></a></p>
-<h3 id="Memory-considerations" class="common-anchor-header">Hinweise zum Speicher<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
+<h3 id="Memory-considerations" class="common-anchor-header">Memory considerations<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -104,27 +104,27 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Explizite „ <code translate="no">STL_SORT</code> “-Indizes unterstützen keinen Memory-Mapped-Modus.</p>
-<p>Für numerische Felder und Zeitstempel-Felder ohne NULL-Werte gelten die folgenden groben Schätzwerte in Byte. „ <code translate="no">N</code> “ ist die Anzahl der Entitäten:</p>
+    </button></h3><p>Explicit <code translate="no">STL_SORT</code> indexes do not support memory-mapped mode.</p>
+<p>For numeric and timestamp fields with no NULL values, use these rough estimates in bytes. <code translate="no">N</code> is the number of entities:</p>
 <table>
 <thead>
-<tr><th>Feldtyp</th><th>Schätzwert</th></tr>
+<tr><th>Field type</th><th>Estimate</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">FLOAT</code></td><td><code translate="no">12 * N</code></td></tr>
 <tr><td><code translate="no">INT64</code>, <code translate="no">DOUBLE</code>, <code translate="no">TIMESTAMPTZ</code></td><td><code translate="no">20 * N</code></td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td>Messen Sie mit repräsentativen Daten; der belegte Speicher hängt von der Zeichenfolgen-Speicherung, den eindeutigen Werten und der Kapazität der Posting-Liste ab.</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td>Measure with representative data; loaded memory depends on string storage, distinct values, and posting-list capacity.</td></tr>
 </tbody>
 </table>
-<p>Teilen Sie durch <code translate="no">1024 * 1024</code>, um Bytes in MiB umzurechnen. Eine Million Nicht-NULL-INT64-Werte erfordern etwa 19 MiB für die Hauptindexstrukturen. Messen Sie VARCHAR-Indizes nach dem Laden: Die serialisierte Indexgröße umfasst nicht alle Zuweisungen von Zeichenfolgen und Posting-Listen im Arbeitsspeicher.</p>
-<p>Diese groben Schätzungen beziehen sich auf den geladenen Indexspeicher bei deaktiviertem Memory-Mapping. Berechnen Sie sie pro Segment und summieren Sie anschließend über alle geladenen Segmente und Replikate.</p>
+<p>Divide by <code translate="no">1024 * 1024</code> to convert bytes to MiB. One million non-NULL INT64 values require roughly 19 MiB for the main index structures. Measure VARCHAR indexes after loading: serialized index size does not include all in-memory string and posting-list allocations.</p>
+<p>These rough estimates cover loaded index memory with memory mapping disabled. Calculate them per segment, then sum across loaded segments and replicas.</p>
 <div class="alert note">
 <blockquote>
-<p>Planen Sie zusätzlichen Speicher für geladene Felddaten, Vektorindizes, Overhead für Sammlungen und Indizes sowie temporäre Zuweisungen ein. Überprüfen Sie die Ergebnisse mit repräsentativen Daten und Abfragen; Arrays, JSON, ältere Indexformate und Memory-Mapping erfordern separate Messungen.</p>
+<p>Allow extra memory for loaded field data, vector indexes, collection and index overhead, and temporary allocations. Validate with representative data and queries; arrays, JSON, older index formats, and memory mapping require separate measurement.</p>
 </blockquote>
 </div>
 <p><a id="How-it-works"></a></p>
-<h3 id="How-STLSORT-works" class="common-anchor-header">So funktioniert STL_SORT<button data-href="#How-STLSORT-works" class="anchor-icon" translate="no">
+<h3 id="How-STLSORT-works" class="common-anchor-header">How STL_SORT works<button data-href="#How-STLSORT-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -140,12 +140,12 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p><details>
-<summary><strong>Den Sortier- und Suchvorgang anzeigen</strong></summary></p>
-<p>Während der Indexerstellung ordnet Milvus Feldwerte den Entitäts-IDs zu, sortiert sie mithilfe von <a href="https://en.cppreference.com/w/cpp/algorithm/sort.html">`std::sort</a>` in aufsteigender Reihenfolge und speichert das sortierte Array.</p>
-<p>Bei Gleichheits- und Bereichsabfragen lokalisiert die binäre Suche (<a href="https://en.cppreference.com/w/cpp/algorithm/lower_bound.html">std::lower_bound</a> und <a href="https://en.cppreference.com/w/cpp/algorithm/upper_bound.html">std::upper_bound</a>) das übereinstimmende Intervall. Der Abfrage-Executor erhält die Entitäts-IDs in diesem Intervall.</p>
-<p>Dadurch wird die Abfragekomplexität von <strong>O(n)</strong> (Vollscan) auf <strong>O(log n + m)</strong> reduziert, wobei <em>m</em> die Anzahl der Treffer ist.</p>
+<summary><strong>View the sorting and lookup process</strong></summary></p>
+<p>During index building, Milvus pairs field values with entity IDs, sorts them in ascending order using <a href="https://en.cppreference.com/w/cpp/algorithm/sort.html">std::sort</a>, and persists the sorted array.</p>
+<p>For equality and range queries, binary search (<a href="https://en.cppreference.com/w/cpp/algorithm/lower_bound.html">std::lower_bound</a> and <a href="https://en.cppreference.com/w/cpp/algorithm/upper_bound.html">std::upper_bound</a>) locates the matching interval. The query executor receives the entity IDs in that interval.</p>
+<p>This reduces query complexity from <strong>O(n)</strong> (full scan) to <strong>O(log n + m)</strong>, where <em>m</em> is the number of matches.</p>
 <p></details></p>
-<h2 id="Create-an-STLSORT-index" class="common-anchor-header">Erstellen eines STL_SORT-Index<button data-href="#Create-an-STLSORT-index" class="anchor-icon" translate="no">
+<h2 id="Create-an-STLSORT-index" class="common-anchor-header">Create an STL_SORT index<button data-href="#Create-an-STLSORT-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -160,15 +160,15 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Setzen Sie ` <code translate="no">index_type</code> ` auf ` <code translate="no">STL_SORT</code>`; es sind keine zusätzlichen Indexparameter erforderlich. In diesem Beispiel wird ein Feld „ <code translate="no">TIMESTAMPTZ</code> “ indiziert:</p>
+    </button></h2><p>Set <code translate="no">index_type</code> to <code translate="no">STL_SORT</code>; no extra index parameters are required. This example indexes a <code translate="no">TIMESTAMPTZ</code> field:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -309,7 +309,7 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Drop-an-index" class="common-anchor-header">Einen Index löschen<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
+<h2 id="Drop-an-index" class="common-anchor-header">Drop an index<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -324,20 +324,20 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Verwenden Sie die Methode ` <code translate="no">drop_index()</code> `, um einen vorhandenen Index aus einer Sammlung zu entfernen.</p>
+    </button></h2><p>Use the <code translate="no">drop_index()</code> method to remove an existing index from a collection.</p>
 <div class="alert note">
 <blockquote>
-<p>Informationen zu den Versionsanforderungen beim Löschen eines skalaren Indexes finden Sie unter <a href="/docs/de/scalar_index.md#Drop-index-compatibility">„Skalare Indizes</a>“.</p>
+<p>For release requirements when dropping a scalar index, see <a href="/docs/de/scalar_index.md#Drop-index-compatibility">Scalar Index</a>.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_index(
     collection_name=<span class="hljs-string">&quot;tsz_demo&quot;</span>,   <span class="hljs-comment"># Name of the collection</span>

@@ -1,9 +1,11 @@
 ---
 id: rbac.md
-title: RBACの解説
-summary: RBAC（ロールベースのアクセス制御）は、ロールに基づいて、コレクション、データベース、およびインスタンスの各レベルでユーザーが実行できる操作を制御します。
+title: RBAC Explained
+summary: >-
+  RBAC (Role-Based Access Control) controls the operations users can perform at
+  the collection, database, and instance levels based on roles.
 ---
-<h1 id="RBAC-Explained" class="common-anchor-header">RBACの解説<button data-href="#RBAC-Explained" class="anchor-icon" translate="no">
+<h1 id="RBAC-Explained" class="common-anchor-header">RBAC Explained<button data-href="#RBAC-Explained" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -18,10 +20,10 @@ summary: RBAC（ロールベースのアクセス制御）は、ロールに基�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>RBAC（ロールベースのアクセス制御）は、ロールに基づいたアクセス制御手法です。RBAC を使用すると、コレクション、データベース、インスタンスの各レベルでユーザーが実行できる操作をきめ細かく制御でき、データのセキュリティを強化できます。</p>
-<p>従来のユーザーアクセス制御モデルとは異なり、RBACでは「<strong>ロール</strong>」という概念が導入されています。RBACモデルでは、まずロールに権限を付与し、そのロールをユーザーに割り当てます。これにより、ユーザーは権限を取得できるようになります。</p>
-<p>RBACモデルは、アクセス制御管理の効率を向上させることができます。例えば、複数のユーザーが同じ権限セットを必要とする場合、ユーザーごとに手動で権限を設定する必要はありません。代わりに、ロールを作成し、そのロールをユーザーに割り当てるだけで済みます。 これらのユーザーの権限を調整したい場合は、ロールの権限を調整するだけで済み、その変更はこのロールを持つすべてのユーザーに適用されます。</p>
-<h2 id="RBAC-key-concepts" class="common-anchor-header">RBACの主要な概念<button data-href="#RBAC-key-concepts" class="anchor-icon" translate="no">
+    </button></h1><p>RBAC (Role-Based Access Control) is an access control method based on roles. With RBAC, you can finely control the operations users can perform at the collection, database, and instance levels, enhancing data security.</p>
+<p>Unlike traditional user access control models, RBAC introduces the concept of <strong>roles</strong>. In the RBAC model, you  grant privileges to roles and then grant those roles to users. Then users can obtain privileges.</p>
+<p>The RBAC model can improve the efficiency of access control management. For example, if multiple users require the same set of privileges, you do not need to manually set the privileges for each user. Instead, you can create a role and assign the role to users. If you want to adjust the privileges of these users, you can just adjust the role privileges and the modification will be applied to all users with this role.</p>
+<h2 id="RBAC-key-concepts" class="common-anchor-header">RBAC key concepts<button data-href="#RBAC-key-concepts" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,21 +38,21 @@ summary: RBAC（ロールベースのアクセス制御）は、ロールに基�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/users-roles-privileges.png" alt="Users Roles Privileges" class="doc-image" id="users-roles-privileges" /> 
-   <span>ユーザー　ロール　権限</span>
-  
- </span></p>
-<p>RBACモデルには5つの主要な構成要素があります。</p>
+    </button></h2><p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/users-roles-privileges.png" alt="Users Roles Privileges" class="doc-image" id="users-roles-privileges" />
+    <span>Users Roles Privileges</span>
+  </span>
+</p>
+<p>There are five major components in the RBAC model.</p>
 <ul>
-<li><p><strong>リソース：</strong>アクセス可能なリソースエンティティ。Milvus には、インスタンス、データベース、コレクションの 3 つのレベルのリソースがあります。</p></li>
-<li><p><strong>権限：</strong>Milvus リソースに対して特定の操作（コレクションの作成、データの挿入など）を実行する許可。</p></li>
-<li><p><strong>権限グループ：</strong>複数の権限からなるグループ。</p></li>
-<li><p><strong>ロール：</strong>ロールは、権限とリソースの2つの部分で構成されます。権限はロールが実行できる操作の種類を定義し、リソースは操作の対象となるリソースを定義します。例えば、データベース管理者ロールは、特定のデータベースに対して読み取り、書き込み、および管理操作を実行できます。</p></li>
-<li><p><strong>ユーザー：</strong>Milvusを利用する人です。各ユーザーには一意のIDが割り当てられ、1つまたは複数のロールが付与されます。</p></li>
+<li><p><strong>Resource:</strong> The resource entity that can be accessed. There are three levels of resources in Milvus - instance, database, and collection.</p></li>
+<li><p><strong>Privilege:</strong> The permission to perform certain operations on Milvus resources (eg. create collections, insert data, etc).</p></li>
+<li><p><strong>Privilege group:</strong> A group of multiple privileges.</p></li>
+<li><p><strong>Role:</strong> A role consists of two parts-privileges and resources. Privileges define the type of operations that a role can perform while resources define the target resources that the operations can be performed on. For example, the database administrator role can perform read, write, and manage operations on certain databases.</p></li>
+<li><p><strong>User:</strong> A user is someone who uses Milvus. Each user has a unique ID and is granted a role or multiple roles.</p></li>
 </ul>
-<h2 id="Procedures" class="common-anchor-header">手順<button data-href="#Procedures" class="anchor-icon" translate="no">
+<h2 id="Procedures" class="common-anchor-header">Procedures<button data-href="#Procedures" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -65,11 +67,11 @@ summary: RBAC（ロールベースのアクセス制御）は、ロールに基�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>RBAC によるアクセス制御を実現するには、以下の手順に従う必要があります。</p>
+    </button></h2><p>To achieve access control via RBAC, you need to follow the steps below:</p>
 <ol>
-<li><p><strong><a href="/docs/ja/users_and_roles.md#Create-a-user">ユーザーの作成</a></strong>：Milvusにはデフォルトユーザー「<code translate="no">root</code> 」がいますが、データのセキュリティを保護するために、新しいユーザーを作成し、パスワードを設定することができます。</p></li>
-<li><p><strong><a href="/docs/ja/users_and_roles.md#Create-a-role">ロールの作成</a></strong>：ニーズに応じてカスタマイズされたロールを作成できます。ロールの具体的な機能は、その権限によって決定されます。</p></li>
-<li><p><strong><a href="/docs/ja/privilege_group.md">権限グループの作成</a></strong>：複数の権限を1つの権限グループにまとめ、ロールへの権限付与プロセスを効率化します。</p></li>
-<li><p><strong><a href="/docs/ja/grant_privileges.md">ロールへの権限または権限グループの付与</a></strong>：ロールに権限または権限グループを付与することで、そのロールの機能を定義します。</p></li>
-<li><p><strong><a href="/docs/ja/grant_roles.md">ユーザーへのロールの付与</a></strong>：特定の権限を持つロールをユーザーに付与することで、ユーザーはそのロールの権限を行使できるようになります。1つのロールを複数のユーザーに付与することができます。</p></li>
+<li><p><strong><a href="/docs/ja/users_and_roles.md#Create-a-user">Create a user</a></strong>: In addition to the default user <code translate="no">root</code> in Milvus, you can create new users and set passwords to protect data security.</p></li>
+<li><p><strong><a href="/docs/ja/users_and_roles.md#Create-a-role">Create a role</a></strong>: You can create customized roles based on your needs. The specific capabilities of a role are determined by its privileges.</p></li>
+<li><p><strong><a href="/docs/ja/privilege_group.md">Create a privilege group</a></strong>: Combine multiple privileges into one privilege group to streamline the process of granting privileges to a role.</p></li>
+<li><p><strong><a href="/docs/ja/grant_privileges.md">Grant privileges or privilege groups to a role</a></strong>: Define the capabilities of a role be granting privileges or privilege groups to this role.</p></li>
+<li><p><strong><a href="/docs/ja/grant_roles.md">Grant roles to users</a></strong>: Grant roles with certain privileges to users so that users can have the privileges of a role. A single role can be granted to multiple users.</p></li>
 </ol>

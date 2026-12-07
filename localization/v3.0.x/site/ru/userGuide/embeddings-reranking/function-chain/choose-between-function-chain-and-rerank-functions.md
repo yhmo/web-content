@@ -1,16 +1,14 @@
 ---
 id: choose-between-function-chain-and-rerank-functions.md
 title: >-
-  Выбор между цепочкой функций и функциями переранжированияCompatible with
-  Milvus 3.0.0+
+  Choose Between Function Chain and Rerank FunctionsCompatible with Milvus
+  3.0.0+
 summary: >-
-  Выбирайте в зависимости от сценария между автономными функциями
-  переранжирования (Rerank Functions) и цепочкой функций (Function Chain) и
-  преобразуйте существующие алгоритмы ранжирования на основе взвешенных
-  значений, RRF, затухания и моделей.
+  Choose between standalone Rerank Functions and Function Chain by scenario, and
+  convert existing Weighted, RRF, Decay, and Model rankers.
 beta: Milvus 3.0.0+
 ---
-<h1 id="Choose-Between-Function-Chain-and-Rerank-Functions" class="common-anchor-header">Выбор между цепочкой функций и функциями переранжирования<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Choose-Between-Function-Chain-and-Rerank-Functions" class="anchor-icon" translate="no">
+<h1 id="Choose-Between-Function-Chain-and-Rerank-Functions" class="common-anchor-header">Choose Between Function Chain and Rerank Functions<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Choose-Between-Function-Chain-and-Rerank-Functions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -25,8 +23,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus предоставляет два способа переранжирования результатов поиска: автономные <a href="/docs/ru/weighted-ranker.md">функции переранжирования</a> (<code translate="no">ranker</code>) для типичных одноэтапных схем ранжирования и <strong>цепочки функций</strong> (<code translate="no">function_chains</code>) для настраиваемых многоэтапных конвейеров переранжирования. Автономные функции переранжирования по-прежнему полностью поддерживаются — переходите к цепочке функций только в том случае, если ваши требования к ранжированию выходят за рамки возможностей одного предопределенного ранжера.</p>
-<h2 id="Choose-the-right-approach-for-your-scenario" class="common-anchor-header">Выберите подходящий подход для вашего сценария<button data-href="#Choose-the-right-approach-for-your-scenario" class="anchor-icon" translate="no">
+    </button></h1><p>Milvus provides two ways to rerank search results: standalone <a href="/docs/ru/weighted-ranker.md">Rerank Functions</a> (<code translate="no">ranker</code>) for common single-step ranking patterns, and <strong>Function Chain</strong> (<code translate="no">function_chains</code>) for custom multi-step reranking pipelines. Standalone Rerank Functions remain fully supported—switch to Function Chain only when your ranking requirements outgrow a single predefined ranker.</p>
+<h2 id="Choose-the-right-approach-for-your-scenario" class="common-anchor-header">Choose the right approach for your scenario<button data-href="#Choose-the-right-approach-for-your-scenario" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -41,20 +39,20 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Используйте автономную функцию переранжирования, если одна из предопределенных стратегий уже соответствует вашему запросу с минимальной настройкой. Выбирайте цепочку функций, если вам нужно скомпоновать несколько этапов оценки, добавить бизнес-сигналы после гибридного слияния результатов поиска или контролировать, на каких этапах (L0, L1 и L2) выполняется переранжирование (о том, как работают этапы, см. <a href="/docs/ru/function-chain-overview.md">в обзоре цепочки функций</a>):</p>
+    </button></h2><p>Use a standalone Rerank Function when one predefined strategy already matches your query with minimal setup. Choose Function Chain when you need to compose multiple scoring steps, add business signals after hybrid search fusion, or control where reranking runs across L0, L1, and L2 stages (for how stages work, see <a href="/docs/ru/function-chain-overview.md">Function Chain Overview</a>):</p>
 <table>
 <thead>
-<tr><th style="text-align:left">Ваш сценарий</th><th style="text-align:left">Рекомендуемый подход</th></tr>
+<tr><th style="text-align:left">Your scenario</th><th style="text-align:left">Recommended approach</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left">Примените одну стандартную стратегию (взвешенный рейтинг, RRF, затухание или рейтинговый алгоритм на основе модели) с минимальной настройкой</td><td style="text-align:left">Используйте автономные функции переранжирования (<code translate="no">ranker</code>)</td></tr>
-<tr><td style="text-align:left">Повышайте или понижайте рейтинг кандидатов с помощью выражений фильтрации метаданных или рандомизированного ранжирования с исходными значениями</td><td style="text-align:left">Используйте <a href="/docs/ru/boost-ranker.md">ранжировщик Boost</a></td></tr>
-<tr><td style="text-align:left">Комбинируйте несколько сигналов последовательно (таких как снижение актуальности, популярность и округление оценки)</td><td style="text-align:left">Используйте <strong>цепочку функций</strong></td></tr>
-<tr><td style="text-align:left">Применяйте бизнес-оценку или переранжирование по внешней модели после гибридного объединения результатов поиска</td><td style="text-align:left">Используйте <strong>цепочку функций</strong></td></tr>
-<tr><td style="text-align:left">Переоценивайте или отсеивайте кандидатов на ранних этапах в QueryNode (L0/L1) или оценивайте табличные признаки с помощью XGBoost</td><td style="text-align:left">Используйте <strong>цепочку функций</strong></td></tr>
+<tr><td style="text-align:left">Apply one standard strategy (Weighted, RRF, Decay, or Model ranker) with minimal configuration</td><td style="text-align:left">Use standalone Rerank Functions (<code translate="no">ranker</code>)</td></tr>
+<tr><td style="text-align:left">Boost or demote candidates with metadata filter expressions or seeded random scoring</td><td style="text-align:left">Use <a href="/docs/ru/boost-ranker.md">Boost Ranker</a></td></tr>
+<tr><td style="text-align:left">Combine multiple signals in sequence (such as freshness decay, popularity, and score rounding)</td><td style="text-align:left">Use <strong>Function Chain</strong></td></tr>
+<tr><td style="text-align:left">Apply business scoring or external model reranking after hybrid search fusion</td><td style="text-align:left">Use <strong>Function Chain</strong></td></tr>
+<tr><td style="text-align:left">Rescore or trim candidates early on QueryNode (L0/L1), or score tabular features with XGBoost</td><td style="text-align:left">Use <strong>Function Chain</strong></td></tr>
 </tbody>
 </table>
-<h2 id="What-changes-when-you-switch" class="common-anchor-header">Что изменится при переходе<button data-href="#What-changes-when-you-switch" class="anchor-icon" translate="no">
+<h2 id="What-changes-when-you-switch" class="common-anchor-header">What changes when you switch<button data-href="#What-changes-when-you-switch" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -69,14 +67,14 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Если вы уже используете автономную функцию переранжирования (Rerank Function) и решили переписать её в виде цепочки функций, учтите четыре различия в контракте:</p>
+    </button></h2><p>If you already use a standalone Rerank Function and decide to rewrite it as a Function Chain, account for four contract differences:</p>
 <ul>
-<li><strong>Замените « <code translate="no">ranker</code> » на « <code translate="no">function_chains</code></strong> »: нельзя передавать одновременно « <code translate="no">ranker</code> » и « <code translate="no">function_chains</code> » в одном и том же запросе обычного поиска или гибридного поиска верхнего уровня.</li>
-<li><strong>Добавьте явное выражение <code translate="no">sort</code> на уровне L2</strong>: автономные ранжеры автоматически переупорядочивают кандидатов по пересчитанной оценке. В цепочке функций <code translate="no">L2_RERANK</code> выражение <code translate="no">map(&quot;$score&quot;, ...)</code> обновляет оценки кандидатов без их переупорядочивания — добавьте выражение <code translate="no">.sort(col(&quot;$score&quot;), desc=True, tie_break_col=col(&quot;$id&quot;))</code>, чтобы переписанная оценка определяла порядок результатов.</li>
-<li><strong>Явно объедините <code translate="no">fn.decay</code> с <code translate="no">$score</code></strong>: автономный <a href="/docs/ru/decay-ranker-overview.md">ранжировщик с коэффициентом затухания</a> автоматически вычисляет коэффициент затухания и объединяет его с векторным сходством. В цепочке функций <code translate="no">fn.decay(...)</code> выдает чистый коэффициент затухания <code translate="no">[0, 1]</code>, который вы явно объединяете с <code translate="no">col(&quot;$score&quot;)</code> с помощью <code translate="no">fn.num_combine(...)</code>.</li>
-<li><strong>Проверьте направление и масштаб сигнала перед использованием функции « <code translate="no">fn.num_combine</code></strong> »: автономный Decay Ranker автоматически преобразует расстояния <code translate="no">L2</code> и <code translate="no">JACCARD</code> в оценки <code translate="no">[0, 1]</code>, где «чем выше, тем лучше», перед объединением. Функция « <code translate="no">fn.num_combine(...)</code> » объединяет исходные входные значения в том виде, в котором они предоставлены — проверьте полярность и масштаб сигнала (см. <a href="/docs/ru/metric.md">«Типы метрик»</a>) перед объединением оценок.</li>
+<li><strong>Replace <code translate="no">ranker</code> with <code translate="no">function_chains</code></strong>: You cannot pass both <code translate="no">ranker</code> and <code translate="no">function_chains</code> in the same ordinary search or top-level hybrid search request.</li>
+<li><strong>Add explicit <code translate="no">sort</code> at L2</strong>: Standalone rankers automatically reorder candidates by the reranked score. In an <code translate="no">L2_RERANK</code> Function Chain, <code translate="no">map(&quot;$score&quot;, ...)</code> updates candidate scores without reordering them—append <code translate="no">.sort(col(&quot;$score&quot;), desc=True, tie_break_col=col(&quot;$id&quot;))</code> so the rewritten score determines result order.</li>
+<li><strong>Combine <code translate="no">fn.decay</code> explicitly with <code translate="no">$score</code></strong>: Standalone <a href="/docs/ru/decay-ranker-overview.md">Decay Ranker</a> computes a decay factor and combines it with vector similarity automatically. In Function Chain, <code translate="no">fn.decay(...)</code> outputs a pure <code translate="no">[0, 1]</code> decay factor that you explicitly combine with <code translate="no">col(&quot;$score&quot;)</code> through <code translate="no">fn.num_combine(...)</code>.</li>
+<li><strong>Check signal direction and scale before <code translate="no">fn.num_combine</code></strong>: Standalone Decay Ranker automatically converts <code translate="no">L2</code> and <code translate="no">JACCARD</code> distances into <code translate="no">[0, 1]</code> higher-is-better scores before combining. <code translate="no">fn.num_combine(...)</code> combines raw input values as provided—verify signal polarity and scale (see <a href="/docs/ru/metric.md">Metric Types</a>) before combining scores.</li>
 </ul>
-<h2 id="Convert-an-existing-rerank-function" class="common-anchor-header">Преобразование существующей функции переранжирования<button data-href="#Convert-an-existing-rerank-function" class="anchor-icon" translate="no">
+<h2 id="Convert-an-existing-rerank-function" class="common-anchor-header">Convert an existing rerank function<button data-href="#Convert-an-existing-rerank-function" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -91,8 +89,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Приведенные ниже пары «до» и «после» демонстрируют, как переписать каждую автономную функцию переранжирования в виде эквивалентного оператора « <code translate="no">FunctionChain</code> ». Полную информацию об операторах и выражениях см. <a href="/docs/ru/function-chain-reference.md">в Справочнике по цепочкам функций</a>.</p>
-<h3 id="Weighted-Ranker-to-mergeweighted" class="common-anchor-header">«Weighted Ranker» в <code translate="no">merge(&quot;weighted&quot;)</code><button data-href="#Weighted-Ranker-to-mergeweighted" class="anchor-icon" translate="no">
+    </button></h2><p>The before-and-after pairs below show how to rewrite each standalone Rerank Function as an equivalent <code translate="no">FunctionChain</code>. For full operator and expression details, see <a href="/docs/ru/function-chain-reference.md">Function Chain Reference</a>.</p>
+<h3 id="Weighted-Ranker-to-mergeweighted" class="common-anchor-header">Weighted Ranker to <code translate="no">merge(&quot;weighted&quot;)</code><button data-href="#Weighted-Ranker-to-mergeweighted" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -107,8 +105,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Применимо к <a href="/docs/ru/multi-vector-search.md">гибридному поиску</a> (Milvus v3.0.3 или более поздней версии).</p>
-<p><strong>До (автономный <a href="/docs/ru/weighted-ranker.md">«Weighted Ranker»</a>):</strong></p>
+    </button></h3><p>Applies to <a href="/docs/ru/multi-vector-search.md">hybrid search</a> (Milvus v3.0.3 or later).</p>
+<p><strong>Before (standalone <a href="/docs/ru/weighted-ranker.md">Weighted Ranker</a>):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
 weighted_ranker = Function(
@@ -130,7 +128,7 @@ results = client.hybrid_search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>После (цепочка функций):</strong></p>
+<p><strong>After (Function Chain):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col
 
@@ -149,7 +147,7 @@ results = client.hybrid_search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="RRF-Ranker-to-mergerrf" class="common-anchor-header">Ранжировщик RRF в <code translate="no">merge(&quot;rrf&quot;)</code><button data-href="#RRF-Ranker-to-mergerrf" class="anchor-icon" translate="no">
+<h3 id="RRF-Ranker-to-mergerrf" class="common-anchor-header">RRF Ranker to <code translate="no">merge(&quot;rrf&quot;)</code><button data-href="#RRF-Ranker-to-mergerrf" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -164,8 +162,8 @@ results = client.hybrid_search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Применимо к <a href="/docs/ru/multi-vector-search.md">гибридному поиску</a> (Milvus v3.0.3 или более поздней версии). Цепочка функций <code translate="no">merge(&quot;rrf&quot;, ...)</code> также поддерживает опциональный ранжировщик RRF для каждого подпоиска <code translate="no">weights</code> в <code translate="no">[0, 1]</code>.</p>
-<p><strong>До (автономный <a href="/docs/ru/rrf-ranker.md">RRF Ranker</a>):</strong></p>
+    </button></h3><p>Applies to <a href="/docs/ru/multi-vector-search.md">hybrid search</a> (Milvus v3.0.3 or later). Function Chain <code translate="no">merge(&quot;rrf&quot;, ...)</code> also supports optional per-sub-search <code translate="no">weights</code> in <code translate="no">[0, 1]</code>.</p>
+<p><strong>Before (standalone <a href="/docs/ru/rrf-ranker.md">RRF Ranker</a>):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
 rrf_ranker = Function(
@@ -186,7 +184,7 @@ results = client.hybrid_search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>После (цепочка функций):</strong></p>
+<p><strong>After (Function Chain):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col
 
@@ -205,7 +203,7 @@ results = client.hybrid_search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Decay-Ranker-to-fndecay-and-fnnumcombine" class="common-anchor-header">Ранкинг по убыванию в « <code translate="no">fn.decay</code> » и <code translate="no">fn.num_combine</code><button data-href="#Decay-Ranker-to-fndecay-and-fnnumcombine" class="anchor-icon" translate="no">
+<h3 id="Decay-Ranker-to-fndecay-and-fnnumcombine" class="common-anchor-header">Decay Ranker to <code translate="no">fn.decay</code> and <code translate="no">fn.num_combine</code><button data-href="#Decay-Ranker-to-fndecay-and-fnnumcombine" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -220,8 +218,8 @@ results = client.hybrid_search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Применяется к обычному поиску.</p>
-<p><strong>До (автономный <a href="/docs/ru/decay-ranker-overview.md">Decay Ranker</a>):</strong></p>
+    </button></h3><p>Applies to ordinary search.</p>
+<p><strong>Before (standalone <a href="/docs/ru/decay-ranker-overview.md">Decay Ranker</a>):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
 decay_ranker = Function(
@@ -248,7 +246,7 @@ results = client.search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>После (цепочка функций):</strong></p>
+<p><strong>After (Function Chain):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -283,12 +281,12 @@ results = client.search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>При преобразовании следует сохранить соответствие следующих двух параметров:</p>
+<p>Keep these two details aligned during conversion:</p>
 <ul>
-<li><strong>Единицы времени</strong>: сопоставьте значения « <code translate="no">origin</code> », « <code translate="no">scale</code> » и « <code translate="no">offset</code> » с единицей измерения, используемой в вашем поле (секунды для целых секунд эпохи или микросекунды эпохи для полей типа « <code translate="no">TIMESTAMPTZ</code> »).</li>
-<li><strong>Режим комбинации</strong>: автономный Decay Ranker по умолчанию умножает сходство и затухание (<code translate="no">mode=&quot;multiply&quot;</code> для метрик типа «чем выше, тем лучше», таких как <code translate="no">COSINE</code> или <code translate="no">IP</code>). С помощью Function Chain вы также можете переключиться на <code translate="no">mode=&quot;weighted&quot;</code> или добавить дополнительные сигналы, такие как <code translate="no">popularity</code>, в одном и том же вызове <code translate="no">fn.num_combine(...)</code>.</li>
+<li><strong>Time units</strong>: Match <code translate="no">origin</code>, <code translate="no">scale</code>, and <code translate="no">offset</code> to your field’s stored unit (seconds for integer epoch seconds, or epoch microseconds for <code translate="no">TIMESTAMPTZ</code> fields).</li>
+<li><strong>Combination mode</strong>: Standalone Decay Ranker multiplies similarity and decay by default (<code translate="no">mode=&quot;multiply&quot;</code> for higher-is-better metrics such as <code translate="no">COSINE</code> or <code translate="no">IP</code>). With Function Chain, you can also switch to <code translate="no">mode=&quot;weighted&quot;</code> or add extra signals such as <code translate="no">popularity</code> in the same <code translate="no">fn.num_combine(...)</code> call.</li>
 </ul>
-<h3 id="Model-Ranker-to-fnrerankmodel" class="common-anchor-header">Модель Ranker для <code translate="no">fn.rerank_model</code><button data-href="#Model-Ranker-to-fnrerankmodel" class="anchor-icon" translate="no">
+<h3 id="Model-Ranker-to-fnrerankmodel" class="common-anchor-header">Model Ranker to <code translate="no">fn.rerank_model</code><button data-href="#Model-Ranker-to-fnrerankmodel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -303,8 +301,8 @@ results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Применимо к <code translate="no">L2_RERANK</code>.</p>
-<p><strong>До (автономный <a href="/docs/ru/model-ranker-overview.md">Model Ranker</a>):</strong></p>
+    </button></h3><p>Applies to <code translate="no">L2_RERANK</code>.</p>
+<p><strong>Before (standalone <a href="/docs/ru/model-ranker-overview.md">Model Ranker</a>):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
 model_ranker = Function(
@@ -330,7 +328,7 @@ results = client.search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>После (Function Chain):</strong></p>
+<p><strong>After (Function Chain):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -360,7 +358,7 @@ results = client.search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Verify-ranking-parity" class="common-anchor-header">Проверка соответствия ранжирования<button data-href="#Verify-ranking-parity" class="anchor-icon" translate="no">
+<h2 id="Verify-ranking-parity" class="common-anchor-header">Verify ranking parity<button data-href="#Verify-ranking-parity" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -375,14 +373,14 @@ results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Перед переключением производственного трафика с <code translate="no">ranker</code> на <code translate="no">function_chains</code> проверьте совпадение результатов ранжирования на репрезентативном наборе запросов:</p>
+    </button></h2><p>Before switching production traffic from <code translate="no">ranker</code> to <code translate="no">function_chains</code>, verify parity on a representative query set:</p>
 <ol>
-<li>Запустите те же запросы с помощью <code translate="no">ranker</code> и переписанного <code translate="no">function_chains</code> на идентичных данных и <code translate="no">limit</code>.</li>
-<li>Убедитесь, что порядок кандидатов соответствует ожиданиям — если оценки меняются, а порядок остается неизменным, проверьте, что ваша цепочка L2 заканчивается явным <code translate="no">sort(col(&quot;$score&quot;), desc=True, tie_break_col=col(&quot;$id&quot;))</code>.</li>
-<li>Для коллекций <code translate="no">L2</code> или <code translate="no">JACCARD</code>, преобразованных из Decay Ranker, проверьте полярность и масштаб оценок перед объединением <code translate="no">$score</code> с <code translate="no">fn.decay(...)</code>.</li>
-<li>Убедитесь, что <code translate="no">output_fields</code> возвращает ожидаемые поля коллекции, не полагаясь на внутренние входные данные цепочки или промежуточные переменные.</li>
+<li>Run the same queries with <code translate="no">ranker</code> and with the rewritten <code translate="no">function_chains</code> on identical data and <code translate="no">limit</code>.</li>
+<li>Confirm that candidate ordering matches expectations—if scores change while order stays unchanged, verify that your L2 chain ends with an explicit <code translate="no">sort(col(&quot;$score&quot;), desc=True, tie_break_col=col(&quot;$id&quot;))</code>.</li>
+<li>For <code translate="no">L2</code> or <code translate="no">JACCARD</code> collections converted from Decay Ranker, verify score polarity and scale before combining <code translate="no">$score</code> with <code translate="no">fn.decay(...)</code>.</li>
+<li>Confirm that <code translate="no">output_fields</code> returns the expected collection fields without relying on chain-internal inputs or intermediate variables.</li>
 </ol>
-<h2 id="Next-steps" class="common-anchor-header">Следующие шаги<button data-href="#Next-steps" class="anchor-icon" translate="no">
+<h2 id="Next-steps" class="common-anchor-header">Next steps<button data-href="#Next-steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -398,7 +396,7 @@ results = client.search(
         ></path>
       </svg>
     </button></h2><ul>
-<li>Объедините гибридный поиск с многосигнальным переранжированием в разделе <a href="/docs/ru/rerank-hybrid-search-with-function-chain.md">«Rerank Hybrid Search with Function Chain</a>».</li>
-<li>Добавьте табличное оценивание QueryNode в разделе <a href="/docs/ru/rerank-with-xgboost.md">«Переранжирование с помощью XGBoost</a>».</li>
-<li>Ознакомьтесь со всеми операторами, выражениями и ограничениями в <a href="/docs/ru/function-chain-reference.md">справочнике по цепочке функций</a>.</li>
+<li>Combine fused hybrid search with multi-signal reranking in <a href="/docs/ru/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search with Function Chain</a>.</li>
+<li>Add QueryNode tabular scoring in <a href="/docs/ru/rerank-with-xgboost.md">Rerank with XGBoost</a>.</li>
+<li>Review all operators, expressions, and limits in <a href="/docs/ru/function-chain-reference.md">Function Chain Reference</a>.</li>
 </ul>

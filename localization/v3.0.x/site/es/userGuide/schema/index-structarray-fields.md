@@ -1,13 +1,13 @@
 ---
 id: index-structarray-fields.md
-title: Indexar campos de StructArray
+title: Index StructArray Fields
 summary: >-
-  Crea índices en los subcampos de StructArray antes de ejecutar una búsqueda
-  vectorial o acelerar el filtrado escalar. Para un campo de StructArray, el
-  destino del índice es una ruta de subcampo, como chunks[emb_list_vector],
-  chunks[emb] o chunks[section].
+  Create indexes on StructArray subfields before you run vector search or
+  accelerate scalar filtering. For a StructArray field, the index target is a
+  subfield path, such as chunks[emb_list_vector], chunks[emb], or
+  chunks[section].
 ---
-<h1 id="Index-StructArray-Fields" class="common-anchor-header">Indexar campos de StructArray<button data-href="#Index-StructArray-Fields" class="anchor-icon" translate="no">
+<h1 id="Index-StructArray-Fields" class="common-anchor-header">Index StructArray Fields<button data-href="#Index-StructArray-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -22,9 +22,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Crea índices en los subcampos de StructArray antes de ejecutar una búsqueda vectorial o acelerar el filtrado escalar. Para un campo StructArray, el destino del índice es una ruta de subcampo, como <code translate="no">chunks[emb_list_vector]</code>, <code translate="no">chunks[emb]</code> o <code translate="no">chunks[section]</code>.</p>
-<p>Esta página utiliza la colección <code translate="no">tech_articles</code> de <a href="/docs/es/create-structarray-field.md">«Crear un campo StructArray</a>». El campo StructArray <code translate="no">chunks</code> contiene subcampos escalares para el filtrado y subcampos vectoriales para la búsqueda.</p>
-<h2 id="Before-you-begin" class="common-anchor-header">Antes de empezar<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
+    </button></h1><p>Create indexes on StructArray subfields before you run vector search or accelerate scalar filtering. For a StructArray field, the index target is a subfield path, such as <code translate="no">chunks[emb_list_vector]</code>, <code translate="no">chunks[emb]</code>, or <code translate="no">chunks[section]</code>.</p>
+<p>This page uses the <code translate="no">tech_articles</code> collection from <a href="/docs/es/create-structarray-field.md">Create a StructArray Field</a>. The <code translate="no">chunks</code> StructArray field contains scalar subfields for filtering and vector subfields for search.</p>
+<h2 id="Before-you-begin" class="common-anchor-header">Before you begin<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -39,25 +39,25 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Asegúrate de que el esquema de la colección ya contenga el campo StructArray « <code translate="no">chunks</code> ». Reutiliza el cliente inicializado de <a href="/docs/es/create-structarray-field.md">«Crear un campo StructArray</a> » para el lenguaje que hayas seleccionado (<code translate="no">cli</code> y <code translate="no">ctx</code> para Go, <code translate="no">client</code> para los demás SDK). Puedes crear índices antes de insertar datos. Consulta <a href="/docs/es/structarray-limits.md">«Límites de StructArray</a> » para conocer el límite combinado de los campos vectoriales y los subcampos vectoriales antes de añadirlos.</p>
-<p>Especifica la ruta completa del subcampo, como <code translate="no">chunks[emb]</code>; los nombres de subcampos sin prefijo y la notación con puntos no son destinos de índice válidos.</p>
+    </button></h2><p>Make sure the collection schema already contains the <code translate="no">chunks</code> StructArray field. Reuse the initialized client from <a href="/docs/es/create-structarray-field.md">Create a StructArray Field</a> for your selected language (<code translate="no">cli</code> and <code translate="no">ctx</code> for Go, <code translate="no">client</code> for the other SDKs). You can create indexes before inserting data. Check <a href="/docs/es/structarray-limits.md">StructArray Limits</a> for the combined limit on vector fields and vector subfields before adding them.</p>
+<p>Specify the complete subfield path, such as <code translate="no">chunks[emb]</code>; bare subfield names and dot notation are invalid index targets.</p>
 <table>
 <thead>
-<tr><th>Ruta del subcampo</th><th>Tipo</th><th>Finalidad del índice</th></tr>
+<tr><th>Subfield path</th><th>Type</th><th>Index purpose</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">chunks[emb_list_vector]</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td>Búsqueda en EmbeddingList con métricas de <code translate="no">MAX_SIM*</code>.</td></tr>
-<tr><td><code translate="no">chunks[emb]</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td>Búsqueda a nivel de elemento con métricas vectoriales habituales.</td></tr>
-<tr><td><code translate="no">chunks[section]</code></td><td><code translate="no">VARCHAR</code></td><td>Filtrado categórico.</td></tr>
-<tr><td><code translate="no">chunks[quality_score]</code></td><td><code translate="no">FLOAT</code></td><td>Filtrado numérico y predicados de tipo rango.</td></tr>
-<tr><td><code translate="no">chunks[has_code]</code></td><td><code translate="no">BOOL</code></td><td>Filtrado booleano.</td></tr>
+<tr><td><code translate="no">chunks[emb_list_vector]</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td>EmbeddingList search with <code translate="no">MAX_SIM*</code> metrics.</td></tr>
+<tr><td><code translate="no">chunks[emb]</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td>Element-level search with regular vector metrics.</td></tr>
+<tr><td><code translate="no">chunks[section]</code></td><td><code translate="no">VARCHAR</code></td><td>Categorical filtering.</td></tr>
+<tr><td><code translate="no">chunks[quality_score]</code></td><td><code translate="no">FLOAT</code></td><td>Numeric filtering and range-style predicates.</td></tr>
+<tr><td><code translate="no">chunks[has_code]</code></td><td><code translate="no">BOOL</code></td><td>Boolean filtering.</td></tr>
 </tbody>
 </table>
 <div class="alert note">
-<p>Un campo vectorial o un subcampo vectorial solo admite un índice. Si necesitas tanto la búsqueda en EmbeddingList como la búsqueda a nivel de elemento, crea dos subcampos vectoriales independientes e indexa cada uno por separado. En esta página, « <code translate="no">chunks[emb_list_vector]</code> » está indexado para la búsqueda en EmbeddingList, y « <code translate="no">chunks[emb]</code> » está indexado para la búsqueda a nivel de elemento.</p>
+<p>A vector field or vector subfield accepts only one index. If you need both EmbeddingList search and element-level search, create two separate vector subfields and index them separately. In this page, <code translate="no">chunks[emb_list_vector]</code> is indexed for EmbeddingList search, and <code translate="no">chunks[emb]</code> is indexed for element-level search.</p>
 </div>
 <p><a id="Index-rules"></a></p>
-<h2 id="Choose-indexes" class="common-anchor-header">Elegir índices<button data-href="#Choose-indexes" class="anchor-icon" translate="no">
+<h2 id="Choose-indexes" class="common-anchor-header">Choose indexes<button data-href="#Choose-indexes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -72,18 +72,18 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Elige la familia de métricas vectoriales según el modo de búsqueda:</p>
+    </button></h2><p>Choose the vector metric family by search mode:</p>
 <table>
 <thead>
-<tr><th>Modo de búsqueda</th><th>Ruta de destino</th><th>Familia de métricas</th></tr>
+<tr><th>Search mode</th><th>Target path</th><th>Metric family</th></tr>
 </thead>
 <tbody>
-<tr><td>Búsqueda en EmbeddingList</td><td><code translate="no">chunks[emb_list_vector]</code></td><td>Una familia de métricas « <code translate="no">MAX_SIM*</code> ».</td></tr>
-<tr><td>Búsqueda vectorial a nivel de elemento</td><td><code translate="no">chunks[emb]</code></td><td>Una familia de métricas vectoriales regulares, como « <code translate="no">COSINE</code> », « <code translate="no">IP</code> » o « <code translate="no">L2</code> ».</td></tr>
+<tr><td>EmbeddingList search</td><td><code translate="no">chunks[emb_list_vector]</code></td><td>A <code translate="no">MAX_SIM*</code> metric family.</td></tr>
+<tr><td>Element-level vector search</td><td><code translate="no">chunks[emb]</code></td><td>A regular vector metric family, such as <code translate="no">COSINE</code>, <code translate="no">IP</code>, or <code translate="no">L2</code>.</td></tr>
 </tbody>
 </table>
-<p>La búsqueda en EmbeddingList trata los vectores de un subcampo vectorial de StructArray como una lista de incrustaciones y devuelve resultados a nivel de entidad. La búsqueda a nivel de elemento busca cada elemento de Struct de forma independiente y puede devolver el desplazamiento del elemento coincidente.</p>
-<h2 id="Index-element-nullable-and-added-vector-subfields" class="common-anchor-header">Subcampos vectoriales con elementos nulos y añadidos<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.6</span><button data-href="#Index-element-nullable-and-added-vector-subfields" class="anchor-icon" translate="no">
+<p>EmbeddingList search treats the vectors in a StructArray vector subfield as an embedding list and returns entity-level results. Element-level search searches each Struct element independently and can return the matched element offset.</p>
+<h2 id="Index-element-nullable-and-added-vector-subfields" class="common-anchor-header">Index element-nullable and added vector subfields<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.6</span><button data-href="#Index-element-nullable-and-added-vector-subfields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -98,18 +98,18 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>A partir de Milvus 3.0.6, se puede crear un subcampo vectorial con elementos nulos (<code translate="no">nullable=True</code>), y se puede añadir un subcampo vectorial a un campo StructArray ya existente. Ambos casos modifican la forma de indexar el subcampo:</p>
+    </button></h2><p>Starting in Milvus 3.0.6, a vector subfield can be created with element-level null (<code translate="no">nullable=True</code>), and a vector subfield can be added to an existing StructArray field. Both cases change how you index the subfield:</p>
 <ul>
-<li>Un subcampo vectorial con elementos nulos solo admite la búsqueda a nivel de elemento. Indícelo con una métrica vectorial habitual, como <code translate="no">COSINE</code>, <code translate="no">IP</code> o <code translate="no">L2</code>. Las métricas de tipo « <code translate="no">MAX_SIM*</code> » y los índices de tipo «EmbeddingList» no son válidos para este subcampo, y <code translate="no">AUTOINDEX</code> no selecciona una métrica de tipo « <code translate="no">MAX_SIM*</code> » para él. Los vectores nulos se omiten al crear el índice y durante la búsqueda.</li>
+<li>An element-nullable vector subfield supports element-level search only. Index it with a regular vector metric such as <code translate="no">COSINE</code>, <code translate="no">IP</code>, or <code translate="no">L2</code>. <code translate="no">MAX_SIM*</code> metrics and EmbeddingList indexes are rejected on it, and <code translate="no">AUTOINDEX</code> does not select a <code translate="no">MAX_SIM*</code> metric for it. Null vectors are skipped when the index is built and during search.</li>
 </ul>
 <ul>
-<li><p>Un subcampo vectorial añadido a un campo StructArray ya existente siempre es de tipo «element-nullable», por lo que se aplica la misma regla de métricas. No se puede vincular un índice en la solicitud de adición; cree el índice por separado una vez que el subcampo ya exista.</p></li>
-<li><p>Una carga que incluya un subcampo vectorial requiere un índice sobre él, al igual que cualquier campo vectorial. Crea el índice sobre un subcampo vectorial añadido antes de cargar la colección con dicho subcampo incluido. Las consultas pueden devolver el nuevo subcampo antes de que exista el índice.</p></li>
-<li><p>Los segmentos de historial reciben un subcampo añadido y su índice a través de la compactación de la versión del esquema. Establece <code translate="no">dataCoord.compaction.bumpSchemaVersion.enabled</code> en <code translate="no">true</code> (por defecto es <code translate="no">false</code> ); de lo contrario, el índice del subcampo añadido no abarcará los segmentos de historial.</p></li>
-<li><p>Milvus crea el índice vectorial para un segmento de un subcampo vectorial con elementos nulos solo cuando el segmento contiene al menos 1.024 elementos válidos (no nulos). Un segmento por debajo de este umbral no crea ningún índice, y las consultas sobre él se ejecutan mediante búsqueda por fuerza bruta.</p></li>
+<li><p>A vector subfield added to an existing StructArray field is always element-nullable, so the same metric rule applies. You cannot bind an index in the add request; create the index separately after the subfield exists.</p></li>
+<li><p>A load that includes a vector subfield requires an index on it, as for any vector field. Create the index on an added vector subfield before you load the collection with that subfield included. Queries can return the new subfield before the index exists.</p></li>
+<li><p>History segments receive an added subfield and its index through schema-version compaction. Set <code translate="no">dataCoord.compaction.bumpSchemaVersion.enabled</code> to <code translate="no">true</code> (it is <code translate="no">false</code> by default); otherwise the added subfield’s index does not cover history segments.</p></li>
+<li><p>Milvus builds the vector index for a segment of an element-nullable vector subfield only when the segment holds at least 1,024 valid (non-null) elements. A segment below this threshold builds no index, and queries on it run brute-force search.</p></li>
 </ul>
 <p><a id="Applicable-metric-types"></a></p>
-<h2 id="Index-metric-compatibility" class="common-anchor-header">Compatibilidad de la métrica del índice<button data-href="#Index-metric-compatibility" class="anchor-icon" translate="no">
+<h2 id="Index-metric-compatibility" class="common-anchor-header">Index metric compatibility<button data-href="#Index-metric-compatibility" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -124,8 +124,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Elige un índice y una métrica compatibles con el tipo de subcampo vectorial y el modo de búsqueda:</p>
-<h3 id="EmbeddingList-search" class="common-anchor-header">Búsqueda en EmbeddingList<button data-href="#EmbeddingList-search" class="anchor-icon" translate="no">
+    </button></h2><p>Choose an index and metric compatible with the vector subfield type and search mode:</p>
+<h3 id="EmbeddingList-search" class="common-anchor-header">EmbeddingList search<button data-href="#EmbeddingList-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -140,10 +140,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>La búsqueda en EmbeddingList utiliza métric <code translate="no">MAX_SIM*</code>; « <code translate="no">MAX_SIM</code> » es un alias de « <code translate="no">MAX_SIM_COSINE</code> »:</p>
+    </button></h3><p>EmbeddingList search uses <code translate="no">MAX_SIM*</code> metrics; <code translate="no">MAX_SIM</code> is an alias for <code translate="no">MAX_SIM_COSINE</code>:</p>
 <table>
 <thead>
-<tr><th>Tipo de datos del subcampo vectorial</th><th>Tipo de índice</th><th>Tipo de métrica</th></tr>
+<tr><th>Vector subfield data type</th><th>Index type</th><th>Metric type</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">FLOAT_VECTOR</code>, <code translate="no">FLOAT16_VECTOR</code>, <code translate="no">BFLOAT16_VECTOR</code></td><td><code translate="no">IVF_FLAT</code>, <code translate="no">IVF_FLAT_CC</code>, <code translate="no">HNSW</code>, <code translate="no">HNSW_SQ</code>, <code translate="no">HNSW_PQ</code>, <code translate="no">HNSW_PRQ</code>, <code translate="no">DISKANN</code></td><td><code translate="no">MAX_SIM</code>, <code translate="no">MAX_SIM_COSINE</code>, <code translate="no">MAX_SIM_IP</code>, <code translate="no">MAX_SIM_L2</code></td></tr>
@@ -151,7 +151,7 @@ summary: >-
 <tr><td><code translate="no">BINARY_VECTOR</code></td><td><code translate="no">HNSW</code></td><td><code translate="no">MAX_SIM_HAMMING</code>, <code translate="no">MAX_SIM_JACCARD</code></td></tr>
 </tbody>
 </table>
-<h3 id="Element-level-search" class="common-anchor-header">Búsqueda a nivel de elemento<button data-href="#Element-level-search" class="anchor-icon" translate="no">
+<h3 id="Element-level-search" class="common-anchor-header">Element-level search<button data-href="#Element-level-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -166,10 +166,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>La búsqueda a nivel de elemento utiliza métricas vectoriales habituales:</p>
+    </button></h3><p>Element-level search uses regular vector metrics:</p>
 <table>
 <thead>
-<tr><th>Tipo de datos del subcampo vectorial</th><th>Tipo de índice</th><th>Tipo de métrica</th></tr>
+<tr><th>Vector subfield data type</th><th>Index type</th><th>Metric type</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">FLOAT_VECTOR</code>, <code translate="no">FLOAT16_VECTOR</code>, <code translate="no">BFLOAT16_VECTOR</code></td><td><code translate="no">FLAT</code>, <code translate="no">IVF_FLAT</code>, <code translate="no">IVF_FLAT_CC</code>, <code translate="no">IVF_SQ8</code>, <code translate="no">IVF_SQ_CC</code>, <code translate="no">IVF_PQ</code>, <code translate="no">SCANN</code>, <code translate="no">IVF_RABITQ</code>, <code translate="no">IVF_RABITQ_FASTSCAN</code>, <code translate="no">HNSW</code>, <code translate="no">HNSW_SQ</code>, <code translate="no">HNSW_PQ</code>, <code translate="no">HNSW_PRQ</code>, <code translate="no">DISKANN</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td></tr>
@@ -179,8 +179,8 @@ summary: >-
 <tr><td><code translate="no">BINARY_VECTOR</code></td><td><code translate="no">BIN_IVF_FLAT</code></td><td><code translate="no">HAMMING</code>, <code translate="no">JACCARD</code></td></tr>
 </tbody>
 </table>
-<p>Para obtener información sobre la compatibilidad con versiones específicas y otras restricciones, consulta <a href="/docs/es/structarray-limits.md">«Restricciones de StructArray</a>».</p>
-<h2 id="Create-vector-indexes" class="common-anchor-header">Crear índices vectoriales<button data-href="#Create-vector-indexes" class="anchor-icon" translate="no">
+<p>For version-specific support and other limits, see <a href="/docs/es/structarray-limits.md">StructArray Limits</a>.</p>
+<h2 id="Create-vector-indexes" class="common-anchor-header">Create vector indexes<button data-href="#Create-vector-indexes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -195,16 +195,16 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Crea un índice para cada subcampo del vector utilizando la familia de métricas elegida:</p>
+    </button></h2><p>Create one index for each vector subfield using the chosen metric family:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
 
@@ -375,7 +375,7 @@ status = client-&gt;<span class="hljs-built_in">CreateIndex</span>(vector_reques
     ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Create-scalar-indexes" class="common-anchor-header">Crear índices escalares<button data-href="#Create-scalar-indexes" class="anchor-icon" translate="no">
+<h2 id="Create-scalar-indexes" class="common-anchor-header">Create scalar indexes<button data-href="#Create-scalar-indexes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -390,18 +390,18 @@ status = client-&gt;<span class="hljs-built_in">CreateIndex</span>(vector_reques
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Crea índices escalares en los subcampos escalares de StructArray cuando los utilices en filtros. Utiliza la misma sintaxis de ruta <code translate="no">structArray[subfield]</code>. Indexa cada subcampo individualmente en lugar de todo el campo StructArray.</p>
-<p>Los índices de subcampos utilizan representaciones de matriz, pero su compatibilidad puede diferir de la de los campos ARRAY habituales. En concreto, un subcampo booleano de StructArray admite <code translate="no">INVERTED</code> y <code translate="no">BITMAP</code>, pero no <code translate="no">STL_SORT</code> explícito. Para otras opciones de subcampos no vectoriales, consulta <a href="/docs/es/scalar_index.md#Supported-field-types">Índice escalar</a>; utiliza las reglas específicas para cada subcampo de esta página cuando difieran.</p>
-<p>A partir de Milvus 3.0.6, los índices escalares no son compatibles con subcampos con elementos nulos ni con subcampos escalares de tipo « <code translate="no">ARRAY</code> ». Los filtros sobre estos subcampos se ejecutan sin índice.</p>
+    </button></h2><p>Create scalar indexes on StructArray scalar subfields when you use them in filters. Use the same <code translate="no">structArray[subfield]</code> path syntax. Index each subfield individually rather than the entire StructArray field.</p>
+<p>Subfield indexes use array representations, but their compatibility can differ from ordinary ARRAY fields. In particular, a Boolean StructArray subfield supports <code translate="no">INVERTED</code> and <code translate="no">BITMAP</code>, but not explicit <code translate="no">STL_SORT</code>. For other non-vector subfield choices, see <a href="/docs/es/scalar_index.md#Supported-field-types">Scalar Index</a>; use this page’s subfield-specific rules when they differ.</p>
+<p>Starting in Milvus 3.0.6, scalar indexes are not supported on element-nullable subfields or on scalar <code translate="no">ARRAY</code> subfields. Filters on these subfields run without an index.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
 
@@ -575,8 +575,8 @@ status = client-&gt;<span class="hljs-built_in">CreateIndex</span>(scalar_reques
     ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Los índices escalares son opcionales. Utilízalos para filtros frecuentes en subcampos como <code translate="no">section</code>, <code translate="no">quality_score</code>, <code translate="no">page</code> o <code translate="no">has_code</code>. Algunos ejemplos son <code translate="no">element_filter(chunks, $[quality_score] &gt; 0.9)</code> y <code translate="no">MATCH_ANY(chunks, $[section] == &quot;index&quot;)</code>.</p>
-<h2 id="Verify-indexes" class="common-anchor-header">Comprobar los índices<button data-href="#Verify-indexes" class="anchor-icon" translate="no">
+<p>Scalar indexes are optional. Use them for frequent filters on subfields such as <code translate="no">section</code>, <code translate="no">quality_score</code>, <code translate="no">page</code>, or <code translate="no">has_code</code>. Examples include <code translate="no">element_filter(chunks, $[quality_score] &gt; 0.9)</code> and <code translate="no">MATCH_ANY(chunks, $[section] == &quot;index&quot;)</code>.</p>
+<h2 id="Verify-indexes" class="common-anchor-header">Verify indexes<button data-href="#Verify-indexes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -591,16 +591,16 @@ status = client-&gt;<span class="hljs-built_in">CreateIndex</span>(scalar_reques
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Tras crear los índices, describe la colección o enumera los índices para confirmar que las rutas de los subcampos esperadas están indexadas.</p>
+    </button></h2><p>After creating indexes, describe the collection or list indexes to confirm that the expected subfield paths are indexed.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">indexes = client.list_indexes(
     collection_name=<span class="hljs-string">&quot;tech_articles&quot;</span>,
@@ -673,7 +673,7 @@ Console.WriteLine(<span class="hljs-built_in">string</span>.Join(<span class="hl
     &quot;collectionName&quot;: &quot;tech_articles&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Tras crear tanto los índices vectoriales como los escalares anteriores, la respuesta de la lista debería contener los siguientes nombres, en cualquier orden. El formato depende del SDK:</p>
+<p>After creating both the vector and scalar indexes above, the list response should contain the following names, in any order. The formatting depends on the SDK:</p>
 <pre><code translate="no" class="language-plaintext">chunks_emb_list_max_sim
 chunks_emb_cosine
 chunks_section_inverted
@@ -681,16 +681,16 @@ chunks_has_code_inverted
 chunks_quality_score_sort
 chunks_page_sort
 <button class="copy-code-btn"></button></code></pre>
-<p>Describe el índice « <code translate="no">chunks_emb_cosine</code> » creado anteriormente para inspeccionar su campo de destino y su configuración. La estructura de la respuesta y la representación impresa varían según el SDK.</p>
+<p>Describe the <code translate="no">chunks_emb_cosine</code> index created above to inspect its target field and configuration. The response structure and printed representation differ between SDKs.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index = client.describe_index(
     collection_name=<span class="hljs-string">&quot;tech_articles&quot;</span>,
@@ -774,9 +774,9 @@ status = client-&gt;<span class="hljs-built_in">DescribeIndex</span>(milvus::<sp
     &quot;indexName&quot;: &quot;chunks_emb_cosine&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Comprueba que la respuesta de «describe» identifique « <code translate="no">chunks[emb]</code> » y la configuración esperada, sin que se notifiquen errores.</p>
+<p>Check that the describe response identifies <code translate="no">chunks[emb]</code> and the expected configuration, with no reported errors.</p>
 <p><details>
-<summary><strong>Ejemplo: indexar un subcampo vectorial añadido</strong></summary></p>
+<summary><strong>Example: Index an added vector subfield</strong></summary></p>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
 
 <span class="hljs-comment"># Element-level index on an added, element-nullable vector subfield.</span>
@@ -797,7 +797,7 @@ client.create_index(
 )
 <button class="copy-code-btn"></button></code></pre>
 <p></details></p>
-<h2 id="Common-mistakes" class="common-anchor-header">Errores comunes<button data-href="#Common-mistakes" class="anchor-icon" translate="no">
+<h2 id="Common-mistakes" class="common-anchor-header">Common mistakes<button data-href="#Common-mistakes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -812,8 +812,8 @@ client.create_index(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Si falla la creación del índice o la búsqueda, comprueba la sintaxis de la ruta y las reglas métricas indicadas anteriormente, y confirma que el subcampo de destino existe en el esquema Struct.</p>
-<h2 id="Next-steps" class="common-anchor-header">Próximos pasos<button data-href="#Next-steps" class="anchor-icon" translate="no">
+    </button></h2><p>If index creation or search fails, check the path syntax and metric rules above, and confirm that the target subfield exists in the Struct schema.</p>
+<h2 id="Next-steps" class="common-anchor-header">Next steps<button data-href="#Next-steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -829,7 +829,7 @@ client.create_index(
         ></path>
       </svg>
     </button></h2><ol>
-<li><p>Para realizar una búsqueda EmbeddingList a nivel de entidad o una búsqueda vectorial a nivel de elemento, consulta <a href="/docs/es/basic-vector-search-with-structarray.md">«Búsqueda vectorial básica con StructArray</a>».</p></li>
-<li><p>Para filtrar subcampos escalares de StructArray durante la búsqueda, consulta <a href="/docs/es/filtered-search-with-structarray.md">«Búsqueda filtrada con StructArray</a>».</p></li>
-<li><p>Para consultar los límites de los índices y las métricas, lee <a href="/docs/es/structarray-limits.md">«Límites de StructArray</a>».</p></li>
+<li><p>To run entity-level EmbeddingList search or element-level vector search, read <a href="/docs/es/basic-vector-search-with-structarray.md">Basic Vector Search with StructArray</a>.</p></li>
+<li><p>To filter StructArray scalar subfields during search, read <a href="/docs/es/filtered-search-with-structarray.md">Filtered Search with StructArray</a>.</p></li>
+<li><p>To review index and metric limits, read <a href="/docs/es/structarray-limits.md">StructArray Limits</a>.</p></li>
 </ol>

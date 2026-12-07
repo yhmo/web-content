@@ -1,10 +1,12 @@
 ---
 id: manage-snapshots.md
-title: 管理快照Compatible with Milvus 3.0.x
-summary: 了解如何创建、列出、描述、固定、还原和删除快照，以及如何监控还原任务。
+title: Manage SnapshotsCompatible with Milvus 3.0.x
+summary: >-
+  Learn how to create, list, describe, pin, restore, and drop snapshots and
+  monitor restoration jobs.
 beta: Milvus 3.0.x
 ---
-<h1 id="Manage-Snapshots" class="common-anchor-header">管理快照<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Manage-Snapshots" class="anchor-icon" translate="no">
+<h1 id="Manage-Snapshots" class="common-anchor-header">Manage Snapshots<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Manage-Snapshots" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,21 +21,21 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>在本指南中，您将学习如何创建和管理快照，包括</p>
+    </button></h1><p>In this guide, you will learn how to create and manage snapshots, including</p>
 <ul>
-<li><a href="#Create-snapshot">创建快照</a>、</li>
-<li><a href="#List-snapshots">列出快照</a>，</li>
-<li><a href="#Describe-snapshot">描述快照</a>，</li>
-<li><a href="#Pinunpin-snapshot-data">固定/取消固定快照数据</a>，</li>
-<li><a href="#Restore-snapshot">还原快照</a>，</li>
-<li><a href="#Drop-snapshot">删除快照</a>，</li>
-<li><a href="#Export-a-snapshot">导出快照</a>，</li>
-<li><a href="#Monitor-export-jobs">监控导出任务</a>，</li>
-<li><a href="#Restore-an-external-snapshot">还原外部快照</a>，</li>
-<li><a href="#List-restoration-jobs">列出还原任务</a>，以及</li>
-<li><a href="#Get-restoration-state">获取恢复状态</a>。</li>
+<li><a href="#Create-snapshot">Create a snapshot</a>,</li>
+<li><a href="#List-snapshots">List snapshots</a>,</li>
+<li><a href="#Describe-snapshot">Describe a snapshot</a>,</li>
+<li><a href="#Pinunpin-snapshot-data">Pin/unpin snapshot data</a>,</li>
+<li><a href="#Restore-snapshot">Restore a snapshot</a>,</li>
+<li><a href="#Drop-snapshot">Drop a snapshot</a>,</li>
+<li><a href="#Export-a-snapshot">Export a snapshot</a>,</li>
+<li><a href="#Monitor-export-jobs">Monitor export jobs</a>,</li>
+<li><a href="#Restore-an-external-snapshot">Restore an external snapshot</a>,</li>
+<li><a href="#List-restoration-jobs">List restoration jobs</a>, and</li>
+<li><a href="#Get-restoration-state">Get restoration state</a>.</li>
 </ul>
-<h2 id="Create-snapshot" class="common-anchor-header">创建快照<button data-href="#Create-snapshot" class="anchor-icon" translate="no">
+<h2 id="Create-snapshot" class="common-anchor-header">Create snapshot<button data-href="#Create-snapshot" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -48,19 +50,19 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在创建快照之前，建议您停止向目标 Collection 写入数据，并调用 `<code translate="no">flush()</code> ` 方法，以避免可能的数据丢失。</p>
+    </button></h2><p>Before creating a snapshot, you are advised to stop writing data to the target collection and call <code translate="no">flush()</code> to avoid possible data loss.</p>
 <div class="alert note">
-<p>调用 `<code translate="no">flush()</code> ` 并非强制要求，但强烈建议执行以避免数据丢失。若跳过此步骤，快照将仅包含已刷新完成的数据。</p>
+<p>Calling <code translate="no">flush()</code> is not mandatory but highly recommended to avoid data loss. If you skip this, the snapshot contains only the data that has already been flushed.</p>
 </div>
-<p>为快照命名时，请使用清晰、描述性的名称，例如<code translate="no">&quot;daily_backup_20240101&quot;</code> 或<code translate="no">&quot;v2.1_production_release&quot;</code> ，并避免使用通用术语，例如<code translate="no">&quot;backup1&quot;</code> 和<code translate="no">&quot;test&quot;</code> 。请明智地使用快照名称，以区分不同版本、环境和阶段的快照。</p>
-<p>您还可以传入一个可选的<code translate="no">compactionProtectionSeconds</code> 值：在创建后该数值所代表的秒数内，快照引用的分段将受到保护，不会被压缩操作处理，因此支撑快照的文件不会被后台压缩操作合并掉（例如，在导出快照之前，此功能非常有用）。默认值<code translate="no">0</code> 将禁用此保护。</p>
-<p>下面的代码示例假设您已经有一个名为<code translate="no">my_collection</code> 的 Collection。</p>
+<p>When naming a snapshot, use clear, descriptive names, such as <code translate="no">&quot;daily_backup_20240101&quot;</code> or <code translate="no">&quot;v2.1_production_release&quot;</code> and avoid generic terms, such as <code translate="no">&quot;backup1&quot;</code> and <code translate="no">&quot;test&quot;</code>. Use snapshot names wisely to distinguish snapshots across versions, environments, and stages.</p>
+<p>You can also pass an optional <code translate="no">compactionProtectionSeconds</code> value: for that many seconds after creation, the segments referenced by the snapshot are protected from compaction, so the files backing the snapshot are not merged away by background compaction (useful, for example, before exporting the snapshot). The default <code translate="no">0</code> disables the protection.</p>
+<p>The code examples below assume that you already have a collection named <code translate="no">my_collection</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -172,7 +174,7 @@ curl --request POST \
     &quot;compactionProtectionSeconds&quot;: 600
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="List-snapshots" class="common-anchor-header">列出快照<button data-href="#List-snapshots" class="anchor-icon" translate="no">
+<h2 id="List-snapshots" class="common-anchor-header">List snapshots<button data-href="#List-snapshots" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -187,14 +189,14 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>您可以列出Collection中快照的名称。</p>
-<p>快照名称在所属 Collections 内是唯一的，且多个 Collections 可能使用相同的快照名称，因此无论在 SDK 调用还是 RESTful API 请求中，都必须指定 Collection 名称。</p>
+    </button></h2><p>You can list the names of the snapshots of a collection.</p>
+<p>Snapshot names are unique within their collections, and multiple collections may use the same snapshot name, so the collection name is always required, both in SDK calls and RESTful API requests.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># List snapshots of a collection</span>
 snapshots = client.list_snapshots(
@@ -241,8 +243,8 @@ curl --request POST \
     &quot;collectionName&quot;: &quot;my_collection&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>在 RESTful API 的响应中，列出端点除了返回快照名称外，还会返回一个 `<code translate="no">snapshotSummaries</code> ` 数组。每个摘要包含快照的 `<code translate="no">name</code>`、`<code translate="no">description</code>`、`<code translate="no">createTs</code> `（混合时间戳）以及 `<code translate="no">createUtcTs</code> `（Unix 毫秒），按从最新到最旧的顺序排列，因此您无需逐个描述每个快照，即可查看快照元数据。</p>
-<h2 id="Describe-snapshot" class="common-anchor-header">描述快照<button data-href="#Describe-snapshot" class="anchor-icon" translate="no">
+<p>In RESTful API responses, the list endpoint also returns a <code translate="no">snapshotSummaries</code> array alongside the snapshot names. Each summary carries the snapshot <code translate="no">name</code>, <code translate="no">description</code>, <code translate="no">createTs</code> (a hybrid timestamp), and <code translate="no">createUtcTs</code> (Unix milliseconds), ordered most recent first, so you can inspect snapshot metadata without describing each snapshot individually.</p>
+<h2 id="Describe-snapshot" class="common-anchor-header">Describe snapshot<button data-href="#Describe-snapshot" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -257,13 +259,13 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>您可以获取特定快照的详细信息。</p>
+    </button></h2><p>You can get the detailed information about a specific snapshot.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">snapshot_info = client.describe_snapshot(
     snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>,
@@ -321,8 +323,8 @@ curl --request POST \
     &quot;snapshotName&quot;: &quot;backup_20240101&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>快照详细信息包括该快照所涵盖的分区，以及（在快照导出后）快照元数据的对象存储位置（在 RESTful API 响应中以<code translate="no">s3Location</code> 的形式返回）。</p>
-<h2 id="Pinunpin-snapshot-data" class="common-anchor-header">固定/解除固定快照数据<button data-href="#Pinunpin-snapshot-data" class="anchor-icon" translate="no">
+<p>The snapshot details include the partitions covered by the snapshot and, once the snapshot has been exported, the object-storage location of the snapshot metadata (returned as <code translate="no">s3Location</code> in the RESTful API response).</p>
+<h2 id="Pinunpin-snapshot-data" class="common-anchor-header">Pin/unpin snapshot data<button data-href="#Pinunpin-snapshot-data" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -337,14 +339,14 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在恢复过程中，您可以固定快照以暂时保护其底层数据免受垃圾回收的影响，也可以解除固定以释放数据。</p>
-<p>您还可以为锁定操作设置生存时间（TTL），以便在该时间到期时释放被锁定的数据。</p>
+    </button></h2><p>During restoration, you can pin a snapshot to temporarily protect its underlying data from garbage collection, and unpin it to release the data.</p>
+<p>You can also set a time-to-live (TTL) duration for the pin operation so that the pinned data will be released when the duration expires.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">pin_id = client.pin_snapshot_data(
     snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>,
@@ -421,7 +423,7 @@ curl --request POST \
     \&quot;pinId\&quot;: \&quot;<span class="hljs-variable">${PIN_ID}</span>\&quot;
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Restore-snapshot" class="common-anchor-header">还原快照<button data-href="#Restore-snapshot" class="anchor-icon" translate="no">
+<h2 id="Restore-snapshot" class="common-anchor-header">Restore snapshot<button data-href="#Restore-snapshot" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -436,21 +438,21 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>您可以将快照还原到一个新的 Collection 中。此操作是异步的，并返回一个作业 ID 用于跟踪还原进度。</p>
-<p>恢复过程采用<strong>分段复制</strong>机制而非数据导入，这种方式更为高效，因为它</p>
+    </button></h2><p>You can restore a snapshot to a new collection. This operation is asynchronous and returns a job ID for tracking the restoration progress.</p>
+<p>The restoration uses a <strong>copy-segment</strong> mechanism instead of data import, which is more efficient because it</p>
 <ul>
-<li>它会直接从快照存储中复制分段文件（二进制日志、增量日志、索引文件）</li>
-<li>保留字段 ID 和索引 ID，以确保与现有数据文件的兼容性</li>
-<li>避免了数据重写和索引重建，从而显著缩短了恢复时间，并且</li>
-<li>与传统的备份和还原方法相比，性能提升10到100倍</li>
+<li>directly copies segment files (binlogs, deltalogs, index files) from snapshot storage</li>
+<li>preserves field IDs and index IDs to ensure compatibility with existing data files</li>
+<li>avoids data rewriting and index rebuilding, resulting in significantly faster restore times, and</li>
+<li>ensures a 10- to 100-fold performance increase compared with traditional backup and restore methods</li>
 </ul>
-<p>要还原快照，请按以下步骤操作：</p>
+<p>To restore a snapshot, do as follows:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Restore snapshot to new collection</span>
 job_id = client.restore_snapshot(
@@ -503,8 +505,8 @@ curl --request POST \
     &quot;snapshotName&quot;: &quot;backup_20240101&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>有关监控恢复作业进度的详细信息，请参阅<a href="#Get-restoration-state">“获取恢复状态”</a>。</p>
-<h2 id="Drop-snapshot" class="common-anchor-header">删除快照<button data-href="#Drop-snapshot" class="anchor-icon" translate="no">
+<p>For details on monitoring the progress of a restoration job, refer to <a href="#Get-restoration-state">Get restoration state</a>.</p>
+<h2 id="Drop-snapshot" class="common-anchor-header">Drop snapshot<button data-href="#Drop-snapshot" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -519,13 +521,13 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>如果不再需要某个快照，您可以将其删除。建议您定期删除旧快照以节省存储空间。</p>
+    </button></h2><p>You can drop a snapshot if it is no longer needed. You are advised to remove old snapshots regularly to save storage.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_snapshot(
     snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>,
@@ -563,7 +565,7 @@ curl --request POST \
     &quot;snapshotName&quot;: &quot;backup_20240101&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Export-a-snapshot" class="common-anchor-header">导出快照<button data-href="#Export-a-snapshot" class="anchor-icon" translate="no">
+<h2 id="Export-a-snapshot" class="common-anchor-header">Export a snapshot<button data-href="#Export-a-snapshot" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -578,29 +580,29 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Snapshot清单与Source Collection存储在同一对象存储中，并将随Collection一起被垃圾回收。若需长期保留快照数据，可将快照及其引用的所有数据文件作为自包含的打包文件导出到对象存储路径。导出的打包文件</p>
+    </button></h2><p>A snapshot manifest lives in the same object storage as the source collection and is garbage-collected together with the collection. To keep snapshot data beyond that, you can export a snapshot, together with every data file it references, as a self-contained bundle to an object-storage path. The exported bundle</p>
 <ul>
-<li>具有可移植性：您可以在稍后将其恢复到同一集群，或将存储迁移到另一个集群并在那里恢复，并且</li>
-<li>即使源快照或 Collection 被删除，该打包文件仍能保留。</li>
+<li>is portable: you can restore it on the same cluster later, or transfer the storage to another cluster and restore it there, and</li>
+<li>survives the source snapshot or collection being dropped.</li>
 </ul>
-<p>导出操作作为异步作业运行，并返回一个作业 ID。请注意，外部 Collections 的快照无法导出。</p>
+<p>The export runs as an asynchronous job and returns a job ID. Note that snapshots of external collections cannot be exported.</p>
 <table>
 <thead>
-<tr><th>参数</th><th>描述</th></tr>
+<tr><th>Parameter</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">collectionName</code></td><td>包含快照的Collection名称。</td></tr>
-<tr><td><code translate="no">snapshotName</code></td><td>要导出的快照的名称。</td></tr>
-<tr><td><code translate="no">targetS3Path</code></td><td>导出包的目标路径，相对于目标存储桶，例如<code translate="no">&quot;exported/my_collection/&quot;</code> 。也接受完整的 URI（如<code translate="no">&quot;s3://&lt;bucket&gt;/&lt;path&gt;/&quot;</code> ），前提是该存储桶与目标存储配置相匹配。</td></tr>
-<tr><td><code translate="no">externalSpec</code></td><td>可选。包含<code translate="no">extfs</code> 设置（云服务提供商、区域、凭据）的 JSON 字符串，用于指定其他目标存储。若省略此参数，则将导出至实例的对象存储中。</td></tr>
+<tr><td><code translate="no">collectionName</code></td><td>Name of the collection that holds the snapshot.</td></tr>
+<tr><td><code translate="no">snapshotName</code></td><td>Name of the snapshot to export.</td></tr>
+<tr><td><code translate="no">targetS3Path</code></td><td>Target path for the exported bundle, relative to the target bucket, such as <code translate="no">&quot;exported/my_collection/&quot;</code>. A full URI such as <code translate="no">&quot;s3://&lt;bucket&gt;/&lt;path&gt;/&quot;</code> is also accepted, provided the bucket matches the target storage configuration.</td></tr>
+<tr><td><code translate="no">externalSpec</code></td><td>Optional. A JSON string with <code translate="no">extfs</code> settings (cloud provider, region, credentials) for a target storage other than the instance’s own. Omit it to export within the instance’s object storage.</td></tr>
 </tbody>
 </table>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Note: pymilvus does not expose snapshot export yet.</span>
 <span class="hljs-comment"># Use the RESTful API or the Go SDK.</span>
@@ -636,8 +638,8 @@ curl --request POST \
     &quot;targetS3Path&quot;: &quot;exported/my_collection/&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>有关跟踪导出进度的详细信息，请参阅《<a href="#Monitor-export-jobs">监控导出任务</a>》。</p>
-<h2 id="Monitor-export-jobs" class="common-anchor-header">监控导出任务<button data-href="#Monitor-export-jobs" class="anchor-icon" translate="no">
+<p>For details on tracking the export progress, refer to <a href="#Monitor-export-jobs">Monitor export jobs</a>.</p>
+<h2 id="Monitor-export-jobs" class="common-anchor-header">Monitor export jobs<button data-href="#Monitor-export-jobs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -652,13 +654,13 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>获得导出作业 ID 后，您可以使用它来查询导出进度和结果。</p>
+    </button></h2><p>Once you have an export job ID, you can use it to retrieve the export progress and result.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Note: pymilvus does not expose export job monitoring yet.</span>
 <span class="hljs-comment"># Use the RESTful API or the Go SDK.</span>
@@ -692,8 +694,8 @@ curl --request POST \
     &quot;jobId&quot;: &quot;12345&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>导出状态会依次经历<code translate="no">ExportSnapshotPending</code> 、<code translate="no">ExportSnapshotExecuting</code> 和<code translate="no">ExportSnapshotCompleted</code> ，或最终显示<code translate="no">ExportSnapshotFailed</code> 并附带失败原因。完成后，响应中还会包含已复制文件的数量（<code translate="no">copiedFiles</code>/<code translate="no">totalFiles</code> ）、引用字节数（<code translate="no">totalBytes</code> ），以及最重要的——导出快照元数据文件的<code translate="no">snapshotMetadataURI</code> ，您稍后需要该文件来还原数据包。</p>
-<h2 id="Restore-an-external-snapshot" class="common-anchor-header">还原外部快照<button data-href="#Restore-an-external-snapshot" class="anchor-icon" translate="no">
+<p>The export state moves through <code translate="no">ExportSnapshotPending</code>, <code translate="no">ExportSnapshotExecuting</code>, and <code translate="no">ExportSnapshotCompleted</code>, or ends with <code translate="no">ExportSnapshotFailed</code> and a failure reason. Once completed, the response also includes the number of copied files (<code translate="no">copiedFiles</code>/<code translate="no">totalFiles</code>), the referenced bytes (<code translate="no">totalBytes</code>), and, most importantly, the <code translate="no">snapshotMetadataURI</code> of the exported snapshot metadata file, which you need to restore the bundle later.</p>
+<h2 id="Restore-an-external-snapshot" class="common-anchor-header">Restore an external snapshot<button data-href="#Restore-an-external-snapshot" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -708,28 +710,28 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>您可以将导出包中的快照还原到新的 Collection 中。请传入已完成的导出作业报告的<code translate="no">snapshotMetadataURI</code> （参见<a href="#Monitor-export-jobs">“监控导出作业”</a>）。此操作为异步操作，并将返回一个作业 ID，您可以使用与普通还原相同的 restoration-state API 来跟踪该 ID。</p>
-<p>由于导出的包具有可移植性，这也是跨集群恢复的途径：在源集群上导出快照，确保目标集群可访问该导出存储，然后在目标集群上进行恢复。</p>
+    </button></h2><p>You can restore a snapshot from an exported bundle to a new collection. Pass the <code translate="no">snapshotMetadataURI</code> reported by the completed export job (see <a href="#Monitor-export-jobs">Monitor export jobs</a>). This operation is asynchronous and returns a job ID that you can track with the same restoration-state APIs used for ordinary restores.</p>
+<p>Because an exported bundle is portable, this is also the path for cross-cluster recovery: export the snapshot on the source cluster, make the exported storage reachable from the target cluster, and restore it there.</p>
 <ul>
-<li>如果元数据 URI 指向当前实例的对象存储（同一存储桶和端点），则可以省略 `<code translate="no">externalSpec</code>`。</li>
-<li>否则，请传递<code translate="no">externalSpec</code> —— 这是一个包含<code translate="no">extfs</code> 设置（云提供商、区域、凭据）的 JSON 字符串，用于描述存储该包的外部存储。</li>
+<li>If the metadata URI points to the object storage of the current instance (same bucket and endpoint), you can omit <code translate="no">externalSpec</code>.</li>
+<li>Otherwise, pass <code translate="no">externalSpec</code> — a JSON string with <code translate="no">extfs</code> settings (cloud provider, region, credentials) describing the external storage that holds the bundle.</li>
 </ul>
 <table>
 <thead>
-<tr><th>参数</th><th>描述</th></tr>
+<tr><th>Parameter</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">targetCollectionName</code></td><td>要恢复到的新Collection的名称。该Collection必须不存在。</td></tr>
-<tr><td><code translate="no">snapshotMetadataURI</code></td><td>已完成的导出作业中，导出快照元数据文件的 URI。</td></tr>
-<tr><td><code translate="no">externalSpec</code></td><td>可选。包含用于存储该软件包的外部存储的<code translate="no">extfs</code> 设置的 JSON 字符串。当 URI 位于实例自身的存储中时，请省略此参数。</td></tr>
+<tr><td><code translate="no">targetCollectionName</code></td><td>Name of the new collection to restore into. It must not exist.</td></tr>
+<tr><td><code translate="no">snapshotMetadataURI</code></td><td>URI of the exported snapshot metadata file, from the completed export job.</td></tr>
+<tr><td><code translate="no">externalSpec</code></td><td>Optional. A JSON string with <code translate="no">extfs</code> settings for the external storage that holds the bundle. Omit it when the URI is on the instance’s own storage.</td></tr>
 </tbody>
 </table>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Note: pymilvus does not expose external snapshot restoration yet.</span>
 <span class="hljs-comment"># Use the RESTful API or the Go SDK.</span>
@@ -763,8 +765,8 @@ curl --request POST \
     &quot;snapshotMetadataURI&quot;: &quot;&lt;snapshot_metadata_uri&gt;&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>有关监控恢复作业进度的详细信息，请参阅<a href="#Get-restoration-state">“获取恢复状态”</a>。</p>
-<h2 id="List-restoration-jobs" class="common-anchor-header">列出恢复任务<button data-href="#List-restoration-jobs" class="anchor-icon" translate="no">
+<p>For details on monitoring the progress of the restoration job, refer to <a href="#Get-restoration-state">Get restoration state</a>.</p>
+<h2 id="List-restoration-jobs" class="common-anchor-header">List restoration jobs<button data-href="#List-restoration-jobs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -779,13 +781,13 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>您可以使用此 API 获取快照恢复作业列表，其中包括普通快照恢复和外部快照恢复。当您传入 Collection 名称时，仅返回目标为该 Collection 的作业；否则将列出所有恢复作业。</p>
+    </button></h2><p>You can use this API to get a list of snapshot restoration jobs, including both ordinary and external snapshot restores. When you pass a collection name, only jobs whose target is that collection are returned; otherwise all restoration jobs are listed.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># List all restore jobs</span>
 jobs = client.list_restore_snapshot_jobs()
@@ -876,7 +878,7 @@ curl --request POST \
     &quot;collectionName&quot;: &quot;my_collection&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Get-restoration-state" class="common-anchor-header">获取恢复状态<button data-href="#Get-restoration-state" class="anchor-icon" translate="no">
+<h2 id="Get-restoration-state" class="common-anchor-header">Get restoration state<button data-href="#Get-restoration-state" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -891,13 +893,13 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>获得恢复任务 ID 后，即可使用该 ID 查询恢复进度。</p>
+    </button></h2><p>Once you have a restoration job ID, you can use it to retrieve restoration progress.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">state = client.get_restore_snapshot_state(job_id=<span class="hljs-number">12345</span>)
 

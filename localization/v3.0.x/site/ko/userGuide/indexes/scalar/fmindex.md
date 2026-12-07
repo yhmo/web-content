@@ -1,7 +1,9 @@
 ---
 id: fmindex.md
 title: FMINDEX
-summary: VARCHAR 필드에서 정확한 앵커 기반 LIKE 일치 및 가속화된 정규식 필터링을 수행하려면 FMINDEX를 사용하십시오.
+summary: >-
+  Use FMINDEX for exact anchored LIKE matching and accelerated regex filtering
+  on VARCHAR fields.
 ---
 <h1 id="FMINDEX" class="common-anchor-header">FMINDEX<button data-href="#FMINDEX" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -18,9 +20,9 @@ summary: VARCHAR 필드에서 정확한 앵커 기반 LIKE 일치 및 가속화�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">FMINDEX</code> 는 Milvus 3.0.7 이상 버전에서 사용할 수 있는, <code translate="no">VARCHAR</code> 필드에 대한 정확한 바이트 단위 부분 문자열 인덱스입니다. 이 인덱스는 앵커가 지정된 <code translate="no">LIKE</code> 쿼리(접두사, 접미사, 중첩)에 대해 후보 재검증 없이 인덱스에서 직접 응답하며, 일반적인 <code translate="no">LIKE</code> 및 적용 가능한 RE2 정규식 필터를 가속화하기 위해 후보 행을 생성합니다.</p>
-<p>` <code translate="no">FMINDEX</code> `을 사용하여 ` <code translate="no">VARCHAR</code> ` 필드에 대한 부분 문자열 및 정규식 필터(예: ` <code translate="no">title LIKE &quot;vector%&quot;</code>`, ` <code translate="no">title LIKE &quot;%database&quot;</code>`, ` <code translate="no">title LIKE &quot;%vector database%&quot;</code>` 또는 ` <code translate="no">message =~ &quot;error.*timeout&quot;</code>`)를 적용할 수 있습니다. 구문에 대해서는 <a href="/docs/ko/pattern-matching.md">‘패턴 매칭’을</a> 참조하십시오.</p>
-<h2 id="Overview" class="common-anchor-header">개요<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">FMINDEX</code> is an exact byte-level substring index for <code translate="no">VARCHAR</code> fields, available in Milvus 3.0.7 or later. It answers anchored <code translate="no">LIKE</code> queries (prefix, suffix, and infix) directly from the index without candidate rechecking, and generates candidate rows to accelerate general <code translate="no">LIKE</code> and eligible RE2 regex filters.</p>
+<p>Use <code translate="no">FMINDEX</code> for substring and regex filters on <code translate="no">VARCHAR</code> fields, such as <code translate="no">title LIKE &quot;vector%&quot;</code>, <code translate="no">title LIKE &quot;%database&quot;</code>, <code translate="no">title LIKE &quot;%vector database%&quot;</code>, or <code translate="no">message =~ &quot;error.*timeout&quot;</code>. For syntax, see <a href="/docs/ko/pattern-matching.md">Pattern Matching</a>.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -35,7 +37,7 @@ summary: VARCHAR 필드에서 정확한 앵커 기반 LIKE 일치 및 가속화�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">지원되는 데이터 유형<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">Supported data types<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -50,11 +52,11 @@ summary: VARCHAR 필드에서 정확한 앵커 기반 LIKE 일치 및 가속화�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><a href="/docs/ko/string.md">VARCHAR 필드</a>만 지원됩니다. <code translate="no">FMINDEX</code> 는 <code translate="no">JSON</code> 필드나 JSON 경로, <code translate="no">ARRAY</code> 필드, <code translate="no">TEXT</code> 필드, StructArray 하위 필드를 지원하지 않습니다.</p>
-<p><code translate="no">FMINDEX</code> 인덱스를 생성하려면 Milvus 3.0.7 이상(스칼라 인덱스 엔진 버전 5)이 필요합니다. 이전 릴리스에서 롤링 업그레이드를 진행하는 동안, 모든 QueryNode가 스칼라 인덱스 엔진 버전 5를 지원할 때까지 <code translate="no">FMINDEX</code> 생성이 거부됩니다.</p>
+    </button></h3><p>Only <a href="/docs/ko/string.md">VARCHAR fields</a>. <code translate="no">FMINDEX</code> does not support <code translate="no">JSON</code> fields or JSON paths, <code translate="no">ARRAY</code> fields, <code translate="no">TEXT</code> fields, or StructArray subfields.</p>
+<p>Creating an <code translate="no">FMINDEX</code> index requires Milvus 3.0.7 or later (scalar index engine version 5). During a rolling upgrade from an earlier release, <code translate="no">FMINDEX</code> creation is rejected until all QueryNodes support scalar index engine version 5.</p>
 <p><a id="Queries-accelerated-by-FMINDEX"></a></p>
 <p><a id="Supported-filters"></a></p>
-<h3 id="Filter-acceleration" class="common-anchor-header">필터 가속<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
+<h3 id="Filter-acceleration" class="common-anchor-header">Filter acceleration<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -69,26 +71,26 @@ summary: VARCHAR 필드에서 정확한 앵커 기반 LIKE 일치 및 가속화�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>쿼리는 인덱싱된 <code translate="no">VARCHAR</code> 필드를 대상으로 해야 합니다. 다음 예시는 각 패턴을 보여줍니다. 가속 여부는 마지막 열의 조건에 따라 달라집니다:</p>
+    </button></h3><p>The query must target the indexed <code translate="no">VARCHAR</code> field. The examples illustrate each pattern; acceleration depends on the conditions in the last column:</p>
 <table>
 <thead>
-<tr><th>패턴</th><th>예제 표현식</th><th>가속 조건 및 동작</th></tr>
+<tr><th>Pattern</th><th>Example expression</th><th>Acceleration conditions and behavior</th></tr>
 </thead>
 <tbody>
-<tr><td>접두사 리터럴</td><td><code translate="no">text LIKE &quot;vector%&quot;</code></td><td>비용 제한 조건에 따라, 후보 재검증 없이 인덱스에서 직접 정확한 일치 항을 반환합니다.</td></tr>
-<tr><td>접미사 리터럴</td><td><code translate="no">text LIKE &quot;%database&quot;</code></td><td>비용 제한 조건에 따라, 후보 재검증 없이 인덱스에서 직접 정확한 일치 항목을 반환합니다.</td></tr>
-<tr><td>부분 문자열/중위 연산자 리터럴</td><td><code translate="no">text LIKE &quot;%vector database%&quot;</code></td><td>비용 제한 조건에 따라, 후보 재검증 없이 인덱스에서 직접 정확한 일치 항목을 반환합니다.</td></tr>
-<tr><td>일반 LIKE</td><td><code translate="no">text LIKE &quot;req-%error%&quot;</code> 또는 <code translate="no">text LIKE &quot;req-_-error-_&quot;</code></td><td>봉인된 세그먼트의 선택적 리터럴 조각에서 후보 행을 생성한 다음, 원본 값을 확인합니다.</td></tr>
-<tr><td>정규 표현식</td><td><code translate="no">text =~ &quot;error.*timeout&quot;</code></td><td>RE2 패턴에서 대소문자를 구분하는 필수 리터럴 원자(2–64바이트)를 추출하고, 씰된 세그먼트에서 후보 행을 생성한 다음, 모든 후보를 RE2로 검증합니다.</td></tr>
+<tr><td>Prefix literal</td><td><code translate="no">text LIKE &quot;vector%&quot;</code></td><td>Returns exact matches directly from the index with no candidate recheck, subject to the cost guard.</td></tr>
+<tr><td>Suffix literal</td><td><code translate="no">text LIKE &quot;%database&quot;</code></td><td>Returns exact matches directly from the index with no candidate recheck, subject to the cost guard.</td></tr>
+<tr><td>Substring / infix literal</td><td><code translate="no">text LIKE &quot;%vector database%&quot;</code></td><td>Returns exact matches directly from the index with no candidate recheck, subject to the cost guard.</td></tr>
+<tr><td>General LIKE</td><td><code translate="no">text LIKE &quot;req-%error%&quot;</code> or <code translate="no">text LIKE &quot;req-_-error-_&quot;</code></td><td>Generates candidate rows from selective literal fragments on sealed segments, then verifies original values.</td></tr>
+<tr><td>Regex</td><td><code translate="no">text =~ &quot;error.*timeout&quot;</code></td><td>Extracts mandatory case-sensitive literal atoms (2–64 bytes) from the RE2 pattern, generates candidate rows on sealed segments, and verifies every candidate with RE2.</td></tr>
 </tbody>
 </table>
-<p><code translate="no">FMINDEX</code> 는 패턴 인덱스이며, 등가(<code translate="no">==</code>, <code translate="no">!=</code>), 소속(<code translate="no">in</code>, <code translate="no">not in</code>) 또는 범위(<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>) 필터의 성능을 가속화하지 않습니다. 이러한 표현식은 스캔 또는 다른 인덱스로 대체됩니다. 이러한 규칙은 <a href="/docs/ko/pattern-matching.md#Accelerate-pattern-matching-with-indexes">쿼리 계획 단순화 단계</a> 이후에 적용됩니다.</p>
+<p><code translate="no">FMINDEX</code> is a pattern index and does not accelerate equality (<code translate="no">==</code>, <code translate="no">!=</code>), membership (<code translate="no">in</code>, <code translate="no">not in</code>), or range (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>) filters. Those expressions fall back to scanning or another index. These rules apply after <a href="/docs/ko/pattern-matching.md#Accelerate-pattern-matching-with-indexes">query-planning simplifications</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>이는 인덱스의 기능일 뿐, 유효한 필터 표현식에 대한 제한은 아닙니다. 공유 조회 제약 조건에 대해서는 <a href="/docs/ko/scalar_index.md#Filter-execution">스칼라 인덱스를</a> 참조하십시오. <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code> 및 NULL 테스트(<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>)에 대해서는 <a href="/docs/ko/basic-operators.md">기본 연산자를</a> 참조하십시오.</p>
+<p>These are index capabilities, not limits on valid filter expressions. See <a href="/docs/ko/scalar_index.md#Filter-execution">Scalar Index</a> for shared lookup constraints. For <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, and NULL tests (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), see <a href="/docs/ko/basic-operators.md">Basic Operators</a>.</p>
 </blockquote>
 </div>
-<h3 id="Usage-notes" class="common-anchor-header">사용법 참고 사항<button data-href="#Usage-notes" class="anchor-icon" translate="no">
+<h3 id="Usage-notes" class="common-anchor-header">Usage notes<button data-href="#Usage-notes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -104,16 +106,16 @@ summary: VARCHAR 필드에서 정확한 앵커 기반 LIKE 일치 및 가속화�
         ></path>
       </svg>
     </button></h3><ul>
-<li><strong>비용 기반 폴백:</strong> 일치 항목을 열거하기 전에 Milvus는 인덱스 내의 발생 횟수를 계산하고 비용 가드(<code translate="no">queryNode.fmindexCostRatio</code>, 기본값 <code translate="no">0.001</code>)를 확인합니다. 발생 횟수를 열거하는 데 드는 비용이 원시 바이트를 스캔하는 것보다 더 많이 드는 히트 빈도가 높은 패턴의 경우, Milvus는 정확히 동일한 결과를 반환하면서 자동으로 스캔 방식으로 폴백합니다.</li>
-<li><strong>정규식 적용 조건:</strong> 정규식 후보 가속화를 사용하려면 2~64바이트 길이의 대소문자를 구분하는 리터럴 원자가 필수입니다. 사용 가능한 리터럴이 없는 패턴(예: <code translate="no">[a-z]+</code>, 대소문자를 구분하지 않는 <code translate="no">(?i)</code>, 빈 문자열과 일치하는 패턴, 또는 어떤 분기에도 2바이트 리터럴이 없는 <code translate="no">OR</code> 대체 패턴 등)은 스캔으로 대체됩니다. 후보 검증은 정확한 RE2 의미를 유지하면서 전체 RE2 패턴을 사용합니다.</li>
-<li><strong>바이트 수준 일치:</strong> <code translate="no">FMINDEX</code> 는 원시 UTF-8 바이트를 대상으로 하며 대소문자를 구분합니다.</li>
-<li><strong>메모리 매핑:</strong> <code translate="no">FMINDEX</code> 은 <a href="/docs/ko/mmap.md">mmap을</a> 지원하여 대용량 인덱스를 로드할 때 상주 힙 사용량을 줄입니다.</li>
-<li><strong>불변성:</strong> <code translate="no">fm_sa_sample_rate</code> 및 <code translate="no">fm_block_bytes</code> 는 제자리에서 변경할 수 없으며, 인덱스를 재구축하여 조정해야 합니다.</li>
-<li><strong>FMINDEX와 NGRAM 중 선택:</strong> 재확인이나 가변 길이 리터럴 추출 없이 정확한 앵커링된 <code translate="no">LIKE</code> 이 중요한 <code translate="no">VARCHAR</code> 부분 문자열 및 정규식 워크로드의 경우 <code translate="no">FMINDEX</code> 을 사용하고, JSON 문자열 경로를 인덱싱해야 하는 경우에는 <a href="/docs/ko/ngram.md">NGRAM을</a> 사용하십시오.</li>
-<li><strong>SDK 지원:</strong> Python(<code translate="no">pymilvus</code>), Java(v3.0.13 이상), Go(<code translate="no">client/v3.0.1</code> 이상), C++(v3.0.5 이상), Node.js(v3.0.11 이상) 및 RESTful API에서 지원됩니다.</li>
+<li><strong>Cost-based fallback:</strong> Before enumerating matches, Milvus counts occurrences in the index and checks the cost guard (<code translate="no">queryNode.fmindexCostRatio</code>, default <code translate="no">0.001</code>). For high-hit patterns where enumerating occurrences would cost more than scanning raw bytes, Milvus automatically falls back to scanning while returning the same exact results.</li>
+<li><strong>Regex eligibility:</strong> Regex candidate acceleration requires mandatory case-sensitive literal atoms of 2 to 64 bytes. Patterns without usable literals — such as <code translate="no">[a-z]+</code>, case-insensitive <code translate="no">(?i)</code>, patterns that match empty strings, or <code translate="no">OR</code> alternations where any branch lacks a 2-byte literal — fall back to scanning. Candidate verification uses the full RE2 pattern, preserving exact RE2 semantics.</li>
+<li><strong>Byte-level matching:</strong> <code translate="no">FMINDEX</code> operates on raw UTF-8 bytes and preserves case.</li>
+<li><strong>Memory mapping:</strong> <code translate="no">FMINDEX</code> supports <a href="/docs/ko/mmap.md">mmap</a> to reduce resident heap usage when loading large indexes.</li>
+<li><strong>Immutability:</strong> <code translate="no">fm_sa_sample_rate</code> and <code translate="no">fm_block_bytes</code> cannot be changed in place; rebuild the index to adjust them.</li>
+<li><strong>Choosing between FMINDEX and NGRAM:</strong> Use <code translate="no">FMINDEX</code> for <code translate="no">VARCHAR</code> substring and regex workloads where exact anchored <code translate="no">LIKE</code> without rechecking or variable-length literal extraction matters; use <a href="/docs/ko/ngram.md">NGRAM</a> when you need to index JSON string paths.</li>
+<li><strong>SDK support:</strong> Supported in Python (<code translate="no">pymilvus</code>), Java (v3.0.13 or later), Go (<code translate="no">client/v3.0.1</code> or later), C++ (v3.0.5 or later), Node.js (v3.0.11 or later), and the RESTful API.</li>
 </ul>
 <p><a id="How-it-works"></a></p>
-<h3 id="How-FMINDEX-works" class="common-anchor-header">FMINDEX의 작동 방식<button data-href="#How-FMINDEX-works" class="anchor-icon" translate="no">
+<h3 id="How-FMINDEX-works" class="common-anchor-header">How FMINDEX works<button data-href="#How-FMINDEX-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -129,15 +131,15 @@ summary: VARCHAR 필드에서 정확한 앵커 기반 LIKE 일치 및 가속화�
         ></path>
       </svg>
     </button></h3><p><details>
-<summary><strong>빌드 및 쿼리 프로세스 보기</strong></summary></p>
-<p><code translate="no">FMINDEX</code> 는 연결된 필드 값의 Burrows-Wheeler 변환(BWT)을 기반으로 구축된 압축된 전체 텍스트 인덱스로, 샘플링된 접미사 배열 및 순위 디렉터리와 쌍을 이룹니다. 이 레이아웃은 <em>역방향 검색을</em> 지원합니다. 바이트 패턴이 주어지면, Milvus는 해당 패턴을 마지막 바이트에서 첫 번째 바이트 순으로 추적하여 <code translate="no">O(|pattern|)</code> 시간 내에 발생 횟수를 계산한 후, 일치 항목을 열거할지 여부를 결정합니다.</p>
-<p>쿼리 시, Milvus는 인덱스를 다음과 같이 사용합니다:</p>
+<summary><strong>View the build and query process</strong></summary></p>
+<p><code translate="no">FMINDEX</code> is a compressed full-text index built from the Burrows-Wheeler Transform (BWT) of concatenated field values, paired with a sampled suffix array and a rank directory. This layout supports <em>backward search</em>: given a byte pattern, Milvus walks the pattern from its last byte to its first to count occurrences in <code translate="no">O(|pattern|)</code> time before deciding whether to enumerate matches.</p>
+<p>At query time, Milvus uses the index as follows:</p>
 <ol>
-<li><strong>앵커가 지정된 <code translate="no">LIKE</code> (접두사, 접미사, 중위식):</strong> 먼저 발생 횟수를 계산합니다. 패턴이 비용 가드(cost guard)를 통과하면, Milvus는 후보 재확인 없이 인덱스에서 직접 일치하는 엔티티 ID를 찾아냅니다.</li>
-<li><strong>일반 <code translate="no">LIKE</code> 및 RE2 정규식(<code translate="no">=~</code>):</strong> 패턴에서 필수 리터럴 원자를 추출하고, 세그먼트별 위치 파악 비용을 추정하며, 선택적일 경우 인덱스에서 후보 엔티티 ID를 열거하고, 각 후보를 원본 <code translate="no">VARCHAR</code> 값과 대조하여 검증합니다.</li>
+<li><strong>Anchored <code translate="no">LIKE</code> (prefix, suffix, infix):</strong> Counts occurrences first. If the pattern passes the cost guard, Milvus locates the matching entity IDs directly from the index with no candidate recheck.</li>
+<li><strong>General <code translate="no">LIKE</code> and RE2 regex (<code translate="no">=~</code>):</strong> Extracts mandatory literal atoms from the pattern, estimates locate cost per segment, enumerates candidate entity IDs from the index when selective, and verifies each candidate against the original <code translate="no">VARCHAR</code> value.</li>
 </ol>
 <p></details></p>
-<h2 id="Create-an-FMINDEX-index" class="common-anchor-header">FMINDEX 인덱스 생성<button data-href="#Create-an-FMINDEX-index" class="anchor-icon" translate="no">
+<h2 id="Create-an-FMINDEX-index" class="common-anchor-header">Create an FMINDEX index<button data-href="#Create-an-FMINDEX-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -152,24 +154,24 @@ summary: VARCHAR 필드에서 정확한 앵커 기반 LIKE 일치 및 가속화�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">VARCHAR</code> 필드에 <code translate="no">FMINDEX</code> 인덱스를 생성합니다. 두 빌드 매개변수 모두 선택 사항이며, 생략하면 서버 기본값이 사용됩니다:</p>
+    </button></h2><p>Create an <code translate="no">FMINDEX</code> index on a <code translate="no">VARCHAR</code> field. Both build parameters are optional; omit them to use the server defaults:</p>
 <table>
 <thead>
-<tr><th>매개변수</th><th>설명</th><th>허용되는 값</th><th>기본값</th></tr>
+<tr><th>Parameter</th><th>Description</th><th>Allowed values</th><th>Default</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">fm_sa_sample_rate</code></td><td>접미사 배열 샘플링 비율. 값이 낮을수록 인덱스 크기는 커지지만 위치 확인 지연 시간이 단축되며, 값이 높을수록 인덱스 크기가 줄어듭니다. 카운트 전용 확인에는 영향을 미치지 않습니다.</td><td>4에서 256 사이의 정수</td><td><code translate="no">8</code></td></tr>
-<tr><td><code translate="no">fm_block_bytes</code></td><td>랭크 디렉터리의 블록 단위(바이트 단위). 블록 크기가 클수록 상주 디렉터리의 크기가 줄어듭니다.</td><td>8에서 128 사이의 2의 거듭제곱 (<code translate="no">8</code>, <code translate="no">16</code>, <code translate="no">32</code>, <code translate="no">64</code> 또는 <code translate="no">128</code>)</td><td><code translate="no">64</code></td></tr>
+<tr><td><code translate="no">fm_sa_sample_rate</code></td><td>Suffix-array sampling rate. Lower values improve locate latency at the cost of a larger index; higher values reduce index size. Does not affect count-only checks.</td><td>Integer from 4 through 256</td><td><code translate="no">8</code></td></tr>
+<tr><td><code translate="no">fm_block_bytes</code></td><td>Rank-directory block granularity in bytes. Larger blocks shrink the resident directory.</td><td>Power of two from 8 through 128 (<code translate="no">8</code>, <code translate="no">16</code>, <code translate="no">32</code>, <code translate="no">64</code>, or <code translate="no">128</code>)</td><td><code translate="no">64</code></td></tr>
 </tbody>
 </table>
-<p>아래 예제는 <code translate="no">VARCHAR</code> 필드에 <code translate="no">FMINDEX</code> 인덱스를 생성합니다:</p>
+<p>The example below creates an <code translate="no">FMINDEX</code> index on a <code translate="no">VARCHAR</code> field:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -308,7 +310,7 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Drop-an-index" class="common-anchor-header">인덱스 삭제<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
+<h2 id="Drop-an-index" class="common-anchor-header">Drop an index<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -323,19 +325,19 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">drop_index()</code> 메서드를 사용하여 컬렉션에서 기존 인덱스를 제거합니다.</p>
+    </button></h2><p>Use the <code translate="no">drop_index()</code> method to remove an existing index from a collection.</p>
 <div class="alert note">
 <blockquote>
-<p>스칼라 인덱스를 삭제할 때의 릴리스 요구 사항에 대해서는 <a href="/docs/ko/scalar_index.md#Drop-index-compatibility">스칼라 인덱스를</a> 참조하십시오.</p>
+<p>For release requirements when dropping a scalar index, see <a href="/docs/ko/scalar_index.md#Drop-index-compatibility">Scalar Index</a>.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_index(
     collection_name=<span class="hljs-string">&quot;log_catalog&quot;</span>,   <span class="hljs-comment"># Name of the collection</span>

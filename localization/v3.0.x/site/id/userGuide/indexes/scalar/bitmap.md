@@ -2,8 +2,8 @@
 id: bitmap.md
 title: BITMAP
 summary: >-
-  Gunakan BITMAP untuk penyaringan skalar dengan kardinalitas rendah. Periksa
-  filter yang didukung, pembatasan kolom, dan pembuatan indeks.
+  Use BITMAP for low-cardinality scalar filtering. Check supported filters,
+  field restrictions, and index creation.
 ---
 <h1 id="BITMAP" class="common-anchor-header">BITMAP<button data-href="#BITMAP" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,8 +20,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">BITMAP</code> mempercepat penyaringan skalar pada bidang dengan sedikit nilai unik, seperti kode status dan kategori. Kardinalitas adalah jumlah nilai unik dalam suatu bidang. Halaman ini menjelaskan filter yang didukung, pembatasan bidang, dan pembuatan indeks.</p>
-<h2 id="Overview" class="common-anchor-header">Gambaran Umum<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">BITMAP</code> accelerates scalar filtering on fields with few distinct values, such as status codes and categories. Cardinality is the number of distinct values in a field. This page describes supported filters, field restrictions, and index creation.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -39,7 +39,7 @@ summary: >-
     </button></h2><!-- Preserve the published #Limits link and the filter link used by related pages. These anchors are not headings. -->
 <a id="Limits"></a>
 <a id="Queries-accelerated-by-BITMAP"></a>
-<h3 id="Index-targets-and-filters" class="common-anchor-header">Target indeks dan filter<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
+<h3 id="Index-targets-and-filters" class="common-anchor-header">Index targets and filters<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -54,32 +54,32 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Untuk membuat indeks " <code translate="no">BITMAP</code> " secara eksplisit, pilih target non-kunci utama dari tabel di bawah ini. Setiap baris mencocokkan target yang didukung dengan filter yang dapat dievaluasi oleh indeks tersebut:</p>
+    </button></h3><p>To create a <code translate="no">BITMAP</code> index explicitly, choose a non-primary-key target from the table below. Each row pairs a supported target with the filters the index can help evaluate:</p>
 <table>
 <thead>
-<tr><th>Target indeks</th><th>Filter yang dapat menggunakan indeks</th></tr>
+<tr><th>Index target</th><th>Filters that can use the index</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">BOOL</code> bidang</td><td>Kesetaraan (<code translate="no">==</code>, <code translate="no">!=</code>) dan keanggotaan (<code translate="no">in</code>, <code translate="no">not in</code>).</td></tr>
-<tr><td>Bidang bilangan bulat (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>)</td><td>Kesetaraan, keanggotaan, dan rentang (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>).</td></tr>
-<tr><td><code translate="no">VARCHAR</code> bidang</td><td>Kesetaraan, keanggotaan, rentang, dan <a href="/docs/id/pattern-matching.md">pola LIKE atau regex</a>. Evaluasi pola dapat mencakup banyak string terindeks yang berbeda.</td></tr>
-<tr><td>Bidang <code translate="no">ARRAY</code> biasa dengan elemen <code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, atau <code translate="no">VARCHAR</code> </td><td><code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ANY</code>, <code translate="no">ARRAY_CONTAINS_ALL</code>. Lihat <a href="/docs/id/array_data_type.md#Array-index-support">Dukungan indeks Array</a>.</td></tr>
-<tr><td>JSON path yang dikonversi menjadi <code translate="no">BOOL</code> atau <code translate="no">VARCHAR</code></td><td>Filter untuk nilai Boolean atau string yang sesuai di atas, sesuai dengan <a href="/docs/id/json-indexing.md#Index-requirements">persyaratan indeks JSON</a>.</td></tr>
+<tr><td><code translate="no">BOOL</code> field</td><td>Equality (<code translate="no">==</code>, <code translate="no">!=</code>) and membership (<code translate="no">in</code>, <code translate="no">not in</code>).</td></tr>
+<tr><td>Integer field (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>)</td><td>Equality, membership, and ranges (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>).</td></tr>
+<tr><td><code translate="no">VARCHAR</code> field</td><td>Equality, membership, ranges, and <a href="/docs/id/pattern-matching.md">LIKE or regex patterns</a>. Pattern evaluation can visit many distinct indexed strings.</td></tr>
+<tr><td>Ordinary <code translate="no">ARRAY</code> field with <code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, or <code translate="no">VARCHAR</code> elements</td><td><code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ANY</code>, <code translate="no">ARRAY_CONTAINS_ALL</code>. See <a href="/docs/id/array_data_type.md#Array-index-support">Array index support</a>.</td></tr>
+<tr><td>JSON path cast to <code translate="no">BOOL</code> or <code translate="no">VARCHAR</code></td><td>Filters for the corresponding Boolean or string values above, subject to the <a href="/docs/id/json-indexing.md#Index-requirements">JSON index requirements</a>.</td></tr>
 </tbody>
 </table>
 <div class="alert note">
 <blockquote>
-<p>Indeks skalar, termasuk <code translate="no">AUTOINDEX</code>, tidak mendukung bidang ARRAY rekursif atau array dengan elemen yang dapat bernilai null. Lihat <a href="/docs/id/array_data_type.md#Array-index-support">Dukungan indeks array</a> untuk filter array biasa dan <a href="/docs/id/index-structarray-fields.md#Create-scalar-indexes">Indeks Bidang StructArray</a> untuk aturan subbidang.</p>
+<p>Scalar indexes, including <code translate="no">AUTOINDEX</code>, do not support recursive ARRAY fields or arrays with nullable elements. See <a href="/docs/id/array_data_type.md#Array-index-support">Array index support</a> for ordinary-array filters and <a href="/docs/id/index-structarray-fields.md#Create-scalar-indexes">Index StructArray Fields</a> for subfield rules.</p>
 </blockquote>
 </div>
-<p>Untuk target ARRAY, <code translate="no">BITMAP</code> berfungsi sebagai filter keberadaan elemen, bukan kesetaraan seluruh array, akses elemen berdasarkan posisi, atau panjang array. Lihat <a href="/docs/id/array_data_type.md#Array-index-support">Dukungan indeks array</a>.</p>
-<p>Untuk pemilihan otomatis di luar target eksplisit ini, lihat <a href="/docs/id/scalar_index.md#AUTOINDEX-behavior">perilaku AUTOINDEX</a>.</p>
+<p>For ARRAY targets, <code translate="no">BITMAP</code> serves element-containment filters, not whole-array equality, element access by position, or array length. See <a href="/docs/id/array_data_type.md#Array-index-support">Array index support</a>.</p>
+<p>For automatic selection beyond these explicit targets, see <a href="/docs/id/scalar_index.md#AUTOINDEX-behavior">AUTOINDEX behavior</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>Ini adalah kemampuan pengindeksan, bukan batasan pada ekspresi filter yang valid. Lihat <a href="/docs/id/scalar_index.md#Filter-execution">Indeks Skalar</a> untuk batasan pencarian bersama. Untuk tes <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, dan NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), lihat <a href="/docs/id/basic-operators.md">Operator Dasar</a>.</p>
+<p>These are index capabilities, not limits on valid filter expressions. See <a href="/docs/id/scalar_index.md#Filter-execution">Scalar Index</a> for shared lookup constraints. For <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, and NULL tests (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), see <a href="/docs/id/basic-operators.md">Basic Operators</a>.</p>
 </blockquote>
 </div>
-<h3 id="Memory-considerations" class="common-anchor-header">Pertimbangan memori<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
+<h3 id="Memory-considerations" class="common-anchor-header">Memory considerations<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -94,15 +94,15 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Biaya memori dan kueri bergantung pada jumlah nilai unik dan distribusinya. Bandingkan indeks dengan filter yang representatif daripada menganggap kardinalitas tetap sebagai batas kinerja universal.</p>
-<p>Untuk bitmap padat, perkiraan kasar dalam byte adalah <code translate="no">(D + 1) * N / 8</code>, di mana <code translate="no">N</code> adalah jumlah entitas dan <code translate="no">D</code> adalah jumlah nilai unik. Ini mencakup satu bitmap per nilai unik dan satu untuk validitas. Penyimpanan nilai dan overhead lainnya menambah perkiraan tersebut; cache offset opsional menambah sekitar <code translate="no">8 * N</code> byte pada sistem 64-bit. Representasi bitmap terkompresi dapat memiliki penggunaan memori yang sangat berbeda.</p>
-<p>Perkiraan kasar ini mencakup memori indeks yang dimuat dengan pemetaan memori dinonaktifkan. Hitunglah per segmen, lalu jumlahkan di seluruh segmen yang dimuat dan replikanya.</p>
+    </button></h3><p>Memory and query costs depend on the number of distinct values and their distribution. Compare indexes with representative filters rather than treating a fixed cardinality as a universal performance cutoff.</p>
+<p>For dense bitmaps, a rough estimate in bytes is <code translate="no">(D + 1) * N / 8</code>, where <code translate="no">N</code> is the number of entities and <code translate="no">D</code> the number of distinct values. This includes one bitmap per distinct value and one for validity. Value storage and other overhead add to the estimate; an optional offset cache adds approximately <code translate="no">8 * N</code> bytes on a 64-bit system. Compressed bitmap representations can have substantially different memory use.</p>
+<p>These rough estimates cover loaded index memory with memory mapping disabled. Calculate them per segment, then sum across loaded segments and replicas.</p>
 <div class="alert note">
 <blockquote>
-<p>Sediakan memori tambahan untuk data bidang yang dimuat, indeks vektor, beban kerja koleksi dan indeks, serta alokasi sementara. Validasi dengan data dan kueri yang representatif; array, JSON, format indeks lama, dan pemetaan memori memerlukan pengukuran terpisah.</p>
+<p>Allow extra memory for loaded field data, vector indexes, collection and index overhead, and temporary allocations. Validate with representative data and queries; arrays, JSON, older index formats, and memory mapping require separate measurement.</p>
 </blockquote>
 </div>
-<h3 id="How-BITMAP-works" class="common-anchor-header">Cara Kerja BITMAP<button data-href="#How-BITMAP-works" class="anchor-icon" translate="no">
+<h3 id="How-BITMAP-works" class="common-anchor-header">How BITMAP works<button data-href="#How-BITMAP-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -118,27 +118,27 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p><details>
-<summary><strong>Lihat contoh penyaringan bitmap</strong></summary></p>
-<p>Indeks bitmap mengaitkan setiap nilai bidang yang berbeda dengan sebuah bitmap. Setiap bit mewakili sebuah entitas: <strong>1</strong> berarti entitas tersebut memiliki nilai tersebut, dan <strong>0</strong> berarti tidak.</p>
-<p>Misalnya, untuk menemukan dokumen publik dalam kategori <strong>Tech</strong>, gabungkan bitmap untuk <strong>Category = Tech</strong> dan <strong>Public = true</strong>:</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/bitmap.png" alt="Bitmap" class="doc-image" id="bitmap" /> 
-   <span>Bitmap</span>
-  
- </span></p>
-<p>Seperti yang ditunjukkan pada gambar, indeks bitmap untuk <strong>Kategori</strong> dan <strong>Publik</strong> adalah:</p>
+<summary><strong>View a bitmap filtering example</strong></summary></p>
+<p>A bitmap index associates each distinct field value with a bitmap. Each bit corresponds to an entity: <strong>1</strong> means the entity has that value, and <strong>0</strong> means it does not.</p>
+<p>For example, to find public documents in the <strong>Tech</strong> category, combine the bitmaps for <strong>Category = Tech</strong> and <strong>Public = true</strong>:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/bitmap.png" alt="Bitmap" class="doc-image" id="bitmap" />
+    <span>Bitmap</span>
+  </span>
+</p>
+<p>As shown in the figure, the bitmap indexes for <strong>Category</strong> and <strong>Public</strong> are:</p>
 <ul>
-<li><p><strong>Tech</strong>: [1, 0, 1, 0, 0], yang menunjukkan bahwa hanya dokumen ke-1 dan ke-3 yang termasuk dalam kategori <strong>Tech</strong>.</p></li>
-<li><p><strong>Public</strong>: [1, 0, 0, 1, 0], yang menunjukkan bahwa hanya dokumen ke-1 dan ke-4 yang terbuka untuk <strong>umum</strong>.</p></li>
+<li><p><strong>Tech</strong>: [1, 0, 1, 0, 0], which shows that only the 1st and 3rd documents fall into the <strong>Tech</strong> category.</p></li>
+<li><p><strong>Public</strong>: [1, 0, 0, 1, 0], which shows that only the 1st and 4th documents are open to the <strong>Public</strong>.</p></li>
 </ul>
-<p>Untuk menemukan dokumen yang memenuhi kedua kriteria tersebut, kita melakukan operasi AND bitwise pada kedua bitmap ini:</p>
+<p>To find the documents that match both criteria, we perform a bitwise AND operation on these two bitmaps:</p>
 <ul>
-<li><strong>Teknologi</strong> DAN <strong>Publik</strong>: [1, 0, 0, 0, 0]</li>
+<li><strong>Tech</strong> AND <strong>Public</strong>: [1, 0, 0, 0, 0]</li>
 </ul>
-<p>Hanya dokumen pertama (<strong>ID 1</strong>) yang memenuhi kedua kriteria tersebut.</p>
+<p>Only the first document (<strong>ID 1</strong>) satisfies both criteria.</p>
 <p></details></p>
-<h2 id="Create-a-bitmap-index" class="common-anchor-header">Buat indeks bitmap<button data-href="#Create-a-bitmap-index" class="anchor-icon" translate="no">
+<h2 id="Create-a-bitmap-index" class="common-anchor-header">Create a bitmap index<button data-href="#Create-a-bitmap-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -153,16 +153,16 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Untuk membuat indeks bitmap di Milvus, gunakan metode ` <code translate="no">create_index()</code> ` dan atur parameter ` <code translate="no">index_type</code> ` menjadi ` <code translate="no">&quot;BITMAP&quot;</code>`.</p>
+    </button></h2><p>To create a bitmap index in Milvus, use the <code translate="no">create_index()</code> method and set the <code translate="no">index_type</code> parameter to <code translate="no">&quot;BITMAP&quot;</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -321,8 +321,8 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Ini akan membuat indeks pada <code translate="no">my_collection.category</code>. Gunakan bidang tersebut dalam kueri atau pencarian <code translate="no">filter</code>; lihat <a href="/docs/id/boolean.md">Penjelasan tentang Penyaringan</a>.</p>
-<h2 id="Drop-an-index" class="common-anchor-header">Menghapus indeks<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
+<p>This creates an index on <code translate="no">my_collection.category</code>. Use the field in a query or search <code translate="no">filter</code>; see <a href="/docs/id/boolean.md">Filtering Explained</a>.</p>
+<h2 id="Drop-an-index" class="common-anchor-header">Drop an index<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -337,21 +337,21 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Gunakan metode ` <code translate="no">drop_index()</code> ` untuk menghapus indeks yang sudah ada dari sebuah koleksi.</p>
+    </button></h2><p>Use the <code translate="no">drop_index()</code> method to remove an existing index from a collection.</p>
 <div class="alert note">
 <blockquote>
-<p>Untuk persyaratan rilis saat menghapus indeks skalar, lihat <a href="/docs/id/scalar_index.md#Drop-index-compatibility">Indeks Skalar</a>.</p>
+<p>For release requirements when dropping a scalar index, see <a href="/docs/id/scalar_index.md#Drop-index-compatibility">Scalar Index</a>.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_index(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,   <span class="hljs-comment"># Name of the collection</span>

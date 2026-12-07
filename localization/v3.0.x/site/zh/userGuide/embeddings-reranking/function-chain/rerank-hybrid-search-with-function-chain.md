@@ -1,10 +1,12 @@
 ---
 id: rerank-hybrid-search-with-function-chain.md
-title: 基于函数链的重新排序混合搜索Compatible with Milvus 3.0.3+
-summary: 利用“函数链”融合多向量混合搜索结果，应用融合后的多信号重新排序，并对各个召回路径进行重新评分。
+title: Rerank Hybrid Search with Function ChainCompatible with Milvus 3.0.3+
+summary: >-
+  Fuse multi-vector hybrid search results with Function Chain, apply post-fusion
+  multi-signal reranking, and rescore individual recall paths.
 beta: Milvus 3.0.3+
 ---
-<h1 id="Rerank-Hybrid-Search-with-Function-Chain" class="common-anchor-header">基于函数链的重新排序混合搜索<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.3+</span><button data-href="#Rerank-Hybrid-Search-with-Function-Chain" class="anchor-icon" translate="no">
+<h1 id="Rerank-Hybrid-Search-with-Function-Chain" class="common-anchor-header">Rerank Hybrid Search with Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.3+</span><button data-href="#Rerank-Hybrid-Search-with-Function-Chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,9 +21,9 @@ beta: Milvus 3.0.3+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>在<a href="/docs/zh/multi-vector-search.md">混合搜索中</a>，每个子搜索都会从不同的向量场中检索候选结果。诸如加权排序器（Weighted Ranker）或 RRF 排序器（RRF Ranker）等独立排序器虽然能够融合这些候选结果集，但无法在融合后应用额外的评分步骤，也无法在融合前对单个召回路径进行重新评分。</p>
-<p>本指南将展示如何在混合搜索中使用函数链（Function Chain）来融合各子搜索的候选结果，利用时效性、流行度等业务信号对融合后的结果进行重新排序，并可选地在融合前对单个检索路径进行重新评分。</p>
-<h2 id="Limits" class="common-anchor-header">限制<button data-href="#Limits" class="anchor-icon" translate="no">
+    </button></h1><p>In <a href="/docs/zh/multi-vector-search.md">hybrid search</a>, each sub-search retrieves candidates from a different vector field. Standalone rankers such as Weighted Ranker or RRF Ranker can fuse those candidate sets, but they cannot apply additional scoring steps after fusion or rescore individual recall paths before fusion.</p>
+<p>This guide shows how to use Function Chain in hybrid search to fuse candidates across sub-searches, rerank the fused results with business signals such as freshness and popularity, and optionally rescore individual recall paths before fusion.</p>
+<h2 id="Limits" class="common-anchor-header">Limits<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,13 +38,13 @@ beta: Milvus 3.0.3+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在为混合搜索配置函数链之前，请仔细阅读以下规则（如果您不熟悉 L0、L1 和 L2 阶段，请参阅《<a href="/docs/zh/function-chain-overview.md">函数链概述</a>》）：</p>
+    </button></h2><p>Before configuring Function Chain for hybrid search, review the following rules (if you are new to L0, L1, and L2 stages, see <a href="/docs/zh/function-chain-overview.md">Function Chain Overview</a>):</p>
 <ul>
-<li><strong>顶级链（<code translate="no">L2_RERANK</code> ，Proxy 中的召回后融合）</strong>：<code translate="no">hybrid_search()</code> 最多接受一条顶级<code translate="no">L2_RERANK</code> 链，且其第一个（也是唯一的）<code translate="no">merge</code> 操作符必须出现在索引<code translate="no">0</code> 中。</li>
-<li><strong>子搜索链（<code translate="no">L0_RERANK</code> /<code translate="no">L1_RERANK</code> ，在 QueryNode 上的每次召回评分）</strong>：每个<code translate="no">AnnSearchRequest</code> 仅接受<code translate="no">L0_RERANK</code> 和/或<code translate="no">L1_RERANK</code> 链（在子搜索中，<code translate="no">L2_RERANK</code> 和<code translate="no">merge</code> 会被拒绝）。中间变量不会在子搜索之间传递，也不会带入顶级 L2 链。</li>
-<li><code translate="no">ranker</code> 互斥关系<strong></strong>：顶级<code translate="no">function_chains</code> 不能与旧版<code translate="no">ranker</code> 或<code translate="no">function_score</code> 结合使用。每个子搜索的L0/L1链可以与旧版顶级 或顶级L2<code translate="no">function_chains</code> 共存，但不能与顶级<code translate="no">function_score</code> 共存。</li>
+<li><strong>Top-level chain (<code translate="no">L2_RERANK</code>, post-recall fusion in Proxy)</strong>: <code translate="no">hybrid_search()</code> accepts at most one top-level <code translate="no">L2_RERANK</code> chain, and its first (and only) <code translate="no">merge</code> operator must appear at index <code translate="no">0</code>.</li>
+<li><strong>Sub-search chains (<code translate="no">L0_RERANK</code> / <code translate="no">L1_RERANK</code>, per-recall scoring on QueryNode)</strong>: Each <code translate="no">AnnSearchRequest</code> accepts <code translate="no">L0_RERANK</code> and/or <code translate="no">L1_RERANK</code> chains only (<code translate="no">L2_RERANK</code> and <code translate="no">merge</code> are rejected inside sub-searches). Intermediate variables do not carry across sub-searches or into the top-level L2 chain.</li>
+<li><strong>Mutual exclusion</strong>: Top-level <code translate="no">function_chains</code> cannot be combined with a legacy <code translate="no">ranker</code> or <code translate="no">function_score</code>. Per-sub-search L0/L1 chains can coexist with a legacy top-level <code translate="no">ranker</code> or a top-level L2 <code translate="no">function_chains</code>, but not with top-level <code translate="no">function_score</code>.</li>
 </ul>
-<h2 id="Prepare-a-multi-vector-collection" class="common-anchor-header">准备一个多向量Collection<button data-href="#Prepare-a-multi-vector-collection" class="anchor-icon" translate="no">
+<h2 id="Prepare-a-multi-vector-collection" class="common-anchor-header">Prepare a multi-vector collection<button data-href="#Prepare-a-multi-vector-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -57,15 +59,15 @@ beta: Milvus 3.0.3+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>假设一个文章搜索任务，该任务在两个向量场——<code translate="no">title_vec</code> （标题语义）和<code translate="no">body_vec</code> （全文语义）——中检索候选结果，同时将<code translate="no">published_at</code> 以及归一化的<code translate="no">popularity</code> 评分存储在<code translate="no">[0, 1]</code> 中。</p>
-<p>在下面的四篇样本文中：</p>
+    </button></h2><p>Consider an article search that retrieves candidates across two vector fields—<code translate="no">title_vec</code> (headline semantics) and <code translate="no">body_vec</code> (full-text semantics)—while also storing <code translate="no">published_at</code> and a normalized <code translate="no">popularity</code> score in <code translate="no">[0, 1]</code>.</p>
+<p>In the four-article sample below:</p>
 <ul>
-<li>文章<code translate="no">101</code> 与<code translate="no">title_vec</code> 查询完全匹配（<code translate="no">[1.0, 0.0]</code> ），但<code translate="no">body_vec</code> 匹配度较低，发布于 60 天前，且流行度较低（<code translate="no">0.20</code> ）。</li>
-<li>文章<code translate="no">102</code> 在两个向量上都表现强劲，发布于<code translate="no">REFERENCE_TIME</code> ，且非常受欢迎（<code translate="no">0.90</code> ）。</li>
-<li>文章<code translate="no">103</code> 在两个向量上表现均衡，发布于 15 天前，且广受欢迎（<code translate="no">0.80</code> ）。</li>
-<li>文章<code translate="no">104</code> 与查询<code translate="no">body_vec</code> 完全匹配（<code translate="no">[1.0, 0.0]</code> ），发布于 5 天前，且拥有最高的流行度（<code translate="no">0.95</code> ）。</li>
+<li>Article <code translate="no">101</code> matches the <code translate="no">title_vec</code> query exactly (<code translate="no">[1.0, 0.0]</code>), but has a weak <code translate="no">body_vec</code> match, is 60 days old, and has low popularity (<code translate="no">0.20</code>).</li>
+<li>Article <code translate="no">102</code> is strong on both vectors, published at <code translate="no">REFERENCE_TIME</code>, and highly popular (<code translate="no">0.90</code>).</li>
+<li>Article <code translate="no">103</code> is balanced across both vectors, 15 days old, and popular (<code translate="no">0.80</code>).</li>
+<li>Article <code translate="no">104</code> matches the <code translate="no">body_vec</code> query exactly (<code translate="no">[1.0, 0.0]</code>), is 5 days old, and has the highest popularity (<code translate="no">0.95</code>).</li>
 </ul>
-<p>连接到 Milvus，创建 Collection，并插入这四篇文章：</p>
+<p>Connect to Milvus, create the collection, and insert the four articles:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> datetime <span class="hljs-keyword">import</span> datetime, timedelta, timezone
 
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, MilvusClient
@@ -146,7 +148,7 @@ articles = [
 client.insert(collection_name=collection_name, data=articles)
 client.load_collection(collection_name=collection_name)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Fuse-sub-searches-and-apply-post-fusion-reranking" class="common-anchor-header">融合子搜索并应用融合后重新排序<button data-href="#Fuse-sub-searches-and-apply-post-fusion-reranking" class="anchor-icon" translate="no">
+<h2 id="Fuse-sub-searches-and-apply-post-fusion-reranking" class="common-anchor-header">Fuse sub-searches and apply post-fusion reranking<button data-href="#Fuse-sub-searches-and-apply-post-fusion-reranking" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -161,7 +163,7 @@ client.load_collection(collection_name=collection_name)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>定义两个<code translate="no">AnnSearchRequest</code> 子搜索——一个针对<code translate="no">title_vec</code> ，另一个针对<code translate="no">body_vec</code>——并传递一个以<code translate="no">merge</code> 为起点、随后纳入时效性和流行度因素的顶级<code translate="no">L2_RERANK</code> 链：</p>
+    </button></h2><p>Define two <code translate="no">AnnSearchRequest</code> sub-searches—one over <code translate="no">title_vec</code> and one over <code translate="no">body_vec</code>—and pass a top-level <code translate="no">L2_RERANK</code> chain that starts with <code translate="no">merge</code> and then incorporates freshness and popularity:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> AnnSearchRequest, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -222,25 +224,25 @@ results = client.hybrid_search(
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>预期输出：</p>
+<p>Expected output:</p>
 <pre><code translate="no" class="language-plaintext">102 0.9767 Hybrid search with function chains
 104 0.8892 Production indexing checklist
 103 0.8787 Multi-signal ranking patterns
 <button class="copy-code-btn"></button></code></pre>
-<p>文章<code translate="no">102</code> 排名第一，因为它兼具标题与正文的高相关性、最高时效性和高人气。文章<code translate="no">104</code> 因其5天的时效性和最高人气（<code translate="no">0.95</code> ）而超越了<code translate="no">103</code> ，而文章<code translate="no">101</code>——尽管与<code translate="no">title_vec</code> 完全匹配——却因发布已达60天且人气较低而跌出前三名。</p>
-<p>在两个子搜索均完成后，该链按顺序执行：</p>
+<p>Article <code translate="no">102</code> ranks first because it combines strong title/body relevance with maximum freshness and high popularity. Article <code translate="no">104</code> climbs ahead of <code translate="no">103</code> due to its 5-day recency and highest popularity (<code translate="no">0.95</code>), while article <code translate="no">101</code>—despite an exact <code translate="no">title_vec</code> match—drops out of the top three because it is 60 days old and has low popularity.</p>
+<p>The chain executes in order after both sub-searches complete:</p>
 <ol>
-<li><code translate="no">merge(&quot;weighted&quot;, weights=[0.6, 0.4], norm_score=True)</code> 对<code translate="no">req_title</code> 和<code translate="no">req_body</code> 中的候选结果进行去重，并将初始融合得分写入<code translate="no">$score</code> 。</li>
-<li>第一个<code translate="no">map</code> 根据<code translate="no">published_at</code> 计算出<code translate="no">freshness</code> 。</li>
-<li>第二个<code translate="no">map</code> 将融合后的<code translate="no">$score</code> 、<code translate="no">freshness</code> 和<code translate="no">popularity</code> 进行组合，而第三个<code translate="no">map</code> 将<code translate="no">$score</code> 四舍五入至小数点后四位。</li>
-<li><code translate="no">sort</code> 按最终的<code translate="no">$score</code> 降序对候选结果进行排序（若出现并列，则按<code translate="no">$id</code> 升序破平），而<code translate="no">limit(3)</code> 保留排名前三的结果。</li>
+<li><code translate="no">merge(&quot;weighted&quot;, weights=[0.6, 0.4], norm_score=True)</code> deduplicates candidates across <code translate="no">req_title</code> and <code translate="no">req_body</code> and writes the initial fused score to <code translate="no">$score</code>.</li>
+<li>The first <code translate="no">map</code> computes <code translate="no">freshness</code> from <code translate="no">published_at</code>.</li>
+<li>The second <code translate="no">map</code> combines the fused <code translate="no">$score</code>, <code translate="no">freshness</code>, and <code translate="no">popularity</code>, and the third <code translate="no">map</code> rounds <code translate="no">$score</code> to four decimal places.</li>
+<li><code translate="no">sort</code> orders candidates by the final <code translate="no">$score</code> descending (tie-broken by <code translate="no">$id</code> ascending), and <code translate="no">limit(3)</code> retains the top three results.</li>
 </ol>
 <div class="alert note">
 <blockquote>
-<p>若在顶级混合 L2 链中省略<code translate="no">limit(...)</code> ，Milvus 将应用来自<code translate="no">hybrid_search()</code> 的<code translate="no">limit</code> 和<code translate="no">offset</code> 。当您显式包含 L2<code translate="no">limit(...)</code> 时，该操作符将控制最终的分页结果。</p>
+<p>If you omit <code translate="no">limit(...)</code> from a top-level hybrid L2 chain, Milvus applies the <code translate="no">limit</code> and <code translate="no">offset</code> from <code translate="no">hybrid_search()</code>. When you include an explicit L2 <code translate="no">limit(...)</code>, that operator controls final pagination.</p>
 </blockquote>
 </div>
-<h2 id="Choose-a-merge-strategy" class="common-anchor-header">选择合并策略<button data-href="#Choose-a-merge-strategy" class="anchor-icon" translate="no">
+<h2 id="Choose-a-merge-strategy" class="common-anchor-header">Choose a merge strategy<button data-href="#Choose-a-merge-strategy" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -255,18 +257,18 @@ results = client.hybrid_search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>根据子搜索的分数分布是否可比，选择相应的<code translate="no">merge</code> 策略：</p>
+    </button></h2><p>Select the <code translate="no">merge</code> strategy based on whether your sub-searches share comparable score distributions:</p>
 <table>
 <thead>
-<tr><th style="text-align:left">策略</th><th style="text-align:left">何时选择</th></tr>
+<tr><th style="text-align:left">Strategy</th><th style="text-align:left">When to choose it</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">&quot;rrf&quot;</code></td><td style="text-align:left">子搜索使用不同的度量标准或不兼容的评分尺度（例如密集的<code translate="no">COSINE</code> 和稀疏的<code translate="no">BM25</code> ），且排名位置比原始评分数值更为重要。</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">原始相似度得分具有实际意义，且您希望为每条路径设置显式权重。</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code>,<code translate="no">&quot;sum&quot;</code>,<code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">您希望在子搜索之间进行等权重分数聚合，且不采用路径权重。</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;rrf&quot;</code></td><td style="text-align:left">Sub-searches use different metrics or incompatible score scales (such as dense <code translate="no">COSINE</code> and sparse <code translate="no">BM25</code>) where rank position matters more than raw score magnitude.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">Raw similarity scores are meaningful and you want explicit per-path weights.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code>, <code translate="no">&quot;sum&quot;</code>, <code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">You want equal-weight score aggregation across sub-searches without per-path weights.</td></tr>
 </tbody>
 </table>
-<p>例如，若切换为基于排名的“互逆排名融合”（Reciprocal Rank Fusion）且不使用融合后的业务信号，排名结果将发生剧烈变化：</p>
+<p>For example, switching to rank-based Reciprocal Rank Fusion without post-fusion business signals changes the ranking dramatically:</p>
 <pre><code translate="no" class="language-python">rrf_chain = (
     FunctionChain(FunctionChainStage.L2_RERANK, name=<span class="hljs-string">&quot;hybrid_rrf&quot;</span>)
 <span class="highlighted-wrapper-line">    .merge(<span class="hljs-string">&quot;rrf&quot;</span>, k=<span class="hljs-number">60</span>, weights=[<span class="hljs-number">0.7</span>, <span class="hljs-number">0.3</span>])</span>
@@ -286,14 +288,14 @@ rrf_results = client.hybrid_search(
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> rrf_results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>预期输出：</p>
+<p>Expected output:</p>
 <pre><code translate="no" class="language-plaintext">101 0.0162 Vector search basics
 102 0.0161 Hybrid search with function chains
 103 0.0159 Multi-signal ranking patterns
 <button class="copy-code-btn"></button></code></pre>
-<p>在不进行时效性或流行度调整的情况下，基于排名的 RRF 会将文章<code translate="no">101</code> 重新推回首位，因为它在权重更高的<code translate="no">title_vec</code> 路径中排名第一（<code translate="no">0.7</code> ）。</p>
-<p>有关每种<code translate="no">merge</code> 策略的完整参数范围和默认值，请参阅《<a href="/docs/zh/function-chain-reference.md">函数链参考》</a>。</p>
-<h2 id="Rescore-individual-sub-searches-at-L0-or-L1" class="common-anchor-header">在 L0 或 L1 层对各个子搜索进行重新评分<button data-href="#Rescore-individual-sub-searches-at-L0-or-L1" class="anchor-icon" translate="no">
+<p>Without freshness or popularity adjustments, rank-based RRF puts article <code translate="no">101</code> back in first place because it ranks #1 in the higher-weighted <code translate="no">title_vec</code> path (<code translate="no">0.7</code>).</p>
+<p>For full parameter ranges and defaults for every <code translate="no">merge</code> strategy, see <a href="/docs/zh/function-chain-reference.md">Function Chain Reference</a>.</p>
+<h2 id="Rescore-individual-sub-searches-at-L0-or-L1" class="common-anchor-header">Rescore individual sub-searches at L0 or L1<button data-href="#Rescore-individual-sub-searches-at-L0-or-L1" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -308,8 +310,8 @@ rrf_results = client.hybrid_search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>当某个召回路径在融合前需要进行独立的早期评分或候选项修剪时，请将<code translate="no">L0_RERANK</code> 或<code translate="no">L1_RERANK</code> 链直接附加到该<code translate="no">AnnSearchRequest</code> 上。</p>
-<p>下面的示例将<code translate="no">popularity</code> 折叠到<code translate="no">L0_RERANK</code> 中的<code translate="no">req_title</code> 中，同时保持<code translate="no">req_body</code> 不变，然后在顶级<code translate="no">L2_RERANK</code> 处融合这两条路径，且不进行融合后的<code translate="no">map</code> 步骤：</p>
+    </button></h2><p>When one recall path needs its own early scoring or candidate trimming before fusion, attach an <code translate="no">L0_RERANK</code> or <code translate="no">L1_RERANK</code> chain directly to that <code translate="no">AnnSearchRequest</code>.</p>
+<p>The example below folds <code translate="no">popularity</code> into <code translate="no">req_title</code> at <code translate="no">L0_RERANK</code> while leaving <code translate="no">req_body</code> unchanged, then fuses both paths at top-level <code translate="no">L2_RERANK</code> with no post-fusion <code translate="no">map</code> steps:</p>
 <pre><code translate="no" class="language-python"><span class="highlighted-comment-line">title_l0_chain = FunctionChain(FunctionChainStage.L0_RERANK, name=<span class="hljs-string">&quot;title_popularity_l0&quot;</span>).<span class="hljs-built_in">map</span>(</span>
 <span class="highlighted-comment-line">    <span class="hljs-string">&quot;$score&quot;</span>,</span>
 <span class="highlighted-comment-line">    fn.num_combine(</span>
@@ -346,14 +348,14 @@ sub_chain_results = client.hybrid_search(
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> sub_chain_results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>预期输出：</p>
+<p>Expected output:</p>
 <pre><code translate="no" class="language-plaintext">102 0.8401 Hybrid search with function chains
 103 0.8174 Multi-signal ranking patterns
 104 0.8127 Production indexing checklist
 <button class="copy-code-btn"></button></code></pre>
-<p>在 L0 层，通过<code translate="no">popularity</code> 对<code translate="no">req_title</code> 进行评分，会在融合操作执行之前就降低文章<code translate="no">101</code> 的得分，使其跌出前三名，且无需添加任何融合后的<code translate="no">map</code> 操作符。由于此处未应用融合后的时效衰减，文章<code translate="no">103</code> 仍领先于<code translate="no">104</code> 。</p>
-<p>当子搜索链重写<code translate="no">$score</code> 时，Milvus 会将重写后的得分保留到顶级融合中，而不是将其作为未修改的距离度量进行重新归一化。在子搜索链中创建的中间变量不会传递到其他子搜索或顶级 L2 链中。</p>
-<h2 id="Clean-up" class="common-anchor-header">清理<button data-href="#Clean-up" class="anchor-icon" translate="no">
+<p>Scoring <code translate="no">req_title</code> by <code translate="no">popularity</code> at L0 lowers article <code translate="no">101</code> before fusion even runs, dropping it out of the top three without adding any post-fusion <code translate="no">map</code> operator. Because no post-fusion freshness decay is applied here, article <code translate="no">103</code> stays ahead of <code translate="no">104</code>.</p>
+<p>When a sub-search chain rewrites <code translate="no">$score</code>, Milvus preserves the rewritten score into top-level fusion rather than re-normalizing it as an unmodified distance metric. Intermediate variables created in a sub-search chain do not carry over to other sub-searches or to the top-level L2 chain.</p>
+<h2 id="Clean-up" class="common-anchor-header">Clean up<button data-href="#Clean-up" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -368,10 +370,10 @@ sub_chain_results = client.hybrid_search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>完成后删除样本集合：</p>
+    </button></h2><p>Drop the sample collection when finished:</p>
 <pre><code translate="no" class="language-python">client.drop_collection(collection_name)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Next-steps" class="common-anchor-header">后续步骤<button data-href="#Next-steps" class="anchor-icon" translate="no">
+<h2 id="Next-steps" class="common-anchor-header">Next steps<button data-href="#Next-steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -387,7 +389,7 @@ sub_chain_results = client.hybrid_search(
         ></path>
       </svg>
     </button></h2><ul>
-<li>请查阅《<a href="/docs/zh/function-chain-reference.md">函数链参考</a>》中所有<code translate="no">merge</code> 策略、阶段矩阵和限制条件。</li>
-<li>在《<a href="/docs/zh/rerank-with-xgboost.md">使用 XGBoost 进行重新排序</a>》中，了解如何在 L0 层使用训练好的模型对候选项进行评分。</li>
-<li>在《<a href="/docs/zh/choose-between-function-chain-and-rerank-functions.md">在函数链与重新排序函数之间进行选择</a>》中比较各种方法，并将独立的<code translate="no">WeightedRanker</code> 或<code translate="no">RRFRanker</code> 管道进行转换。</li>
+<li>Review all <code translate="no">merge</code> strategies, stage matrices, and limits in <a href="/docs/zh/function-chain-reference.md">Function Chain Reference</a>.</li>
+<li>Learn how to score candidates with a trained model at L0 in <a href="/docs/zh/rerank-with-xgboost.md">Rerank with XGBoost</a>.</li>
+<li>Compare approaches and convert standalone <code translate="no">WeightedRanker</code> or <code translate="no">RRFRanker</code> pipelines in <a href="/docs/zh/choose-between-function-chain-and-rerank-functions.md">Choose Between Function Chain and Rerank Functions</a>.</li>
 </ul>

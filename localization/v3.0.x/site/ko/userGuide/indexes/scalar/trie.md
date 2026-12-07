@@ -1,7 +1,9 @@
 ---
 id: trie.md
 title: TRIE
-summary: TRIE를 사용하여 VARCHAR 필드에 대한 정확한 문자열 조회 및 접두사 필터링 속도를 높입니다.
+summary: >-
+  Use TRIE to accelerate exact string lookups and prefix filters on VARCHAR
+  fields.
 ---
 <h1 id="TRIE" class="common-anchor-header">TRIE<button data-href="#TRIE" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -18,8 +20,8 @@ summary: TRIE를 사용하여 VARCHAR 필드에 대한 정확한 문자열 조�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">TRIE</code> 는 문자열을 접두사 트리로 구성하여 정확한 조회 및 <code translate="no">name LIKE &quot;abc%&quot;</code> 와 같은 접두사 필터링 작업을 가속화합니다.</p>
-<h2 id="Overview" class="common-anchor-header">개요<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">TRIE</code> organizes strings in a prefix tree to accelerate exact lookups and prefix filters such as <code translate="no">name LIKE &quot;abc%&quot;</code>.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -34,7 +36,7 @@ summary: TRIE를 사용하여 VARCHAR 필드에 대한 정확한 문자열 조�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">지원되는 데이터 유형<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">Supported data types<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -49,10 +51,10 @@ summary: TRIE를 사용하여 VARCHAR 필드에 대한 정확한 문자열 조�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><a href="/docs/ko/string.md">VARCHAR 필드</a>만 지원됩니다. JSON 문자열 경로의 경우, <a href="/docs/ko/json-indexing.md">JSON 인덱싱에서</a> 호환되는 인덱스를 선택하십시오.</p>
+    </button></h3><p>Only <a href="/docs/ko/string.md">VARCHAR fields</a>. For JSON string paths, choose a compatible index in <a href="/docs/ko/json-indexing.md">JSON Indexing</a>.</p>
 <p><a id="Queries-accelerated-by-TRIE"></a></p>
 <p><a id="Supported-filters"></a></p>
-<h3 id="Filter-acceleration" class="common-anchor-header">필터 가속<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
+<h3 id="Filter-acceleration" class="common-anchor-header">Filter acceleration<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -67,30 +69,30 @@ summary: TRIE를 사용하여 VARCHAR 필드에 대한 정확한 문자열 조�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">TRIE</code> 인덱스는 <code translate="no">VARCHAR</code> 필드에 대한 다음 조건의 평가에 도움이 될 수 있습니다. 다음 표현식은 예시입니다:</p>
+    </button></h3><p>A <code translate="no">TRIE</code> index can help evaluate the following conditions on a <code translate="no">VARCHAR</code> field. The expressions are examples:</p>
 <table>
 <thead>
-<tr><th>인덱스를 사용할 수 있는 필터</th><th>예시 표현식</th></tr>
+<tr><th>Filters that can use the index</th><th>Example expression</th></tr>
 </thead>
 <tbody>
-<tr><td>등가 조건 (<code translate="no">==</code>, <code translate="no">!=</code>)</td><td><code translate="no">category == &quot;books&quot;</code></td></tr>
-<tr><td>소속 조건 (<code translate="no">in</code>, <code translate="no">not in</code>)</td><td><code translate="no">category in [&quot;books&quot;, &quot;electronics&quot;]</code></td></tr>
-<tr><td>접두사 일치</td><td><code translate="no">category LIKE &quot;elec%&quot;</code></td></tr>
-<tr><td>범위 (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>)</td><td><code translate="no">category &gt;= &quot;a&quot; and category &lt; &quot;m&quot;</code></td></tr>
+<tr><td>Equality (<code translate="no">==</code>, <code translate="no">!=</code>)</td><td><code translate="no">category == &quot;books&quot;</code></td></tr>
+<tr><td>Membership (<code translate="no">in</code>, <code translate="no">not in</code>)</td><td><code translate="no">category in [&quot;books&quot;, &quot;electronics&quot;]</code></td></tr>
+<tr><td>Prefix match</td><td><code translate="no">category LIKE &quot;elec%&quot;</code></td></tr>
+<tr><td>Range (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>)</td><td><code translate="no">category &gt;= &quot;a&quot; and category &lt; &quot;m&quot;</code></td></tr>
 </tbody>
 </table>
-<p>식 구문에 대해서는 <a href="/docs/ko/basic-operators.md">‘기본 연산자</a> 및 <a href="/docs/ko/pattern-matching.md">패턴 일치’를</a> 참조하십시오.</p>
-<p>범위 평가 시 여러 인덱싱된 문자열을 방문할 수 있습니다. 접미사, 부분 문자열, 일반 <code translate="no">LIKE</code> 및 정규식 패턴도 인덱싱된 문자열에 대해 평가할 수 있지만, 이 경우 많은 개별 값을 방문해야 할 수 있습니다. 부분 문자열 또는 정규식 워크로드의 경우, 패턴 적용 규칙을 사용하여 <a href="/docs/ko/fmindex.md">FMINDEX</a> 와 <a href="/docs/ko/ngram.md">NGRAM을</a> 비교하십시오.</p>
+<p>For expression syntax, see <a href="/docs/ko/basic-operators.md">Basic Operators</a> and <a href="/docs/ko/pattern-matching.md">Pattern Matching</a>.</p>
+<p>Range evaluation may visit multiple indexed strings. Suffix, substring, general <code translate="no">LIKE</code>, and regex patterns can also be evaluated against the indexed strings, but they may require visiting many distinct values. For substring or regex workloads, compare <a href="/docs/ko/fmindex.md">FMINDEX</a> and <a href="/docs/ko/ngram.md">NGRAM</a> using their pattern eligibility rules.</p>
 <p><a id="Best-practices"></a></p>
-<p>대표적인 문자열 길이, 접두사 및 결과 개수를 기준으로 쿼리 지연 시간을 비교하십시오.</p>
+<p>Compare query latency with representative string lengths, prefixes, and result counts.</p>
 <p><a id="Usage-notes"></a></p>
 <div class="alert note">
 <blockquote>
-<p>이는 인덱스의 기능일 뿐, 유효한 필터 표현식에 대한 제한 사항은 아닙니다. 공유 조회 제약 조건에 대해서는 <a href="/docs/ko/scalar_index.md#Filter-execution">스칼라 인덱스를</a> 참조하십시오. <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code> 및 NULL 테스트(<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>)에 대해서는 <a href="/docs/ko/basic-operators.md">기본 연산자를</a> 참조하십시오.</p>
+<p>These are index capabilities, not limits on valid filter expressions. See <a href="/docs/ko/scalar_index.md#Filter-execution">Scalar Index</a> for shared lookup constraints. For <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, and NULL tests (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), see <a href="/docs/ko/basic-operators.md">Basic Operators</a>.</p>
 </blockquote>
 </div>
 <p><a id="How-it-works"></a></p>
-<h3 id="How-TRIE-works" class="common-anchor-header">TRIE의 작동 원리<button data-href="#How-TRIE-works" class="anchor-icon" translate="no">
+<h3 id="How-TRIE-works" class="common-anchor-header">How TRIE works<button data-href="#How-TRIE-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -106,12 +108,12 @@ summary: TRIE를 사용하여 VARCHAR 필드에 대한 정확한 문자열 조�
         ></path>
       </svg>
     </button></h3><p><details>
-<summary><strong>접두사 트리 조회 과정 보기</strong></summary></p>
-<p>인덱스 구축 과정에서 Milvus는 문자열을 접두사 트리에 삽입하고 이를 영구 저장합니다. 문자는 에지에 따라 저장되며, 공통 접두사는 한 번만 저장되고, 각 터미널 노드는 해당 문자열과 연관된 엔티티 ID를 기록합니다.</p>
-<p>동일성 검사의 경우, 트리를 탐색하여 정확한 문자열의 터미널 노드로 이동합니다. 접두사의 경우, 접두사 노드를 찾고 해당 서브트리에서 ID를 수집합니다. 쿼리 실행기는 일치하는 엔티티 ID를 수신합니다.</p>
-<p>문자열 또는 접두사 노드로의 탐색은 패턴 길이에 따라 달라지며, 일치 결과를 반환하려면 관련 엔티티 ID를 수집해야 합니다.</p>
+<summary><strong>View the prefix tree lookup process</strong></summary></p>
+<p>During index building, Milvus inserts strings into a prefix tree and persists it. Characters are stored along edges, shared prefixes are stored once, and each terminal node records the entity IDs with that string.</p>
+<p>For equality, traverse the tree to the exact string’s terminal node. For a prefix, find the prefix node and collect IDs from its subtree. The query executor receives the matching entity IDs.</p>
+<p>Traversing to the string or prefix node depends on the pattern length; returning matches also requires collecting the associated entity IDs.</p>
 <p></details></p>
-<h2 id="Create-a-TRIE-index" class="common-anchor-header">TRIE 인덱스 생성<button data-href="#Create-a-TRIE-index" class="anchor-icon" translate="no">
+<h2 id="Create-a-TRIE-index" class="common-anchor-header">Create a TRIE index<button data-href="#Create-a-TRIE-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -126,15 +128,15 @@ summary: TRIE를 사용하여 VARCHAR 필드에 대한 정확한 문자열 조�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">index_type</code> 를 <code translate="no">TRIE</code> 로 설정합니다. 추가 인덱스 매개변수는 필요하지 않습니다:</p>
+    </button></h2><p>Set <code translate="no">index_type</code> to <code translate="no">TRIE</code>; no extra index parameters are required:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -274,7 +276,7 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Drop-an-index" class="common-anchor-header">인덱스 삭제<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
+<h2 id="Drop-an-index" class="common-anchor-header">Drop an index<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -289,20 +291,20 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">drop_index()</code> 메서드를 사용하여 컬렉션에서 기존 인덱스를 제거합니다.</p>
+    </button></h2><p>Use the <code translate="no">drop_index()</code> method to remove an existing index from a collection.</p>
 <div class="alert note">
 <blockquote>
-<p>스칼라 인덱스를 삭제할 때의 릴리스 요구 사항에 대해서는 <a href="/docs/ko/scalar_index.md#Drop-index-compatibility">스칼라 인덱스를</a> 참조하십시오.</p>
+<p>For release requirements when dropping a scalar index, see <a href="/docs/ko/scalar_index.md#Drop-index-compatibility">Scalar Index</a>.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_index(
     collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,   <span class="hljs-comment"># Name of the collection</span>

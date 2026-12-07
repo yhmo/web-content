@@ -1,14 +1,13 @@
 ---
 id: schema-hands-on.md
-title: Conceção de modelos de dados para pesquisa
+title: Data Model Design for Search
 summary: >-
-  Os sistemas de recuperação de informação, também conhecidos como motores de
-  busca, são essenciais para várias aplicações de IA, tais como a geração
-  aumentada por recuperação (RAG), a pesquisa visual e a recomendação de
-  produtos. No cerne destes sistemas está um modelo de dados cuidadosamente
-  concebido para organizar, indexar e recuperar a informação.
+  Information Retrieval systems, also known as search engines, are essential for
+  various AI applications such as Retrieval-augmented generation (RAG), visual
+  search, and product recommendation. At the core of these systems is a
+  carefully-designed data model to organize, index and retrieve the information.
 ---
-<h1 id="Data-Model-Design-for-Search" class="common-anchor-header">Conceção de modelos de dados para pesquisa<button data-href="#Data-Model-Design-for-Search" class="anchor-icon" translate="no">
+<h1 id="Data-Model-Design-for-Search" class="common-anchor-header">Data Model Design for Search<button data-href="#Data-Model-Design-for-Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -23,15 +22,15 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Os sistemas de recuperação de informação, também conhecidos como motores de busca, são essenciais para várias aplicações de IA, tais como a geração aumentada por recuperação (RAG), a pesquisa visual e a recomendação de produtos. No cerne destes sistemas encontra-se um modelo de dados cuidadosamente concebido para organizar, indexar e recuperar a informação.</p>
-<p>O Milvus permite-lhe especificar o modelo de dados de pesquisa através de um esquema de coleção, organizando dados não estruturados, as suas representações vetoriais densas ou esparsas e metadados estruturados. Quer esteja a trabalhar com texto, imagens ou outros tipos de dados, este guia prático irá ajudá-lo a compreender e a aplicar conceitos-chave de esquemas para conceber um modelo de dados de pesquisa na prática.</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/data-model-anatomy.png" alt="Data Model Anatomy" class="doc-image" id="data-model-anatomy" /> 
-   <span>Anatomia do modelo de dados</span>
-  
- </span></p>
-<h2 id="Data-Model" class="common-anchor-header">Modelo de dados<button data-href="#Data-Model" class="anchor-icon" translate="no">
+    </button></h1><p>Information Retrieval systems, also known as search engines, are essential for various AI applications such as Retrieval-augmented generation (RAG), visual search, and product recommendation. At the core of these systems is a carefully-designed data model to organize, index and retrieve the information.</p>
+<p>Milvus allows you to specify the search data model through a collection schema, organizing unstructured data, their dense or sparse vector representations, and structured metadata. Whether you’re working with text, images, or other data types, this hands-on guide will help you understand and apply key schema concepts to design a search data model in practice.</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/data-model-anatomy.png" alt="Data Model Anatomy" class="doc-image" id="data-model-anatomy" />
+    <span>Data Model Anatomy</span>
+  </span>
+</p>
+<h2 id="Data-Model" class="common-anchor-header">Data Model<button data-href="#Data-Model" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -46,8 +45,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>A conceção do modelo de dados de um sistema de pesquisa envolve a análise das necessidades empresariais e a abstração da informação num modelo de dados expresso através de um esquema. Um esquema bem definido é importante para alinhar o modelo de dados com os objetivos empresariais, garantindo a consistência dos dados e a qualidade do serviço. Além disso, a escolha dos tipos de dados e do índice adequados é importante para atingir o objetivo empresarial de forma económica.</p>
-<h3 id="Analyzing-Business-Needs" class="common-anchor-header">Análise das Necessidades Empresariais<button data-href="#Analyzing-Business-Needs" class="anchor-icon" translate="no">
+    </button></h2><p>The data model design of a search system involves analyzing business needs and abstracting information into a schema-expressed data model. A well-defined schema is important for aligning the data model with business objectives, ensuring data consistency and quality of service.  In addition, choosing proper data types and index is important in achieving the business goal economically.</p>
+<h3 id="Analyzing-Business-Needs" class="common-anchor-header">Analyzing Business Needs<button data-href="#Analyzing-Business-Needs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -62,52 +61,24 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Abordar eficazmente as necessidades empresariais começa por analisar os tipos de consultas que os utilizadores irão realizar e determinar os métodos de pesquisa mais adequados.</p>
+    </button></h3><p>Effectively addressing business needs begins with analyzing the types of queries users will perform and determining the most suitable search methods.</p>
 <ul>
-<li><p><strong>Consultas dos utilizadores:</strong> Identifique os tipos de consultas que se espera que os utilizadores realizem. Isto ajuda a garantir que o seu esquema suporta casos de utilização reais e otimiza o desempenho da pesquisa. Estas podem incluir:</p>
+<li><p><strong>User Queries:</strong> Identify the types of queries users are expected to perform. This helps ensure your schema supports real-world use cases and optimizes search performance. These may include:</p>
 <ul>
-<li><p>Recuperação de documentos que correspondam a uma consulta em linguagem natural</p></li>
-<li><p>Encontrar imagens semelhantes a uma imagem de referência ou que correspondam a uma descrição textual</p></li>
-<li><p>Pesquisar produtos por atributos como nome, categoria ou marca</p></li>
-<li><p>Filtrar itens com base em metadados estruturados (por exemplo, data de publicação, etiquetas, classificações)</p></li>
-<li><p>Combinação de vários critérios em consultas híbridas (por exemplo, na pesquisa visual, considerando a semelhança semântica tanto das imagens como das suas legendas)</p></li>
+<li><p>Retrieving documents that match a natural language query</p></li>
+<li><p>Finding images similar to a reference image or matching a text description</p></li>
+<li><p>Searching for products by attributes like name, category, or brand</p></li>
+<li><p>Filtering items based on structured metadata (e.g., publication date, tags, ratings)</p></li>
+<li><p>Combining multiple criteria in hybrid queries (e.g., in visual search, considering semantic similarity of both images and their captions)</p></li>
 </ul></li>
-<li><p><strong>Métodos de pesquisa:</strong> Escolha as técnicas de pesquisa adequadas que se alinhem com os tipos de consultas que os seus utilizadores irão realizar. Métodos diferentes servem objetivos diferentes e podem, muitas vezes, ser combinados para obter resultados mais eficazes:</p>
+<li><p><strong>Search Methods:</strong> Choose the appropriate search techniques that align with the types of queries your users will perform. Different methods serve different purposes and can often be combined for more powerful results:</p>
 <ul>
-<li><p><strong>Pesquisa semântica</strong>: utiliza a semelhança de vetores densos para encontrar itens com significado semelhante, ideal para dados não estruturados, como texto ou imagens.</p></li>
-<li><p><strong>Pesquisa de texto completo</strong>: Complementa a pesquisa semântica com a correspondência de palavras-chave. A pesquisa de texto completo pode utilizar a análise lexical para evitar a divisão de palavras longas em tokens fragmentados, identificando os termos específicos durante a recuperação.</p></li>
-<li><p><strong>Filtragem por metadados</strong>: Além da pesquisa vetorial, aplica restrições como intervalos de datas, categorias ou etiquetas.</p></li>
-</ul></li>
-</ul>
-<h3 id="Translates-Business-Requirements-into-a-Search-Data-Model" class="common-anchor-header">Traduzir os requisitos de negócio num modelo de dados de pesquisa<button data-href="#Translates-Business-Requirements-into-a-Search-Data-Model" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h3><p>O próximo passo consiste em traduzir os seus requisitos de negócio num modelo de dados concreto, identificando os componentes essenciais da sua informação e os respetivos métodos de pesquisa:</p>
-<ul>
-<li><p>Defina os dados que precisa de armazenar, tais como conteúdo bruto (texto, imagens, áudio), metadados associados (títulos, etiquetas, autoria) e atributos contextuais (marcações temporais, comportamento do utilizador, etc.)</p></li>
-<li><p>Determine os tipos e formatos de dados adequados para cada elemento. Por exemplo:</p>
-<ul>
-<li><p>Descrições de texto → cadeia de caracteres</p></li>
-<li><p>Incorporações de imagens ou documentos → vetores densos ou esparsos</p></li>
-<li><p>Categorias, etiquetas ou indicadores → cadeia de caracteres, matriz e booleano</p></li>
-<li><p>Atributos numéricos, como preço ou classificação → inteiro ou real</p></li>
-<li><p>Informação estruturada, como detalhes do autor → JSON</p></li>
+<li><p><strong>Semantic search</strong>: Uses dense vector similarity to find items with similar meaning, ideal for unstructured data like text or images.</p></li>
+<li><p><strong>Full-text search</strong>: Complementing semantic search with keyword matching.  Full-text search can utilize lexical analysis to avoid breaking long words into fragmented tokens, grasping the special terms during retrieval.</p></li>
+<li><p><strong>Metadata filtering</strong>: On top of vector search, applying constraints like date ranges, categories, or tags.</p></li>
 </ul></li>
 </ul>
-<p>Uma definição clara destes elementos garante a consistência dos dados, resultados de pesquisa precisos e facilidade de integração com lógicas de aplicações a jusante.</p>
-<h2 id="Schema-Design" class="common-anchor-header">Conceção do esquema<button data-href="#Schema-Design" class="anchor-icon" translate="no">
+<h3 id="Translates-Business-Requirements-into-a-Search-Data-Model" class="common-anchor-header">Translates Business Requirements into a Search Data Model<button data-href="#Translates-Business-Requirements-into-a-Search-Data-Model" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -122,9 +93,20 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>No Milvus, o modelo de dados é expresso através de um esquema de coleção. Conceber os campos adequados dentro de um esquema de coleção é fundamental para permitir uma recuperação eficaz. Cada campo define um tipo específico de dados armazenados na coleção e desempenha um papel distinto no processo de pesquisa. A um nível geral, o Milvus suporta dois tipos principais de campos: <strong>campos vetoriais</strong> e <strong>campos escalares</strong>.</p>
-<p>Agora, pode mapear o seu modelo de dados para um esquema de campos, incluindo vetores e quaisquer campos escalares auxiliares. Certifique-se de que cada campo corresponde aos atributos do seu modelo de dados, prestando especial atenção ao tipo de vetor (denso ou esparso) e à sua dimensão.</p>
-<h3 id="Vector-Field" class="common-anchor-header">Campo vetorial<button data-href="#Vector-Field" class="anchor-icon" translate="no">
+    </button></h3><p>The next step is to translate your business requirements into a concrete data model, by identifying the core components of your information and their search methods:</p>
+<ul>
+<li><p>Define the data you need to store, such as raw content (text, images, audio), associated metadata (titles, tags, authorship), and contextual attributes (timestamps, user behavior, etc.)</p></li>
+<li><p>Determine the appropriate data types and formats for each element. For example:</p>
+<ul>
+<li><p>Text descriptions → string</p></li>
+<li><p>Image or document embeddings → dense or sparse vectors</p></li>
+<li><p>Categories, tags, or flags → string, array, and bool</p></li>
+<li><p>Numeric attributes like price or rating → integer or float</p></li>
+<li><p>Structured information such as author details -> json</p></li>
+</ul></li>
+</ul>
+<p>A clear definition of these elements ensures data consistency, accurate search results, and ease of integration with downstream application logics.</p>
+<h2 id="Schema-Design" class="common-anchor-header">Schema Design<button data-href="#Schema-Design" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -139,9 +121,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Os campos vetoriais armazenam representações para tipos de dados não estruturados, tais como texto, imagens e áudio. Estas representações podem ser densas, esparsas ou binárias, dependendo do tipo de dados e do método de recuperação utilizado. Normalmente, os vetores densos são utilizados para a pesquisa semântica, enquanto os vetores esparsos são mais adequados para a correspondência de texto completo ou lexical. Os vetores binários são úteis quando os recursos de armazenamento e computacionais são limitados. Uma coleção pode conter vários campos vetoriais para permitir estratégias de recuperação multimodais ou híbridas. Para um guia detalhado sobre este tópico, consulte a <a href="/docs/pt/multi-vector-search.md">Pesquisa Híbrida Multivetorial</a>.</p>
-<p>O Milvus suporta os seguintes tipos de dados vetoriais: <code translate="no">FLOAT_VECTOR</code> para <a href="/docs/pt/dense-vector.md">vetores densos</a>, <code translate="no">SPARSE_FLOAT_VECTOR</code> para <a href="/docs/pt/sparse_vector.md">vetores esparsos</a> e <code translate="no">BINARY_VECTOR</code> para <a href="/docs/pt/binary-vector.md">vetores binários</a></p>
-<h3 id="Scalar-Field" class="common-anchor-header">Campo escalar<button data-href="#Scalar-Field" class="anchor-icon" translate="no">
+    </button></h2><p>In Milvus, the data model is expressed through a collection schema. Designing the right fields within a collection schema is key to enabling effective retrieval. Each field defines a particular type of data stored in the collection and plays a distinct role in the search process. On the high level, Milvus supports two main types of fields: <strong>vector fields</strong> and <strong>scalar fields</strong>.</p>
+<p>Now, you can map your data model into a schema of fields, including vectors and any auxiliary scalar fields. Ensure that each field correlates with the attributes from your data model, especially pay attention to your vector type (dense or spase) and its dimension.</p>
+<h3 id="Vector-Field" class="common-anchor-header">Vector Field<button data-href="#Vector-Field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -156,9 +138,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Os campos escalares armazenam valores primitivos e estruturados — geralmente designados por metadados —, tais como números, cadeias de caracteres ou datas. Estes valores podem ser devolvidos juntamente com os resultados da pesquisa vetorial e são essenciais para a filtragem e ordenação. Permitem restringir os resultados da pesquisa com base em atributos específicos, como limitar os documentos a uma determinada categoria ou a um intervalo de tempo definido.</p>
-<p>O Milvus suporta tipos escalares como <code translate="no">BOOL</code>, <code translate="no">INT8/16/32/64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>, <code translate="no">VARCHAR</code>, <code translate="no">JSON</code> e <code translate="no">ARRAY</code> para armazenar e filtrar dados não vetoriais. Estes tipos aumentam a precisão e a personalização das operações de pesquisa.</p>
-<h2 id="Leverage-Advanced-Features-in-Schema-Design" class="common-anchor-header">Aproveite as funcionalidades avançadas no desenho do esquema<button data-href="#Leverage-Advanced-Features-in-Schema-Design" class="anchor-icon" translate="no">
+    </button></h3><p>Vector fields store embeddings for unstructured data types such as text, images, and audio. These embeddings may be dense, sparse, or binary, depending on the data type and the retrieval method utilized. Typically, dense vectors are used for semantic search, while sparse vectors are better suited for full-text or lexical matching. Binary vectors are useful when storage and computational resources are limited. A collection may contain several vector fields to enable multi-modal or hybrid retrieval strategies. For a detailed guide on this topic, please refer to the <a href="/docs/pt/multi-vector-search.md">Multi-Vector Hybrid Search</a>.</p>
+<p>Milvus supports the vector data types: <code translate="no">FLOAT_VECTOR</code> for <a href="/docs/pt/dense-vector.md">Dense Vector</a>, <code translate="no">SPARSE_FLOAT_VECTOR</code> for <a href="/docs/pt/sparse_vector.md">Sparse Vector</a>, and <code translate="no">BINARY_VECTOR</code> for <a href="/docs/pt/binary-vector.md">Binary Vector</a></p>
+<h3 id="Scalar-Field" class="common-anchor-header">Scalar Field<button data-href="#Scalar-Field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -173,8 +155,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Ao conceber um esquema, não basta mapear simplesmente os dados para campos utilizando os tipos de dados suportados. É essencial ter uma compreensão aprofundada das relações entre os campos e das estratégias disponíveis para configuração. Ter em conta as funcionalidades-chave durante a fase de conceção garante que o esquema não só cumpre os requisitos imediatos de tratamento de dados, como também é escalável e adaptável às necessidades futuras. Ao integrar cuidadosamente estas funcionalidades, pode construir uma arquitetura de dados robusta que maximiza as capacidades do Milvus e apoia a sua estratégia e objetivos de dados mais amplos. Aqui está uma visão geral das funcionalidades-chave para a criação de um esquema de coleção:</p>
-<h3 id="Primary-Key" class="common-anchor-header">Chave primária<button data-href="#Primary-Key" class="anchor-icon" translate="no">
+    </button></h3><p>Scalar fields store primitive, structured values—commonly referred to as metadata—such as numbers, strings, or dates. These values can be returned alongside vector search results and are essential for filtering and sorting. They allow you to narrow search results based on specific attributes, like limiting documents to a particular category or a defined time range.</p>
+<p>Milvus supports scalar types such as <code translate="no">BOOL</code>, <code translate="no">INT8/16/32/64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>, <code translate="no">VARCHAR</code>, <code translate="no">JSON</code>, and <code translate="no">ARRAY</code> for storing and filtering non-vector data. These types enhance the precision and customization of search operations.</p>
+<h2 id="Leverage-Advanced-Features-in-Schema-Design" class="common-anchor-header">Leverage Advanced Features in Schema Design<button data-href="#Leverage-Advanced-Features-in-Schema-Design" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -189,9 +172,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Um campo de chave primária é um componente fundamental de um esquema, uma vez que identifica de forma única cada entidade dentro de uma coleção. A definição de uma chave primária é obrigatória. Deve ser um campo escalar do tipo inteiro ou cadeia de caracteres e marcado como « <code translate="no">is_primary=True</code> ». Opcionalmente, pode ativar a « <code translate="no">auto_id</code> » para a chave primária, que atribui automaticamente números inteiros que aumentam de forma contínua à medida que mais dados são introduzidos na coleção.</p>
-<p>Para mais detalhes, consulte <a href="/docs/pt/primary-field.md">«Campo Primário e AutoID</a>».</p>
-<h3 id="Partitioning" class="common-anchor-header">Particionamento<button data-href="#Partitioning" class="anchor-icon" translate="no">
+    </button></h2><p>When designing a schema, simply mapping your data to fields using the supported data types is not enough. It is essential to have a thorough understanding of the relationships between fields and the strategies available for configuration. Keeping key features in mind during the design phase ensures that the schema not only meets immediate data handling requirements, but is also scalable and adaptable for future needs. By carefully integrating these features, you can build a strong data architecture that maximizes the capabilities of Milvus and supports your broader data strategy and objectives. Here is an overview of the key features creating a collection schema:</p>
+<h3 id="Primary-Key" class="common-anchor-header">Primary Key<button data-href="#Primary-Key" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -206,9 +188,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Para acelerar a pesquisa, pode, opcionalmente, ativar o particionamento. Ao designar um campo escalar específico para o particionamento e especificar critérios de filtragem com base nesse campo durante as pesquisas, o âmbito da pesquisa pode ser efetivamente limitado apenas às partições relevantes. Este método melhora significativamente a eficiência das operações de recuperação, reduzindo o domínio de pesquisa.</p>
-<p>Para mais detalhes, consulte <a href="/docs/pt/use-partition-key.md">«Utilizar chave</a> de <a href="/docs/pt/use-partition-key.md">partição</a>».</p>
-<h3 id="Analyzer" class="common-anchor-header">Analisador<button data-href="#Analyzer" class="anchor-icon" translate="no">
+    </button></h3><p>A primary key field is a fundamental component of a schema, as it uniquely identifies each entity within a collection. Defining a primary key is mandatory. It shall be scalar field of integer or string type and marked as <code translate="no">is_primary=True</code>. Optionally, you can enable <code translate="no">auto_id</code> for the primary key, which is automatically assigned integer numbers that monolithically grow as more data is ingested into the collection.</p>
+<p>For further details, refer to <a href="/docs/pt/primary-field.md">Primary Field & AutoID</a>.</p>
+<h3 id="Partitioning" class="common-anchor-header">Partitioning<button data-href="#Partitioning" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -223,9 +205,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Um analisador é uma ferramenta essencial para o processamento e a transformação de dados de texto. A sua principal função é converter texto bruto em tokens e estruturá-los para indexação e recuperação. Faz isso tokenizando a cadeia de caracteres, removendo as palavras de preenchimento e reduzindo as palavras individuais a tokens.</p>
-<p>Para mais detalhes, consulte <a href="/docs/pt/analyzer-overview.md">«Visão geral</a> do <a href="/docs/pt/analyzer-overview.md">analisador</a>».</p>
-<h3 id="Function" class="common-anchor-header">Função<button data-href="#Function" class="anchor-icon" translate="no">
+    </button></h3><p>To speed up the search, you can optionally turn on partitioning. By designating a specific scalar field for partitioning and specifying filtering criteria based on this field during searches, the search scope can be effectively limited to only the relevant partitions. This method significantly enhances the efficiency of retrieval operations by reducing the search domain.</p>
+<p>For further details, refer to <a href="/docs/pt/use-partition-key.md">Use Partition Key</a>.</p>
+<h3 id="Analyzer" class="common-anchor-header">Analyzer<button data-href="#Analyzer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -240,9 +222,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>O Milvus permite-lhe definir funções integradas como parte do esquema para derivar automaticamente determinados campos. Por exemplo, pode adicionar uma função BM25 integrada que gera um vetor esparso a partir de um campo « <code translate="no">VARCHAR</code> » para suportar a pesquisa de texto completo. Estes campos derivados de funções simplificam o pré-processamento e garantem que a coleção permanece autónoma e pronta para consultas.</p>
-<p>Para mais detalhes, consulte <a href="/docs/pt/full-text-search.md">«Pesquisa</a> de <a href="/docs/pt/full-text-search.md">texto completo</a>».</p>
-<h2 id="A-Real-World-Example" class="common-anchor-header">Um exemplo prático<button data-href="#A-Real-World-Example" class="anchor-icon" translate="no">
+    </button></h3><p>An analyzer is an essential tool for processing and transforming text data. Its main function is to convert raw text into tokens and to structure them for indexing and retrieval. It does that by tokenizing the string, dropping the stop words, and stemming the individual words into tokens.</p>
+<p>For further details, refer to <a href="/docs/pt/analyzer-overview.md">Analyzer Overview</a>.</p>
+<h3 id="Function" class="common-anchor-header">Function<button data-href="#Function" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -257,57 +239,74 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Nesta secção, iremos descrever o desenho do esquema e apresentar um exemplo de código para uma aplicação de pesquisa de documentos multimédia, conforme ilustrado no diagrama acima. Este esquema foi concebido para gerir um conjunto de dados que contém artigos com mapeamento de dados para os seguintes campos:</p>
+    </button></h3><p>Milvus allows you to define built-in functions as part of the schema to automatically derive certain fields. For instance, you can add a built-in BM25 function that generates a sparse vector from a <code translate="no">VARCHAR</code> field to support full-text search. These function-derived fields streamline preprocessing and ensure that the collection remains self-contained and query-ready.</p>
+<p>For further details, refer to <a href="/docs/pt/full-text-search.md">Full Text Search</a>.</p>
+<h2 id="A-Real-World-Example" class="common-anchor-header">A Real World Example<button data-href="#A-Real-World-Example" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>In this section, we will outline the schema design and code example for a multimedia document search application shown in above diagram. This schema is designed to manage a dataset containing articles with data mapping to the following fields:</p>
 <table>
    <tr>
-     <th><p><strong>Campo</strong></p></th>
-     <th><p><strong>Fonte de dados</strong></p></th>
-     <th><p><strong>Utilizado por métodos de pesquisa</strong></p></th>
-     <th><p><strong>Chave primária</strong></p></th>
-     <th><p><strong>Chave de partição</strong></p></th>
-     <th><p><strong>Analisador</strong></p></th>
-     <th><p><strong>Função de entrada/saída</strong></p></th>
+     <th><p><strong>Field</strong></p></th>
+     <th><p><strong>Data Source</strong></p></th>
+     <th><p><strong>Used By Search Methods</strong></p></th>
+     <th><p><strong>Primary Key</strong></p></th>
+     <th><p><strong>Partition Key</strong></p></th>
+     <th><p><strong>Analyzer</strong></p></th>
+     <th><p><strong>Function Input/Output</strong></p></th>
    </tr>
    <tr>
      <td><p>article_id (<code translate="no">INT64</code>)</p></td>
-     <td><p>gerada automaticamente com a opção ativada <code translate="no">auto_id</code></p></td>
-     <td><p><a href="/docs/pt/get-and-scalar-query.md">Consulta utilizando Get</a></p></td>
+     <td><p>auto-generated with enabled <code translate="no">auto_id</code></p></td>
+     <td><p><a href="/docs/pt/get-and-scalar-query.md">Query using Get</a></p></td>
      <td><p>Y</p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
    </tr>
    <tr>
-     <td><p>título (<code translate="no">VARCHAR</code>)</p></td>
-     <td><p>título do artigo</p></td>
-     <td><p><a href="/docs/pt/keyword-match.md">Correspondência de texto</a></p></td>
+     <td><p>title (<code translate="no">VARCHAR</code>)</p></td>
+     <td><p>article title</p></td>
+     <td><p><a href="/docs/pt/keyword-match.md">Text Match</a></p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
      <td><p>Y</p></td>
      <td><p>N</p></td>
    </tr>
    <tr>
-     <td><p>carimbo temporal (<code translate="no">INT32</code>)</p></td>
-     <td><p>data de publicação</p></td>
-     <td><p><a href="/docs/pt/use-partition-key.md">Filtrar por chave de partição</a></p></td>
+     <td><p>timestamp (<code translate="no">INT32</code>)</p></td>
+     <td><p>publish date</p></td>
+     <td><p><a href="/docs/pt/use-partition-key.md">Filter by Partition Key</a></p></td>
      <td><p>N</p></td>
      <td><p>Y</p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
    </tr>
    <tr>
-     <td><p>texto (<code translate="no">VARCHAR</code>)</p></td>
-     <td><p>texto bruto do artigo</p></td>
-     <td><p><a href="/docs/pt/multi-vector-search.md">Pesquisa Híbrida Multivetorial</a></p></td>
+     <td><p>text (<code translate="no">VARCHAR</code>)</p></td>
+     <td><p>raw text of the article</p></td>
+     <td><p><a href="/docs/pt/multi-vector-search.md">Multi-Vector Hybrid Search</a></p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
      <td><p>Y</p></td>
-     <td><p>entrada</p></td>
+     <td><p>input</p></td>
    </tr>
    <tr>
      <td><p>text_dense_vector (<code translate="no">FLOAT_VECTOR</code>)</p></td>
-     <td><p>vetor denso gerado por um modelo de incorporação de texto</p></td>
-     <td><p><a href="/docs/pt/single-vector-search.md">Pesquisa básica de vetores</a></p></td>
+     <td><p>dense vector generated by a text embedding model</p></td>
+     <td><p><a href="/docs/pt/single-vector-search.md">Basic Vector Search</a></p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
@@ -315,16 +314,16 @@ summary: >-
    </tr>
    <tr>
      <td><p>text_sparse_vector (<code translate="no">SPARSE_FLOAT_VECTOR</code>)</p></td>
-     <td><p>vetor esparso gerado automaticamente por uma função BM25 integrada</p></td>
-     <td><p><a href="/docs/pt/full-text-search.md">Pesquisa de texto completo</a></p></td>
+     <td><p>sparse vector auto-generated by a built-in BM25 function</p></td>
+     <td><p><a href="/docs/pt/full-text-search.md">Full Text Search</a></p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
-     <td><p>Saída</p></td>
+     <td><p>output</p></td>
    </tr>
 </table>
-<p>Para mais informações sobre esquemas e orientações detalhadas sobre como adicionar vários tipos de campos, consulte <a href="/docs/pt/schema.md">«Esquema explicado</a>».</p>
-<h3 id="Initialize-schema" class="common-anchor-header">Inicializar esquema<button data-href="#Initialize-schema" class="anchor-icon" translate="no">
+<p>For more information on schemas and detailed guidance on adding various types of fields, please refer to <a href="/docs/pt/schema.md">Schema Explained</a>.</p>
+<h3 id="Initialize-schema" class="common-anchor-header">Initialize schema<button data-href="#Initialize-schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -339,13 +338,13 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Para começar, precisamos de criar um esquema vazio. Este passo estabelece uma estrutura fundamental para definir o modelo de dados.</p>
+    </button></h3><p>To begin, we need to create an empty schema. This step establishes a foundational structure for defining the data model.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -375,7 +374,7 @@ schema := entity.NewSchema()
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Skip this step using cURL</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Add-fields" class="common-anchor-header">Adicionar campos<button data-href="#Add-fields" class="anchor-icon" translate="no">
+<h3 id="Add-fields" class="common-anchor-header">Add fields<button data-href="#Add-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -390,13 +389,13 @@ schema := entity.NewSchema()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Depois de criado o esquema, o passo seguinte consiste em especificar os campos que irão compor os seus dados. Cada campo está associado aos respetivos tipos de dados e atributos.</p>
+    </button></h3><p>Once the schema is created, the next step is to specify the fields that will comprise your data. Each field is associated with their respective data types and attributes.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType
 
@@ -557,13 +556,13 @@ schema.addField(AddFieldReq.builder()
     \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Neste exemplo, são especificados os seguintes atributos para os campos:</p>
+<p>In this example, the following attributes are specified for fields:</p>
 <ul>
-<li><p>Chave primária: o <code translate="no">article_id</code> é utilizado como chave primária, permitindo a atribuição automática de chaves primárias às entidades recebidas.</p></li>
-<li><p>Chave de partição: o campo « <code translate="no">timestamp</code> » é atribuído como chave de partição, permitindo a filtragem por partições. Isto pode ser</p></li>
-<li><p>Analisador de texto: o analisador de texto é aplicado a dois campos de cadeia de caracteres, « <code translate="no">title</code> » e « <code translate="no">text</code> », para suportar, respetivamente, a correspondência de texto e a pesquisa de texto completo.</p></li>
+<li><p>Primary key: the <code translate="no">article_id</code> is used as the primary key enabling automatically allocation of primary keys for incoming entities.</p></li>
+<li><p>Partition key: the <code translate="no">timestamp</code> is assigned as a partition key allowing filtering by partitions. This might be</p></li>
+<li><p>Text analyzer: text analyzer is applied to 2 string fields <code translate="no">title</code> and <code translate="no">text</code> to support text match and full-text search respectively.</p></li>
 </ul>
-<h3 id="Optional-Add-functions" class="common-anchor-header">(Opcional) Adicionar funções<button data-href="#Optional-Add-functions" class="anchor-icon" translate="no">
+<h3 id="Optional-Add-functions" class="common-anchor-header">(Optional) Add functions<button data-href="#Optional-Add-functions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -578,13 +577,13 @@ schema.addField(AddFieldReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Para melhorar as capacidades de consulta de dados, podem ser incorporadas funções no esquema. Por exemplo, pode ser criada uma função para processar dados relacionados com campos específicos.</p>
+    </button></h3><p>To enhance data querying capabilities, functions can be incorporated into the schema. For instance, a function can be created to process related to specific fields.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
@@ -645,8 +644,8 @@ schema.WithFunction(function)
     \&quot;functions\&quot;: <span class="hljs-variable">$myFunctions</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Este exemplo adiciona uma função BM25 incorporada ao esquema, utilizando o campo <code translate="no">text</code> como entrada e armazenando os vetores esparsos resultantes no campo <code translate="no">text_sparse_vector</code>.</p>
-<h2 id="Next-Steps" class="common-anchor-header">Próximos passos<button data-href="#Next-Steps" class="anchor-icon" translate="no">
+<p>This example adds a built-in BM25 function in schema, utilizing the <code translate="no">text</code> field as input and storing the resulting sparse vectors in the <code translate="no">text_sparse_vector</code> field.</p>
+<h2 id="Next-Steps" class="common-anchor-header">Next Steps<button data-href="#Next-Steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -662,6 +661,6 @@ schema.WithFunction(function)
         ></path>
       </svg>
     </button></h2><ul>
-<li><p><a href="/docs/pt/create-collection.md">Criar coleção</a></p></li>
-<li><p><a href="/docs/pt/alter-collection-field.md">Alterar campo da coleção</a></p></li>
+<li><p><a href="/docs/pt/create-collection.md">Create Collection</a></p></li>
+<li><p><a href="/docs/pt/alter-collection-field.md">Alter Collection Field</a></p></li>
 </ul>

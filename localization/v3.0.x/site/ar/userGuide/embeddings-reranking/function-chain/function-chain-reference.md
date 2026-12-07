@@ -1,12 +1,12 @@
 ---
 id: function-chain-reference.md
-title: مرجع سلسلة الوظائفCompatible with Milvus 3.0.0+
+title: Function Chain ReferenceCompatible with Milvus 3.0.0+
 summary: >-
-  مرجع لمراحل سلسلة الوظائف، والمُشغِّلات، والتعبيرات المدمجة، وقواعد دمج البحث
-  المختلط، وحدود التوافق.
+  Reference for Function Chain stages, operators, built-in expressions, hybrid
+  search merge rules, and compatibility limits.
 beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Reference" class="common-anchor-header">مرجع سلسلة الوظائف<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Reference" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Reference" class="common-anchor-header">Function Chain Reference<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Reference" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -21,9 +21,9 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>استخدم سلسلة الدوال لتخصيص كيفية دمج المرشحين في البحث <a href="/docs/ar/multi-vector-search.md">والبحث الهجين،</a> وتقييمهم، وترتيبهم، وتقليصهم. يوثق هذا المرجع بنية السلسلة، والمشغلات، والتعبيرات المضمنة، والسلوك الخاص بكل مرحلة، ومتطلبات الإصدار الدنيا، وحدود التوافق.</p>
-<p>للحصول على دليل تفصيلي كامل وقابل للتنفيذ، راجع <a href="/docs/ar/get-started-with-function-chain.md">«البدء في استخدام سلسلة الوظائف</a>». وللحصول على أدلة موجهة نحو المهام، راجع <a href="/docs/ar/rerank-hybrid-search-with-function-chain.md">«إعادة ترتيب البحث الهجين باستخدام سلسلة الوظائف</a>»، <a href="/docs/ar/rerank-with-xgboost.md">و«إعادة الترتيب باستخدام XGBoost</a>»، <a href="/docs/ar/choose-between-function-chain-and-rerank-functions.md">و«الاختيار بين سلسلة الوظائف ووظائف إعادة الترتيب</a>». وللاطلاع على نموذج التنفيذ عبر QueryNodes وProxy، راجع <a href="/docs/ar/function-chain-overview.md">«نظرة عامة على سلسلة الوظائف</a>».</p>
-<h2 id="Version-requirements" class="common-anchor-header">متطلبات الإصدار<button data-href="#Version-requirements" class="anchor-icon" translate="no">
+    </button></h1><p>Use Function Chain to customize how search and <a href="/docs/ar/multi-vector-search.md">hybrid search</a> candidates are fused, scored, ordered, and trimmed. This reference documents chain structure, operators, built-in expressions, stage-specific behavior, minimum version requirements, and compatibility limits.</p>
+<p>For a complete runnable walkthrough, see <a href="/docs/ar/get-started-with-function-chain.md">Get Started with Function Chain</a>. For task-oriented guides, see <a href="/docs/ar/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search with Function Chain</a>, <a href="/docs/ar/rerank-with-xgboost.md">Rerank with XGBoost</a>, and <a href="/docs/ar/choose-between-function-chain-and-rerank-functions.md">Choose Between Function Chain and Rerank Functions</a>. For the execution model across QueryNodes and Proxy, see <a href="/docs/ar/function-chain-overview.md">Function Chain Overview</a>.</p>
+<h2 id="Version-requirements" class="common-anchor-header">Version requirements<button data-href="#Version-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -38,18 +38,18 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>الإصدار الأدنى للخادم حسب الإمكانية:</p>
+    </button></h2><p>Minimum server version by capability:</p>
 <table>
 <thead>
-<tr><th style="text-align:left">القدرة</th><th style="text-align:left">الإصدار الأدنى للخادم</th></tr>
+<tr><th style="text-align:left">Capability</th><th style="text-align:left">Minimum server version</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left">البحث العادي <code translate="no">L0_RERANK</code> و <code translate="no">L2_RERANK</code> ، بما في ذلك <code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Milvus v3.0.0</td></tr>
+<tr><td style="text-align:left">Ordinary search <code translate="no">L0_RERANK</code> and <code translate="no">L2_RERANK</code>, including <code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Milvus v3.0.0</td></tr>
 <tr><td style="text-align:left"><code translate="no">L1_RERANK</code> stage</td><td style="text-align:left">Milvus v3.0.1</td></tr>
-<tr><td style="text-align:left">البحث المختلط <code translate="no">merge</code> على المستوى الأعلى <code translate="no">L2_RERANK</code> وفي كل بحث فرعي <code translate="no">L0_RERANK</code> / <code translate="no">L1_RERANK</code></td><td style="text-align:left">Milvus v3.0.3</td></tr>
+<tr><td style="text-align:left">Hybrid search <code translate="no">merge</code> at top-level <code translate="no">L2_RERANK</code> and per-sub-search <code translate="no">L0_RERANK</code> / <code translate="no">L1_RERANK</code></td><td style="text-align:left">Milvus v3.0.3</td></tr>
 </tbody>
 </table>
-<h2 id="Anatomy-of-a-function-chain" class="common-anchor-header">تركيب سلسلة الدوال<button data-href="#Anatomy-of-a-function-chain" class="anchor-icon" translate="no">
+<h2 id="Anatomy-of-a-function-chain" class="common-anchor-header">Anatomy of a function chain<button data-href="#Anatomy-of-a-function-chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -64,8 +64,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>تتكون سلسلة الدوال من ثلاث طبقات: <strong>مرحلة</strong> التنفيذ، وتسلسل مرتب من <strong>العوامل،</strong> <strong>والتعبيرات</strong> التي يتم تقييمها داخل عوامل <code translate="no">map</code>.</p>
-<p>يُغفل المقتطف الهيكلي أدناه وسيطات التعبيرات (التي تم ملؤها تحت <a href="#operators">«المُشغِّلات»</a> <a href="#built-in-expressions">و«التعبيرات المدمجة»</a>):</p>
+    </button></h2><p>A function chain is composed of three layers: an execution <strong>stage</strong>, an ordered sequence of <strong>operators</strong>, and <strong>expressions</strong> evaluated inside <code translate="no">map</code> operators.</p>
+<p>The structural excerpt below omits expression arguments (filled in under <a href="#operators">Operators</a> and <a href="#built-in-expressions">Built-in expressions</a>):</p>
 <pre><code translate="no" class="language-python">article_chain = (
 <span class="highlighted-wrapper-line">    FunctionChain(FunctionChainStage.L2_RERANK, name=<span class="hljs-string">&quot;article_ranking&quot;</span>)</span>
 <span class="highlighted-wrapper-line">    .<span class="hljs-built_in">map</span>(<span class="hljs-string">&quot;freshness&quot;</span>, fn.decay(...))  <span class="hljs-comment"># Derive a freshness score from published_at.</span></span>
@@ -74,24 +74,24 @@ beta: Milvus 3.0.0+
     .limit(<span class="hljs-number">3</span>)
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>تؤدي كل طبقة دورًا متميزًا:</p>
+<p>Each layer serves a distinct role:</p>
 <table>
 <thead>
-<tr><th style="text-align:left">الطبقة</th><th style="text-align:left">الدور</th></tr>
+<tr><th style="text-align:left">Layer</th><th style="text-align:left">Role</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><strong>المرحلة</strong></td><td style="text-align:left">تحدد مكان تشغيل السلسلة: <code translate="no">FunctionChainStage.L0_RERANK</code> أو <code translate="no">L1_RERANK</code> أو <code translate="no">L2_RERANK</code>.</td></tr>
-<tr><td style="text-align:left"><strong>المشغلات</strong></td><td style="text-align:left">التحويلات المرتبة المطبقة على مجموعة المرشحين: <code translate="no">merge</code> (البحث الهجين L2 فقط)، <code translate="no">map</code> ، <code translate="no">sort</code> ، و <code translate="no">limit</code>.</td></tr>
-<tr><td style="text-align:left"><strong>التعبيرات</strong></td><td style="text-align:left">الحسابات التي يتم تقييمها داخل <code translate="no">map</code>: <code translate="no">fn.decay(...)</code> ، و <code translate="no">fn.num_combine(...)</code> ، و <code translate="no">fn.round_decimal(...)</code> ، و <code translate="no">fn.rerank_model(...)</code> ، و <code translate="no">fn.xgboost(...)</code>.</td></tr>
+<tr><td style="text-align:left"><strong>Stage</strong></td><td style="text-align:left">Declares where the chain runs: <code translate="no">FunctionChainStage.L0_RERANK</code>, <code translate="no">L1_RERANK</code>, or <code translate="no">L2_RERANK</code>.</td></tr>
+<tr><td style="text-align:left"><strong>Operators</strong></td><td style="text-align:left">Ordered transformations applied to the candidate set: <code translate="no">merge</code> (hybrid search L2 only), <code translate="no">map</code>, <code translate="no">sort</code>, and <code translate="no">limit</code>.</td></tr>
+<tr><td style="text-align:left"><strong>Expressions</strong></td><td style="text-align:left">Calculations evaluated inside <code translate="no">map</code>: <code translate="no">fn.decay(...)</code>, <code translate="no">fn.num_combine(...)</code>, <code translate="no">fn.round_decimal(...)</code>, <code translate="no">fn.rerank_model(...)</code>, and <code translate="no">fn.xgboost(...)</code>.</td></tr>
 </tbody>
 </table>
-<p>قم بتمرير سلسلة واحدة أو قائمة بالسلاسل (بحد أقصى سلسلة واحدة لكل مرحلة) إلى <code translate="no">function_chains</code> في <code translate="no">search()</code> ، <code translate="no">hybrid_search()</code> ، أو <code translate="no">AnnSearchRequest</code>:</p>
+<p>Pass one chain or a list of chains (at most one per stage) to <code translate="no">function_chains</code> in <code translate="no">search()</code>, <code translate="no">hybrid_search()</code>, or <code translate="no">AnnSearchRequest</code>:</p>
 <pre><code translate="no" class="language-python">results = client.search(
     ...,
 <span class="highlighted-wrapper-line">    function_chains=article_chain,</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Operators" class="common-anchor-header">المشغلات<button data-href="#Operators" class="anchor-icon" translate="no">
+<h2 id="Operators" class="common-anchor-header">Operators<button data-href="#Operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -121,8 +121,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>استخدم <code translate="no">merge(strategy, *, weights=None, norm_score=None, k=None)</code> كعامل الدمج <strong>الأول والوحيد</strong> في سلسلة <code translate="no">L2_RERANK</code> ذات المستوى الأعلى <a href="/docs/ar/multi-vector-search.md">للبحث الهجين</a>. يقوم <code translate="no">merge</code> بدمج مجموعات المرشحين من جميع عمليات البحث الفرعية <code translate="no">AnnSearchRequest</code> ، وإزالة التكرارات من النتائج حسب هوية المرشح، وحساب <code translate="no">$score</code> المدمج الأولي، وتمرير مجموعة مرشحين موحدة واحدة إلى عوامل <code translate="no">map</code> و <code translate="no">sort</code> و <code translate="no">limit</code> اللاحقة.</p>
-<p>يُظهر المقتطف الهيكلي أدناه سلسلة L2 هجينة من المستوى الأعلى تبدأ بـ <code translate="no">merge</code> ، إلى جانب سلسلة <code translate="no">L0_RERANK</code> اختيارية لكل بحث فرعي على <code translate="no">AnnSearchRequest</code>:</p>
+    </button></h3><p>Use <code translate="no">merge(strategy, *, weights=None, norm_score=None, k=None)</code> as the <strong>first and only</strong> merge operator in a top-level <code translate="no">L2_RERANK</code> chain for <a href="/docs/ar/multi-vector-search.md">hybrid search</a>. <code translate="no">merge</code> fuses candidate sets from all <code translate="no">AnnSearchRequest</code> sub-searches, deduplicates hits by candidate identity, computes the initial fused <code translate="no">$score</code>, and passes one unified candidate set to subsequent <code translate="no">map</code>, <code translate="no">sort</code>, and <code translate="no">limit</code> operators.</p>
+<p>The structural excerpt below shows a top-level hybrid L2 chain starting with <code translate="no">merge</code>, alongside an optional per-sub-search <code translate="no">L0_RERANK</code> chain on an <code translate="no">AnnSearchRequest</code>:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> AnnSearchRequest, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -147,24 +147,24 @@ results = client.hybrid_search(
 <span class="highlighted-wrapper-line">    function_chains=hybrid_chain,</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>استراتيجيات ومعلمات <code translate="no">merge</code> المدعومة:</p>
+<p>Supported <code translate="no">merge</code> strategies and parameters:</p>
 <table>
 <thead>
-<tr><th style="text-align:left">الاستراتيجية</th><th style="text-align:left">المعلمات المقبولة</th><th style="text-align:left">السلوك</th></tr>
+<tr><th style="text-align:left">Strategy</th><th style="text-align:left">Accepted parameters</th><th style="text-align:left">Behavior</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">&quot;rrf&quot;</code></td><td style="text-align:left"><code translate="no">k</code> ( <code translate="no">60</code> الافتراضي، محدود في <code translate="no">(0, 16384)</code>)، <code translate="no">weights</code> اختياري (رقم عائم واحد في <code translate="no">[0, 1]</code> لكل بحث فرعي)</td><td style="text-align:left">دمج الترتيب التبادلي عبر عمليات البحث الفرعية. يرفض <code translate="no">norm_score</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">مطلوب <code translate="no">weights</code> (رقم عائم واحد في <code translate="no">[0, 1]</code> لكل بحث فرعي)، اختياري <code translate="no">norm_score</code> (الافتراضي هو <code translate="no">True</code> في PyMilvus؛ <code translate="no">false</code> على الخادم إذا تم حذفه)</td><td style="text-align:left">التركيبة الخطية المرجحة لنتائج عمليات البحث الفرعية. يرفض <code translate="no">k</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code></td><td style="text-align:left"><code translate="no">norm_score</code> اختياري (القيمة الافتراضية هي <code translate="no">True</code> في PyMilvus؛ <code translate="no">false</code> على الخادم إذا تم حذفه)</td><td style="text-align:left">يحتفظ بالدرجة القصوى عبر عمليات البحث الفرعية. يرفض <code translate="no">weights</code> و <code translate="no">k</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;sum&quot;</code></td><td style="text-align:left">اختياري <code translate="no">norm_score</code> (القيمة الافتراضية هي <code translate="no">True</code> في PyMilvus؛ <code translate="no">false</code> على الخادم في حالة عدم ذكره)</td><td style="text-align:left">يجمع النتائج عبر عمليات البحث الفرعية. يرفض <code translate="no">weights</code> و <code translate="no">k</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">اختياري <code translate="no">norm_score</code> (القيمة الافتراضية هي <code translate="no">True</code> في PyMilvus؛ <code translate="no">false</code> على الخادم إذا تم تجاهلها)</td><td style="text-align:left">يحسب متوسط الدرجات عبر عمليات البحث الفرعية التي تطابقت مع المرشح. يرفض <code translate="no">weights</code> و <code translate="no">k</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;rrf&quot;</code></td><td style="text-align:left"><code translate="no">k</code> (default <code translate="no">60</code>, finite in <code translate="no">(0, 16384)</code>), optional <code translate="no">weights</code> (one float in <code translate="no">[0, 1]</code> per sub-search)</td><td style="text-align:left">Reciprocal Rank Fusion across sub-searches. Rejects <code translate="no">norm_score</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">Required <code translate="no">weights</code> (one float in <code translate="no">[0, 1]</code> per sub-search), optional <code translate="no">norm_score</code> (defaults to <code translate="no">True</code> in PyMilvus; <code translate="no">false</code> on the server if omitted)</td><td style="text-align:left">Weighted linear combination of sub-search scores. Rejects <code translate="no">k</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code></td><td style="text-align:left">Optional <code translate="no">norm_score</code> (defaults to <code translate="no">True</code> in PyMilvus; <code translate="no">false</code> on the server if omitted)</td><td style="text-align:left">Retains the maximum score across sub-searches. Rejects <code translate="no">weights</code> and <code translate="no">k</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;sum&quot;</code></td><td style="text-align:left">Optional <code translate="no">norm_score</code> (defaults to <code translate="no">True</code> in PyMilvus; <code translate="no">false</code> on the server if omitted)</td><td style="text-align:left">Sums scores across sub-searches. Rejects <code translate="no">weights</code> and <code translate="no">k</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">Optional <code translate="no">norm_score</code> (defaults to <code translate="no">True</code> in PyMilvus; <code translate="no">false</code> on the server if omitted)</td><td style="text-align:left">Averages scores across sub-searches that matched the candidate. Rejects <code translate="no">weights</code> and <code translate="no">k</code>.</td></tr>
 </tbody>
 </table>
-<p>القيود المفروضة على <code translate="no">merge</code>:</p>
+<p>Constraints for <code translate="no">merge</code>:</p>
 <ul>
-<li>صالح فقط عند الفهرس <code translate="no">0</code> لسلسلة <code translate="no">L2_RERANK</code> من المستوى الأعلى في <code translate="no">hybrid_search()</code>.</li>
-<li>يُرفض في <code translate="no">search()</code> العادي وداخل <code translate="no">AnnSearchRequest.function_chains</code>.</li>
-<li>عند تحديد <code translate="no">weights</code> ، يجب أن يتطابق طوله مع عدد عمليات البحث الفرعية <code translate="no">AnnSearchRequest</code> ، ويجب أن يكون كل وزن محدودًا وضمن <code translate="no">[0, 1]</code>.</li>
+<li>Valid only at index <code translate="no">0</code> of a top-level <code translate="no">L2_RERANK</code> chain in <code translate="no">hybrid_search()</code>.</li>
+<li>Rejected in ordinary <code translate="no">search()</code> and inside <code translate="no">AnnSearchRequest.function_chains</code>.</li>
+<li>When <code translate="no">weights</code> is specified, its length must match the number of <code translate="no">AnnSearchRequest</code> sub-searches, and every weight must be finite and within <code translate="no">[0, 1]</code>.</li>
 </ul>
 <h3 id="map" class="common-anchor-header"><code translate="no">map</code><button data-href="#map" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -181,7 +181,7 @@ results = client.hybrid_search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">map(output, expr)</code> يقوم بتقييم تعبير لكل مرشح وكتابة القيمة المحسوبة إلى <code translate="no">output</code>. لا يغير <code translate="no">map</code> ترتيب المرشحين ولا عددهم، ولا يعدل الكيانات المخزنة.</p>
+    </button></h3><p><code translate="no">map(output, expr)</code> evaluates an expression for every candidate and writes the computed value to <code translate="no">output</code>. <code translate="no">map</code> changes neither candidate order nor candidate count, and does not modify stored entities.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -201,17 +201,17 @@ article_chain.<span class="hljs-built_in">map</span>(
     ),
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>تحدد الوجهة <code translate="no">output</code> كيفية استخدام الخطوات اللاحقة للنتيجة:</p>
+<p>The <code translate="no">output</code> destination determines how later steps use the result:</p>
 <table>
 <thead>
-<tr><th style="text-align:left"><code translate="no">output</code> القيمة</th><th style="text-align:left">الدور</th></tr>
+<tr><th style="text-align:left"><code translate="no">output</code> value</th><th style="text-align:left">Role</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left">اسم محدد من قبل المستخدم (على سبيل المثال، <code translate="no">&quot;freshness&quot;</code>)</td><td style="text-align:left">يخزن متغيرًا وسيطًا يمكن قراءته من خلال <code translate="no">col(&quot;freshness&quot;)</code> في العوامل اللاحقة من نفس السلسلة. لا يتم إرجاعه في <code translate="no">output_fields</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;$score&quot;</code></td><td style="text-align:left">يستبدل حقل النظام الحالي للمرشح <code translate="no">$score</code> من أجل الحسابات اللاحقة والفرز وتقييم الإجابات.</td></tr>
+<tr><td style="text-align:left">User-defined name (for example, <code translate="no">&quot;freshness&quot;</code>)</td><td style="text-align:left">Stores an intermediate variable readable through <code translate="no">col(&quot;freshness&quot;)</code> in later operators of the same chain. Not returned in <code translate="no">output_fields</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;$score&quot;</code></td><td style="text-align:left">Replaces the candidate’s current <code translate="no">$score</code> system field for subsequent calculations, sorting, and response scoring.</td></tr>
 </tbody>
 </table>
-<p>من بين حقول النظام، يُعد <code translate="no">$score</code> هو الحقل الوحيد القابل للكتابة؛ أما <code translate="no">$id</code> فهو للقراءة فقط، ويتم رفض كتابة أي اسم نظام آخر مسبوق بـ <code translate="no">$</code>.</p>
+<p>Among system fields, only <code translate="no">$score</code> is writable; <code translate="no">$id</code> is read-only, and writing any other <code translate="no">$</code>-prefixed system name is rejected.</p>
 <h3 id="sort" class="common-anchor-header"><code translate="no">sort</code><button data-href="#sort" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -227,7 +227,7 @@ article_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">sort(by, desc=True, tie_break_col=None)</code> يعيد ترتيب المرشحين بشكل مستقل لكل متجه استعلام دون تعديل الدرجات أو إزالة المرشحين.</p>
+    </button></h3><p><code translate="no">sort(by, desc=True, tie_break_col=None)</code> reorders candidates independently for each query vector without modifying scores or removing candidates.</p>
 <pre><code translate="no" class="language-python">article_chain.sort(
 <span class="highlighted-wrapper-line">    by=col(<span class="hljs-string">&quot;$score&quot;</span>),</span>
     desc=<span class="hljs-literal">True</span>,
@@ -236,15 +236,15 @@ article_chain.<span class="hljs-built_in">map</span>(
 <button class="copy-code-btn"></button></code></pre>
 <table>
 <thead>
-<tr><th style="text-align:left">المعلمة</th><th style="text-align:left">الغرض</th></tr>
+<tr><th style="text-align:left">Parameter</th><th style="text-align:left">Purpose</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">by</code></td><td style="text-align:left">مفتاح الفرز الأساسي كاسم حقل أو مرجع <code translate="no">col(...)</code> إلى حقل مجموعة موجود أو حقل نظام أو متغير وسيط.</td></tr>
-<tr><td style="text-align:left"><code translate="no">desc</code></td><td style="text-align:left">اتجاه الفرز الأساسي: <code translate="no">True</code> (الافتراضي) يضع القيم الأكبر أولاً؛ <code translate="no">False</code> يضع القيم الأصغر أولاً.</td></tr>
-<tr><td style="text-align:left"><code translate="no">tie_break_col</code></td><td style="text-align:left">مفتاح ثانوي اختياري (اسم حقل أو <code translate="no">col(...)</code>) يُستخدم عندما تكون القيم الأساسية متساوية. يتم الترتيب دائمًا تصاعديًا.</td></tr>
+<tr><td style="text-align:left"><code translate="no">by</code></td><td style="text-align:left">Primary sort key as a field name or <code translate="no">col(...)</code> reference to an existing collection field, system field, or intermediate variable.</td></tr>
+<tr><td style="text-align:left"><code translate="no">desc</code></td><td style="text-align:left">Primary sort direction: <code translate="no">True</code> (default) places larger values first; <code translate="no">False</code> places smaller values first.</td></tr>
+<tr><td style="text-align:left"><code translate="no">tie_break_col</code></td><td style="text-align:left">Optional secondary key (field name or <code translate="no">col(...)</code>) used when primary values are equal. Always sorts ascending.</td></tr>
 </tbody>
 </table>
-<p>اختر <code translate="no">desc</code> بناءً على ما إذا كانت القيم الأعلى أو الأقل هي الأفضل — راجع <a href="/docs/ar/metric.md">أنواع المقاييس (Metric Types)</a> لمعرفة درجات البحث المتجه الأصلي، أو قم بمطابقة قطبية درجتك المعاد كتابتها بعد <code translate="no">map</code>. يقبل <code translate="no">sort</code> مراجع الحقول بدلاً من تعبيرات الحساب؛ احسب القيم المشتقة أولاً في <code translate="no">map</code> السابق.</p>
+<p>Choose <code translate="no">desc</code> based on whether higher or lower values are better—see <a href="/docs/ar/metric.md">Metric Types</a> for original vector-search scores, or match the polarity of your rewritten score after <code translate="no">map</code>. <code translate="no">sort</code> accepts field references rather than calculation expressions; compute derived values in a preceding <code translate="no">map</code> first.</p>
 <h3 id="limit" class="common-anchor-header"><code translate="no">limit</code><button data-href="#limit" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -260,20 +260,20 @@ article_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">limit(limit, offset=0)</code> يحتفظ بما يصل إلى <code translate="no">limit</code> من المرشحين من الترتيب الحالي لكل متجه استعلام بعد تخطي <code translate="no">offset</code> من المرشحين. ولا يقوم بفرز المرشحين أو حساب الدرجات.</p>
+    </button></h3><p><code translate="no">limit(limit, offset=0)</code> retains up to <code translate="no">limit</code> candidates from the current order per query vector after skipping <code translate="no">offset</code> candidates. It does not sort candidates or calculate scores.</p>
 <pre><code translate="no" class="language-python">article_chain.limit(<span class="hljs-number">3</span>)
 <button class="copy-code-btn"></button></code></pre>
 <table>
 <thead>
-<tr><th style="text-align:left">المعلمة</th><th style="text-align:left">الغرض</th></tr>
+<tr><th style="text-align:left">Parameter</th><th style="text-align:left">Purpose</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">limit</code></td><td style="text-align:left">العدد الأقصى للمرشحين المراد الاحتفاظ بهم بعد <code translate="no">offset</code>. يجب أن يكون عددًا صحيحًا موجبًا.</td></tr>
-<tr><td style="text-align:left"><code translate="no">offset</code></td><td style="text-align:left">عدد المرشحين الأوائل الذين يجب تخطيهم قبل الاحتفاظ بالنتائج. يجب أن يكون عددًا صحيحًا غير سالب. القيمة الافتراضية هي <code translate="no">0</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">limit</code></td><td style="text-align:left">Maximum number of candidates to retain after <code translate="no">offset</code>. Must be a positive integer.</td></tr>
+<tr><td style="text-align:left"><code translate="no">offset</code></td><td style="text-align:left">Number of leading candidates to skip before retaining results. Must be a non-negative integer. Defaults to <code translate="no">0</code>.</td></tr>
 </tbody>
 </table>
-<p>وضع <code translate="no">sort</code> قبل <code translate="no">limit</code> عند اختيار المرشحين الأعلى تصنيفًا. <code translate="no">limit</code> هو الحد الأعلى: إذا بقي عدد أقل من المرشحين بعد <code translate="no">offset</code> ، فإن Milvus يحتفظ فقط بالمرشحين المتاحين ولا يسترد كيانات إضافية.</p>
-<h2 id="Built-in-expressions" class="common-anchor-header">التعبيرات المدمجة<button data-href="#Built-in-expressions" class="anchor-icon" translate="no">
+<p>Place <code translate="no">sort</code> before <code translate="no">limit</code> when selecting top-ranked candidates. <code translate="no">limit</code> is an upper bound: if fewer candidates remain after <code translate="no">offset</code>, Milvus retains only those available and does not retrieve additional entities.</p>
+<h2 id="Built-in-expressions" class="common-anchor-header">Built-in expressions<button data-href="#Built-in-expressions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -288,18 +288,18 @@ article_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>قم بتمرير التعبيرات إلى <code translate="no">map(output, expr)</code> وأدخل حقول المجموعة المرجعية، أو حقول النظام (<code translate="no">$id</code> ، <code translate="no">$score</code>)، أو المتغيرات الوسيطة السابقة من خلال <code translate="no">col(...)</code>.</p>
-<p>ملخص التعبيرات المدمجة:</p>
+    </button></h2><p>Pass expressions to <code translate="no">map(output, expr)</code> and reference collection input fields, system fields (<code translate="no">$id</code>, <code translate="no">$score</code>), or earlier intermediate variables through <code translate="no">col(...)</code>.</p>
+<p>Summary of built-in expressions:</p>
 <table>
 <thead>
-<tr><th style="text-align:left">التعبير</th><th style="text-align:left">المراحل المدعومة</th><th style="text-align:left">حقول الإدخال</th><th style="text-align:left">نوع الإخراج</th></tr>
+<tr><th style="text-align:left">Expression</th><th style="text-align:left">Supported stages</th><th style="text-align:left">Input fields</th><th style="text-align:left">Output type</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">fn.decay(...)</code></td><td style="text-align:left">L0، L1، L2</td><td style="text-align:left">حقل رقمي واحد أو حقل من نوع " <code translate="no">TIMESTAMPTZ</code> "</td><td style="text-align:left"><code translate="no">FLOAT</code> في <code translate="no">[0, 1]</code></td></tr>
-<tr><td style="text-align:left"><code translate="no">fn.num_combine(...)</code></td><td style="text-align:left">L0، L1، L2</td><td style="text-align:left">حقلان رقميان أو أكثر</td><td style="text-align:left"><code translate="no">FLOAT</code></td></tr>
-<tr><td style="text-align:left"><code translate="no">fn.round_decimal(...)</code></td><td style="text-align:left">L0، L1، L2</td><td style="text-align:left">حقل واحد من نوع " <code translate="no">FLOAT</code> "</td><td style="text-align:left"><code translate="no">FLOAT</code></td></tr>
-<tr><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left">L2 فقط</td><td style="text-align:left">حقل واحد من نوع " <code translate="no">VARCHAR</code> "</td><td style="text-align:left"><code translate="no">FLOAT</code></td></tr>
-<tr><td style="text-align:left"><code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">L0 (QueryNode)</td><td style="text-align:left">حقل ميزة رقمي واحد أو أكثر</td><td style="text-align:left"><code translate="no">FLOAT</code></td></tr>
+<tr><td style="text-align:left"><code translate="no">fn.decay(...)</code></td><td style="text-align:left">L0, L1, L2</td><td style="text-align:left">1 numeric or <code translate="no">TIMESTAMPTZ</code> field</td><td style="text-align:left"><code translate="no">FLOAT</code> in <code translate="no">[0, 1]</code></td></tr>
+<tr><td style="text-align:left"><code translate="no">fn.num_combine(...)</code></td><td style="text-align:left">L0, L1, L2</td><td style="text-align:left">2 or more numeric fields</td><td style="text-align:left"><code translate="no">FLOAT</code></td></tr>
+<tr><td style="text-align:left"><code translate="no">fn.round_decimal(...)</code></td><td style="text-align:left">L0, L1, L2</td><td style="text-align:left">1 <code translate="no">FLOAT</code> field</td><td style="text-align:left"><code translate="no">FLOAT</code></td></tr>
+<tr><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left">L2 only</td><td style="text-align:left">1 <code translate="no">VARCHAR</code> field</td><td style="text-align:left"><code translate="no">FLOAT</code></td></tr>
+<tr><td style="text-align:left"><code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">L0 (QueryNode)</td><td style="text-align:left">1 or more numeric feature fields</td><td style="text-align:left"><code translate="no">FLOAT</code></td></tr>
 </tbody>
 </table>
 <h3 id="fndecay" class="common-anchor-header"><code translate="no">fn.decay</code><button data-href="#fndecay" class="anchor-icon" translate="no">
@@ -317,7 +317,7 @@ article_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">fn.decay(value, *, function, origin, scale, offset=0, decay=0.5)</code> يحول المسافة من نقطة مرجعية إلى درجة تلاشي " <code translate="no">FLOAT</code> " في " <code translate="no">[0, 1]</code>".</p>
+    </button></h3><p><code translate="no">fn.decay(value, *, function, origin, scale, offset=0, decay=0.5)</code> converts distance from a reference point into a <code translate="no">FLOAT</code> decay score in <code translate="no">[0, 1]</code>.</p>
 <pre><code translate="no" class="language-python">fn.decay(
     col(<span class="hljs-string">&quot;published_at&quot;</span>),
     function=<span class="hljs-string">&quot;exp&quot;</span>,
@@ -329,15 +329,15 @@ article_chain.<span class="hljs-built_in">map</span>(
 <button class="copy-code-btn"></button></code></pre>
 <table>
 <thead>
-<tr><th style="text-align:left">المعلمة</th><th style="text-align:left">مطلوب</th><th style="text-align:left">القيود والسلوك</th></tr>
+<tr><th style="text-align:left">Parameter</th><th style="text-align:left">Required</th><th style="text-align:left">Constraints and behavior</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">value</code></td><td style="text-align:left">نعم</td><td style="text-align:left"><code translate="no">col(...)</code> يشير إلى حقل رقمي أو حقل <code translate="no">TIMESTAMPTZ</code> (يُقيَّم بالميكروثانية لكل حقبة).</td></tr>
-<tr><td style="text-align:left"><code translate="no">function</code></td><td style="text-align:left">نعم</td><td style="text-align:left">منحنى التضاؤل: <code translate="no">&quot;gauss&quot;</code> أو <code translate="no">&quot;exp&quot;</code> أو <code translate="no">&quot;linear&quot;</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">origin</code></td><td style="text-align:left">نعم</td><td style="text-align:left">نقطة مرجعية حيث تكون درجة التضاؤل مساوية لـ <code translate="no">1.0</code>. يجب استخدام نفس وحدة القياس المستخدمة في <code translate="no">value</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">scale</code></td><td style="text-align:left">نعم</td><td style="text-align:left">المسافة من <code translate="no">origin</code> (ما بعد <code translate="no">offset</code>) حيث تصل الدرجة إلى <code translate="no">decay</code>. يجب أن تكون <code translate="no">&gt; 0</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">offset</code></td><td style="text-align:left">لا</td><td style="text-align:left">مسافة الهضبة ذات التلاشي الصفري حول <code translate="no">origin</code>. يجب أن تكون <code translate="no">&gt;= 0</code>. القيمة الافتراضية هي <code translate="no">0</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">decay</code></td><td style="text-align:left">لا</td><td style="text-align:left">النتيجة المستهدفة عند المسافة <code translate="no">origin ± (offset + scale)</code>. يجب أن تستوفي <code translate="no">0.001 &lt;= decay &lt;= 0.999</code>. القيمة الافتراضية هي <code translate="no">0.5</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">value</code></td><td style="text-align:left">Yes</td><td style="text-align:left"><code translate="no">col(...)</code> referencing a numeric field or a <code translate="no">TIMESTAMPTZ</code> field (evaluated in epoch microseconds).</td></tr>
+<tr><td style="text-align:left"><code translate="no">function</code></td><td style="text-align:left">Yes</td><td style="text-align:left">Decay curve: <code translate="no">&quot;gauss&quot;</code>, <code translate="no">&quot;exp&quot;</code>, or <code translate="no">&quot;linear&quot;</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">origin</code></td><td style="text-align:left">Yes</td><td style="text-align:left">Reference point where the decay score equals <code translate="no">1.0</code>. Must use the same unit as <code translate="no">value</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">scale</code></td><td style="text-align:left">Yes</td><td style="text-align:left">Distance from <code translate="no">origin</code> (beyond <code translate="no">offset</code>) where the score reaches <code translate="no">decay</code>. Must be <code translate="no">&gt; 0</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">offset</code></td><td style="text-align:left">No</td><td style="text-align:left">Zero-decay plateau distance around <code translate="no">origin</code>. Must be <code translate="no">&gt;= 0</code>. Defaults to <code translate="no">0</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">decay</code></td><td style="text-align:left">No</td><td style="text-align:left">Target score at distance <code translate="no">origin ± (offset + scale)</code>. Must satisfy <code translate="no">0.001 &lt;= decay &lt;= 0.999</code>. Defaults to <code translate="no">0.5</code>.</td></tr>
 </tbody>
 </table>
 <h3 id="fnnumcombine" class="common-anchor-header"><code translate="no">fn.num_combine</code><button data-href="#fnnumcombine" class="anchor-icon" translate="no">
@@ -355,7 +355,7 @@ article_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">fn.num_combine(*cols, mode=&quot;sum&quot;, weights=None)</code> يجمع بين مدخلتين رقميتين أو أكثر في قيمة واحدة لـ <code translate="no">FLOAT</code>. إذا كانت أي قيمة مدخلة لأحد المرشحين NULL، فإن قيمة المخرجات المجمعة تكون NULL.</p>
+    </button></h3><p><code translate="no">fn.num_combine(*cols, mode=&quot;sum&quot;, weights=None)</code> combines two or more numeric inputs into one <code translate="no">FLOAT</code> value. If any input value for a candidate is NULL, the combined output value is NULL.</p>
 <pre><code translate="no" class="language-python">article_chain.<span class="hljs-built_in">map</span>(
     output=<span class="hljs-string">&quot;$score&quot;</span>,
     expr=fn.num_combine(
@@ -369,18 +369,18 @@ article_chain.<span class="hljs-built_in">map</span>(
 <button class="copy-code-btn"></button></code></pre>
 <table>
 <thead>
-<tr><th style="text-align:left"><code translate="no">mode</code></th><th style="text-align:left">الحساب</th></tr>
+<tr><th style="text-align:left"><code translate="no">mode</code></th><th style="text-align:left">Calculation</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">&quot;sum&quot;</code></td><td style="text-align:left">يجمع جميع قيم المدخلات (الافتراضي).</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;multiply&quot;</code></td><td style="text-align:left">يضرب جميع قيم المدخلات.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;min&quot;</code></td><td style="text-align:left">يختار أصغر قيمة من المدخلات.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code></td><td style="text-align:left">يختار أكبر قيمة من المدخلات.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">يحسب المتوسط الحسابي لجميع القيم المدخلة.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">يضرب كل قيمة مدخلة في الوزن المطابق لها في " <code translate="no">weights</code> " ويجمع النواتج.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;sum&quot;</code></td><td style="text-align:left">Adds all input values (default).</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;multiply&quot;</code></td><td style="text-align:left">Multiplies all input values.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;min&quot;</code></td><td style="text-align:left">Selects the smallest input value.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code></td><td style="text-align:left">Selects the largest input value.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">Computes the arithmetic mean of all input values.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">Multiplies each input by its matching weight in <code translate="no">weights</code> and sums the products.</td></tr>
 </tbody>
 </table>
-<p><code translate="no">weights</code> يُطلب عند استخدام " <code translate="no">mode=&quot;weighted&quot;</code> " (مع وزن رقمي واحد لكل قيمة مدخلة بترتيب مطابق) ويتم رفضه لجميع الأوضاع الأخرى. تعبر الأوزان عن الأهمية النسبية دون تطبيع نطاقات المدخلات — انظر <a href="/docs/ar/metric.md">"أنواع المقاييس</a> " لمعرفة دلالات درجات المسافة والتشابه.</p>
+<p><code translate="no">weights</code> is required when <code translate="no">mode=&quot;weighted&quot;</code> (with one numeric weight per input in matching order) and rejected for all other modes. Weights express relative importance without normalizing input ranges—see <a href="/docs/ar/metric.md">Metric Types</a> for distance and similarity score semantics.</p>
 <h3 id="fnrounddecimal" class="common-anchor-header"><code translate="no">fn.round_decimal</code><button data-href="#fnrounddecimal" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -396,14 +396,14 @@ article_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">fn.round_decimal(value, *, decimal)</code> يقوم بتقريب حقل الإدخال <code translate="no">FLOAT</code> (32 بت عائم) إلى <code translate="no">decimal</code> من المنازل العشرية ويُخرج قيمة <code translate="no">FLOAT</code>. لا تُقبل المدخلات من نوع <code translate="no">DOUBLE</code> والأعداد الصحيحة. تظل القيم NULL على حالها.</p>
+    </button></h3><p><code translate="no">fn.round_decimal(value, *, decimal)</code> rounds a <code translate="no">FLOAT</code> (32-bit floating-point) input field to <code translate="no">decimal</code> decimal places and outputs a <code translate="no">FLOAT</code> value. <code translate="no">DOUBLE</code> and integer inputs are not accepted. NULL values remain NULL.</p>
 <pre><code translate="no" class="language-python">rounding_chain = FunctionChain(FunctionChainStage.L2_RERANK, name=<span class="hljs-string">&quot;rounded_scores&quot;</span>)
 rounding_chain.<span class="hljs-built_in">map</span>(
     output=<span class="hljs-string">&quot;$score&quot;</span>,
 <span class="highlighted-wrapper-line">    expr=fn.round_decimal(col(<span class="hljs-string">&quot;$score&quot;</span>), decimal=<span class="hljs-number">3</span>),</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">decimal</code> يجب أن تكون عددًا صحيحًا يتراوح من <code translate="no">0</code> إلى <code translate="no">6</code>. يؤدي التقريب إلى تعديل النتيجة الرقمية نفسها؛ إذا أدى التقريب إلى تعادل في النتائج، فقم بتمرير <code translate="no">tie_break_col</code> إلى <code translate="no">sort</code> لاحقًا.</p>
+<p><code translate="no">decimal</code> must be an integer from <code translate="no">0</code> through <code translate="no">6</code>. Rounding modifies the numeric score itself; if rounding creates score ties, pass <code translate="no">tie_break_col</code> to a subsequent <code translate="no">sort</code>.</p>
 <h3 id="fnrerankmodel" class="common-anchor-header"><code translate="no">fn.rerank_model</code><button data-href="#fnrerankmodel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -419,7 +419,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">fn.rerank_model(value, *, queries, **provider_params)</code> يتم تشغيله في <strong>المستوى L2 فقط</strong> ويستدعي خدمة نموذج إعادة الترتيب الخارجية لتقييم حقل نصي واحد <code translate="no">VARCHAR</code> مقابل سلاسل الاستعلام، مما ينتج عنه درجة <code translate="no">FLOAT</code>. يتم التعامل مع قيم النص NULL على أنها سلاسل فارغة.</p>
+    </button></h3><p><code translate="no">fn.rerank_model(value, *, queries, **provider_params)</code> runs at <strong>L2 only</strong> and calls an external rerank model service to score a single <code translate="no">VARCHAR</code> text field against query strings, producing a <code translate="no">FLOAT</code> score. NULL text values are treated as empty strings.</p>
 <pre><code translate="no" class="language-python">model_chain = (
     FunctionChain(FunctionChainStage.L2_RERANK, name=<span class="hljs-string">&quot;cross_encoder_rerank&quot;</span>)
     .<span class="hljs-built_in">map</span>(
@@ -438,12 +438,12 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 <button class="copy-code-btn"></button></code></pre>
 <table>
 <thead>
-<tr><th style="text-align:left">المعلمة</th><th style="text-align:left">مطلوب</th><th style="text-align:left">القيود والسلوك</th></tr>
+<tr><th style="text-align:left">Parameter</th><th style="text-align:left">Required</th><th style="text-align:left">Constraints and behavior</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">value</code></td><td style="text-align:left">نعم</td><td style="text-align:left"><code translate="no">col(...)</code> تشير إلى حقل نصي واحد من نوع <code translate="no">VARCHAR</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">queries</code></td><td style="text-align:left">نعم</td><td style="text-align:left">قائمة غير فارغة من سلاسل الاستعلام غير الفارغة. يجب أن يتطابق طول القائمة مع عدد متجهات الاستعلام (<code translate="no">nq</code>) في طلب البحث.</td></tr>
-<tr><td style="text-align:left"><code translate="no">provider</code> وخيارات المزود</td><td style="text-align:left">نعم</td><td style="text-align:left">معلمات مزود إعادة الترتيب الخارجي التي يتم توجيهها إلى المزود المُهيأ (<code translate="no">vllm</code> ، <code translate="no">tei</code> ، <code translate="no">siliconflow</code> ، <code translate="no">cohere</code> ، <code translate="no">voyageai</code> ، <code translate="no">ali</code> ، أو <code translate="no">huggingface</code>). راجع <a href="/docs/ar/model-ranker-overview.md">نظرة عامة</a> على <a href="/docs/ar/model-ranker-overview.md">مُصنِّف النماذج (Model Ranker)</a> للاطلاع على خيارات المزود وبيانات الاعتماد.</td></tr>
+<tr><td style="text-align:left"><code translate="no">value</code></td><td style="text-align:left">Yes</td><td style="text-align:left"><code translate="no">col(...)</code> referencing one <code translate="no">VARCHAR</code> text field.</td></tr>
+<tr><td style="text-align:left"><code translate="no">queries</code></td><td style="text-align:left">Yes</td><td style="text-align:left">Non-empty list of non-empty query strings. The list length must match the number of query vectors (<code translate="no">nq</code>) in the search request.</td></tr>
+<tr><td style="text-align:left"><code translate="no">provider</code> and provider options</td><td style="text-align:left">Yes</td><td style="text-align:left">External rerank provider parameters forwarded to the configured provider (<code translate="no">vllm</code>, <code translate="no">tei</code>, <code translate="no">siliconflow</code>, <code translate="no">cohere</code>, <code translate="no">voyageai</code>, <code translate="no">ali</code>, or <code translate="no">huggingface</code>). See <a href="/docs/ar/model-ranker-overview.md">Model Ranker Overview</a> for provider options and credentials.</td></tr>
 </tbody>
 </table>
 <h3 id="fnxgboost" class="common-anchor-header"><code translate="no">fn.xgboost</code><button data-href="#fnxgboost" class="anchor-icon" translate="no">
@@ -461,7 +461,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">fn.xgboost(*features, model_resource, output=&quot;default&quot;)</code> يقوم بتقييم نموذج UBJ XGBoost مسجل على QueryNode (<strong>L0</strong>) ويُخرج درجة تنبؤ <code translate="no">FLOAT</code>. قم بتسجيل ملف نموذج UBJ أولاً باستخدام <a href="/docs/ar/manage-file-resources.md">«إدارة موارد الملفات</a>».</p>
+    </button></h3><p><code translate="no">fn.xgboost(*features, model_resource, output=&quot;default&quot;)</code> evaluates a registered UBJ XGBoost model on QueryNode (<strong>L0</strong>) and outputs a <code translate="no">FLOAT</code> prediction score. Register the UBJ model file first using <a href="/docs/ar/manage-file-resources.md">Manage File Resources</a>.</p>
 <pre><code translate="no" class="language-python">xgb_chain = FunctionChain(FunctionChainStage.L0_RERANK, name=<span class="hljs-string">&quot;xgb_rerank&quot;</span>).<span class="hljs-built_in">map</span>(
     <span class="hljs-string">&quot;$score&quot;</span>,
 <span class="highlighted-comment-line">    fn.xgboost(</span>
@@ -474,16 +474,16 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 <button class="copy-code-btn"></button></code></pre>
 <table>
 <thead>
-<tr><th style="text-align:left">المعلمة</th><th style="text-align:left">مطلوب</th><th style="text-align:left">القيود والسلوك</th></tr>
+<tr><th style="text-align:left">Parameter</th><th style="text-align:left">Required</th><th style="text-align:left">Constraints and behavior</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">*features</code></td><td style="text-align:left">نعم</td><td style="text-align:left">مدخلات ميزة رقمية واحدة أو أكثر من نوع " <code translate="no">col(...)</code> " (الموضع) تتطابق مع عدد الميزات وترتيبها في نموذج UBJ المدرب. لا يتم دعم الحجج الحرفية.</td></tr>
-<tr><td style="text-align:left"><code translate="no">model_resource</code></td><td style="text-align:left">نعم</td><td style="text-align:left">اسم غير فارغ لمورد الملف المسجل الذي يشير إلى نموذج UBJ XGBoost.</td></tr>
-<tr><td style="text-align:left"><code translate="no">output</code></td><td style="text-align:left">لا</td><td style="text-align:left"><code translate="no">&quot;default&quot;</code> (يطبق تحويلات أهداف النموذج المدعومة مثل sigmoid لـ <code translate="no">binary:logistic</code> ، الافتراضي) أو <code translate="no">&quot;raw&quot;</code> (يعيد هامش الشجرة الخام).</td></tr>
+<tr><td style="text-align:left"><code translate="no">*features</code></td><td style="text-align:left">Yes</td><td style="text-align:left">One or more positional <code translate="no">col(...)</code> numeric feature inputs matching the trained UBJ model’s feature count and order. Literal arguments are not supported.</td></tr>
+<tr><td style="text-align:left"><code translate="no">model_resource</code></td><td style="text-align:left">Yes</td><td style="text-align:left">Non-empty name of the registered file resource pointing to the UBJ XGBoost model.</td></tr>
+<tr><td style="text-align:left"><code translate="no">output</code></td><td style="text-align:left">No</td><td style="text-align:left"><code translate="no">&quot;default&quot;</code> (applies supported model objective transforms such as sigmoid for <code translate="no">binary:logistic</code>, default) or <code translate="no">&quot;raw&quot;</code> (returns raw tree margin).</td></tr>
 </tbody>
 </table>
-<p><code translate="no">fn.xgboost</code> غير متاح في L2 لأن Proxy لا يقوم بمزامنة موارد الملفات.</p>
-<h2 id="Stage-specific-behavior" class="common-anchor-header">السلوك الخاص بالمرحلة<button data-href="#Stage-specific-behavior" class="anchor-icon" translate="no">
+<p><code translate="no">fn.xgboost</code> is unavailable at L2 because Proxy does not synchronize file resources.</p>
+<h2 id="Stage-specific-behavior" class="common-anchor-header">Stage-specific behavior<button data-href="#Stage-specific-behavior" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -498,8 +498,8 @@ rounding_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>تتحكم المرحلة المعلنة في المشغلات والتعبيرات المسموح بها، ونطاق المرشح الذي تراه السلسلة، وما إذا كان Milvus يطبق العمليات اللاحقة التلقائية. للحصول على إرشادات مفاهيمية حول الاختيار بين L0 وL1 وL2، راجع <a href="/docs/ar/function-chain-overview.md">نظرة عامة على سلسلة الوظائف</a>.</p>
-<h3 id="Stage-capability-matrix" class="common-anchor-header">مصفوفة قدرات المراحل<button data-href="#Stage-capability-matrix" class="anchor-icon" translate="no">
+    </button></h2><p>The declared stage controls which operators and expressions are allowed, which candidate scope the chain sees, and whether Milvus applies automatic trailing operations. For conceptual guidance on choosing between L0, L1, and L2, see <a href="/docs/ar/function-chain-overview.md">Function Chain Overview</a>.</p>
+<h3 id="Stage-capability-matrix" class="common-anchor-header">Stage capability matrix<button data-href="#Stage-capability-matrix" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -514,21 +514,21 @@ rounding_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>تدعم المراحل الثلاث جميعها « <code translate="no">fn.decay(...)</code> » و« <code translate="no">fn.num_combine(...)</code> » و« <code translate="no">fn.round_decimal(...)</code> ». تسرد المصفوفة توفر العوامل والتعبيرات الخاصة بكل مرحلة:</p>
+    </button></h3><p>All three stages support <code translate="no">fn.decay(...)</code>, <code translate="no">fn.num_combine(...)</code>, and <code translate="no">fn.round_decimal(...)</code>. The matrix lists operator and stage-specific expression availability:</p>
 <table>
 <thead>
-<tr><th style="text-align:left">نوع البحث</th><th style="text-align:left">المرحلة</th><th style="text-align:left">المشغلات المدعومة</th><th style="text-align:left">التعبيرات الخاصة بالمرحلة</th><th style="text-align:left">ترتيب ما بعد السلسلة وتقسيم الصفحات</th></tr>
+<tr><th style="text-align:left">Search type</th><th style="text-align:left">Stage</th><th style="text-align:left">Supported operators</th><th style="text-align:left">Stage-specific expressions</th><th style="text-align:left">Post-chain ordering and pagination</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left">البحث العادي</td><td style="text-align:left"><code translate="no">L0_RERANK</code></td><td style="text-align:left"><code translate="no">map</code></td><td style="text-align:left"><code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">الفرز التلقائي حسب " <code translate="no">$score</code> " DESC، و" <code translate="no">$id</code> " ASC.</td></tr>
-<tr><td style="text-align:left">البحث العادي</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>، <code translate="no">sort</code> ، <code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">الترتيب التلقائي حسب <code translate="no">$score</code> DESC، <code translate="no">$id</code> ASC بعد جميع عمليات L1.</td></tr>
-<tr><td style="text-align:left">البحث العادي</td><td style="text-align:left"><code translate="no">L2_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>، <code translate="no">sort</code> ، <code translate="no">limit</code></td><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left">لا يوجد فرز تلقائي حسب <code translate="no">sort</code> أو <code translate="no">limit</code>.</td></tr>
-<tr><td style="text-align:left">البحث المختلط (حسب <code translate="no">AnnSearchRequest</code>)</td><td style="text-align:left"><code translate="no">L0_RERANK</code></td><td style="text-align:left"><code translate="no">map</code></td><td style="text-align:left"><code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">فرز تلقائي حسب <code translate="no">$score</code> DESC، و <code translate="no">$id</code> ASC ضمن ذلك البحث الفرعي.</td></tr>
-<tr><td style="text-align:left">البحث المختلط (حسب <code translate="no">AnnSearchRequest</code>)</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>، <code translate="no">sort</code> ، <code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">الترتيب التلقائي حسب <code translate="no">$score</code> DESC، <code translate="no">$id</code> ASC ضمن ذلك البحث الفرعي.</td></tr>
-<tr><td style="text-align:left">البحث المختلط ( <code translate="no">hybrid_search</code> من المستوى الأعلى)</td><td style="text-align:left"><code translate="no">L2_RERANK</code></td><td style="text-align:left"><code translate="no">merge</code> (مطلوب أولاً)، ثم <code translate="no">map</code> ، <code translate="no">sort</code> ، <code translate="no">limit</code></td><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left">لا يتم إجراء <code translate="no">sort</code> تلقائيًا بعد عمليات المستخدم؛ إذا لم يتم تحديد <code translate="no">limit</code> من المستوى الثاني، يتم تطبيق الطلب الهجين <code translate="no">limit</code> و <code translate="no">offset</code>.</td></tr>
+<tr><td style="text-align:left">Ordinary search</td><td style="text-align:left"><code translate="no">L0_RERANK</code></td><td style="text-align:left"><code translate="no">map</code></td><td style="text-align:left"><code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Automatic sort by <code translate="no">$score</code> DESC, <code translate="no">$id</code> ASC.</td></tr>
+<tr><td style="text-align:left">Ordinary search</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">Automatic sort by <code translate="no">$score</code> DESC, <code translate="no">$id</code> ASC after all L1 ops.</td></tr>
+<tr><td style="text-align:left">Ordinary search</td><td style="text-align:left"><code translate="no">L2_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left">No automatic <code translate="no">sort</code> or <code translate="no">limit</code>.</td></tr>
+<tr><td style="text-align:left">Hybrid search (per <code translate="no">AnnSearchRequest</code>)</td><td style="text-align:left"><code translate="no">L0_RERANK</code></td><td style="text-align:left"><code translate="no">map</code></td><td style="text-align:left"><code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Automatic sort by <code translate="no">$score</code> DESC, <code translate="no">$id</code> ASC within that sub-search.</td></tr>
+<tr><td style="text-align:left">Hybrid search (per <code translate="no">AnnSearchRequest</code>)</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">Automatic sort by <code translate="no">$score</code> DESC, <code translate="no">$id</code> ASC within that sub-search.</td></tr>
+<tr><td style="text-align:left">Hybrid search (top-level <code translate="no">hybrid_search</code>)</td><td style="text-align:left"><code translate="no">L2_RERANK</code></td><td style="text-align:left"><code translate="no">merge</code> (required first), then <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left">No automatic <code translate="no">sort</code> after user ops; if no L2 <code translate="no">limit</code> is specified, applies the hybrid request <code translate="no">limit</code> and <code translate="no">offset</code>.</td></tr>
 </tbody>
 </table>
-<h3 id="Execution-details-by-stage" class="common-anchor-header">تفاصيل التنفيذ حسب المرحلة<button data-href="#Execution-details-by-stage" class="anchor-icon" translate="no">
+<h3 id="Execution-details-by-stage" class="common-anchor-header">Execution details by stage<button data-href="#Execution-details-by-stage" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -544,12 +544,12 @@ rounding_chain.<span class="hljs-built_in">map</span>(
         ></path>
       </svg>
     </button></h3><ul>
-<li><strong>L0 (<code translate="no">L0_RERANK</code>)</strong>: يتم تشغيله لكل مقطع داخل كل QueryNode قبل تقليص المقطع المحلي. نظرًا لأن Milvus يقوم تلقائيًا بفرز المرشحين لكل مقطع حسب <code translate="no">$score</code> تنازليًا (يتم كسر التعادل بواسطة <code translate="no">$id</code> تصاعديًا) بعد L0، فإن إعادة كتابة <code translate="no">$score</code> تغير المرشحين الذين ينجون من تقليص المقطع. يتم رفض <code translate="no">sort</code> و <code translate="no">limit</code> في L0.</li>
-<li><strong>L1 (<code translate="no">L1_RERANK</code>)</strong>: يعمل على كل QueryNode بعد تقليص المقطع المحلي وقبل إعادة المرشحين إلى المنبع. يتم تشغيل <code translate="no">sort</code> و <code translate="no">limit</code> المحددين من قبل المستخدم محليًا على QueryNode تلك — لا يمكن للمرشحين الذين تمت إزالتهم بواسطة <code translate="no">limit</code> في L1 الوصول إلى عملية التقليص في المنبع أو L2 — ثم يقوم Milvus بتوحيد المرشحين الباقين حسب <code translate="no">$score</code> بالترتيب التنازلي، و <code translate="no">$id</code> بالترتيب التصاعدي قبل إعادتهم إلى المنبع.</li>
-<li><strong>L2 (<code translate="no">L2_RERANK</code>)</strong>: يعمل في الوكيل (Proxy) بعد عملية التخفيض عبر عقد الاستعلام (QueryNode) (وبعد <code translate="no">merge</code> في البحث الهجين). في البحث العادي، لا يضيف Milvus عملية تخفيض ضمنية <code translate="no">sort</code> أو <code translate="no">limit</code> ؛ أضف عملية تخفيض صريحة <code translate="no">sort</code> بعد إعادة كتابة <code translate="no">$score</code> بحيث تحكم النتيجة المعاد كتابتها ترتيب الاستجابة.</li>
+<li><strong>L0 (<code translate="no">L0_RERANK</code>)</strong>: Runs per segment inside each QueryNode before local segment reduction. Because Milvus automatically sorts each segment’s candidates by <code translate="no">$score</code> descending (tie-broken by <code translate="no">$id</code> ascending) after L0, rewriting <code translate="no">$score</code> changes which candidates survive segment reduction. <code translate="no">sort</code> and <code translate="no">limit</code> are rejected at L0.</li>
+<li><strong>L1 (<code translate="no">L1_RERANK</code>)</strong>: Runs on each QueryNode after local segment reduction and before returning candidates upstream. User-defined <code translate="no">sort</code> and <code translate="no">limit</code> run locally on that QueryNode—candidates removed by an L1 <code translate="no">limit</code> cannot reach upstream reduction or L2—and Milvus then normalizes surviving candidates by <code translate="no">$score</code> descending, <code translate="no">$id</code> ascending before returning them upstream.</li>
+<li><strong>L2 (<code translate="no">L2_RERANK</code>)</strong>: Runs in Proxy after cross-QueryNode reduction (and after <code translate="no">merge</code> in hybrid search). In ordinary search, Milvus does not append an implicit <code translate="no">sort</code> or <code translate="no">limit</code>; add explicit <code translate="no">sort</code> after rewriting <code translate="no">$score</code> so the rewritten score governs response order.</li>
 </ul>
-<p>يقتصر نطاق المتغيرات الوسيطة بشكل صارم على السلسلة التي أنشأتها. ولا تنتقل عبر المراحل (<code translate="no">L0 → L1 → L2</code>)، أو عبر عمليات البحث الفرعية الهجينة، أو من عمليات البحث الفرعية إلى سلسلة L2 هجينة من المستوى الأعلى.</p>
-<h2 id="Compatibility-and-limits" class="common-anchor-header">التوافق والقيود<button data-href="#Compatibility-and-limits" class="anchor-icon" translate="no">
+<p>Intermediate variables are scoped strictly to the chain that created them. They do not carry across stages (<code translate="no">L0 → L1 → L2</code>), across hybrid sub-searches, or from sub-searches into a top-level hybrid L2 chain.</p>
+<h2 id="Compatibility-and-limits" class="common-anchor-header">Compatibility and limits<button data-href="#Compatibility-and-limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -564,20 +564,20 @@ rounding_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>راجع القواعد التالية على مستوى الطلب عند دمج «سلسلة الوظائف» مع ميزات البحث الأخرى:</p>
+    </button></h2><p>Review the following request-level rules when combining Function Chain with other search features:</p>
 <table>
 <thead>
-<tr><th style="text-align:left">الميزة أو الإعداد</th><th style="text-align:left">التوافق مع سلسلة الوظائف</th></tr>
+<tr><th style="text-align:left">Feature or setting</th><th style="text-align:left">Compatibility with Function Chain</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">ranker</code> / <code translate="no">function_score</code> القديمة (البحث العادي)</td><td style="text-align:left"><strong>غير متوافق.</strong> يرفض البحث العادي الطلبات التي تمر عبر كل من <code translate="no">function_chains</code> و <code translate="no">ranker</code> (<code translate="no">function_score</code>).</td></tr>
-<tr><td style="text-align:left"><code translate="no">ranker</code> / <code translate="no">function_score</code> القديم (البحث المختلط)</td><td style="text-align:left"><strong>متنافية على المستوى الأعلى.</strong> لا يمكن دمج <code translate="no">function_chains</code> على المستوى الأعلى مع <code translate="no">ranker</code> القديم أو <code translate="no">function_score</code>. يمكن أن تتعايش سلاسل L0/L1 لكل بحث فرعي مع <code translate="no">ranker</code> القديم على المستوى الأعلى أو <code translate="no">function_chains</code> على المستوى الأعلى L2، ولكن ليس مع <code translate="no">function_score</code> على المستوى الأعلى.</td></tr>
-<tr><td style="text-align:left"><a href="/docs/ar/with-iterators.md">مكررات البحث</a></td><td style="text-align:left"><strong>غير متوافق.</strong> لا يمكن استخدام سلسلة الوظائف مع مكررات البحث (<code translate="no">SearchIteratorV2</code>).</td></tr>
-<tr><td style="text-align:left"><code translate="no">order_by</code></td><td style="text-align:left"><strong>غير متوافق.</strong> لا يمكن للطلبات تحديد كل من <code translate="no">order_by</code> و <code translate="no">function_chains</code> في آن واحد.</td></tr>
-<tr><td style="text-align:left"><a href="/docs/ar/search-aggregation.md">تجميع البحث</a></td><td style="text-align:left"><strong>L1 غير متوافق.</strong> لا يمكن استخدام سلاسل <code translate="no">L1_RERANK</code> مع <code translate="no">search_aggregation</code>.</td></tr>
-<tr><td style="text-align:left"><a href="/docs/ar/grouping-search.md">البحث التجميعي</a> (<code translate="no">group_by_field</code>)</td><td style="text-align:left"><strong>مدعوم.</strong> في البحث العادي، تقبل سلاسل L1 وL2 <code translate="no">group_by_field</code>. في البحث المختلط، يتم تشغيل <code translate="no">group_by_field</code> على مستوى الطلب في كل بحث فرعي، بينما تتولى سلسلة L2 ذات المستوى الأعلى الترتيب النهائي والتشكيل بعد <code translate="no">merge</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">output_fields</code></td><td style="text-align:left"><strong>مستقل.</strong> يقوم Milvus تلقائيًا بجلب حقول المجموعة التي تشير إليها السلسلة دون إضافتها إلى الاستجابة؛ ولا تظهر في كل كيان مُرجع سوى الحقول المدرجة في <code translate="no">output_fields</code>. انظر <a href="/docs/ar/function-chain-overview.md">«نظرة عامة على سلسلة الوظائف» (Function Chain Overview</a> ) للاطلاع على تدفق الإسقاط بين المدخلات والمخرجات.</td></tr>
-<tr><td style="text-align:left">حقول النظام</td><td style="text-align:left"><code translate="no">$id</code> هي للقراءة فقط؛ أما <code translate="no">$score</code> فهي قابلة للقراءة والكتابة. يتم رفض كتابة أي اسم نظام آخر مسبوق بـ <code translate="no">$</code>.</td></tr>
-<tr><td style="text-align:left">عدد مراحل السلسلة</td><td style="text-align:left">سلسلة واحدة على الأكثر لكل مرحلة في الطلب؛ ويتم رفض المراحل المكررة والسلاسل الفارغة (المشغلات الصفرية).</td></tr>
+<tr><td style="text-align:left">Legacy <code translate="no">ranker</code> / <code translate="no">function_score</code> (ordinary search)</td><td style="text-align:left"><strong>Not compatible.</strong> Ordinary search rejects requests that pass both <code translate="no">function_chains</code> and <code translate="no">ranker</code> (<code translate="no">function_score</code>).</td></tr>
+<tr><td style="text-align:left">Legacy <code translate="no">ranker</code> / <code translate="no">function_score</code> (hybrid search)</td><td style="text-align:left"><strong>Mutually exclusive at top level.</strong> Top-level <code translate="no">function_chains</code> cannot be combined with a legacy <code translate="no">ranker</code> or <code translate="no">function_score</code>. Per-sub-search L0/L1 chains can coexist with a legacy top-level <code translate="no">ranker</code> or a top-level L2 <code translate="no">function_chains</code>, but not with top-level <code translate="no">function_score</code>.</td></tr>
+<tr><td style="text-align:left"><a href="/docs/ar/with-iterators.md">Search iterators</a></td><td style="text-align:left"><strong>Not compatible.</strong> Function Chain cannot be used with search iterators (<code translate="no">SearchIteratorV2</code>).</td></tr>
+<tr><td style="text-align:left"><code translate="no">order_by</code></td><td style="text-align:left"><strong>Not compatible.</strong> Requests cannot specify both <code translate="no">order_by</code> and <code translate="no">function_chains</code>.</td></tr>
+<tr><td style="text-align:left"><a href="/docs/ar/search-aggregation.md">Search aggregation</a></td><td style="text-align:left"><strong>L1 not compatible.</strong> <code translate="no">L1_RERANK</code> chains cannot be used with <code translate="no">search_aggregation</code>.</td></tr>
+<tr><td style="text-align:left"><a href="/docs/ar/grouping-search.md">Grouping search</a> (<code translate="no">group_by_field</code>)</td><td style="text-align:left"><strong>Supported.</strong> In ordinary search, L1 and L2 chains accept <code translate="no">group_by_field</code>. In hybrid search, request-level <code translate="no">group_by_field</code> runs in each sub-search, while the top-level L2 chain owns final ordering and shaping after <code translate="no">merge</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">output_fields</code></td><td style="text-align:left"><strong>Independent.</strong> Milvus automatically fetches collection fields referenced by the chain without adding them to the response; only fields listed in <code translate="no">output_fields</code> appear in each returned entity. See <a href="/docs/ar/function-chain-overview.md">Function Chain Overview</a> for the input-versus-output projection flow.</td></tr>
+<tr><td style="text-align:left">System fields</td><td style="text-align:left"><code translate="no">$id</code> is read-only; <code translate="no">$score</code> is readable and writable. Writing any other <code translate="no">$</code>-prefixed system name is rejected.</td></tr>
+<tr><td style="text-align:left">Stage cardinality</td><td style="text-align:left">At most one chain per stage in a request; duplicate stages and empty chains (zero operators) are rejected.</td></tr>
 </tbody>
 </table>

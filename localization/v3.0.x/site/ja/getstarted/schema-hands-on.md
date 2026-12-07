@@ -1,10 +1,13 @@
 ---
 id: schema-hands-on.md
-title: 検索のためのデータモデル設計
+title: Data Model Design for Search
 summary: >-
-  検索エンジンとも呼ばれる情報検索システムは、検索拡張生成（RAG）、ビジュアル検索、商品レコメンデーションなど、さまざまなAIアプリケーションにおいて不可欠な存在です。これらのシステムの核心となるのは、情報を整理、索引付け、検索するために綿密に設計されたデータモデルです。
+  Information Retrieval systems, also known as search engines, are essential for
+  various AI applications such as Retrieval-augmented generation (RAG), visual
+  search, and product recommendation. At the core of these systems is a
+  carefully-designed data model to organize, index and retrieve the information.
 ---
-<h1 id="Data-Model-Design-for-Search" class="common-anchor-header">検索のためのデータモデル設計<button data-href="#Data-Model-Design-for-Search" class="anchor-icon" translate="no">
+<h1 id="Data-Model-Design-for-Search" class="common-anchor-header">Data Model Design for Search<button data-href="#Data-Model-Design-for-Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,15 +22,15 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>検索エンジンとしても知られる情報検索システムは、検索拡張生成（RAG）、ビジュアル検索、商品レコメンデーションなど、さまざまなAIアプリケーションに不可欠です。これらのシステムの核心となるのは、情報を整理、インデックス化、検索するために綿密に設計されたデータモデルです。</p>
-<p>Milvusでは、コレクションスキーマを通じて検索データモデルを指定することができ、非構造化データ、その密ベクトルまたは疎ベクトル表現、および構造化メタデータを整理できます。テキスト、画像、その他のデータ型を扱う場合でも、この実践的なガイドは、主要なスキーマの概念を理解し、実際に検索データモデルを設計する際に活用する手助けとなるでしょう。</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/data-model-anatomy.png" alt="Data Model Anatomy" class="doc-image" id="data-model-anatomy" /> 
-   <span>データモデルの構造</span>
-  
- </span></p>
-<h2 id="Data-Model" class="common-anchor-header">データモデル<button data-href="#Data-Model" class="anchor-icon" translate="no">
+    </button></h1><p>Information Retrieval systems, also known as search engines, are essential for various AI applications such as Retrieval-augmented generation (RAG), visual search, and product recommendation. At the core of these systems is a carefully-designed data model to organize, index and retrieve the information.</p>
+<p>Milvus allows you to specify the search data model through a collection schema, organizing unstructured data, their dense or sparse vector representations, and structured metadata. Whether you’re working with text, images, or other data types, this hands-on guide will help you understand and apply key schema concepts to design a search data model in practice.</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/data-model-anatomy.png" alt="Data Model Anatomy" class="doc-image" id="data-model-anatomy" />
+    <span>Data Model Anatomy</span>
+  </span>
+</p>
+<h2 id="Data-Model" class="common-anchor-header">Data Model<button data-href="#Data-Model" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -42,8 +45,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>検索システムのデータモデル設計には、ビジネス要件の分析と、情報をスキーマで表現されたデータモデルへと抽象化することが含まれます。データモデルをビジネス目標と整合させ、データの整合性とサービス品質を確保するためには、明確に定義されたスキーマが重要です。さらに、ビジネス目標を経済的に達成するためには、適切なデータ型とインデックスの選択が重要です。</p>
-<h3 id="Analyzing-Business-Needs" class="common-anchor-header">ビジネス要件の分析<button data-href="#Analyzing-Business-Needs" class="anchor-icon" translate="no">
+    </button></h2><p>The data model design of a search system involves analyzing business needs and abstracting information into a schema-expressed data model. A well-defined schema is important for aligning the data model with business objectives, ensuring data consistency and quality of service.  In addition, choosing proper data types and index is important in achieving the business goal economically.</p>
+<h3 id="Analyzing-Business-Needs" class="common-anchor-header">Analyzing Business Needs<button data-href="#Analyzing-Business-Needs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -58,52 +61,24 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>ビジネス要件に効果的に対応するには、まずユーザーが実行するクエリの種類を分析し、最適な検索手法を決定することから始めます。</p>
+    </button></h3><p>Effectively addressing business needs begins with analyzing the types of queries users will perform and determining the most suitable search methods.</p>
 <ul>
-<li><p><strong>ユーザーのクエリ：</strong>ユーザーが実行すると予想されるクエリの種類を特定します。これにより、スキーマが実際のユースケースに対応し、検索パフォーマンスを最適化できるようになります。これには以下が含まれます：</p>
+<li><p><strong>User Queries:</strong> Identify the types of queries users are expected to perform. This helps ensure your schema supports real-world use cases and optimizes search performance. These may include:</p>
 <ul>
-<li><p>自然言語クエリに一致するドキュメントの取得</p></li>
-<li><p>参照画像に類似した画像、またはテキストによる説明に一致する画像の検索</p></li>
-<li><p>名前、カテゴリ、ブランドなどの属性による商品の検索</p></li>
-<li><p>構造化メタデータ（公開日、タグ、評価など）に基づく項目のフィルタリング</p></li>
-<li><p>ハイブリッドクエリでの複数の条件の組み合わせ（例：ビジュアル検索において、画像とそのキャプションの両方の意味的類似性を考慮する）</p></li>
+<li><p>Retrieving documents that match a natural language query</p></li>
+<li><p>Finding images similar to a reference image or matching a text description</p></li>
+<li><p>Searching for products by attributes like name, category, or brand</p></li>
+<li><p>Filtering items based on structured metadata (e.g., publication date, tags, ratings)</p></li>
+<li><p>Combining multiple criteria in hybrid queries (e.g., in visual search, considering semantic similarity of both images and their captions)</p></li>
 </ul></li>
-<li><p><strong>検索手法：</strong>ユーザーが実行するクエリの種類に合わせて、適切な検索手法を選択します。手法ごとに目的が異なり、多くの場合、組み合わせることでより強力な検索結果を得ることができます：</p>
+<li><p><strong>Search Methods:</strong> Choose the appropriate search techniques that align with the types of queries your users will perform. Different methods serve different purposes and can often be combined for more powerful results:</p>
 <ul>
-<li><p><strong>セマンティック検索</strong>：高密度ベクトル類似度を用いて意味が類似したアイテムを検索します。テキストや画像などの非構造化データに最適です。</p></li>
-<li><p><strong>全文検索</strong>：セマンティック検索をキーワードマッチングで補完します。全文検索では、語彙解析を活用して長い単語を断片的なトークンに分割することを避け、検索時に専門用語を正確に把握することができます。</p></li>
-<li><p><strong>メタデータフィルタリング</strong>：ベクトル検索に加え、日付範囲、カテゴリ、タグなどの制約を適用します。</p></li>
-</ul></li>
-</ul>
-<h3 id="Translates-Business-Requirements-into-a-Search-Data-Model" class="common-anchor-header">ビジネス要件を検索データモデルに変換する<button data-href="#Translates-Business-Requirements-into-a-Search-Data-Model" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h3><p>次のステップは、情報の核心となる構成要素とその検索方法を特定することで、ビジネス要件を具体的なデータモデルに変換することです：</p>
-<ul>
-<li><p>保存が必要なデータを定義します。これには、生コンテンツ（テキスト、画像、音声）、関連メタデータ（タイトル、タグ、作成者）、およびコンテキスト属性（タイムスタンプ、ユーザーの行動など）が含まれます。</p></li>
-<li><p>各要素に適したデータ型と形式を決定します。例：</p>
-<ul>
-<li><p>テキスト記述 → 文字列</p></li>
-<li><p>画像やドキュメントの埋め込み → 密ベクトルまたは疎ベクトル</p></li>
-<li><p>カテゴリ、タグ、フラグ → 文字列、配列、ブール値</p></li>
-<li><p>価格や評価などの数値属性 → 整数または浮動小数点数</p></li>
-<li><p>著者情報などの構造化情報 → JSON</p></li>
+<li><p><strong>Semantic search</strong>: Uses dense vector similarity to find items with similar meaning, ideal for unstructured data like text or images.</p></li>
+<li><p><strong>Full-text search</strong>: Complementing semantic search with keyword matching.  Full-text search can utilize lexical analysis to avoid breaking long words into fragmented tokens, grasping the special terms during retrieval.</p></li>
+<li><p><strong>Metadata filtering</strong>: On top of vector search, applying constraints like date ranges, categories, or tags.</p></li>
 </ul></li>
 </ul>
-<p>これらの要素を明確に定義することで、データの一貫性、正確な検索結果、および下流のアプリケーションロジックとの統合の容易さが確保されます。</p>
-<h2 id="Schema-Design" class="common-anchor-header">スキーマ設計<button data-href="#Schema-Design" class="anchor-icon" translate="no">
+<h3 id="Translates-Business-Requirements-into-a-Search-Data-Model" class="common-anchor-header">Translates Business Requirements into a Search Data Model<button data-href="#Translates-Business-Requirements-into-a-Search-Data-Model" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -118,9 +93,20 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus では、データモデルはコレクションスキーマを通じて表現されます。コレクションスキーマ内で適切なフィールドを設計することは、効果的な検索を実現するための鍵となります。各フィールドは、コレクションに格納される特定のデータ型を定義し、検索プロセスにおいて独自の役割を果たします。大まかに言えば、Milvus<strong>はベクトルフィールドと</strong> <strong>スカラーフィールドという</strong> 2 つの主要なフィールドタイプをサポートしています。</p>
-<p>ここで、データモデルを、ベクトルや補助的なスカラーフィールドを含むフィールドのスキーマにマッピングできます。各フィールドがデータモデルの属性と対応していることを確認し、特にベクトルの型（dense または sparse）とその次元には注意を払ってください。</p>
-<h3 id="Vector-Field" class="common-anchor-header">ベクトルフィールド<button data-href="#Vector-Field" class="anchor-icon" translate="no">
+    </button></h3><p>The next step is to translate your business requirements into a concrete data model, by identifying the core components of your information and their search methods:</p>
+<ul>
+<li><p>Define the data you need to store, such as raw content (text, images, audio), associated metadata (titles, tags, authorship), and contextual attributes (timestamps, user behavior, etc.)</p></li>
+<li><p>Determine the appropriate data types and formats for each element. For example:</p>
+<ul>
+<li><p>Text descriptions → string</p></li>
+<li><p>Image or document embeddings → dense or sparse vectors</p></li>
+<li><p>Categories, tags, or flags → string, array, and bool</p></li>
+<li><p>Numeric attributes like price or rating → integer or float</p></li>
+<li><p>Structured information such as author details -> json</p></li>
+</ul></li>
+</ul>
+<p>A clear definition of these elements ensures data consistency, accurate search results, and ease of integration with downstream application logics.</p>
+<h2 id="Schema-Design" class="common-anchor-header">Schema Design<button data-href="#Schema-Design" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -135,9 +121,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>ベクトルフィールドは、テキスト、画像、音声などの非構造化データ型の埋め込みを格納します。これらの埋め込みは、データ型や使用される検索方法に応じて、密（dense）、疎（sparse）、またはバイナリ（binary）のいずれかになります。通常、密ベクトルはセマンティック検索に使用され、疎ベクトルは全文検索や語彙マッチングに適しています。 バイナリベクトルは、ストレージや計算リソースが限られている場合に有用です。コレクションには複数のベクトルフィールドを含めることができ、マルチモーダルまたはハイブリッドな検索戦略を実現できます。このトピックに関する詳細なガイドについては、「<a href="/docs/ja/multi-vector-search.md">マルチベクトルハイブリッド検索</a>」を参照してください。</p>
-<p>Milvusは、以下のベクトルデータ型をサポートしています：<code translate="no">FLOAT_VECTOR</code> （<a href="/docs/ja/dense-vector.md">密ベクトル</a>）、<code translate="no">SPARSE_FLOAT_VECTOR</code> （<a href="/docs/ja/sparse_vector.md">疎ベクトル</a>）、<code translate="no">BINARY_VECTOR</code> （<a href="/docs/ja/binary-vector.md">バイナリベクトル</a>）</p>
-<h3 id="Scalar-Field" class="common-anchor-header">スカラーフィールド<button data-href="#Scalar-Field" class="anchor-icon" translate="no">
+    </button></h2><p>In Milvus, the data model is expressed through a collection schema. Designing the right fields within a collection schema is key to enabling effective retrieval. Each field defines a particular type of data stored in the collection and plays a distinct role in the search process. On the high level, Milvus supports two main types of fields: <strong>vector fields</strong> and <strong>scalar fields</strong>.</p>
+<p>Now, you can map your data model into a schema of fields, including vectors and any auxiliary scalar fields. Ensure that each field correlates with the attributes from your data model, especially pay attention to your vector type (dense or spase) and its dimension.</p>
+<h3 id="Vector-Field" class="common-anchor-header">Vector Field<button data-href="#Vector-Field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -152,9 +138,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>スカラーフィールドは、数値、文字列、日付など、一般にメタデータと呼ばれるプリミティブで構造化された値を格納します。これらの値はベクトル検索結果とともに返され、フィルタリングやソートに不可欠です。これにより、ドキュメントを特定のカテゴリや定義された時間範囲に限定するなど、特定の属性に基づいて検索結果を絞り込むことができます。</p>
-<p>Milvusは、非ベクトルデータの保存およびフィルタリングのために、<code translate="no">BOOL</code> 、<code translate="no">INT8/16/32/64</code> 、<code translate="no">FLOAT</code> 、<code translate="no">DOUBLE</code> 、<code translate="no">VARCHAR</code> 、<code translate="no">JSON</code> 、<code translate="no">ARRAY</code> などのスカラー型をサポートしています。これらの型は、検索操作の精度とカスタマイズ性を高めます。</p>
-<h2 id="Leverage-Advanced-Features-in-Schema-Design" class="common-anchor-header">スキーマ設計における高度な機能の活用<button data-href="#Leverage-Advanced-Features-in-Schema-Design" class="anchor-icon" translate="no">
+    </button></h3><p>Vector fields store embeddings for unstructured data types such as text, images, and audio. These embeddings may be dense, sparse, or binary, depending on the data type and the retrieval method utilized. Typically, dense vectors are used for semantic search, while sparse vectors are better suited for full-text or lexical matching. Binary vectors are useful when storage and computational resources are limited. A collection may contain several vector fields to enable multi-modal or hybrid retrieval strategies. For a detailed guide on this topic, please refer to the <a href="/docs/ja/multi-vector-search.md">Multi-Vector Hybrid Search</a>.</p>
+<p>Milvus supports the vector data types: <code translate="no">FLOAT_VECTOR</code> for <a href="/docs/ja/dense-vector.md">Dense Vector</a>, <code translate="no">SPARSE_FLOAT_VECTOR</code> for <a href="/docs/ja/sparse_vector.md">Sparse Vector</a>, and <code translate="no">BINARY_VECTOR</code> for <a href="/docs/ja/binary-vector.md">Binary Vector</a></p>
+<h3 id="Scalar-Field" class="common-anchor-header">Scalar Field<button data-href="#Scalar-Field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -169,8 +155,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>スキーマを設計する際、サポートされているデータ型を使用してデータをフィールドに単純にマッピングするだけでは不十分です。フィールド間の関係や、設定に利用できる戦略を徹底的に理解することが不可欠です。 設計段階で主要な機能を念頭に置くことで、スキーマが当面のデータ処理要件を満たすだけでなく、将来のニーズにも対応できるスケーラビリティと適応性を確保できます。これらの機能を慎重に統合することで、Milvusの機能を最大限に引き出し、より広範なデータ戦略や目標をサポートする堅牢なデータアーキテクチャを構築できます。以下に、コレクションスキーマを作成する際の主要な機能の概要を示します：</p>
-<h3 id="Primary-Key" class="common-anchor-header">主キー<button data-href="#Primary-Key" class="anchor-icon" translate="no">
+    </button></h3><p>Scalar fields store primitive, structured values—commonly referred to as metadata—such as numbers, strings, or dates. These values can be returned alongside vector search results and are essential for filtering and sorting. They allow you to narrow search results based on specific attributes, like limiting documents to a particular category or a defined time range.</p>
+<p>Milvus supports scalar types such as <code translate="no">BOOL</code>, <code translate="no">INT8/16/32/64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>, <code translate="no">VARCHAR</code>, <code translate="no">JSON</code>, and <code translate="no">ARRAY</code> for storing and filtering non-vector data. These types enhance the precision and customization of search operations.</p>
+<h2 id="Leverage-Advanced-Features-in-Schema-Design" class="common-anchor-header">Leverage Advanced Features in Schema Design<button data-href="#Leverage-Advanced-Features-in-Schema-Design" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -185,9 +172,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>主キーフィールドは、コレクション内の各エンティティを一意に識別するため、スキーマの基本的な構成要素です。 主キーの定義は必須です。主キーは、整数型または文字列型のスカラーフィールドであり、<code translate="no">is_primary=True</code> としてマークされる必要があります。オプションで、主キーに対して<code translate="no">auto_id</code> を有効にすることができます。これにより、コレクションへのデータ取り込みが増えるにつれて、一貫して増加する整数が自動的に割り当てられます。</p>
-<p>詳細については、「<a href="/docs/ja/primary-field.md">プライマリフィールドとAutoID</a>」を参照してください。</p>
-<h3 id="Partitioning" class="common-anchor-header">パーティショニング<button data-href="#Partitioning" class="anchor-icon" translate="no">
+    </button></h2><p>When designing a schema, simply mapping your data to fields using the supported data types is not enough. It is essential to have a thorough understanding of the relationships between fields and the strategies available for configuration. Keeping key features in mind during the design phase ensures that the schema not only meets immediate data handling requirements, but is also scalable and adaptable for future needs. By carefully integrating these features, you can build a strong data architecture that maximizes the capabilities of Milvus and supports your broader data strategy and objectives. Here is an overview of the key features creating a collection schema:</p>
+<h3 id="Primary-Key" class="common-anchor-header">Primary Key<button data-href="#Primary-Key" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -202,9 +188,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>検索を高速化するために、オプションでパーティショニングを有効にすることができます。パーティショニングに使用する特定のスカラーフィールドを指定し、検索時にこのフィールドに基づくフィルタリング条件を指定することで、検索範囲を関連するパーティションのみに効果的に限定できます。この方法により、検索対象範囲を絞り込むことで、検索操作の効率が大幅に向上します。</p>
-<p>詳細については、「<a href="/docs/ja/use-partition-key.md">パーティションキーの使用</a>」を参照してください。</p>
-<h3 id="Analyzer" class="common-anchor-header">アナライザー<button data-href="#Analyzer" class="anchor-icon" translate="no">
+    </button></h3><p>A primary key field is a fundamental component of a schema, as it uniquely identifies each entity within a collection. Defining a primary key is mandatory. It shall be scalar field of integer or string type and marked as <code translate="no">is_primary=True</code>. Optionally, you can enable <code translate="no">auto_id</code> for the primary key, which is automatically assigned integer numbers that monolithically grow as more data is ingested into the collection.</p>
+<p>For further details, refer to <a href="/docs/ja/primary-field.md">Primary Field & AutoID</a>.</p>
+<h3 id="Partitioning" class="common-anchor-header">Partitioning<button data-href="#Partitioning" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -219,9 +205,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>アナライザーは、テキストデータの処理および変換に不可欠なツールです。その主な機能は、生のテキストをトークンに変換し、インデックス作成や検索のために構造化することです。これは、文字列をトークン化し、ストップワードを除去し、個々の単語をステミングしてトークン化することで行われます。</p>
-<p>詳細については、「<a href="/docs/ja/analyzer-overview.md">アナライザーの概要</a>」を参照してください。</p>
-<h3 id="Function" class="common-anchor-header">関数<button data-href="#Function" class="anchor-icon" translate="no">
+    </button></h3><p>To speed up the search, you can optionally turn on partitioning. By designating a specific scalar field for partitioning and specifying filtering criteria based on this field during searches, the search scope can be effectively limited to only the relevant partitions. This method significantly enhances the efficiency of retrieval operations by reducing the search domain.</p>
+<p>For further details, refer to <a href="/docs/ja/use-partition-key.md">Use Partition Key</a>.</p>
+<h3 id="Analyzer" class="common-anchor-header">Analyzer<button data-href="#Analyzer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -236,9 +222,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus では、スキーマの一部として組み込み関数を定義し、特定のフィールドを自動的に導出することができます。たとえば、<code translate="no">VARCHAR</code> フィールドからスパースベクトルを生成する組み込みのBM25関数を追加して、全文検索をサポートすることができます。これらの関数から導出されたフィールドは、前処理を効率化し、コレクションが自己完結型でクエリ対応の状態を維持することを保証します。</p>
-<p>詳細については、「<a href="/docs/ja/full-text-search.md">全文検索</a>」を参照してください。</p>
-<h2 id="A-Real-World-Example" class="common-anchor-header">実例<button data-href="#A-Real-World-Example" class="anchor-icon" translate="no">
+    </button></h3><p>An analyzer is an essential tool for processing and transforming text data. Its main function is to convert raw text into tokens and to structure them for indexing and retrieval. It does that by tokenizing the string, dropping the stop words, and stemming the individual words into tokens.</p>
+<p>For further details, refer to <a href="/docs/ja/analyzer-overview.md">Analyzer Overview</a>.</p>
+<h3 id="Function" class="common-anchor-header">Function<button data-href="#Function" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -253,39 +239,56 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>このセクションでは、上の図に示すマルチメディア文書検索アプリケーションのスキーマ設計とコード例について概説します。このスキーマは、以下のフィールドにデータがマッピングされた記事を含むデータセットを管理するように設計されています：</p>
+    </button></h3><p>Milvus allows you to define built-in functions as part of the schema to automatically derive certain fields. For instance, you can add a built-in BM25 function that generates a sparse vector from a <code translate="no">VARCHAR</code> field to support full-text search. These function-derived fields streamline preprocessing and ensure that the collection remains self-contained and query-ready.</p>
+<p>For further details, refer to <a href="/docs/ja/full-text-search.md">Full Text Search</a>.</p>
+<h2 id="A-Real-World-Example" class="common-anchor-header">A Real World Example<button data-href="#A-Real-World-Example" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>In this section, we will outline the schema design and code example for a multimedia document search application shown in above diagram. This schema is designed to manage a dataset containing articles with data mapping to the following fields:</p>
 <table>
    <tr>
-     <th><p><strong>フィールド</strong></p></th>
-     <th><p><strong>データソース</strong></p></th>
-     <th><p><strong>使用する検索メソッド</strong></p></th>
-     <th><p><strong>主キー</strong></p></th>
-     <th><p><strong>パーティションキー</strong></p></th>
-     <th><p><strong>アナライザー</strong></p></th>
-     <th><p><strong>関数の入力/出力</strong></p></th>
+     <th><p><strong>Field</strong></p></th>
+     <th><p><strong>Data Source</strong></p></th>
+     <th><p><strong>Used By Search Methods</strong></p></th>
+     <th><p><strong>Primary Key</strong></p></th>
+     <th><p><strong>Partition Key</strong></p></th>
+     <th><p><strong>Analyzer</strong></p></th>
+     <th><p><strong>Function Input/Output</strong></p></th>
    </tr>
    <tr>
      <td><p>article_id (<code translate="no">INT64</code>)</p></td>
-     <td><p>有効化時に自動生成<code translate="no">auto_id</code></p></td>
-     <td><p><a href="/docs/ja/get-and-scalar-query.md">Get を使用したクエリ</a></p></td>
+     <td><p>auto-generated with enabled <code translate="no">auto_id</code></p></td>
+     <td><p><a href="/docs/ja/get-and-scalar-query.md">Query using Get</a></p></td>
      <td><p>Y</p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
    </tr>
    <tr>
-     <td><p>タイトル (<code translate="no">VARCHAR</code>)</p></td>
-     <td><p>記事タイトル</p></td>
-     <td><p><a href="/docs/ja/keyword-match.md">テキスト一致</a></p></td>
+     <td><p>title (<code translate="no">VARCHAR</code>)</p></td>
+     <td><p>article title</p></td>
+     <td><p><a href="/docs/ja/keyword-match.md">Text Match</a></p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
      <td><p>Y</p></td>
      <td><p>N</p></td>
    </tr>
    <tr>
-     <td><p>タイムスタンプ (<code translate="no">INT32</code>)</p></td>
-     <td><p>公開日</p></td>
-     <td><p><a href="/docs/ja/use-partition-key.md">パーティションキーでフィルタリング</a></p></td>
+     <td><p>timestamp (<code translate="no">INT32</code>)</p></td>
+     <td><p>publish date</p></td>
+     <td><p><a href="/docs/ja/use-partition-key.md">Filter by Partition Key</a></p></td>
      <td><p>N</p></td>
      <td><p>Y</p></td>
      <td><p>N</p></td>
@@ -293,17 +296,17 @@ summary: >-
    </tr>
    <tr>
      <td><p>text (<code translate="no">VARCHAR</code>)</p></td>
-     <td><p>記事の生テキスト</p></td>
-     <td><p><a href="/docs/ja/multi-vector-search.md">マルチベクトルハイブリッド検索</a></p></td>
+     <td><p>raw text of the article</p></td>
+     <td><p><a href="/docs/ja/multi-vector-search.md">Multi-Vector Hybrid Search</a></p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
      <td><p>Y</p></td>
-     <td><p>入力</p></td>
+     <td><p>input</p></td>
    </tr>
    <tr>
      <td><p>text_dense_vector (<code translate="no">FLOAT_VECTOR</code>)</p></td>
-     <td><p>テキスト埋め込みモデルによって生成された高密度ベクトル</p></td>
-     <td><p><a href="/docs/ja/single-vector-search.md">基本的なベクトル検索</a></p></td>
+     <td><p>dense vector generated by a text embedding model</p></td>
+     <td><p><a href="/docs/ja/single-vector-search.md">Basic Vector Search</a></p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
@@ -311,16 +314,16 @@ summary: >-
    </tr>
    <tr>
      <td><p>text_sparse_vector (<code translate="no">SPARSE_FLOAT_VECTOR</code>)</p></td>
-     <td><p>組み込みのBM25関数によって自動生成されたスパースベクトル</p></td>
-     <td><p><a href="/docs/ja/full-text-search.md">全文検索</a></p></td>
+     <td><p>sparse vector auto-generated by a built-in BM25 function</p></td>
+     <td><p><a href="/docs/ja/full-text-search.md">Full Text Search</a></p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
-     <td><p>出力</p></td>
+     <td><p>output</p></td>
    </tr>
 </table>
-<p>スキーマに関する詳細情報や、各種フィールドの追加方法については、「<a href="/docs/ja/schema.md">スキーマの解説</a>」をご参照ください。</p>
-<h3 id="Initialize-schema" class="common-anchor-header">スキーマの初期化<button data-href="#Initialize-schema" class="anchor-icon" translate="no">
+<p>For more information on schemas and detailed guidance on adding various types of fields, please refer to <a href="/docs/ja/schema.md">Schema Explained</a>.</p>
+<h3 id="Initialize-schema" class="common-anchor-header">Initialize schema<button data-href="#Initialize-schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -335,13 +338,13 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>まず、空のスキーマを作成する必要があります。この手順により、データモデルを定義するための基礎的な構造が確立されます。</p>
+    </button></h3><p>To begin, we need to create an empty schema. This step establishes a foundational structure for defining the data model.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -371,7 +374,7 @@ schema := entity.NewSchema()
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Skip this step using cURL</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Add-fields" class="common-anchor-header">フィールドの追加<button data-href="#Add-fields" class="anchor-icon" translate="no">
+<h3 id="Add-fields" class="common-anchor-header">Add fields<button data-href="#Add-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -386,13 +389,13 @@ schema := entity.NewSchema()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>スキーマの作成が完了したら、次のステップとして、データを構成するフィールドを指定します。各フィールドには、それぞれのデータ型と属性が関連付けられます。</p>
+    </button></h3><p>Once the schema is created, the next step is to specify the fields that will comprise your data. Each field is associated with their respective data types and attributes.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType
 
@@ -553,13 +556,13 @@ schema.addField(AddFieldReq.builder()
     \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>この例では、フィールドに対して以下の属性が指定されています：</p>
+<p>In this example, the following attributes are specified for fields:</p>
 <ul>
-<li><p>主キー：<code translate="no">article_id</code> が主キーとして使用され、受信エンティティに対して主キーが自動的に割り当てられます。</p></li>
-<li><p>パーティションキー：<code translate="no">timestamp</code> がパーティションキーとして割り当てられ、パーティションごとのフィルタリングが可能になります。これには次のようなものがあります。</p></li>
-<li><p>テキストアナライザー：2つの文字列フィールド「<code translate="no">title</code> 」と「<code translate="no">text</code> 」にテキストアナライザーが適用され、それぞれテキストの一致検索と全文検索をサポートします。</p></li>
+<li><p>Primary key: the <code translate="no">article_id</code> is used as the primary key enabling automatically allocation of primary keys for incoming entities.</p></li>
+<li><p>Partition key: the <code translate="no">timestamp</code> is assigned as a partition key allowing filtering by partitions. This might be</p></li>
+<li><p>Text analyzer: text analyzer is applied to 2 string fields <code translate="no">title</code> and <code translate="no">text</code> to support text match and full-text search respectively.</p></li>
 </ul>
-<h3 id="Optional-Add-functions" class="common-anchor-header">（オプション）関数の追加<button data-href="#Optional-Add-functions" class="anchor-icon" translate="no">
+<h3 id="Optional-Add-functions" class="common-anchor-header">(Optional) Add functions<button data-href="#Optional-Add-functions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -574,13 +577,13 @@ schema.addField(AddFieldReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>データクエリ機能を強化するために、スキーマに関数を組み込むことができます。たとえば、特定のフィールドに関連する処理を行う関数を作成できます。</p>
+    </button></h3><p>To enhance data querying capabilities, functions can be incorporated into the schema. For instance, a function can be created to process related to specific fields.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
@@ -641,8 +644,8 @@ schema.WithFunction(function)
     \&quot;functions\&quot;: <span class="hljs-variable">$myFunctions</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>この例では、<code translate="no">text</code> フィールドを入力として利用し、結果のスパースベクトルを<code translate="no">text_sparse_vector</code> フィールドに格納する組み込みのBM25関数をスキーマに追加しています。</p>
-<h2 id="Next-Steps" class="common-anchor-header">次の手順<button data-href="#Next-Steps" class="anchor-icon" translate="no">
+<p>This example adds a built-in BM25 function in schema, utilizing the <code translate="no">text</code> field as input and storing the resulting sparse vectors in the <code translate="no">text_sparse_vector</code> field.</p>
+<h2 id="Next-Steps" class="common-anchor-header">Next Steps<button data-href="#Next-Steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -658,6 +661,6 @@ schema.WithFunction(function)
         ></path>
       </svg>
     </button></h2><ul>
-<li><p><a href="/docs/ja/create-collection.md">コレクションの作成</a></p></li>
-<li><p><a href="/docs/ja/alter-collection-field.md">コレクションフィールドの変更</a></p></li>
+<li><p><a href="/docs/ja/create-collection.md">Create Collection</a></p></li>
+<li><p><a href="/docs/ja/alter-collection-field.md">Alter Collection Field</a></p></li>
 </ul>

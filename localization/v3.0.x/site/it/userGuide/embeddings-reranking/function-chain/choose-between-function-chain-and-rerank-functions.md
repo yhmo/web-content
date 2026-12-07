@@ -1,16 +1,14 @@
 ---
 id: choose-between-function-chain-and-rerank-functions.md
 title: >-
-  Scegliere tra la catena di funzioni e le funzioni di riordinoCompatible with
-  Milvus 3.0.0+
+  Choose Between Function Chain and Rerank FunctionsCompatible with Milvus
+  3.0.0+
 summary: >-
-  Scegli tra le funzioni di riclassificazione autonome (Rerank Functions) e la
-  catena di funzioni (Function Chain) in base allo scenario, e converti i
-  sistemi di classificazione esistenti basati su pesi, RRF, decadimento e
-  modelli.
+  Choose between standalone Rerank Functions and Function Chain by scenario, and
+  convert existing Weighted, RRF, Decay, and Model rankers.
 beta: Milvus 3.0.0+
 ---
-<h1 id="Choose-Between-Function-Chain-and-Rerank-Functions" class="common-anchor-header">Scegliere tra la catena di funzioni e le funzioni di riordino<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Choose-Between-Function-Chain-and-Rerank-Functions" class="anchor-icon" translate="no">
+<h1 id="Choose-Between-Function-Chain-and-Rerank-Functions" class="common-anchor-header">Choose Between Function Chain and Rerank Functions<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Choose-Between-Function-Chain-and-Rerank-Functions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -25,8 +23,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus offre due modi per riorganizzare i risultati di ricerca: <a href="/docs/it/weighted-ranker.md">le funzioni di riorganizzazione</a> autonome (<code translate="no">ranker</code>) per i modelli di classificazione comuni a fase singola e <strong>la catena di funzioni</strong> (<code translate="no">function_chains</code>) per pipeline di riorganizzazione personalizzate a più fasi. Le funzioni di riordinamento autonome continuano a essere pienamente supportate: passa alla catena di funzioni solo quando le tue esigenze di classificazione superano le capacità di un singolo sistema di classificazione predefinito.</p>
-<h2 id="Choose-the-right-approach-for-your-scenario" class="common-anchor-header">Scegliete l’approccio più adatto al vostro scenario<button data-href="#Choose-the-right-approach-for-your-scenario" class="anchor-icon" translate="no">
+    </button></h1><p>Milvus provides two ways to rerank search results: standalone <a href="/docs/it/weighted-ranker.md">Rerank Functions</a> (<code translate="no">ranker</code>) for common single-step ranking patterns, and <strong>Function Chain</strong> (<code translate="no">function_chains</code>) for custom multi-step reranking pipelines. Standalone Rerank Functions remain fully supported—switch to Function Chain only when your ranking requirements outgrow a single predefined ranker.</p>
+<h2 id="Choose-the-right-approach-for-your-scenario" class="common-anchor-header">Choose the right approach for your scenario<button data-href="#Choose-the-right-approach-for-your-scenario" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -41,20 +39,20 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Utilizzate una funzione di riclassificazione autonoma quando una strategia predefinita corrisponde già alla vostra query con una configurazione minima. Scegliete la catena di funzioni quando avete bisogno di comporre più fasi di punteggio, aggiungere segnali di business dopo la fusione della ricerca ibrida o controllare dove viene eseguita la riclassificazione nelle fasi L0, L1 e L2 (per capire come funzionano le fasi, consultate <a href="/docs/it/function-chain-overview.md">la panoramica sulla catena di funzioni</a>):</p>
+    </button></h2><p>Use a standalone Rerank Function when one predefined strategy already matches your query with minimal setup. Choose Function Chain when you need to compose multiple scoring steps, add business signals after hybrid search fusion, or control where reranking runs across L0, L1, and L2 stages (for how stages work, see <a href="/docs/it/function-chain-overview.md">Function Chain Overview</a>):</p>
 <table>
 <thead>
-<tr><th style="text-align:left">Il tuo scenario</th><th style="text-align:left">Approccio consigliato</th></tr>
+<tr><th style="text-align:left">Your scenario</th><th style="text-align:left">Recommended approach</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left">Applica una strategia standard (classificatore Ponderato, RRF, Decay o Modello) con una configurazione minima</td><td style="text-align:left">Utilizza le funzioni di riclassificazione autonome (<code translate="no">ranker</code>)</td></tr>
-<tr><td style="text-align:left">Potenzia o declassa i candidati con espressioni di filtro basate sui metadati o con un punteggio casuale iniziale</td><td style="text-align:left">Utilizza <a href="/docs/it/boost-ranker.md">il Boost Ranker</a></td></tr>
-<tr><td style="text-align:left">Combinare più segnali in sequenza (come il decadimento della freschezza, la popolarità e l'arrotondamento del punteggio)</td><td style="text-align:left">Utilizzare <strong>la catena di funzioni</strong></td></tr>
-<tr><td style="text-align:left">Applicare un punteggio aziendale o un riclassificatore basato su un modello esterno dopo la fusione dei risultati della ricerca ibrida</td><td style="text-align:left">Utilizza <strong>la catena di funzioni</strong></td></tr>
-<tr><td style="text-align:left">Ricalcola il punteggio o elimina i candidati nelle prime fasi su QueryNode (L0/L1), oppure assegna un punteggio alle caratteristiche tabulari con XGBoost</td><td style="text-align:left">Utilizza <strong>la catena di funzioni</strong></td></tr>
+<tr><td style="text-align:left">Apply one standard strategy (Weighted, RRF, Decay, or Model ranker) with minimal configuration</td><td style="text-align:left">Use standalone Rerank Functions (<code translate="no">ranker</code>)</td></tr>
+<tr><td style="text-align:left">Boost or demote candidates with metadata filter expressions or seeded random scoring</td><td style="text-align:left">Use <a href="/docs/it/boost-ranker.md">Boost Ranker</a></td></tr>
+<tr><td style="text-align:left">Combine multiple signals in sequence (such as freshness decay, popularity, and score rounding)</td><td style="text-align:left">Use <strong>Function Chain</strong></td></tr>
+<tr><td style="text-align:left">Apply business scoring or external model reranking after hybrid search fusion</td><td style="text-align:left">Use <strong>Function Chain</strong></td></tr>
+<tr><td style="text-align:left">Rescore or trim candidates early on QueryNode (L0/L1), or score tabular features with XGBoost</td><td style="text-align:left">Use <strong>Function Chain</strong></td></tr>
 </tbody>
 </table>
-<h2 id="What-changes-when-you-switch" class="common-anchor-header">Cosa cambia quando si effettua il passaggio<button data-href="#What-changes-when-you-switch" class="anchor-icon" translate="no">
+<h2 id="What-changes-when-you-switch" class="common-anchor-header">What changes when you switch<button data-href="#What-changes-when-you-switch" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -69,14 +67,14 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Se si utilizza già una funzione di riclassificazione autonoma e si decide di riscriverla come catena di funzioni, occorre tenere conto di quattro differenze contrattuali:</p>
+    </button></h2><p>If you already use a standalone Rerank Function and decide to rewrite it as a Function Chain, account for four contract differences:</p>
 <ul>
-<li><strong>Sostituisci ` <code translate="no">ranker</code> ` con ` <code translate="no">function_chains</code> `</strong>: non è possibile passare sia ` <code translate="no">ranker</code> ` che ` <code translate="no">function_chains</code> ` nella stessa richiesta di ricerca ordinaria o ibrida di primo livello.</li>
-<li><strong>Aggiungere esplicitamente <code translate="no">sort</code> a L2</strong>: i ranker autonomi riordinano automaticamente i candidati in base al punteggio ricalcolato. In una catena di funzioni <code translate="no">L2_RERANK</code>, <code translate="no">map(&quot;$score&quot;, ...)</code> aggiorna i punteggi dei candidati senza riordinarli; aggiungere <code translate="no">.sort(col(&quot;$score&quot;), desc=True, tie_break_col=col(&quot;$id&quot;))</code> in modo che il punteggio ricalcolato determini l’ordine dei risultati.</li>
-<li><strong>Combina esplicitamente <code translate="no">fn.decay</code> con <code translate="no">$score</code></strong>: <a href="/docs/it/decay-ranker-overview.md">il Decay Ranker</a> autonomo calcola un fattore di decadimento e lo combina automaticamente con la similarità vettoriale. Nella catena di funzioni, <code translate="no">fn.decay(...)</code> produce un fattore di decadimento <code translate="no">[0, 1]</code> puro che devi combinare esplicitamente con <code translate="no">col(&quot;$score&quot;)</code> tramite <code translate="no">fn.num_combine(...)</code>.</li>
-<li><strong>Verifica la direzione e la scala del segnale prima di « <code translate="no">fn.num_combine</code></strong> »: «Standalone Decay Ranker» converte automaticamente le distanze <code translate="no">L2</code> e <code translate="no">JACCARD</code> in punteggi <code translate="no">[0, 1]</code> del tipo «più alto è meglio» prima della combinazione. « <code translate="no">fn.num_combine(...)</code> » combina i valori di input grezzi così come forniti: verifica la polarità e la scala del segnale (vedi <a href="/docs/it/metric.md">«Tipi di metriche»</a>) prima di combinare i punteggi.</li>
+<li><strong>Replace <code translate="no">ranker</code> with <code translate="no">function_chains</code></strong>: You cannot pass both <code translate="no">ranker</code> and <code translate="no">function_chains</code> in the same ordinary search or top-level hybrid search request.</li>
+<li><strong>Add explicit <code translate="no">sort</code> at L2</strong>: Standalone rankers automatically reorder candidates by the reranked score. In an <code translate="no">L2_RERANK</code> Function Chain, <code translate="no">map(&quot;$score&quot;, ...)</code> updates candidate scores without reordering them—append <code translate="no">.sort(col(&quot;$score&quot;), desc=True, tie_break_col=col(&quot;$id&quot;))</code> so the rewritten score determines result order.</li>
+<li><strong>Combine <code translate="no">fn.decay</code> explicitly with <code translate="no">$score</code></strong>: Standalone <a href="/docs/it/decay-ranker-overview.md">Decay Ranker</a> computes a decay factor and combines it with vector similarity automatically. In Function Chain, <code translate="no">fn.decay(...)</code> outputs a pure <code translate="no">[0, 1]</code> decay factor that you explicitly combine with <code translate="no">col(&quot;$score&quot;)</code> through <code translate="no">fn.num_combine(...)</code>.</li>
+<li><strong>Check signal direction and scale before <code translate="no">fn.num_combine</code></strong>: Standalone Decay Ranker automatically converts <code translate="no">L2</code> and <code translate="no">JACCARD</code> distances into <code translate="no">[0, 1]</code> higher-is-better scores before combining. <code translate="no">fn.num_combine(...)</code> combines raw input values as provided—verify signal polarity and scale (see <a href="/docs/it/metric.md">Metric Types</a>) before combining scores.</li>
 </ul>
-<h2 id="Convert-an-existing-rerank-function" class="common-anchor-header">Convertire una funzione di riorganizzazione esistente<button data-href="#Convert-an-existing-rerank-function" class="anchor-icon" translate="no">
+<h2 id="Convert-an-existing-rerank-function" class="common-anchor-header">Convert an existing rerank function<button data-href="#Convert-an-existing-rerank-function" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -91,8 +89,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Le coppie "prima e dopo" riportate di seguito mostrano come riscrivere ciascuna funzione di riclassificazione autonoma come un equivalente <code translate="no">FunctionChain</code>. Per i dettagli completi sugli operatori e sulle espressioni, consultare <a href="/docs/it/function-chain-reference.md">il Riferimento alla catena di funzioni</a>.</p>
-<h3 id="Weighted-Ranker-to-mergeweighted" class="common-anchor-header">Weighted Ranker in <code translate="no">merge(&quot;weighted&quot;)</code><button data-href="#Weighted-Ranker-to-mergeweighted" class="anchor-icon" translate="no">
+    </button></h2><p>The before-and-after pairs below show how to rewrite each standalone Rerank Function as an equivalent <code translate="no">FunctionChain</code>. For full operator and expression details, see <a href="/docs/it/function-chain-reference.md">Function Chain Reference</a>.</p>
+<h3 id="Weighted-Ranker-to-mergeweighted" class="common-anchor-header">Weighted Ranker to <code translate="no">merge(&quot;weighted&quot;)</code><button data-href="#Weighted-Ranker-to-mergeweighted" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -107,8 +105,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Si applica alla <a href="/docs/it/multi-vector-search.md">ricerca ibrida</a> (Milvus v3.0.3 o successive).</p>
-<p><strong>Prima ( <a href="/docs/it/weighted-ranker.md">Weighted Ranker</a> autonomo):</strong></p>
+    </button></h3><p>Applies to <a href="/docs/it/multi-vector-search.md">hybrid search</a> (Milvus v3.0.3 or later).</p>
+<p><strong>Before (standalone <a href="/docs/it/weighted-ranker.md">Weighted Ranker</a>):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
 weighted_ranker = Function(
@@ -130,7 +128,7 @@ results = client.hybrid_search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>Dopo (catena di funzioni):</strong></p>
+<p><strong>After (Function Chain):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col
 
@@ -149,7 +147,7 @@ results = client.hybrid_search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="RRF-Ranker-to-mergerrf" class="common-anchor-header">Classificatore RRF in <code translate="no">merge(&quot;rrf&quot;)</code><button data-href="#RRF-Ranker-to-mergerrf" class="anchor-icon" translate="no">
+<h3 id="RRF-Ranker-to-mergerrf" class="common-anchor-header">RRF Ranker to <code translate="no">merge(&quot;rrf&quot;)</code><button data-href="#RRF-Ranker-to-mergerrf" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -164,8 +162,8 @@ results = client.hybrid_search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Si applica alla <a href="/docs/it/multi-vector-search.md">ricerca ibrida</a> (Milvus v3.0.3 o successive). La catena di funzioni <code translate="no">merge(&quot;rrf&quot;, ...)</code> supporta anche l'<code translate="no">weights</code> e opzionale per ogni sotto-ricerca in <code translate="no">[0, 1]</code>.</p>
-<p><strong>Prima ( <a href="/docs/it/rrf-ranker.md">classificatore RRF</a> autonomo):</strong></p>
+    </button></h3><p>Applies to <a href="/docs/it/multi-vector-search.md">hybrid search</a> (Milvus v3.0.3 or later). Function Chain <code translate="no">merge(&quot;rrf&quot;, ...)</code> also supports optional per-sub-search <code translate="no">weights</code> in <code translate="no">[0, 1]</code>.</p>
+<p><strong>Before (standalone <a href="/docs/it/rrf-ranker.md">RRF Ranker</a>):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
 rrf_ranker = Function(
@@ -186,7 +184,7 @@ results = client.hybrid_search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>Dopo (Function Chain):</strong></p>
+<p><strong>After (Function Chain):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col
 
@@ -205,7 +203,7 @@ results = client.hybrid_search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Decay-Ranker-to-fndecay-and-fnnumcombine" class="common-anchor-header">Decay Ranker a <code translate="no">fn.decay</code> e <code translate="no">fn.num_combine</code><button data-href="#Decay-Ranker-to-fndecay-and-fnnumcombine" class="anchor-icon" translate="no">
+<h3 id="Decay-Ranker-to-fndecay-and-fnnumcombine" class="common-anchor-header">Decay Ranker to <code translate="no">fn.decay</code> and <code translate="no">fn.num_combine</code><button data-href="#Decay-Ranker-to-fndecay-and-fnnumcombine" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -220,8 +218,8 @@ results = client.hybrid_search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Si applica alla ricerca ordinaria.</p>
-<p><strong>Prima ( <a href="/docs/it/decay-ranker-overview.md">Decay Ranker</a> autonomo):</strong></p>
+    </button></h3><p>Applies to ordinary search.</p>
+<p><strong>Before (standalone <a href="/docs/it/decay-ranker-overview.md">Decay Ranker</a>):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
 decay_ranker = Function(
@@ -248,7 +246,7 @@ results = client.search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>Dopo (catena di funzioni):</strong></p>
+<p><strong>After (Function Chain):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -283,12 +281,12 @@ results = client.search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Mantenere allineati questi due dettagli durante la conversione:</p>
+<p>Keep these two details aligned during conversion:</p>
 <ul>
-<li><strong>Unità di tempo</strong>: allineare <code translate="no">origin</code>, <code translate="no">scale</code> e <code translate="no">offset</code> all’unità memorizzata nel campo (secondi per i secondi interi dell’epoca, oppure microsecondi dell’epoca per i campi <code translate="no">TIMESTAMPTZ</code> ).</li>
-<li><strong>Modalità di combinazione</strong>: per impostazione predefinita, Decay Ranker autonomo moltiplica la somiglianza e il decadimento (<code translate="no">mode=&quot;multiply&quot;</code> per metriche in cui un valore più alto è migliore, come <code translate="no">COSINE</code> o <code translate="no">IP</code>). Con Function Chain, è anche possibile passare a <code translate="no">mode=&quot;weighted&quot;</code> o aggiungere segnali aggiuntivi come <code translate="no">popularity</code> nella stessa chiamata <code translate="no">fn.num_combine(...)</code>.</li>
+<li><strong>Time units</strong>: Match <code translate="no">origin</code>, <code translate="no">scale</code>, and <code translate="no">offset</code> to your field’s stored unit (seconds for integer epoch seconds, or epoch microseconds for <code translate="no">TIMESTAMPTZ</code> fields).</li>
+<li><strong>Combination mode</strong>: Standalone Decay Ranker multiplies similarity and decay by default (<code translate="no">mode=&quot;multiply&quot;</code> for higher-is-better metrics such as <code translate="no">COSINE</code> or <code translate="no">IP</code>). With Function Chain, you can also switch to <code translate="no">mode=&quot;weighted&quot;</code> or add extra signals such as <code translate="no">popularity</code> in the same <code translate="no">fn.num_combine(...)</code> call.</li>
 </ul>
-<h3 id="Model-Ranker-to-fnrerankmodel" class="common-anchor-header">Modella il Ranker per <code translate="no">fn.rerank_model</code><button data-href="#Model-Ranker-to-fnrerankmodel" class="anchor-icon" translate="no">
+<h3 id="Model-Ranker-to-fnrerankmodel" class="common-anchor-header">Model Ranker to <code translate="no">fn.rerank_model</code><button data-href="#Model-Ranker-to-fnrerankmodel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -303,8 +301,8 @@ results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Si applica a <code translate="no">L2_RERANK</code>.</p>
-<p><strong>Prima ( <a href="/docs/it/model-ranker-overview.md">Model Ranker</a> autonomo):</strong></p>
+    </button></h3><p>Applies to <code translate="no">L2_RERANK</code>.</p>
+<p><strong>Before (standalone <a href="/docs/it/model-ranker-overview.md">Model Ranker</a>):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
 model_ranker = Function(
@@ -330,7 +328,7 @@ results = client.search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>Dopo (Function Chain):</strong></p>
+<p><strong>After (Function Chain):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -360,7 +358,7 @@ results = client.search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Verify-ranking-parity" class="common-anchor-header">Verifica della parità di classificazione<button data-href="#Verify-ranking-parity" class="anchor-icon" translate="no">
+<h2 id="Verify-ranking-parity" class="common-anchor-header">Verify ranking parity<button data-href="#Verify-ranking-parity" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -375,14 +373,14 @@ results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Prima di trasferire il traffico di produzione da <code translate="no">ranker</code> a <code translate="no">function_chains</code>, verificare la corrispondenza su un insieme rappresentativo di query:</p>
+    </button></h2><p>Before switching production traffic from <code translate="no">ranker</code> to <code translate="no">function_chains</code>, verify parity on a representative query set:</p>
 <ol>
-<li>Eseguire le stesse query con <code translate="no">ranker</code> e con la versione riscritta <code translate="no">function_chains</code> su dati identici e <code translate="no">limit</code>.</li>
-<li>Verificare che l'ordinamento dei candidati corrisponda alle aspettative: se i punteggi cambiano mentre l'ordine rimane invariato, verificare che la catena L2 termini con un <code translate="no">sort(col(&quot;$score&quot;), desc=True, tie_break_col=col(&quot;$id&quot;))</code> esplicito.</li>
-<li>Per le raccolte <code translate="no">L2</code> o <code translate="no">JACCARD</code> convertite da Decay Ranker, verificare la polarità e la scala del punteggio prima di combinare <code translate="no">$score</code> con <code translate="no">fn.decay(...)</code>.</li>
-<li>Verificare che <code translate="no">output_fields</code> restituisca i campi della raccolta previsti senza fare affidamento su input interni alla catena o variabili intermedie.</li>
+<li>Run the same queries with <code translate="no">ranker</code> and with the rewritten <code translate="no">function_chains</code> on identical data and <code translate="no">limit</code>.</li>
+<li>Confirm that candidate ordering matches expectations—if scores change while order stays unchanged, verify that your L2 chain ends with an explicit <code translate="no">sort(col(&quot;$score&quot;), desc=True, tie_break_col=col(&quot;$id&quot;))</code>.</li>
+<li>For <code translate="no">L2</code> or <code translate="no">JACCARD</code> collections converted from Decay Ranker, verify score polarity and scale before combining <code translate="no">$score</code> with <code translate="no">fn.decay(...)</code>.</li>
+<li>Confirm that <code translate="no">output_fields</code> returns the expected collection fields without relying on chain-internal inputs or intermediate variables.</li>
 </ol>
-<h2 id="Next-steps" class="common-anchor-header">Prossimi passi<button data-href="#Next-steps" class="anchor-icon" translate="no">
+<h2 id="Next-steps" class="common-anchor-header">Next steps<button data-href="#Next-steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -398,7 +396,7 @@ results = client.search(
         ></path>
       </svg>
     </button></h2><ul>
-<li>Combina la ricerca ibrida fusa con il riordino multisegnale in " <a href="/docs/it/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search with Function Chain</a>".</li>
-<li>Aggiungere il punteggio tabulare di QueryNode in " <a href="/docs/it/rerank-with-xgboost.md">Rerank with XGBoost</a>".</li>
-<li>Esamina tutti gli operatori, le espressioni e i limiti in " <a href="/docs/it/function-chain-reference.md">Function Chain Reference</a>".</li>
+<li>Combine fused hybrid search with multi-signal reranking in <a href="/docs/it/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search with Function Chain</a>.</li>
+<li>Add QueryNode tabular scoring in <a href="/docs/it/rerank-with-xgboost.md">Rerank with XGBoost</a>.</li>
+<li>Review all operators, expressions, and limits in <a href="/docs/it/function-chain-reference.md">Function Chain Reference</a>.</li>
 </ul>

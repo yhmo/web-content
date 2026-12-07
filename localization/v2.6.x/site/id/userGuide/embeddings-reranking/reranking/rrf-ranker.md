@@ -2,13 +2,12 @@
 id: rrf-ranker.md
 title: RRF Ranker
 summary: >-
-  Reciprocal Rank Fusion (RRF) Ranker adalah strategi penentuan peringkat ulang
-  untuk pencarian hibrida Milvus yang menyeimbangkan hasil dari berbagai jalur
-  pencarian vektor berdasarkan posisi peringkatnya, bukan skor kesamaan
-  mentahnya. Sama seperti turnamen olahraga yang mempertimbangkan peringkat para
-  pemain daripada statistik individu, RRF Ranker menggabungkan hasil pencarian
-  berdasarkan seberapa tinggi peringkat setiap item di jalur pencarian yang
-  berbeda, sehingga menghasilkan peringkat akhir yang adil dan seimbang.
+  Reciprocal Rank Fusion (RRF) Ranker is a reranking strategy for Milvus hybrid
+  search that balances results from multiple vector search paths based on their
+  ranking positions rather than their raw similarity scores. Like a sports
+  tournament that considers players' rankings rather than individual statistics,
+  RRF Ranker combines search results based on how highly each item ranks in
+  different search paths, creating a fair and balanced final ranking.
 ---
 <h1 id="RRF-Ranker" class="common-anchor-header">RRF Ranker<button data-href="#RRF-Ranker" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -25,8 +24,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Reciprocal Rank Fusion (RRF) Ranker adalah strategi penataan ulang peringkat untuk pencarian hibrida Milvus yang menyeimbangkan hasil dari berbagai jalur pencarian vektor berdasarkan posisi peringkatnya, bukan skor kesamaan mentahnya. Seperti turnamen olahraga yang mempertimbangkan peringkat pemain daripada statistik individu, RRF Ranker menggabungkan hasil pencarian berdasarkan seberapa tinggi peringkat setiap item di jalur pencarian yang berbeda, sehingga menghasilkan peringkat akhir yang adil dan seimbang.</p>
-<h2 id="When-to-use-RRF-Ranker" class="common-anchor-header">Kapan Menggunakan RRF Ranker<button data-href="#When-to-use-RRF-Ranker" class="anchor-icon" translate="no">
+    </button></h1><p>Reciprocal Rank Fusion (RRF) Ranker is a reranking strategy for Milvus hybrid search that balances results from multiple vector search paths based on their ranking positions rather than their raw similarity scores. Like a sports tournament that considers players’ rankings rather than individual statistics, RRF Ranker combines search results based on how highly each item ranks in different search paths, creating a fair and balanced final ranking.</p>
+<h2 id="When-to-use-RRF-Ranker" class="common-anchor-header">When to use RRF Ranker<button data-href="#When-to-use-RRF-Ranker" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -41,37 +40,37 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>RRF Ranker dirancang khusus untuk skenario pencarian hibrida di mana Anda ingin menyeimbangkan hasil dari beberapa jalur pencarian vektor tanpa menetapkan bobot kepentingan yang eksplisit. Strategi ini sangat efektif untuk:</p>
+    </button></h2><p>RRF Ranker is specifically designed for hybrid search scenarios where you want to balance results from multiple vector search paths without assigning explicit importance weights. It’s particularly effective for:</p>
 <table>
    <tr>
-     <th><p>Contoh Penggunaan</p></th>
-     <th><p>Contoh</p></th>
-     <th><p>Mengapa RRF Ranker Berfungsi dengan Baik</p></th>
+     <th><p>Use Case</p></th>
+     <th><p>Example</p></th>
+     <th><p>Why RRF Ranker Works Well</p></th>
    </tr>
    <tr>
-     <td><p>Pencarian multimodal dengan bobot yang sama</p></td>
-     <td><p>Pencarian gambar-teks di mana kedua modalitas memiliki bobot yang sama</p></td>
-     <td><p>Menyeimbangkan hasil tanpa memerlukan penetapan bobot yang sewenang-wenang</p></td>
+     <td><p>Multimodal search with equal importance</p></td>
+     <td><p>Image-text search where both modalities matter equally</p></td>
+     <td><p>Balances results without requiring arbitrary weight assignments</p></td>
    </tr>
    <tr>
-     <td><p>Pencarian vektor ensemble</p></td>
-     <td><p>Menggabungkan hasil dari berbagai model embedding</p></td>
-     <td><p>Menggabungkan peringkat secara demokratis tanpa mengutamakan distribusi skor model tertentu</p></td>
+     <td><p>Ensemble vector search</p></td>
+     <td><p>Combining results from different embedding models</p></td>
+     <td><p>Democratically merges rankings without favoring any particular model's scoring distribution</p></td>
    </tr>
    <tr>
-     <td><p>Pencarian lintas bahasa</p></td>
-     <td><p>Menemukan dokumen dalam berbagai bahasa</p></td>
-     <td><p>Menyusun peringkat hasil secara adil tanpa memandang karakteristik embedding yang spesifik untuk bahasa tertentu</p></td>
+     <td><p>Cross-lingual search</p></td>
+     <td><p>Finding documents across multiple languages</p></td>
+     <td><p>Ranks results fairly regardless of language-specific embedding characteristics</p></td>
    </tr>
    <tr>
-     <td><p>Rekomendasi ahli</p></td>
-     <td><p>Menggabungkan rekomendasi dari berbagai sistem ahli</p></td>
-     <td><p>Membuat peringkat konsensus ketika sistem yang berbeda menggunakan metode penilaian yang tidak dapat dibandingkan</p></td>
+     <td><p>Expert recommendations</p></td>
+     <td><p>Combining recommendations from multiple expert systems</p></td>
+     <td><p>Creates consensus rankings when different systems use incomparable scoring methods</p></td>
    </tr>
 </table>
-<p>Jika aplikasi pencarian hibrida Anda memerlukan penyeimbangan beberapa jalur pencarian secara demokratis tanpa menetapkan bobot eksplisit, RRF Ranker adalah pilihan ideal Anda.</p>
-<p>Jika beberapa jalur pencarian lebih andal daripada yang lain tetapi skor mentahnya tidak dapat dibandingkan, Anda tetap dapat menggabungkan hasil berdasarkan peringkat dan memberikan bobot tersendiri pada setiap jalur. Untuk detailnya, lihat <a href="/docs/id/v2.6.x/rrf-ranker.md#Assign-weights-to-search-paths">Menetapkan bobot ke jalur pencarian</a>. Untuk menggabungkan skor jalur alih-alih peringkatnya, gunakan <a href="/docs/id/v2.6.x/weighted-ranker.md">Weighted Ranker</a>.</p>
-<h2 id="Mechanism-of-RRF-Ranker" class="common-anchor-header">Mekanisme RRF Ranker<button data-href="#Mechanism-of-RRF-Ranker" class="anchor-icon" translate="no">
+<p>If your hybrid search application requires balancing multiple search paths democratically without assigning explicit weights, RRF Ranker is your ideal choice.</p>
+<p>If some search paths are more reliable than others but their raw scores are not comparable, you can still fuse results by rank and give each path its own weight. For details, refer to <a href="/docs/id/v2.6.x/rrf-ranker.md#Assign-weights-to-search-paths">Assign weights to search paths</a>. To combine the paths’ scores instead of their ranks, use <a href="/docs/id/v2.6.x/weighted-ranker.md">Weighted Ranker</a>.</p>
+<h2 id="Mechanism-of-RRF-Ranker" class="common-anchor-header">Mechanism of RRF Ranker<button data-href="#Mechanism-of-RRF-Ranker" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -86,20 +85,20 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Alur kerja utama strategi RRFRanker adalah sebagai berikut:</p>
+    </button></h2><p>The main workflow of the RRFRanker strategy is as follows:</p>
 <ol>
-<li><p><strong>Kumpulkan Peringkat Pencarian</strong>: Kumpulkan peringkat hasil dari setiap jalur pencarian vektor (rank_1, rank_2).</p></li>
-<li><p><strong>Menggabungkan Peringkat</strong>: Konversikan peringkat dari setiap jalur (rank_rrf_1, rank_rrf_2) sesuai dengan rumus.</p>
-<p>Rumus perhitungannya melibatkan <em>N</em>, yang mewakili jumlah hasil pencarian. <em>ranki</em>(<em>d</em>) adalah posisi peringkat dokumen <em>d</em> yang dihasilkan oleh pencari <em>ke-i</em>. <em>k</em> adalah parameter perataan yang biasanya ditetapkan pada 60.</p></li>
-<li><p><strong>Agregasi Peringkat</strong>: Menyusun ulang peringkat hasil pencarian berdasarkan peringkat gabungan untuk menghasilkan hasil akhir.</p></li>
+<li><p><strong>Collect Search Rankings</strong>: Collect the rankings of results from each path of vector search (rank_1, rank_2).</p></li>
+<li><p><strong>Merge Rankings</strong>: Convert the rankings from each path (rank_rrf_1, rank_rrf_2) according to a formula.</p>
+<p>The calculation formula involves <em>N</em>, which represents the number of retrievals. <em>ranki</em>(<em>d</em>) is the ranking position of document <em>d</em>  generated by the <em>i(th)</em> retriever. <em>k</em> is a smoothing parameter typically set at 60.</p></li>
+<li><p><strong>Aggregate Rankings</strong>: Re-rank the search results based on the combined rankings to produce the final results.</p></li>
 </ol>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v2.6.x/assets/rrf-ranker.png" alt="Rrf Ranker" class="doc-image" id="rrf-ranker" /> 
-   <span>Rrf Ranker</span>
-  
- </span></p>
-<h2 id="Example-of-RRF-Ranker" class="common-anchor-header">Contoh RRF Ranker<button data-href="#Example-of-RRF-Ranker" class="anchor-icon" translate="no">
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v2.6.x/assets/rrf-ranker.png" alt="Rrf Ranker" class="doc-image" id="rrf-ranker" />
+    <span>Rrf Ranker</span>
+  </span>
+</p>
+<h2 id="Example-of-RRF-Ranker" class="common-anchor-header">Example of RRF Ranker<button data-href="#Example-of-RRF-Ranker" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -114,13 +113,13 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Contoh ini menunjukkan Pencarian Hibrida (topK=5) pada vektor sparse-dense dan menggambarkan bagaimana strategi RRFRanker menyusun ulang peringkat hasil dari dua pencarian ANN.</p>
+    </button></h2><p>This example demonstrates a Hybrid Search (topK=5) on sparse-dense vectors and illustrates how the RRFRanker strategy reranks the results from two ANN searches.</p>
 <ul>
-<li><p>Hasil pencarian ANN pada vektor teks yang jarang (topK=5):</p>
+<li><p>Results of ANN search on sparse vectors of texts （topK=5)：</p>
 <p><table>
 <tr>
 <th><p><strong>ID</strong></p></th>
-<th><p><strong>Peringkat (sparse)</strong></p></th>
+<th><p><strong>Rank (sparse)</strong></p></th>
 </tr>
 <tr>
 <td><p>101</p></td>
@@ -143,11 +142,11 @@ summary: >-
 <td><p>5</p></td>
 </tr>
 </table></p></li>
-<li><p>Hasil pencarian ANN pada vektor teks yang padat (topK=5):</p>
+<li><p>Results of ANN search on dense vectors of texts （topK=5)：</p>
 <p><table>
 <tr>
 <th><p><strong>ID</strong></p></th>
-<th><p><strong>Peringkat (padat)</strong></p></th>
+<th><p><strong>Rank (dense)</strong></p></th>
 </tr>
 <tr>
 <td><p>198</p></td>
@@ -170,97 +169,97 @@ summary: >-
 <td><p>5</p></td>
 </tr>
 </table></p></li>
-<li><p>Gunakan RRF untuk menyusun ulang peringkat dari dua kumpulan hasil pencarian. Asumsikan bahwa parameter smoothing <code translate="no">k</code> ditetapkan sebesar 60.</p>
+<li><p>Use RRF to rearrange the rankings of the two sets of search results. Assume that the smoothing parameter <code translate="no">k</code> is set at 60.</p>
 <p><table>
 <tr>
 <th><p><strong>ID</strong></p></th>
-<th><p><strong>Skor (Sparse)</strong></p></th>
-<th><p><strong>Skor (Padat)</strong></p></th>
-<th><p><strong>Skor Akhir</strong></p></th>
+<th><p><strong>Score (Sparse)</strong></p></th>
+<th><p><strong>Score (Dense)</strong></p></th>
+<th><p><strong>Final Score</strong></p></th>
 </tr>
 <tr>
 <td><p>101</p></td>
 <td><p>1</p></td>
 <td><p>2</p></td>
-<td><p>1/(60+1)+1/(60+2) = 0,03252247</p></td>
+<td><p>1/(60+1)+1/(60+2) = 0.03252247</p></td>
 </tr>
 <tr>
 <td><p>198</p></td>
 <td><p>4</p></td>
 <td><p>1</p></td>
-<td><p>1/(60+4)+1/(60+1) = 0,03201844</p></td>
+<td><p>1/(60+4)+1/(60+1) = 0.03201844</p></td>
 </tr>
 <tr>
 <td><p>175</p></td>
 <td><p>5</p></td>
 <td><p>4</p></td>
-<td><p>1/(60+5)+1/(60+4) = 0,03100962</p></td>
+<td><p>1/(60+5)+1/(60+4) = 0.03100962</p></td>
 </tr>
 <tr>
 <td><p>203</p></td>
 <td><p>2</p></td>
 <td><p>N/A</p></td>
-<td><p>1/(60+2) = 0,01612903</p></td>
+<td><p>1/(60+2) = 0.01612903</p></td>
 </tr>
 <tr>
 <td><p>150</p></td>
 <td><p>3</p></td>
 <td><p>N/A</p></td>
-<td><p>1/(60+3) = 0,01587302</p></td>
+<td><p>1/(60+3) = 0.01587302</p></td>
 </tr>
 <tr>
 <td><p>110</p></td>
 <td><p>N/A</p></td>
 <td><p>3</p></td>
-<td><p>1/(60+3) = 0,01587302</p></td>
+<td><p>1/(60+3) = 0.01587302</p></td>
 </tr>
 <tr>
 <td><p>250</p></td>
 <td><p>N/A</p></td>
 <td><p>5</p></td>
-<td><p>1/(60+5) = 0,01538462</p></td>
+<td><p>1/(60+5) = 0.01538462</p></td>
 </tr>
 </table></p></li>
-<li><p>Hasil akhir setelah pengurutan ulang (topK=5):</p>
+<li><p>The final results after reranking（topK=5)：</p>
 <p><table>
 <tr>
-<th><p><strong>Peringkat</strong></p></th>
+<th><p><strong>Rank</strong></p></th>
 <th><p><strong>ID</strong></p></th>
-<th><p><strong>Skor Akhir</strong></p></th>
+<th><p><strong>Final Score</strong></p></th>
 </tr>
 <tr>
 <td><p>1</p></td>
 <td><p>101</p></td>
-<td><p>0,03252247</p></td>
+<td><p>0.03252247</p></td>
 </tr>
 <tr>
 <td><p>2</p></td>
 <td><p>198</p></td>
-<td><p>0,03201844</p></td>
+<td><p>0.03201844</p></td>
 </tr>
 <tr>
 <td><p>3</p></td>
 <td><p>175</p></td>
-<td><p>0,03100962</p></td>
+<td><p>0.03100962</p></td>
 </tr>
 <tr>
 <td><p>4</p></td>
 <td><p>203</p></td>
-<td><p>0,01612903</p></td>
+<td><p>0.01612903</p></td>
 </tr>
 <tr>
 <td><p>5</p></td>
 <td><p>150</p></td>
-<td><p>0,01587302</p></td>
+<td><p>0.01587302</p></td>
 </tr>
 <tr>
 <td><p>5</p></td>
 <td><p>110</p></td>
-<td><p>0,01587302</p></td>
+<td><p>0.01587302</p></td>
 </tr>
 </table></p></li>
 </ul>
-<h2 id="Usage-of-RRF-Ranker" class="common-anchor-header">Penggunaan RRF Ranker<button data-href="#Usage-of-RRF-Ranker" class="anchor-icon" translate="no">
+<h2 id="Usage-of-RRF-Ranker" class="common-anchor-header">Usage of RRF Ranker<button data-href="#Usage-of-RRF-Ranker" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -275,8 +274,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Saat menggunakan strategi pengurutan ulang RRF, Anda perlu mengonfigurasi parameter <code translate="no">k</code>. Ini adalah parameter perataan yang dapat secara efektif mengubah bobot relatif antara pencarian teks lengkap dan pencarian vektor. Nilai default parameter ini adalah 60, dan dapat disesuaikan dalam rentang (0, 16384). Nilai tersebut harus berupa bilangan desimal. Nilai yang direkomendasikan adalah antara [10, 100]. Meskipun <code translate="no">k=60</code> merupakan pilihan umum, nilai <code translate="no">k</code> yang optimal dapat bervariasi tergantung pada aplikasi dan dataset spesifik Anda. Kami merekomendasikan untuk menguji dan menyesuaikan parameter ini berdasarkan kasus penggunaan spesifik Anda guna mencapai kinerja terbaik.</p>
-<h3 id="Create-an-RRF-Ranker" class="common-anchor-header">Buat RRF Ranker<button data-href="#Create-an-RRF-Ranker" class="anchor-icon" translate="no">
+    </button></h2><p>When using the RRF reranking strategy, you need to configure the parameter <code translate="no">k</code>. It is a smoothing parameter that can effectively alter the relative weights of full-text search versus vector search. The default value of this parameter is 60, and it can be adjusted within a range of (0, 16384). The value should be floating-point numbers. The recommended value is between [10, 100]. While <code translate="no">k=60</code> is a common choice, the optimal <code translate="no">k</code> value can vary depending on your specific applications and datasets. We recommend testing and adjusting this parameter based on your specific use case to achieve the best performance.</p>
+<h3 id="Create-an-RRF-Ranker" class="common-anchor-header">Create an RRF Ranker<button data-href="#Create-an-RRF-Ranker" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -291,16 +290,16 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Setelah koleksi Anda disiapkan dengan beberapa bidang vektor, buatlah RRF Ranker dengan parameter smoothing yang sesuai:</p>
+    </button></h3><p>After your collection is set up with multiple vector fields, create an RRF Ranker with an appropriate smoothing parameter:</p>
 <div class="alert note">
-<p>Milvus 2.6.x dan versi selanjutnya memungkinkan Anda mengonfigurasi strategi reranking secara langsung melalui API <code translate="no">Function</code>. Jika Anda menggunakan versi sebelumnya (sebelum v2.6.0), lihat dokumentasi <a href="https://milvus.io/docs/v2.5.x/reranking.md#Usage-of-RRFRanker">Reranking</a> untuk petunjuk pengaturan.</p>
+<p>Milvus 2.6.x and later let you configure reranking strategies directly via the <code translate="no">Function</code> API. If you’re using an earlier release (before v2.6.0), refer to the <a href="https://milvus.io/docs/v2.5.x/reranking.md#Usage-of-RRFRanker">Reranking</a> documentation for setup instructions.</p>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
@@ -344,42 +343,42 @@ CreateCollectionReq.<span class="hljs-type">Function</span> <span class="hljs-va
 <table>
    <tr>
      <th><p>Parameter</p></th>
-     <th><p>Diperlukan?</p></th>
-     <th><p>Deskripsi</p></th>
-     <th><p>Nilai/Contoh</p></th>
+     <th><p>Required?</p></th>
+     <th><p>Description</p></th>
+     <th><p>Value/Example</p></th>
    </tr>
    <tr>
      <td><p><code translate="no">name</code></p></td>
-     <td><p>Ya</p></td>
-     <td><p>Pengidentifikasi unik untuk Fungsi ini</p></td>
+     <td><p>Yes</p></td>
+     <td><p>Unique identifier for this Function</p></td>
      <td><p><code translate="no">"rrf"</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">input_field_names</code></p></td>
-     <td><p>Ya</p></td>
-     <td><p>Daftar bidang vektor yang akan diterapkan fungsi ini (harus kosong untuk RRF Ranker)</p></td>
+     <td><p>Yes</p></td>
+     <td><p>List of vector fields to apply the function to (must be empty for RRF Ranker)</p></td>
      <td><p>[]</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">function_type</code></p></td>
-     <td><p>Ya</p></td>
-     <td><p>Jenis Fungsi yang akan dipanggil; gunakan " <code translate="no">RERANK</code> " untuk menentukan strategi pengurutan ulang</p></td>
+     <td><p>Yes</p></td>
+     <td><p>The type of Function to invoke; use <code translate="no">RERANK</code> to specify a reranking strategy</p></td>
      <td><p><code translate="no">FunctionType.RERANK</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">params.reranker</code></p></td>
-     <td><p>Ya</p></td>
-     <td><p>Menentukan metode penentuan peringkat ulang yang akan digunakan.</p><p>Harus disetel ke <code translate="no">rrf</code> untuk menggunakan RRF Ranker.</p></td>
+     <td><p>Yes</p></td>
+     <td><p>Specifies the reranking method to use.</p><p>Must be set to <code translate="no">rrf</code> to use RRF Ranker.</p></td>
      <td><p><code translate="no">"rrf"</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">params.k</code></p></td>
-     <td><p>Tidak</p></td>
-     <td><p>Parameter perataan yang mengontrol dampak peringkat dokumen; nilai " <code translate="no">k</code> " yang lebih tinggi mengurangi sensitivitas terhadap peringkat teratas. Rentang: (0, 16384); default: <code translate="no">60</code>.</p><p>Untuk detailnya, lihat <a href="/docs/id/v2.6.x/rrf-ranker.md#Mechanism-of-RRF-Ranker">Mekanisme RRF Ranker</a>.</p></td>
+     <td><p>No</p></td>
+     <td><p>Smoothing parameter that controls the impact of document ranks; higher <code translate="no">k</code> reduces sensitivity to top ranks. Range: (0, 16384); default: <code translate="no">60</code>.</p><p>For details, refer to <a href="/docs/id/v2.6.x/rrf-ranker.md#Mechanism-of-RRF-Ranker">Mechanism of RRF Ranker</a>.</p></td>
      <td><p><code translate="no">100</code></p></td>
    </tr>
 </table>
-<h3 id="Assign-weights-to-search-paths" class="common-anchor-header">Tetapkan bobot pada jalur pencarian<button data-href="#Assign-weights-to-search-paths" class="anchor-icon" translate="no">
+<h3 id="Assign-weights-to-search-paths" class="common-anchor-header">Assign weights to search paths<button data-href="#Assign-weights-to-search-paths" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -394,69 +393,69 @@ CreateCollectionReq.<span class="hljs-type">Function</span> <span class="hljs-va
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Tetap <code translate="no">params.weights</code> agar setiap jalur pencarian memiliki pengaruh yang berbeda pada peringkat gabungan. Skor setiap dokumen menjadi <code translate="no">score(d) = Σ weights[i] / (k + rank_i(d))</code>. Nilai pada posisi <em>i</em> berlaku untuk permintaan pencarian <em>ke-i</em> dalam panggilan pencarian hibrida Anda, sesuai urutan Anda mengirimkan permintaan. Setiap bobot harus berkisar antara 0 hingga 1 (termasuk), dan Anda harus menyediakan tepat satu bobot per permintaan pencarian; jika tidak, permintaan tersebut akan gagal dengan kesalahan parameter. Bobot tidak dinormalisasi dan tidak perlu dijumlahkan menjadi 1. Bobot sebesar <code translate="no">0</code> menghilangkan kontribusi jalur tersebut terhadap skor, tetapi hasilnya tetap dapat muncul dalam hasil gabungan. Jika Anda mengabaikan <code translate="no">weights</code>, setiap jalur memiliki bobot 1, yang merupakan RRF klasik.</p>
+    </button></h3><p>Set <code translate="no">params.weights</code> to give each search path a different influence on the fused ranking. Each document’s score becomes <code translate="no">score(d) = Σ weights[i] / (k + rank_i(d))</code>. The value at position <em>i</em> applies to the <em>i</em>-th search request in your hybrid search call, in the order you pass the requests. Each weight must be from 0 to 1 inclusive, and you must provide exactly one weight per search request; otherwise, the request fails with a parameter error. Weights are not normalized and don’t need to sum to 1. A weight of <code translate="no">0</code> removes that path’s contribution to the score, but its results can still appear in the merged results. If you omit <code translate="no">weights</code>, every path has a weight of 1, which is classic RRF.</p>
 <div class="alert note">
-<p>RRF Berbobot memerlukan Milvus 2.6.23 atau yang lebih baru. Versi sebelumnya mengabaikan parameter <code translate="no">weights</code> tanpa menampilkan kesalahan dan menyusun peringkat hasil menggunakan RRF klasik.</p>
+<p>Weighted RRF requires Milvus 2.6.23 or later. Earlier versions ignore the <code translate="no">weights</code> parameter without returning an error and rank results with classic RRF.</p>
 </div>
-<p>Sebagai contoh, terapkan bobot ` <code translate="no">[0.3, 0.7]</code> ` pada <a href="/docs/id/v2.6.x/rrf-ranker.md#Example-of-RRF-Ranker">contoh sparse-dense</a> di atas dengan ` <code translate="no">k</code> ` diatur ke 60. Permintaan sparse diproses terlebih dahulu, sehingga ` <code translate="no">0.3</code> ` berlaku untuk pencarian sparse dan ` <code translate="no">0.7</code> ` untuk pencarian dense:</p>
+<p>For example, apply weights <code translate="no">[0.3, 0.7]</code> to the <a href="/docs/id/v2.6.x/rrf-ranker.md#Example-of-RRF-Ranker">sparse-dense example</a> above with <code translate="no">k</code> set to 60. The sparse request is passed first, so <code translate="no">0.3</code> applies to the sparse search and <code translate="no">0.7</code> to the dense search:</p>
 <table>
    <tr>
      <th><p><strong>ID</strong></p></th>
-     <th><p><strong>Peringkat (sparse)</strong></p></th>
-     <th><p><strong>Peringkat (padat)</strong></p></th>
-     <th><p><strong>Skor Akhir</strong></p></th>
+     <th><p><strong>Rank (sparse)</strong></p></th>
+     <th><p><strong>Rank (dense)</strong></p></th>
+     <th><p><strong>Final Score</strong></p></th>
    </tr>
    <tr>
      <td><p>101</p></td>
      <td><p>1</p></td>
      <td><p>2</p></td>
-     <td><p>0,3/(60+1)+0,7/(60+2) = 0,01620836</p></td>
+     <td><p>0.3/(60+1)+0.7/(60+2) = 0.01620836</p></td>
    </tr>
    <tr>
      <td><p>198</p></td>
      <td><p>4</p></td>
      <td><p>1</p></td>
-     <td><p>0,3/(60+4)+0,7/(60+1) = 0,01616291</p></td>
+     <td><p>0.3/(60+4)+0.7/(60+1) = 0.01616291</p></td>
    </tr>
    <tr>
      <td><p>175</p></td>
      <td><p>5</p></td>
      <td><p>4</p></td>
-     <td><p>0,3/(60+5)+0,7/(60+4) = 0,01555288</p></td>
+     <td><p>0.3/(60+5)+0.7/(60+4) = 0.01555288</p></td>
    </tr>
    <tr>
      <td><p>110</p></td>
      <td><p>N/A</p></td>
      <td><p>3</p></td>
-     <td><p>0,7/(60+3) = 0,01111111</p></td>
+     <td><p>0.7/(60+3) = 0.01111111</p></td>
    </tr>
    <tr>
      <td><p>250</p></td>
      <td><p>N/A</p></td>
      <td><p>5</p></td>
-     <td><p>0,7/(60+5) = 0,01076923</p></td>
+     <td><p>0.7/(60+5) = 0.01076923</p></td>
    </tr>
    <tr>
      <td><p>203</p></td>
      <td><p>2</p></td>
      <td><p>N/A</p></td>
-     <td><p>0,3/(60+2) = 0,00483871</p></td>
+     <td><p>0.3/(60+2) = 0.00483871</p></td>
    </tr>
    <tr>
      <td><p>150</p></td>
      <td><p>3</p></td>
      <td><p>N/A</p></td>
-     <td><p>0,3/(60+3) = 0,00476190</p></td>
+     <td><p>0.3/(60+3) = 0.00476190</p></td>
    </tr>
 </table>
-<p>Dengan topK=5, ID 110 dan 250, yang hanya muncul dalam hasil padat, menggantikan ID 203 dan 150 dalam hasil akhir.</p>
-<p>Untuk membuat RRF Ranker yang di-weight, tambahkan ` <code translate="no">weights</code> ` ke parameter ranker, lalu lewati ranker tersebut ke pencarian hibrida Anda seperti yang ditunjukkan pada bagian <a href="/docs/id/v2.6.x/rrf-ranker.md#Apply-to-hybrid-search">"Apply to hybrid search"</a>. Untuk cURL, gunakan objek tersebut sebagai nilai ` <code translate="no">rerank</code> ` dalam permintaan pencarian hibrida; untuk permintaan lengkap, lihat <a href="/docs/id/v2.6.x/multi-vector-search.md">Multi-Vector Hybrid Search</a>:</p>
+<p>With topK=5, IDs 110 and 250, which appear only in the dense results, replace IDs 203 and 150 in the final results.</p>
+<p>To create a weighted RRF Ranker, add <code translate="no">weights</code> to the ranker parameters, and then pass the ranker to your hybrid search as shown in <a href="/docs/id/v2.6.x/rrf-ranker.md#Apply-to-hybrid-search">Apply to hybrid search</a>. For cURL, use the object as the <code translate="no">rerank</code> value of a hybrid search request; for a complete request, refer to <a href="/docs/id/v2.6.x/multi-vector-search.md">Multi-Vector Hybrid Search</a>:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
@@ -514,9 +513,9 @@ rerank := entity.NewFunction().
 }
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Berikan bobot dalam bentuk yang ditunjukkan di atas. Kelas pembantu RRF pada SDK tidak memiliki opsi bobot, dan bobot yang ditambahkan melalui metode parameter generik akan diabaikan tanpa menimbulkan kesalahan.</p>
+<p>Pass weights in the forms shown above. The SDKs’ RRF helper classes have no weights option, and weights added to them through a generic parameter method are ignored without an error.</p>
 </div>
-<h3 id="Apply-to-hybrid-search" class="common-anchor-header">Terapkan pada pencarian hibrida<button data-href="#Apply-to-hybrid-search" class="anchor-icon" translate="no">
+<h3 id="Apply-to-hybrid-search" class="common-anchor-header">Apply to hybrid search<button data-href="#Apply-to-hybrid-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -531,13 +530,13 @@ rerank := entity.NewFunction().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>RRF Ranker dirancang khusus untuk operasi pencarian hibrida yang menggabungkan beberapa bidang vektor. Berikut cara menggunakannya dalam pencarian hibrida:</p>
+    </button></h3><p>RRF Ranker is designed specifically for hybrid search operations that combine multiple vector fields. Here’s how to use it in a hybrid search:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, AnnSearchRequest, RRFRanker
 
@@ -653,4 +652,4 @@ searchRequests.add(AnnSearchReq.builder()
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Untuk informasi lebih lanjut mengenai pencarian hibrida, lihat <a href="/docs/id/v2.6.x/multi-vector-search.md">Pencarian Hibrida Multi-Vektor</a>.</p>
+<p>For more information on hybrid search, refer to <a href="/docs/id/v2.6.x/multi-vector-search.md">Multi-Vector Hybrid Search</a>.</p>

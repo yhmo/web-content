@@ -1,7 +1,9 @@
 ---
 id: trie.md
 title: TRIE
-summary: 使用 TRIE 來加速 VARCHAR 欄位上的精確字串查詢與前綴篩選。
+summary: >-
+  Use TRIE to accelerate exact string lookups and prefix filters on VARCHAR
+  fields.
 ---
 <h1 id="TRIE" class="common-anchor-header">TRIE<button data-href="#TRIE" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -18,8 +20,8 @@ summary: 使用 TRIE 來加速 VARCHAR 欄位上的精確字串查詢與前綴�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">TRIE</code> 將字串組織成前綴樹，以加速精確查詢及前綴篩選操作，例如<code translate="no">name LIKE &quot;abc%&quot;</code> 。</p>
-<h2 id="Overview" class="common-anchor-header">概述<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">TRIE</code> organizes strings in a prefix tree to accelerate exact lookups and prefix filters such as <code translate="no">name LIKE &quot;abc%&quot;</code>.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -34,7 +36,7 @@ summary: 使用 TRIE 來加速 VARCHAR 欄位上的精確字串查詢與前綴�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">支援的資料類型<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">Supported data types<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -49,10 +51,10 @@ summary: 使用 TRIE 來加速 VARCHAR 欄位上的精確字串查詢與前綴�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>僅限<a href="/docs/zh-hant/string.md">VARCHAR 欄位</a>。對於 JSON 字串路徑，請在<a href="/docs/zh-hant/json-indexing.md">JSON 索引中</a>選擇相容的索引。</p>
+    </button></h3><p>Only <a href="/docs/zh-hant/string.md">VARCHAR fields</a>. For JSON string paths, choose a compatible index in <a href="/docs/zh-hant/json-indexing.md">JSON Indexing</a>.</p>
 <p><a id="Queries-accelerated-by-TRIE"></a></p>
 <p><a id="Supported-filters"></a></p>
-<h3 id="Filter-acceleration" class="common-anchor-header">篩選加速<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
+<h3 id="Filter-acceleration" class="common-anchor-header">Filter acceleration<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -67,30 +69,30 @@ summary: 使用 TRIE 來加速 VARCHAR 欄位上的精確字串查詢與前綴�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">TRIE</code> 索引可協助評估<code translate="no">VARCHAR</code> 欄位上的以下條件。以下表達式僅供示例：</p>
+    </button></h3><p>A <code translate="no">TRIE</code> index can help evaluate the following conditions on a <code translate="no">VARCHAR</code> field. The expressions are examples:</p>
 <table>
 <thead>
-<tr><th>可使用此索引的篩選條件</th><th>範例表達式</th></tr>
+<tr><th>Filters that can use the index</th><th>Example expression</th></tr>
 </thead>
 <tbody>
-<tr><td>等值 (<code translate="no">==</code>,<code translate="no">!=</code>)</td><td><code translate="no">category == &quot;books&quot;</code></td></tr>
-<tr><td>成員關係 (<code translate="no">in</code>,<code translate="no">not in</code>)</td><td><code translate="no">category in [&quot;books&quot;, &quot;electronics&quot;]</code></td></tr>
-<tr><td>前綴匹配</td><td><code translate="no">category LIKE &quot;elec%&quot;</code></td></tr>
-<tr><td>範圍 (<code translate="no">&lt;</code>,<code translate="no">&lt;=</code>,<code translate="no">&gt;</code>,<code translate="no">&gt;=</code>)</td><td><code translate="no">category &gt;= &quot;a&quot; and category &lt; &quot;m&quot;</code></td></tr>
+<tr><td>Equality (<code translate="no">==</code>, <code translate="no">!=</code>)</td><td><code translate="no">category == &quot;books&quot;</code></td></tr>
+<tr><td>Membership (<code translate="no">in</code>, <code translate="no">not in</code>)</td><td><code translate="no">category in [&quot;books&quot;, &quot;electronics&quot;]</code></td></tr>
+<tr><td>Prefix match</td><td><code translate="no">category LIKE &quot;elec%&quot;</code></td></tr>
+<tr><td>Range (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>)</td><td><code translate="no">category &gt;= &quot;a&quot; and category &lt; &quot;m&quot;</code></td></tr>
 </tbody>
 </table>
-<p>有關表達式語法，請參閱《<a href="/docs/zh-hant/basic-operators.md">基本運算子</a>與<a href="/docs/zh-hant/pattern-matching.md">模式匹配</a>》。</p>
-<p>範圍評估可能會遍歷多個索引字串。後綴、子字串、一般<code translate="no">LIKE</code> 以及正規表達式模式亦可針對索引字串進行評估，但這些操作可能需要遍歷許多不同的值。對於子字串或正規表達式工作負載，請根據其模式適用性規則比較<a href="/docs/zh-hant/fmindex.md">FMINDEX</a>與<a href="/docs/zh-hant/ngram.md">NGRAM</a>。</p>
+<p>For expression syntax, see <a href="/docs/zh-hant/basic-operators.md">Basic Operators</a> and <a href="/docs/zh-hant/pattern-matching.md">Pattern Matching</a>.</p>
+<p>Range evaluation may visit multiple indexed strings. Suffix, substring, general <code translate="no">LIKE</code>, and regex patterns can also be evaluated against the indexed strings, but they may require visiting many distinct values. For substring or regex workloads, compare <a href="/docs/zh-hant/fmindex.md">FMINDEX</a> and <a href="/docs/zh-hant/ngram.md">NGRAM</a> using their pattern eligibility rules.</p>
 <p><a id="Best-practices"></a></p>
-<p>請根據具代表性的字串長度、前綴及結果計數，比較查詢延遲。</p>
+<p>Compare query latency with representative string lengths, prefixes, and result counts.</p>
 <p><a id="Usage-notes"></a></p>
 <div class="alert note">
 <blockquote>
-<p>這些是索引功能，並非對有效篩選表達式的限制。有關共用查詢的限制，請參閱「<a href="/docs/zh-hant/scalar_index.md#Filter-execution">標量索引」</a>。關於<code translate="no">AND</code> 、<code translate="no">OR</code> 、<code translate="no">NOT</code> 以及 NULL 測試（<code translate="no">IS NULL</code> 、<code translate="no">IS NOT NULL</code> ），請參閱「<a href="/docs/zh-hant/basic-operators.md">基本運算子</a>」。</p>
+<p>These are index capabilities, not limits on valid filter expressions. See <a href="/docs/zh-hant/scalar_index.md#Filter-execution">Scalar Index</a> for shared lookup constraints. For <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, and NULL tests (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), see <a href="/docs/zh-hant/basic-operators.md">Basic Operators</a>.</p>
 </blockquote>
 </div>
 <p><a id="How-it-works"></a></p>
-<h3 id="How-TRIE-works" class="common-anchor-header">TRIE 的運作原理<button data-href="#How-TRIE-works" class="anchor-icon" translate="no">
+<h3 id="How-TRIE-works" class="common-anchor-header">How TRIE works<button data-href="#How-TRIE-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -106,12 +108,12 @@ summary: 使用 TRIE 來加速 VARCHAR 欄位上的精確字串查詢與前綴�
         ></path>
       </svg>
     </button></h3><p><details>
-<summary><strong>檢視前綴樹的查詢流程</strong></summary></p>
-<p>在建立索引時，Milvus 會將字串插入前綴樹並將其儲存下來。字元沿著邊儲存，共用前綴僅儲存一次，而每個終端節點則記錄與該字串相關的實體 ID。</p>
-<p>若進行等值比對，則遍歷樹結構至該字串的終端節點；若為前綴比對，則尋找前綴節點並從其子樹中收集 ID。查詢執行器將接收匹配的實體 ID。</p>
-<p>是否遍歷至字串或前綴節點取決於模式長度；返回匹配結果時，還需收集相關的實體 ID。</p>
+<summary><strong>View the prefix tree lookup process</strong></summary></p>
+<p>During index building, Milvus inserts strings into a prefix tree and persists it. Characters are stored along edges, shared prefixes are stored once, and each terminal node records the entity IDs with that string.</p>
+<p>For equality, traverse the tree to the exact string’s terminal node. For a prefix, find the prefix node and collect IDs from its subtree. The query executor receives the matching entity IDs.</p>
+<p>Traversing to the string or prefix node depends on the pattern length; returning matches also requires collecting the associated entity IDs.</p>
 <p></details></p>
-<h2 id="Create-a-TRIE-index" class="common-anchor-header">建立 TRIE 索引<button data-href="#Create-a-TRIE-index" class="anchor-icon" translate="no">
+<h2 id="Create-a-TRIE-index" class="common-anchor-header">Create a TRIE index<button data-href="#Create-a-TRIE-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -126,15 +128,15 @@ summary: 使用 TRIE 來加速 VARCHAR 欄位上的精確字串查詢與前綴�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>將 `<code translate="no">index_type</code> ` 設定為 `<code translate="no">TRIE</code>`；無需額外的索引參數：</p>
+    </button></h2><p>Set <code translate="no">index_type</code> to <code translate="no">TRIE</code>; no extra index parameters are required:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -274,7 +276,7 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Drop-an-index" class="common-anchor-header">刪除索引<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
+<h2 id="Drop-an-index" class="common-anchor-header">Drop an index<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -289,20 +291,20 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>使用 `<code translate="no">drop_index()</code> ` 方法從集合中移除現有索引。</p>
+    </button></h2><p>Use the <code translate="no">drop_index()</code> method to remove an existing index from a collection.</p>
 <div class="alert note">
 <blockquote>
-<p>有關刪除標量索引的發行版本要求，請參閱《<a href="/docs/zh-hant/scalar_index.md#Drop-index-compatibility">標量索引</a>》。</p>
+<p>For release requirements when dropping a scalar index, see <a href="/docs/zh-hant/scalar_index.md#Drop-index-compatibility">Scalar Index</a>.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_index(
     collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,   <span class="hljs-comment"># Name of the collection</span>

@@ -1,11 +1,11 @@
 ---
 id: privilege_group.md
-title: Crea un gruppo di privilegi
+title: Create Privilege Group
 summary: >-
-  Per semplificare il processo di assegnazione dei privilegi, si consiglia di
-  raggruppare più privilegi in un unico gruppo di privilegi.
+  To streamline the process of granting privileges, it is recommended that you
+  combine multiple privileges into a privilege group.
 ---
-<h1 id="Create-Privilege-Group" class="common-anchor-header">Crea un gruppo di privilegi<button data-href="#Create-Privilege-Group" class="anchor-icon" translate="no">
+<h1 id="Create-Privilege-Group" class="common-anchor-header">Create Privilege Group<button data-href="#Create-Privilege-Group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,8 +20,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Per semplificare il processo di concessione dei privilegi, si consiglia di raggruppare più privilegi in un unico gruppo di privilegi.</p>
-<h2 id="Privilege-group-vs-privileges" class="common-anchor-header">Gruppo di privilegi vs. privilegi<button data-href="#Privilege-group-vs-privileges" class="anchor-icon" translate="no">
+    </button></h1><p>To streamline the process of granting privileges, it is recommended that you combine multiple privileges into a privilege group.</p>
+<h2 id="Privilege-group-vs-privileges" class="common-anchor-header">Privilege group vs. privileges<button data-href="#Privilege-group-vs-privileges" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,20 +36,20 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Un gruppo di privilegi è costituito da più privilegi.</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/privilege-group-illustrated.png" alt="Privilege Group Illustrated" class="doc-image" id="privilege-group-illustrated" /> 
-   <span>Esempio di gruppo di privilegi</span>
-  
- </span></p>
-<p>Come mostrato nella figura sopra, supponiamo di dover assegnare tre diversi privilegi a un ruolo.</p>
+    </button></h2><p>A privilege group consists of multiple privileges.</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/privilege-group-illustrated.png" alt="Privilege Group Illustrated" class="doc-image" id="privilege-group-illustrated" />
+    <span>Privilege Group Illustrated</span>
+  </span>
+</p>
+<p>As shown in the figure above, suppose you need to grant three different privileges to a role.</p>
 <ul>
-<li><p>Se non si utilizza un gruppo di privilegi, è necessario concedere i privilegi tre volte.</p></li>
-<li><p>Se si utilizza un gruppo di privilegi, è sufficiente creare un gruppo di privilegi, aggiungere i tre privilegi a tale gruppo e assegnare il gruppo di privilegi al Ruolo A.</p></li>
+<li><p>If you do not use a privilege group, you need to grant the privileges three times.</p></li>
+<li><p>If you use a privilege group, you only need to create a privilege group and add the three privileges to this privilege group and grant the privilege group to Role A.</p></li>
 </ul>
-<p>Utilizzando un gruppo di privilegi, è possibile concedere più privilegi in blocco a un ruolo.</p>
-<h2 id="Built-in-privilege-groups" class="common-anchor-header">Gruppi di privilegi predefiniti<button data-href="#Built-in-privilege-groups" class="anchor-icon" translate="no">
+<p>By using a privilege group, you can grant multiple privileges in bulk to a role.</p>
+<h2 id="Built-in-privilege-groups" class="common-anchor-header">Built-in privilege groups<button data-href="#Built-in-privilege-groups" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -64,12 +64,12 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Per facilitare l’utilizzo, Milvus mette a disposizione un totale di 9 gruppi di privilegi predefiniti a livello di collezione, database e istanza: CollectionReadOnly, CollectionReadWrite, CollectionAdmin, DatabaseReadOnly, DatabaseReadWrite, DatabaseAdmin, ClusterReadOnly, ClusterReadWrite e ClusterAdmin.</p>
+    </button></h2><p>For ease-of-use, Milvus provides a total of 9 built-in privilege groups on the collection, database, and instance level: CollectionReadOnly, CollectionReadWrite, CollectionAdmin, DatabaseReadOnly, DatabaseReadWrite, DatabaseAdmin, ClusterReadOnly, ClusterReadWrite and ClusterAdmin.</p>
 <div class="alert note">
-<p>I tre livelli di gruppi di privilegi predefiniti non presentano una relazione a cascata. L’impostazione di un gruppo di privilegi a livello di istanza non imposta automaticamente le autorizzazioni per tutti i database e le collezioni presenti in tale istanza. I privilegi a livello di database e di collezione devono essere impostati manualmente.</p>
+<p>The three levels of built-in privilege groups do not have a cascading relationship. Setting a privilege group at the instance level does not automatically set permissions for all databases and collections under that instance. Privileges at the database and collection levels need to be set manually.</p>
 </div>
-<p>Le tabelle seguenti illustrano i privilegi inclusi in ciascuno dei gruppi di privilegi predefiniti.</p>
-<h3 id="Collection-level" class="common-anchor-header">Livello delle raccolte<button data-href="#Collection-level" class="anchor-icon" translate="no">
+<p>The following tables explains the privileges includes in each of the built-in privilege group.</p>
+<h3 id="Collection-level" class="common-anchor-header">Collection level<button data-href="#Collection-level" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -85,14 +85,14 @@ summary: >-
         ></path>
       </svg>
     </button></h3><ul>
-<li><p><strong>CollectionReadOnly (COLL_RO)</strong>: include i privilegi per la lettura dei dati delle raccolte</p></li>
-<li><p><strong>CollectionReadWrite (COLL_RW)</strong>: include i privilegi per leggere e scrivere i dati delle raccolte</p></li>
-<li><p><strong>CollectionAdmin (COLL_ADMIN)</strong>: include i privilegi per leggere e scrivere i dati delle raccolte e per gestire le raccolte.</p></li>
+<li><p><strong>CollectionReadOnly (COLL_RO)</strong>: includes privileges to read collection data</p></li>
+<li><p><strong>CollectionReadWrite (COLL_RW)</strong>: includes privileges to read and write collection data</p></li>
+<li><p><strong>CollectionAdmin (COLL_ADMIN)</strong>: includes privileges to read and write collection data and manage collections.</p></li>
 </ul>
-<p>La tabella seguente elenca i privilegi specifici inclusi nei tre gruppi di privilegi predefiniti a livello di raccolta:</p>
+<p>The table below lists the specific privileges included in the three built-in privilege groups at the collection level:</p>
 <table>
    <tr>
-     <th><p><strong>Privilegio</strong></p></th>
+     <th><p><strong>Privilege</strong></p></th>
      <th><p><strong>CollectionReadOnly</strong></p></th>
      <th><p><strong>CollectionReadWrite</strong></p></th>
      <th><p><strong>CollectionAdmin</strong></p></th>
@@ -104,19 +104,19 @@ summary: >-
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Cerca</p></td>
+     <td><p>Search</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>IndiceDettagli</p></td>
+     <td><p>IndexDetail</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>OttieniStatoFlush</p></td>
+     <td><p>GetFlushState</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
@@ -140,121 +140,121 @@ summary: >-
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Mostra partizioni</p></td>
+     <td><p>ShowPartitions</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>ElencaAlias</p></td>
+     <td><p>ListAliases</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>DescriviRaccolta</p></td>
+     <td><p>DescribeCollection</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>DescriviAlias</p></td>
+     <td><p>DescribeAlias</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Ottieni statistiche</p></td>
+     <td><p>GetStatistics</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>CreaIndice</p></td>
+     <td><p>CreateIndex</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Elimina indice</p></td>
+     <td><p>DropIndex</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>CreaPartizione</p></td>
+     <td><p>CreatePartition</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Elimina partizione</p></td>
+     <td><p>DropPartition</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Carica</p></td>
+     <td><p>Load</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Rilascia</p></td>
+     <td><p>Release</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Inserisci</p></td>
+     <td><p>Insert</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Elimina</p></td>
+     <td><p>Delete</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Inserisci o aggiorna</p></td>
+     <td><p>Upsert</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Importa</p></td>
+     <td><p>Import</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Svuotare</p></td>
+     <td><p>Flush</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Compattazione</p></td>
+     <td><p>Compaction</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Bilanciamento del carico</p></td>
+     <td><p>LoadBalance</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>CreaAlias</p></td>
+     <td><p>CreateAlias</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>EliminaAlias</p></td>
+     <td><p>DropAlias</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
@@ -266,61 +266,61 @@ summary: >-
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Importazione elenco</p></td>
+     <td><p>ListImport</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Descrivi istantanea</p></td>
+     <td><p>DescribeSnapshot</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Elenco istantanee</p></td>
+     <td><p>ListSnapshots</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Aggiungi campo alla raccolta</p></td>
+     <td><p>AddCollectionField</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Modifica schema collezione</p></td>
+     <td><p>AlterCollectionSchema</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Aggiorna raccolta esterna</p></td>
+     <td><p>RefreshExternalCollection</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>CreaIma</p></td>
+     <td><p>CreateSnapshot</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Elimina istantanea</p></td>
+     <td><p>DropSnapshot</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Ripristina istantanea</p></td>
+     <td><p>RestoreSnapshot</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
 </table>
-<h3 id="Database-level" class="common-anchor-header">Livello database<button data-href="#Database-level" class="anchor-icon" translate="no">
+<h3 id="Database-level" class="common-anchor-header">Database level<button data-href="#Database-level" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -336,14 +336,14 @@ summary: >-
         ></path>
       </svg>
     </button></h3><ul>
-<li><p><strong>DatabaseReadOnly (DB_RO)</strong>: include i privilegi per leggere i dati del database</p></li>
-<li><p><strong>DatabaseReadWrite (DB_RW)</strong>: include i privilegi per leggere e scrivere i dati del database</p></li>
-<li><p><strong>DatabaseAdmin (DB_Admin)</strong>: include i privilegi per leggere e scrivere i dati del database e gestire i database.</p></li>
+<li><p><strong>DatabaseReadOnly (DB_RO)</strong>: includes privileges to read database data</p></li>
+<li><p><strong>DatabaseReadWrite (DB_RW)</strong>: includes privileges to read and write database data</p></li>
+<li><p><strong>DatabaseAdmin (DB_Admin)</strong>: includes privileges to read and write database data and manage databases.</p></li>
 </ul>
-<p>La tabella seguente elenca i privilegi specifici inclusi nei tre gruppi di privilegi predefiniti a livello di database:</p>
+<p>The table below lists the specific privileges included in the three built-in privilege groups at the database level:</p>
 <table>
    <tr>
-     <th><p><strong>Privilegio</strong></p></th>
+     <th><p><strong>Privilege</strong></p></th>
      <th><p><strong>DatabaseReadOnly</strong></p></th>
      <th><p><strong>DatabaseReadWrite</strong></p></th>
      <th><p><strong>DatabaseAdmin</strong></p></th>
@@ -355,19 +355,19 @@ summary: >-
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>DescriviDatabase</p></td>
+     <td><p>DescribeDatabase</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>CreaCollezione</p></td>
+     <td><p>CreateCollection</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Rimuovi dalla raccolta</p></td>
+     <td><p>DropCollection</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
@@ -379,13 +379,13 @@ summary: >-
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>RinominaRaccolta</p></td>
+     <td><p>RenameCollection</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
 </table>
-<h3 id="Cluster-level" class="common-anchor-header">Livello cluster<button data-href="#Cluster-level" class="anchor-icon" translate="no">
+<h3 id="Cluster-level" class="common-anchor-header">Cluster level<button data-href="#Cluster-level" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -401,14 +401,14 @@ summary: >-
         ></path>
       </svg>
     </button></h3><ul>
-<li><p><strong>ClusterReadOnly (Cluster_RO)</strong>: include i privilegi per leggere i dati dell'istanza</p></li>
-<li><p><strong>ClusterReadWrite (Cluster_RW)</strong>: include i privilegi per leggere e scrivere i dati delle istanze</p></li>
-<li><p><strong>ClusterAdmin (Cluster_Admin)</strong>: include i privilegi per leggere e scrivere i dati dell'istanza e per gestire le istanze.</p></li>
+<li><p><strong>ClusterReadOnly (Cluster_RO)</strong>: includes privileges to read instance data</p></li>
+<li><p><strong>ClusterReadWrite (Cluster_RW)</strong>: includes privileges to read and write instance data</p></li>
+<li><p><strong>ClusterAdmin (Cluster_Admin)</strong>: includes privileges to read and write instance data and manage instances.</p></li>
 </ul>
-<p>La tabella seguente elenca i privilegi specifici inclusi nei tre gruppi di privilegi predefiniti a livello di istanza:</p>
+<p>The table below lists the specific privileges included in the three built-in privilege groups at the instance level:</p>
 <table>
    <tr>
-     <th><p><strong>Privilegio</strong></p></th>
+     <th><p><strong>Privilege</strong></p></th>
      <th><p><strong>ClusterReadOnly</strong></p></th>
      <th><p><strong>ClusterReadWrite</strong></p></th>
      <th><p><strong>ClusterAdmin</strong></p></th>
@@ -420,37 +420,37 @@ summary: >-
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>CreaProprietà</p></td>
+     <td><p>CreateOwnership</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>AggiornaUtente</p></td>
+     <td><p>UpdateUser</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Rinuncia alla proprietà</p></td>
+     <td><p>DropOwnership</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Seleziona titolarità</p></td>
+     <td><p>SelectOwnership</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Gestisci proprietà</p></td>
+     <td><p>ManageOwnership</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>SelezionaUtente</p></td>
+     <td><p>SelectUser</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
@@ -462,37 +462,37 @@ summary: >-
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Ripristino RBAC</p></td>
+     <td><p>RestoreRBAC</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>CreaGruppoRisorse</p></td>
+     <td><p>CreateResourceGroup</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>EliminaGruppoRisorse</p></td>
+     <td><p>DropResourceGroup</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>AggiornaGruppiRisorse</p></td>
+     <td><p>UpdateResourceGroups</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>DescriviGruppoRisorse</p></td>
+     <td><p>DescribeResourceGroup</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>ElencaGruppiRisorse</p></td>
+     <td><p>ListResourceGroups</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
@@ -510,43 +510,43 @@ summary: >-
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>CreaDatabase</p></td>
+     <td><p>CreateDatabase</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>EliminaDatabase</p></td>
+     <td><p>DropDatabase</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>SvuotaTutto</p></td>
+     <td><p>FlushAll</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>CreaGruppoPrivilegi</p></td>
+     <td><p>CreatePrivilegeGroup</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Elimina gruppo di privilegi</p></td>
+     <td><p>DropPrivilegeGroup</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Elenca i gruppi di privilegi</p></td>
+     <td><p>ListPrivilegeGroups</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>GestisciGruppoPrivilegi</p></td>
+     <td><p>OperatePrivilegeGroup</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
@@ -558,61 +558,61 @@ summary: >-
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>ElencaRisorseFile</p></td>
+     <td><p>ListFileResources</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>AggiungiRisorsaFile</p></td>
+     <td><p>AddFileResource</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Rimuovi risorsa file</p></td>
+     <td><p>RemoveFileResource</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Dati di snapshot fissati</p></td>
+     <td><p>PinSnapshotData</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Rimuovi il pin dai dati dello snapshot</p></td>
+     <td><p>UnpinSnapshotData</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Aggiorna configurazione di replica</p></td>
+     <td><p>UpdateReplicateConfiguration</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Ripristina istantanea esterna</p></td>
+     <td><p>RestoreExternalSnapshot</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Esporta istantanea</p></td>
+     <td><p>ExportSnapshot</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>Importa Binlog</p></td>
+     <td><p>ImportBinlog</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
 </table>
-<h2 id="Procedures" class="common-anchor-header">Procedure<button data-href="#Procedures" class="anchor-icon" translate="no">
+<h2 id="Procedures" class="common-anchor-header">Procedures<button data-href="#Procedures" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -627,8 +627,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>È possibile creare un gruppo di privilegi e quindi aggiungere privilegi a tale gruppo.</p>
-<h3 id="Create-a-privilege-group" class="common-anchor-header">Creazione di un gruppo di privilegi<button data-href="#Create-a-privilege-group" class="anchor-icon" translate="no">
+    </button></h2><p>You can create a privilege group and then add privileges to the privilege group.</p>
+<h3 id="Create-a-privilege-group" class="common-anchor-header">Create a privilege group<button data-href="#Create-a-privilege-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -643,13 +643,13 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>L'esempio seguente illustra come creare un gruppo di privilegi denominato <code translate="no">privilege_group_1</code>.</p>
+    </button></h3><p>The following example demonstrates how to create a privilege group named <code translate="no">privilege_group_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#go">   Go</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#go">Go</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 client.create_privilege_group(group_name=<span class="hljs-string">&#x27;privilege_group_1&#x27;</span>)
@@ -681,7 +681,7 @@ client.createPrivilegeGroup(CreatePrivilegeGroupReq.builder()
     &quot;privilegeGroupName&quot;:&quot;privilege_group_1&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Add-privileges-to-a-privilege-group" class="common-anchor-header">Aggiungere privilegi a un gruppo di privilegi<button data-href="#Add-privileges-to-a-privilege-group" class="anchor-icon" translate="no">
+<h3 id="Add-privileges-to-a-privilege-group" class="common-anchor-header">Add privileges to a privilege group<button data-href="#Add-privileges-to-a-privilege-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -696,13 +696,13 @@ client.createPrivilegeGroup(CreatePrivilegeGroupReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>L'esempio seguente mostra come aggiungere i privilegi <code translate="no">Query</code> e <code translate="no">Search</code> al gruppo di privilegi <code translate="no">privilege_group_1</code> appena creato.</p>
+    </button></h3><p>The following example demonstrates how to add privileges <code translate="no">Query</code> and <code translate="no">Search</code> to the privilege group <code translate="no">privilege_group_1</code> that is just created.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#go">   Go</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#go">Go</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 client.add_privileges_to_group(group_name=<span class="hljs-string">&#x27;privilege_group_1&#x27;</span>, privileges=[<span class="hljs-string">&#x27;Query&#x27;</span>, <span class="hljs-string">&#x27;Search&#x27;</span>])
@@ -739,7 +739,7 @@ client.addPrivilegesToGroup(AddPrivilegesToGroupReq.builder()
     &quot;privileges&quot;:[&quot;Query&quot;, &quot;Search&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Remove-privileges-from-a-privilege-group" class="common-anchor-header">Rimuovere i privilegi da un gruppo di privilegi<button data-href="#Remove-privileges-from-a-privilege-group" class="anchor-icon" translate="no">
+<h3 id="Remove-privileges-from-a-privilege-group" class="common-anchor-header">Remove privileges from a privilege group<button data-href="#Remove-privileges-from-a-privilege-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -754,13 +754,13 @@ client.addPrivilegesToGroup(AddPrivilegesToGroupReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>L'esempio seguente mostra come rimuovere il privilegio <code translate="no">Search</code> dal gruppo di privilegi <code translate="no">privilege_group_1</code>.</p>
+    </button></h3><p>The following example demonstrates how to remove the privilege <code translate="no">Search</code> from the privilege group <code translate="no">privilege_group_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#go">   Go</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#go">Go</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 client.remove_privileges_from_group(group_name=<span class="hljs-string">&#x27;privilege_group_1&#x27;</span>, privileges=[<span class="hljs-string">&#x27;Search&#x27;</span>])
@@ -795,7 +795,7 @@ client.removePrivilegesFromGroup(RemovePrivilegesFromGroupReq.builder()
     &quot;privileges&quot;:[&quot;Search&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="List-privilege-groups" class="common-anchor-header">Elencare i gruppi di privilegi<button data-href="#List-privilege-groups" class="anchor-icon" translate="no">
+<h3 id="List-privilege-groups" class="common-anchor-header">List privilege groups<button data-href="#List-privilege-groups" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -810,13 +810,13 @@ client.removePrivilegesFromGroup(RemovePrivilegesFromGroupReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>L'esempio seguente mostra come elencare tutti i gruppi di privilegi esistenti.</p>
+    </button></h3><p>The following example demonstrates how to list all existing privilege groups.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#go">   Go</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#go">Go</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 client.list_privilege_groups()
@@ -846,10 +846,10 @@ List&lt;PrivilegeGroup&gt; groups = resp.getPrivilegeGroups();
 --header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
 -d <span class="hljs-string">&#x27;{}&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Di seguito è riportato un esempio di output.</p>
+<p>Below is an example output.</p>
 <pre><code translate="no" class="language-bash">PrivilegeGroupItem: &lt;privilege_group:privilege_group_1&gt;, &lt;privileges:(<span class="hljs-string">&#x27;Search&#x27;</span>, <span class="hljs-string">&#x27;Query&#x27;</span>)&gt;
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Drop-a-privilege-group" class="common-anchor-header">Eliminare un gruppo di privilegi<button data-href="#Drop-a-privilege-group" class="anchor-icon" translate="no">
+<h3 id="Drop-a-privilege-group" class="common-anchor-header">Drop a privilege group<button data-href="#Drop-a-privilege-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -864,13 +864,13 @@ List&lt;PrivilegeGroup&gt; groups = resp.getPrivilegeGroups();
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>L'esempio seguente mostra come eliminare il gruppo di privilegi <code translate="no">privilege_group_1</code>.</p>
+    </button></h3><p>The following example demonstrates how to drop the privilege group <code translate="no">privilege_group_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#go">   Go</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#go">Go</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 client.drop_privilege_group(group_name=<span class="hljs-string">&#x27;privilege_group_1&#x27;</span>)

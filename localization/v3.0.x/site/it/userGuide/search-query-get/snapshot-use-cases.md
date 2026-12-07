@@ -1,10 +1,10 @@
 ---
 id: snapshot-use-cases.md
-title: Casi d'uso degli snapshotCompatible with Milvus 3.0.x
-summary: In questa guida troverai alcuni casi d'uso comuni degli snapshot.
+title: Snapshot Use CasesCompatible with Milvus 3.0.x
+summary: 'In this guide, you will find common use cases for snapshots.'
 beta: Milvus 3.0.x
 ---
-<h1 id="Snapshot-Use-Cases" class="common-anchor-header">Casi d'uso degli snapshot<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Snapshot-Use-Cases" class="anchor-icon" translate="no">
+<h1 id="Snapshot-Use-Cases" class="common-anchor-header">Snapshot Use Cases<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Snapshot-Use-Cases" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,8 +19,8 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>In questa guida troverete i casi d'uso più comuni degli snapshot.</p>
-<h2 id="Data-backup-and-restoration" class="common-anchor-header">Backup e ripristino dei dati<button data-href="#Data-backup-and-restoration" class="anchor-icon" translate="no">
+    </button></h1><p>In this guide, you will find common use cases for snapshots.</p>
+<h2 id="Data-backup-and-restoration" class="common-anchor-header">Data backup and restoration<button data-href="#Data-backup-and-restoration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -35,8 +35,8 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Gli snapshot sono immagini rapide dei dati relative a un determinato momento, adatte per rollback veloci o test (da giorni a settimane). Allo stesso tempo, i backup sono copie complete e indipendenti, archiviate separatamente per il ripristino di emergenza a lungo termine (da settimane ad anni) e per una migliore protezione contro il guasto totale dello storage.</p>
-<p>La tabella seguente mette a confronto snapshot e backup.</p>
+    </button></h2><p>Snapshots are quick, point-in-time images of data, suitable for fast rollbacks or testing (days to weeks). At the same time, backups are independent, complete copies stored separately for long-term disaster recovery (weeks to years) and for better protection against total storage failure.</p>
+<p>The following table compares snapshots and backups.</p>
 <table>
    <tr>
      <th></th>
@@ -44,29 +44,29 @@ beta: Milvus 3.0.x
      <th><p>Snapshot</p></th>
    </tr>
    <tr>
-     <td><p>Creazione del backup</p></td>
-     <td><p>Copia tutti i file di dati (operazione che richiede tempo)</p></td>
-     <td><p>Crea solo i metadati (in pochi millisecondi)</p></td>
+     <td><p>Backup creation</p></td>
+     <td><p>Copies all data files (time-consuming)</p></td>
+     <td><p>Creates metadata only (in milliseconds)</p></td>
    </tr>
    <tr>
-     <td><p>Ripristino</p></td>
-     <td><p>Importa i dati e ricostruisce gli indici</p></td>
-     <td><p>Copia solo i file di dati e di indice esistenti</p></td>
+     <td><p>Restoration</p></td>
+     <td><p>Imports data and rebuilds indexes</p></td>
+     <td><p>Copies existing data and index files only</p></td>
    </tr>
    <tr>
-     <td><p>Prestazioni</p></td>
-     <td><p>Lento e ad alto consumo di risorse</p></td>
-     <td><p>Veloce e leggero (da pochi secondi a pochi minuti)</p></td>
+     <td><p>Performance</p></td>
+     <td><p>Slow and resource-intensive</p></td>
+     <td><p>Fast and lightweight (in seconds to minutes)</p></td>
    </tr>
    <tr>
-     <td><p>Impatto sul sistema</p></td>
-     <td><p>Elevato utilizzo di I/O e CPU</p></td>
-     <td><p>Impatto minimo</p></td>
+     <td><p>System impact</p></td>
+     <td><p>High I/O and CPU usage</p></td>
+     <td><p>Minimal impact</p></td>
    </tr>
 </table>
-<p>La creazione di uno snapshot richiede solitamente pochi millisecondi, mentre il ripristino richiede da pochi secondi a pochi minuti, a seconda del volume dei dati.</p>
-<p>Per ulteriori dettagli sui limiti e sulle restrizioni degli snapshot e sul loro impatto sul sistema, consultare la sezione <a href="/docs/it/snapshots.md">Snapshot</a>.</p>
-<h2 id="Cross-cluster-snapshot-transfer" class="common-anchor-header">Trasferimento di snapshot tra cluster<button data-href="#Cross-cluster-snapshot-transfer" class="anchor-icon" translate="no">
+<p>Creating a snapshot usually takes milliseconds, and restoring it takes seconds to minutes, depending on the data volume.</p>
+<p>For more details on snapshot limits, restrictions, and their system impacts, refer to <a href="/docs/it/snapshots.md">Snapshots</a>.</p>
+<h2 id="Cross-cluster-snapshot-transfer" class="common-anchor-header">Cross-cluster snapshot transfer<button data-href="#Cross-cluster-snapshot-transfer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -81,9 +81,9 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Un manifesto dello snapshot risiede nello stesso object storage della sua raccolta di origine e non può essere letto direttamente da un altro cluster. Per spostare i dati dello snapshot tra i cluster, è necessario prima esportarli: l'esportazione copia lo snapshot, insieme a tutti i file a cui fa riferimento, in un bundle autonomo all'interno di un percorso dell'object storage. Una volta che lo storage esportato è raggiungibile dal cluster di destinazione, ripristinare il bundle in quel cluster tramite l’URI dei metadati per ricreare la raccolta.</p>
-<p>Per le API di esportazione e ripristino esterno, consultare <a href="/docs/it/manage-snapshots.md">Gestione degli snapshot</a>.</p>
-<h2 id="Data-processing-with-external-collections" class="common-anchor-header">Elaborazione dei dati con raccolte esterne<button data-href="#Data-processing-with-external-collections" class="anchor-icon" translate="no">
+    </button></h2><p>A snapshot manifest lives in the same object storage as its source collection and cannot be read by another cluster directly. To move snapshot data between clusters, export it first: exporting copies the snapshot, together with every file it references, into a self-contained bundle under an object-storage path. Once the exported storage is reachable from the target cluster, restore the bundle there by its metadata URI to recreate the collection.</p>
+<p>For the export and external-restoration APIs, refer to <a href="/docs/it/manage-snapshots.md">Manage Snapshots</a>.</p>
+<h2 id="Data-processing-with-external-collections" class="common-anchor-header">Data processing with external collections<button data-href="#Data-processing-with-external-collections" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -98,9 +98,9 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Gli snapshot possono fornire fonti stabili e relative a un determinato momento per carichi di lavoro analitici o di convalida. Per gli snapshot di Milvus, utilizzare il formato di raccolta esterna " <code translate="no">milvus-table</code> " invece di leggere direttamente i file degli snapshot come input generico di Spark. Uno snapshot Milvus memorizza i metadati della raccolta, i manifest dei segmenti, i log di eliminazione e le statistiche delle chiavi primarie; pertanto, Milvus necessita del JSON dei metadati dello snapshot e del lettore <code translate="no">milvus-table</code> per preservare lo schema corretto e la semantica delle eliminazioni.</p>
-<p>Questo flusso di lavoro crea una raccolta esterna interrogabile sui dati dello snapshot. I dati della colonna principale continuano a essere referenziati dall’origine dello snapshot, mentre l’aggiornamento mappa i manifesti StorageV3 di origine nei segmenti esterni di destinazione.</p>
-<h3 id="Step-1-Get-the-snapshot-metadata-path" class="common-anchor-header">Passaggio 1: Ottenere il percorso dei metadati dello snapshot<button data-href="#Step-1-Get-the-snapshot-metadata-path" class="anchor-icon" translate="no">
+    </button></h2><p>Snapshots can provide stable, point-in-time sources for analytical or validation workloads. For Milvus snapshots, use the <code translate="no">milvus-table</code> external collection format instead of reading snapshot files directly as generic Spark input. A Milvus snapshot stores collection metadata, segment manifests, delete logs, and primary-key statistics, so Milvus needs the snapshot metadata JSON and the <code translate="no">milvus-table</code> reader to preserve the correct schema and delete semantics.</p>
+<p>This workflow creates a queryable external collection over the snapshot data. The main column data remains referenced from the snapshot source, and refresh maps the source StorageV3 manifests into target external segments.</p>
+<h3 id="Step-1-Get-the-snapshot-metadata-path" class="common-anchor-header">Step 1: Get the snapshot metadata path<button data-href="#Step-1-Get-the-snapshot-metadata-path" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -115,7 +115,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Creare o selezionare uno snapshot da una normale raccolta Milvus, quindi descriverlo per ottenere la sua posizione nell’object storage.</p>
+    </button></h3><p>Create or choose a snapshot from a normal Milvus collection, and then describe it to get its object-storage location.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, MilvusClient
 
 client = MilvusClient(
@@ -130,7 +130,7 @@ snapshot_info = client.describe_snapshot(
 
 external_source = <span class="hljs-string">f&quot;s3://bucket/<span class="hljs-subst">{snapshot_info.s3_location}</span>&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Step-2-Create-and-refresh-a-milvus-table-external-collection" class="common-anchor-header">Passaggio 2: creare e aggiornare una raccolta esterna " <code translate="no">milvus-table</code> "<button data-href="#Step-2-Create-and-refresh-a-milvus-table-external-collection" class="anchor-icon" translate="no">
+<h3 id="Step-2-Create-and-refresh-a-milvus-table-external-collection" class="common-anchor-header">Step 2: Create and refresh a <code translate="no">milvus-table</code> external collection<button data-href="#Step-2-Create-and-refresh-a-milvus-table-external-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -145,12 +145,12 @@ external_source = <span class="hljs-string">f&quot;s3://bucket/<span class="hljs
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Creare una collezione esterna il cui schema corrisponda a quello della collezione di origine dello snapshot. Impostare ` <code translate="no">external_spec.format</code> ` su ` <code translate="no">&quot;milvus-table&quot;</code>` e impostare ` <code translate="no">external_field</code> ` di ciascun campo dati di destinazione sul nome del campo di origine corrispondente.</p>
+    </button></h3><p>Create an external collection whose schema matches the snapshot source collection. Set <code translate="no">external_spec.format</code> to <code translate="no">&quot;milvus-table&quot;</code>, and set each target data field’s <code translate="no">external_field</code> to the corresponding source field name.</p>
 <div class="alert note">
-<p>A partire da Milvus 3.0.7, lo schema esterno può includere anche campi StructArray e il campo dinamico:</p>
+<p>Starting in Milvus 3.0.7, the external schema can also include StructArray fields and the dynamic field:</p>
 <ul>
-<li>Un campo StructArray viene mappato a una struttura (Struct) dello snapshot di origine tramite il suo <code translate="no">external_field</code>. La definizione del campo padre deve corrispondere allo schema dello snapshot di origine, mentre i sottocampi selezionati possono costituire un sottoinsieme dei campi figli di origine. Per ulteriori dettagli, consultare <a href="/docs/it/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">Utilizzo di un campo StructArray in una raccolta esterna</a>.</li>
-<li>Abilitare il campo dinamico sulla collezione esterna quando anche lo snapshot di origine lo abilita. Milvus mappa automaticamente la colonna dinamica nascosta dello snapshot; non è necessario dichiarare manualmente il campo ` <code translate="no">$meta</code> `.</li>
+<li>A StructArray field maps to a source snapshot Struct through its <code translate="no">external_field</code>. The parent definition must match the source snapshot schema, while the selected subfields can be a subset of the source children. For details, see <a href="/docs/it/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">Use a StructArray field in an external collection</a>.</li>
+<li>Enable the dynamic field on the external collection when the source snapshot also enables it. Milvus maps the snapshot’s hidden dynamic column automatically, and you should not declare the <code translate="no">$meta</code> field yourself.</li>
 </ul>
 </div>
 <pre><code translate="no" class="language-python">schema = client.create_schema(
@@ -188,4 +188,4 @@ job_id = client.refresh_external_collection(
     collection_name=<span class="hljs-string">&quot;snapshot_external_collection&quot;</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Al termine dell’aggiornamento, è possibile creare indici, caricare la collezione esterna ed eseguire operazioni di ricerca o query sulla vista supportata dallo snapshot.</p>
+<p>After refresh completes, you can create indexes, load the external collection, and run search or query operations against the snapshot-backed view.</p>

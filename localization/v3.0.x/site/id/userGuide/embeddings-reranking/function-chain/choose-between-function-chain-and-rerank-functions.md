@@ -1,15 +1,14 @@
 ---
 id: choose-between-function-chain-and-rerank-functions.md
 title: >-
-  Pilih Antara Rantai Fungsi dan Fungsi Penataan UlangCompatible with Milvus
+  Choose Between Function Chain and Rerank FunctionsCompatible with Milvus
   3.0.0+
 summary: >-
-  Pilih antara Fungsi Rerank mandiri dan Rantai Fungsi sesuai skenario, lalu
-  ubah sistem pemeringkat yang sudah ada, seperti Weighted, RRF, Decay, dan
-  Model.
+  Choose between standalone Rerank Functions and Function Chain by scenario, and
+  convert existing Weighted, RRF, Decay, and Model rankers.
 beta: Milvus 3.0.0+
 ---
-<h1 id="Choose-Between-Function-Chain-and-Rerank-Functions" class="common-anchor-header">Pilih Antara Rantai Fungsi dan Fungsi Penataan Ulang<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Choose-Between-Function-Chain-and-Rerank-Functions" class="anchor-icon" translate="no">
+<h1 id="Choose-Between-Function-Chain-and-Rerank-Functions" class="common-anchor-header">Choose Between Function Chain and Rerank Functions<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Choose-Between-Function-Chain-and-Rerank-Functions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -24,8 +23,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus menyediakan dua cara untuk melakukan pengurutan ulang hasil pencarian: <a href="/docs/id/weighted-ranker.md">Fungsi Pengurutan Ulang</a> Mandiri (<code translate="no">ranker</code>) untuk pola pengurutan satu langkah yang umum, dan <strong>Rantai Fungsi</strong> (<code translate="no">function_chains</code>) untuk alur kerja pengurutan ulang multi-langkah yang disesuaikan. Fungsi Rerank Mandiri tetap didukung sepenuhnya—beralihlah ke Rantai Fungsi hanya jika kebutuhan peringkat Anda melampaui kemampuan satu ranker yang telah ditentukan sebelumnya.</p>
-<h2 id="Choose-the-right-approach-for-your-scenario" class="common-anchor-header">Pilih pendekatan yang tepat untuk skenario Anda<button data-href="#Choose-the-right-approach-for-your-scenario" class="anchor-icon" translate="no">
+    </button></h1><p>Milvus provides two ways to rerank search results: standalone <a href="/docs/id/weighted-ranker.md">Rerank Functions</a> (<code translate="no">ranker</code>) for common single-step ranking patterns, and <strong>Function Chain</strong> (<code translate="no">function_chains</code>) for custom multi-step reranking pipelines. Standalone Rerank Functions remain fully supported—switch to Function Chain only when your ranking requirements outgrow a single predefined ranker.</p>
+<h2 id="Choose-the-right-approach-for-your-scenario" class="common-anchor-header">Choose the right approach for your scenario<button data-href="#Choose-the-right-approach-for-your-scenario" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -40,20 +39,20 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Gunakan Fungsi Peringkat Ulang Mandiri jika satu strategi yang telah ditentukan sebelumnya sudah sesuai dengan kueri Anda dengan pengaturan minimal. Pilih Rantai Fungsi jika Anda perlu menggabungkan beberapa langkah penilaian, menambahkan sinyal bisnis setelah fusi pencarian hibrida, atau mengontrol di mana peringkat ulang dijalankan di tahap L0, L1, dan L2 (untuk mengetahui cara kerja tahap-tahap tersebut, lihat <a href="/docs/id/function-chain-overview.md">Ikhtisar Rantai Fungsi</a>):</p>
+    </button></h2><p>Use a standalone Rerank Function when one predefined strategy already matches your query with minimal setup. Choose Function Chain when you need to compose multiple scoring steps, add business signals after hybrid search fusion, or control where reranking runs across L0, L1, and L2 stages (for how stages work, see <a href="/docs/id/function-chain-overview.md">Function Chain Overview</a>):</p>
 <table>
 <thead>
-<tr><th style="text-align:left">Skenario Anda</th><th style="text-align:left">Pendekatan yang direkomendasikan</th></tr>
+<tr><th style="text-align:left">Your scenario</th><th style="text-align:left">Recommended approach</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left">Terapkan satu strategi standar (Weighted, RRF, Decay, atau Model ranker) dengan konfigurasi minimal</td><td style="text-align:left">Gunakan Fungsi Rerank mandiri (<code translate="no">ranker</code>)</td></tr>
-<tr><td style="text-align:left">Tingkatkan atau turunkan peringkat kandidat dengan ekspresi filter metadata atau penilaian acak yang ditentukan</td><td style="text-align:left">Gunakan <a href="/docs/id/boost-ranker.md">Boost Ranker</a></td></tr>
-<tr><td style="text-align:left">Gabungkan beberapa sinyal secara berurutan (seperti penurunan kesegaran, popularitas, dan pembulatan skor)</td><td style="text-align:left">Gunakan <strong>Rantai Fungsi</strong></td></tr>
-<tr><td style="text-align:left">Terapkan penilaian bisnis atau pengurutan ulang model eksternal setelah penggabungan pencarian hibrida</td><td style="text-align:left">Gunakan <strong>Rantai Fungsi</strong></td></tr>
-<tr><td style="text-align:left">Hitung ulang skor atau saring kandidat sejak dini di QueryNode (L0/L1), atau hitung skor fitur tabel dengan XGBoost</td><td style="text-align:left">Gunakan <strong>Rantai Fungsi</strong></td></tr>
+<tr><td style="text-align:left">Apply one standard strategy (Weighted, RRF, Decay, or Model ranker) with minimal configuration</td><td style="text-align:left">Use standalone Rerank Functions (<code translate="no">ranker</code>)</td></tr>
+<tr><td style="text-align:left">Boost or demote candidates with metadata filter expressions or seeded random scoring</td><td style="text-align:left">Use <a href="/docs/id/boost-ranker.md">Boost Ranker</a></td></tr>
+<tr><td style="text-align:left">Combine multiple signals in sequence (such as freshness decay, popularity, and score rounding)</td><td style="text-align:left">Use <strong>Function Chain</strong></td></tr>
+<tr><td style="text-align:left">Apply business scoring or external model reranking after hybrid search fusion</td><td style="text-align:left">Use <strong>Function Chain</strong></td></tr>
+<tr><td style="text-align:left">Rescore or trim candidates early on QueryNode (L0/L1), or score tabular features with XGBoost</td><td style="text-align:left">Use <strong>Function Chain</strong></td></tr>
 </tbody>
 </table>
-<h2 id="What-changes-when-you-switch" class="common-anchor-header">Apa yang berubah saat Anda beralih<button data-href="#What-changes-when-you-switch" class="anchor-icon" translate="no">
+<h2 id="What-changes-when-you-switch" class="common-anchor-header">What changes when you switch<button data-href="#What-changes-when-you-switch" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -68,14 +67,14 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Jika Anda sudah menggunakan Fungsi Peringkat Ulang (Rerank Function) yang berdiri sendiri dan memutuskan untuk menulis ulang menjadi Rantai Fungsi (Function Chain), perhatikan empat perbedaan kontrak berikut:</p>
+    </button></h2><p>If you already use a standalone Rerank Function and decide to rewrite it as a Function Chain, account for four contract differences:</p>
 <ul>
-<li><strong>Ganti ` <code translate="no">ranker</code> ` dengan ` <code translate="no">function_chains</code> `</strong>: Anda tidak dapat mengirimkan ` <code translate="no">ranker</code> ` dan ` <code translate="no">function_chains</code> ` secara bersamaan dalam permintaan pencarian biasa atau pencarian hibrida tingkat atas yang sama.</li>
-<li><strong>Tambahkan <code translate="no">sort</code> secara eksplisit di L2</strong>: Peringkat mandiri secara otomatis menyusun ulang kandidat berdasarkan skor yang telah diurutkan ulang. Dalam Rantai Fungsi <code translate="no">L2_RERANK</code>, <code translate="no">map(&quot;$score&quot;, ...)</code> memperbarui skor kandidat tanpa menyusun ulang urutannya—tambahkan <code translate="no">.sort(col(&quot;$score&quot;), desc=True, tie_break_col=col(&quot;$id&quot;))</code> agar skor yang ditulis ulang menentukan urutan hasil.</li>
-<li><strong>Gabungkan <code translate="no">fn.decay</code> secara eksplisit dengan <code translate="no">$score</code></strong>: <a href="/docs/id/decay-ranker-overview.md">Decay Ranker</a> mandiri menghitung faktor peluruhan dan menggabungkannya dengan kemiripan vektor secara otomatis. Dalam Rantai Fungsi, <code translate="no">fn.decay(...)</code> menghasilkan faktor peluruhan <code translate="no">[0, 1]</code> murni yang Anda gabungkan secara eksplisit dengan <code translate="no">col(&quot;$score&quot;)</code> melalui <code translate="no">fn.num_combine(...)</code>.</li>
-<li><strong>Periksa arah dan skala sinyal sebelum <code translate="no">fn.num_combine</code></strong>: Standalone Decay Ranker secara otomatis mengubah jarak <code translate="no">L2</code> dan <code translate="no">JACCARD</code> menjadi skor <code translate="no">[0, 1]</code> yang semakin tinggi semakin baik sebelum digabungkan. <code translate="no">fn.num_combine(...)</code> menggabungkan nilai masukan mentah sebagaimana disediakan—verifikasi polaritas dan skala sinyal (lihat <a href="/docs/id/metric.md">Jenis Metrik</a>) sebelum menggabungkan skor.</li>
+<li><strong>Replace <code translate="no">ranker</code> with <code translate="no">function_chains</code></strong>: You cannot pass both <code translate="no">ranker</code> and <code translate="no">function_chains</code> in the same ordinary search or top-level hybrid search request.</li>
+<li><strong>Add explicit <code translate="no">sort</code> at L2</strong>: Standalone rankers automatically reorder candidates by the reranked score. In an <code translate="no">L2_RERANK</code> Function Chain, <code translate="no">map(&quot;$score&quot;, ...)</code> updates candidate scores without reordering them—append <code translate="no">.sort(col(&quot;$score&quot;), desc=True, tie_break_col=col(&quot;$id&quot;))</code> so the rewritten score determines result order.</li>
+<li><strong>Combine <code translate="no">fn.decay</code> explicitly with <code translate="no">$score</code></strong>: Standalone <a href="/docs/id/decay-ranker-overview.md">Decay Ranker</a> computes a decay factor and combines it with vector similarity automatically. In Function Chain, <code translate="no">fn.decay(...)</code> outputs a pure <code translate="no">[0, 1]</code> decay factor that you explicitly combine with <code translate="no">col(&quot;$score&quot;)</code> through <code translate="no">fn.num_combine(...)</code>.</li>
+<li><strong>Check signal direction and scale before <code translate="no">fn.num_combine</code></strong>: Standalone Decay Ranker automatically converts <code translate="no">L2</code> and <code translate="no">JACCARD</code> distances into <code translate="no">[0, 1]</code> higher-is-better scores before combining. <code translate="no">fn.num_combine(...)</code> combines raw input values as provided—verify signal polarity and scale (see <a href="/docs/id/metric.md">Metric Types</a>) before combining scores.</li>
 </ul>
-<h2 id="Convert-an-existing-rerank-function" class="common-anchor-header">Mengonversi fungsi rerank yang sudah ada<button data-href="#Convert-an-existing-rerank-function" class="anchor-icon" translate="no">
+<h2 id="Convert-an-existing-rerank-function" class="common-anchor-header">Convert an existing rerank function<button data-href="#Convert-an-existing-rerank-function" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -90,8 +89,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Pasangan sebelum dan sesudah di bawah ini menunjukkan cara menulis ulang setiap Fungsi Rerank mandiri sebagai <code translate="no">FunctionChain</code> yang setara. Untuk detail lengkap tentang operator dan ekspresi, lihat <a href="/docs/id/function-chain-reference.md">Referensi Rantai Fungsi</a>.</p>
-<h3 id="Weighted-Ranker-to-mergeweighted" class="common-anchor-header">Weighted Ranker menjadi <code translate="no">merge(&quot;weighted&quot;)</code><button data-href="#Weighted-Ranker-to-mergeweighted" class="anchor-icon" translate="no">
+    </button></h2><p>The before-and-after pairs below show how to rewrite each standalone Rerank Function as an equivalent <code translate="no">FunctionChain</code>. For full operator and expression details, see <a href="/docs/id/function-chain-reference.md">Function Chain Reference</a>.</p>
+<h3 id="Weighted-Ranker-to-mergeweighted" class="common-anchor-header">Weighted Ranker to <code translate="no">merge(&quot;weighted&quot;)</code><button data-href="#Weighted-Ranker-to-mergeweighted" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -106,8 +105,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Berlaku untuk <a href="/docs/id/multi-vector-search.md">pencarian hibrida</a> (Milvus v3.0.3 atau yang lebih baru).</p>
-<p><strong>Sebelum ( <a href="/docs/id/weighted-ranker.md">Weighted Ranker</a> mandiri):</strong></p>
+    </button></h3><p>Applies to <a href="/docs/id/multi-vector-search.md">hybrid search</a> (Milvus v3.0.3 or later).</p>
+<p><strong>Before (standalone <a href="/docs/id/weighted-ranker.md">Weighted Ranker</a>):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
 weighted_ranker = Function(
@@ -129,7 +128,7 @@ results = client.hybrid_search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>Sesudah (Rantai Fungsi):</strong></p>
+<p><strong>After (Function Chain):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col
 
@@ -148,7 +147,7 @@ results = client.hybrid_search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="RRF-Ranker-to-mergerrf" class="common-anchor-header">RRF Ranker menjadi <code translate="no">merge(&quot;rrf&quot;)</code><button data-href="#RRF-Ranker-to-mergerrf" class="anchor-icon" translate="no">
+<h3 id="RRF-Ranker-to-mergerrf" class="common-anchor-header">RRF Ranker to <code translate="no">merge(&quot;rrf&quot;)</code><button data-href="#RRF-Ranker-to-mergerrf" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -163,8 +162,8 @@ results = client.hybrid_search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Berlaku untuk <a href="/docs/id/multi-vector-search.md">pencarian hibrida</a> (Milvus v3.0.3 atau yang lebih baru). Rantai Fungsi <code translate="no">merge(&quot;rrf&quot;, ...)</code> juga mendukung pengaturan opsional per-sub-pencarian <code translate="no">weights</code> di <code translate="no">[0, 1]</code>.</p>
-<p><strong>Sebelum ( <a href="/docs/id/rrf-ranker.md">RRF Ranker</a> mandiri):</strong></p>
+    </button></h3><p>Applies to <a href="/docs/id/multi-vector-search.md">hybrid search</a> (Milvus v3.0.3 or later). Function Chain <code translate="no">merge(&quot;rrf&quot;, ...)</code> also supports optional per-sub-search <code translate="no">weights</code> in <code translate="no">[0, 1]</code>.</p>
+<p><strong>Before (standalone <a href="/docs/id/rrf-ranker.md">RRF Ranker</a>):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
 rrf_ranker = Function(
@@ -185,7 +184,7 @@ results = client.hybrid_search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>Setelah (Rantai Fungsi):</strong></p>
+<p><strong>After (Function Chain):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col
 
@@ -204,7 +203,7 @@ results = client.hybrid_search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Decay-Ranker-to-fndecay-and-fnnumcombine" class="common-anchor-header">Ranker Decay menjadi <code translate="no">fn.decay</code> dan <code translate="no">fn.num_combine</code><button data-href="#Decay-Ranker-to-fndecay-and-fnnumcombine" class="anchor-icon" translate="no">
+<h3 id="Decay-Ranker-to-fndecay-and-fnnumcombine" class="common-anchor-header">Decay Ranker to <code translate="no">fn.decay</code> and <code translate="no">fn.num_combine</code><button data-href="#Decay-Ranker-to-fndecay-and-fnnumcombine" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -219,8 +218,8 @@ results = client.hybrid_search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Berlaku untuk pencarian biasa.</p>
-<p><strong>Sebelum ( <a href="/docs/id/decay-ranker-overview.md">Decay Ranker</a> mandiri):</strong></p>
+    </button></h3><p>Applies to ordinary search.</p>
+<p><strong>Before (standalone <a href="/docs/id/decay-ranker-overview.md">Decay Ranker</a>):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
 decay_ranker = Function(
@@ -247,7 +246,7 @@ results = client.search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>Setelah (Rantai Fungsi):</strong></p>
+<p><strong>After (Function Chain):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -282,12 +281,12 @@ results = client.search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Pastikan kedua detail ini tetap selaras selama konversi:</p>
+<p>Keep these two details aligned during conversion:</p>
 <ul>
-<li><strong>Satuan waktu</strong>: Sesuaikan <code translate="no">origin</code>, <code translate="no">scale</code>, dan <code translate="no">offset</code> dengan satuan yang disimpan di bidang Anda (detik untuk detik epoch bilangan bulat, atau mikrodetik epoch untuk bidang <code translate="no">TIMESTAMPTZ</code> ).</li>
-<li><strong>Mode kombinasi</strong>: Decay Ranker mandiri secara default mengalikan kemiripan dan peluruhan (<code translate="no">mode=&quot;multiply&quot;</code> untuk metrik yang semakin tinggi semakin baik seperti <code translate="no">COSINE</code> atau <code translate="no">IP</code>). Dengan Function Chain, Anda juga dapat beralih ke <code translate="no">mode=&quot;weighted&quot;</code> atau menambahkan sinyal tambahan seperti <code translate="no">popularity</code> dalam panggilan <code translate="no">fn.num_combine(...)</code> yang sama.</li>
+<li><strong>Time units</strong>: Match <code translate="no">origin</code>, <code translate="no">scale</code>, and <code translate="no">offset</code> to your field’s stored unit (seconds for integer epoch seconds, or epoch microseconds for <code translate="no">TIMESTAMPTZ</code> fields).</li>
+<li><strong>Combination mode</strong>: Standalone Decay Ranker multiplies similarity and decay by default (<code translate="no">mode=&quot;multiply&quot;</code> for higher-is-better metrics such as <code translate="no">COSINE</code> or <code translate="no">IP</code>). With Function Chain, you can also switch to <code translate="no">mode=&quot;weighted&quot;</code> or add extra signals such as <code translate="no">popularity</code> in the same <code translate="no">fn.num_combine(...)</code> call.</li>
 </ul>
-<h3 id="Model-Ranker-to-fnrerankmodel" class="common-anchor-header">Model Ranker ke <code translate="no">fn.rerank_model</code><button data-href="#Model-Ranker-to-fnrerankmodel" class="anchor-icon" translate="no">
+<h3 id="Model-Ranker-to-fnrerankmodel" class="common-anchor-header">Model Ranker to <code translate="no">fn.rerank_model</code><button data-href="#Model-Ranker-to-fnrerankmodel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -302,8 +301,8 @@ results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Berlaku untuk <code translate="no">L2_RERANK</code>.</p>
-<p><strong>Sebelumnya ( <a href="/docs/id/model-ranker-overview.md">Model Ranker</a> mandiri):</strong></p>
+    </button></h3><p>Applies to <code translate="no">L2_RERANK</code>.</p>
+<p><strong>Before (standalone <a href="/docs/id/model-ranker-overview.md">Model Ranker</a>):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
 model_ranker = Function(
@@ -329,7 +328,7 @@ results = client.search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>Setelah (Rantai Fungsi):</strong></p>
+<p><strong>After (Function Chain):</strong></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -359,7 +358,7 @@ results = client.search(
     output_fields=[<span class="hljs-string">&quot;title&quot;</span>],
 )
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Verify-ranking-parity" class="common-anchor-header">Verifikasi kesesuaian peringkat<button data-href="#Verify-ranking-parity" class="anchor-icon" translate="no">
+<h2 id="Verify-ranking-parity" class="common-anchor-header">Verify ranking parity<button data-href="#Verify-ranking-parity" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -374,14 +373,14 @@ results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Sebelum mengalihkan lalu lintas produksi dari <code translate="no">ranker</code> ke <code translate="no">function_chains</code>, verifikasi kesesuaian pada kumpulan kueri yang representatif:</p>
+    </button></h2><p>Before switching production traffic from <code translate="no">ranker</code> to <code translate="no">function_chains</code>, verify parity on a representative query set:</p>
 <ol>
-<li>Jalankan kueri yang sama dengan <code translate="no">ranker</code> dan dengan <code translate="no">function_chains</code> yang telah ditulis ulang pada data yang identik dan <code translate="no">limit</code>.</li>
-<li>Pastikan urutan kandidat sesuai dengan yang diharapkan—jika skor berubah sementara urutan tetap sama, pastikan rantai L2 Anda diakhiri dengan <code translate="no">sort(col(&quot;$score&quot;), desc=True, tie_break_col=col(&quot;$id&quot;))</code> yang eksplisit.</li>
-<li>Untuk koleksi <code translate="no">L2</code> atau <code translate="no">JACCARD</code> yang dikonversi dari Decay Ranker, verifikasi polaritas dan skala skor sebelum menggabungkan <code translate="no">$score</code> dengan <code translate="no">fn.decay(...)</code>.</li>
-<li>Pastikan bahwa <code translate="no">output_fields</code> mengembalikan bidang koleksi yang diharapkan tanpa bergantung pada input internal rantai atau variabel perantara.</li>
+<li>Run the same queries with <code translate="no">ranker</code> and with the rewritten <code translate="no">function_chains</code> on identical data and <code translate="no">limit</code>.</li>
+<li>Confirm that candidate ordering matches expectations—if scores change while order stays unchanged, verify that your L2 chain ends with an explicit <code translate="no">sort(col(&quot;$score&quot;), desc=True, tie_break_col=col(&quot;$id&quot;))</code>.</li>
+<li>For <code translate="no">L2</code> or <code translate="no">JACCARD</code> collections converted from Decay Ranker, verify score polarity and scale before combining <code translate="no">$score</code> with <code translate="no">fn.decay(...)</code>.</li>
+<li>Confirm that <code translate="no">output_fields</code> returns the expected collection fields without relying on chain-internal inputs or intermediate variables.</li>
 </ol>
-<h2 id="Next-steps" class="common-anchor-header">Langkah selanjutnya<button data-href="#Next-steps" class="anchor-icon" translate="no">
+<h2 id="Next-steps" class="common-anchor-header">Next steps<button data-href="#Next-steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -397,7 +396,7 @@ results = client.search(
         ></path>
       </svg>
     </button></h2><ul>
-<li>Gabungkan pencarian hibrida terpadu dengan penataan ulang multi-sinyal di <a href="/docs/id/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search with Function Chain</a>.</li>
-<li>Tambahkan penilaian tabel QueryNode dalam <a href="/docs/id/rerank-with-xgboost.md">Rerank dengan XGBoost</a>.</li>
-<li>Tinjau semua operator, ekspresi, dan batasan dalam <a href="/docs/id/function-chain-reference.md">Referensi Rantai Fungsi</a>.</li>
+<li>Combine fused hybrid search with multi-signal reranking in <a href="/docs/id/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search with Function Chain</a>.</li>
+<li>Add QueryNode tabular scoring in <a href="/docs/id/rerank-with-xgboost.md">Rerank with XGBoost</a>.</li>
+<li>Review all operators, expressions, and limits in <a href="/docs/id/function-chain-reference.md">Function Chain Reference</a>.</li>
 </ul>

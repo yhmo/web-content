@@ -2,10 +2,10 @@
 id: install_standalone-docker-compose-gpu.md
 label: Standalone (Docker Compose)
 related_key: Docker Compose
-summary: Docker Compose を使用して、GPU 対応の Milvus スタンドアロンをインストールする方法について学びましょう。
-title: Docker Compose を使用して GPU 対応の Milvus を実行する
+summary: Learn how to install Milvus standalone with GPU support using Docker Compose.
+title: Run Milvus with GPU Support Using Docker Compose
 ---
-<h1 id="Run-Milvus-with-GPU-Support-Using-Docker-Compose" class="common-anchor-header">Docker Compose を使用して GPU 対応の Milvus を実行する<button data-href="#Run-Milvus-with-GPU-Support-Using-Docker-Compose" class="anchor-icon" translate="no">
+<h1 id="Run-Milvus-with-GPU-Support-Using-Docker-Compose" class="common-anchor-header">Run Milvus with GPU Support Using Docker Compose<button data-href="#Run-Milvus-with-GPU-Support-Using-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,8 +20,8 @@ title: Docker Compose を使用して GPU 対応の Milvus を実行する
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>このページでは、Docker Compose を使用して GPU 対応の Milvus インスタンスを起動する方法について説明します。</p>
-<h2 id="Prerequisites" class="common-anchor-header">前提条件<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+    </button></h1><p>This page illustrates how to start a Milvus instance with GPU support using Docker Compose.</p>
+<h2 id="Prerequisites" class="common-anchor-header">Prerequisites<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -37,13 +37,13 @@ title: Docker Compose を使用して GPU 対応の Milvus を実行する
         ></path>
       </svg>
     </button></h2><ul>
-<li><a href="https://docs.docker.com/get-docker/">Docker をインストールしてください</a>。</li>
-<li>インストール前に、<a href="/docs/ja/prerequisite-gpu.md">ハードウェアおよびソフトウェアの要件を確認してください</a>。</li>
+<li><a href="https://docs.docker.com/get-docker/">Install Docker</a>.</li>
+<li><a href="/docs/ja/prerequisite-gpu.md">Check the requirements for hardware and software</a> prior to your installation.</li>
 </ul>
 <div class="alert note">
-<p>イメージの取得で問題が発生した場合は、問題の詳細を<a href="mailto:community@zilliz.com">community@zilliz.com</a>までご連絡ください。必要なサポートを提供いたします。</p>
+<p>If you encounter any issues pulling the image, contact us at <a href="mailto:community@zilliz.com">community@zilliz.com</a> with details about the problem, and we’ll provide you with the necessary support.</p>
 </div>
-<h2 id="Install-Milvus" class="common-anchor-header">Milvusのインストール<button data-href="#Install-Milvus" class="anchor-icon" translate="no">
+<h2 id="Install-Milvus" class="common-anchor-header">Install Milvus<button data-href="#Install-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -58,8 +58,8 @@ title: Docker Compose を使用して GPU 対応の Milvus を実行する
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Docker Compose を使用して GPU 対応の Milvus をインストールするには、以下の手順に従ってください。</p>
-<h3 id="1-Download-and-configure-the-YAML-file" class="common-anchor-header">1. YAML ファイルをダウンロードして設定します<button data-href="#1-Download-and-configure-the-YAML-file" class="anchor-icon" translate="no">
+    </button></h2><p>To install Milvus with GPU support using Docker Compose, follow these steps.</p>
+<h3 id="1-Download-and-configure-the-YAML-file" class="common-anchor-header">1. Download and configure the YAML file<button data-href="#1-Download-and-configure-the-YAML-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -74,17 +74,17 @@ title: Docker Compose を使用して GPU 対応の Milvus を実行する
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>ダウンロード <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> 手動で、または以下のコマンドを使用してダウンロードし、docker-compose.ymlという名前で保存してください。</p>
+    </button></h3><p>Download <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> and save it as docker-compose.yml manually, or with the following command.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>ダウンロードが正常に行われたか確認するには、次のコマンドの出力を、<a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">リリースページ</a>（<code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> ）に記載されている「<code translate="no">sha256</code> 」のダイジェストと比較してください。</p>
+<p>To check the download, compare the output of the following command with the <code translate="no">sha256</code> digest listed for <code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> on the <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">release page</a>:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sha256sum</span> docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>YAML ファイル内の<code translate="no">standalone</code> サービスの「<code translate="no">deploy</code> 」セクションで、Milvus に割り当てる GPU デバイスを次のように変更できます：</p>
+<p>You can change the GPU devices assigned to Milvus in the <code translate="no">deploy</code> section of the <code translate="no">standalone</code> service in the YAML file as follows:</p>
 <ul>
-<li>特定のGPUデバイスをMilvusに割り当てるには、<code translate="no">standalone</code> サービスの定義内で<code translate="no">deploy.resources.reservations.devices[0].device_ids</code> フィールドを見つけ、その値を目的のGPUのIDに置き換えます。GPUデバイスのIDを確認するには、NVIDIA GPUディスプレイドライバーに同梱されている<code translate="no">nvidia-smi</code> ツールを使用できます。Milvusは複数のGPUデバイスに対応しています。</li>
+<li>To assign a specific GPU device to Milvus, locate the <code translate="no">deploy.resources.reservations.devices[0].device_ids</code> field in the definition of the <code translate="no">standalone</code> service and replace its value with the ID of the desired GPU. You can use the <code translate="no">nvidia-smi</code> tool, included with NVIDIA GPU display drivers, to determine the ID of a GPU device. Milvus supports multiple GPU devices.</li>
 </ul>
-<p>Milvusに単一のGPUデバイスを割り当てる:</p>
+<p>Assign a single GPU device to Milvus:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">...</span>
 <span class="hljs-attr">standalone:</span>
   <span class="hljs-string">...</span>
@@ -97,7 +97,7 @@ title: Docker Compose を使用して GPU 対応の Milvus を実行する
             <span class="hljs-attr">device_ids:</span> [<span class="hljs-string">&quot;0&quot;</span>]
 <span class="hljs-string">...</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>複数のGPUデバイスをMilvusに割り当てるには：</p>
+<p>Assign multiple GPU devices to Milvus:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">...</span>
 <span class="hljs-attr">standalone:</span>
   <span class="hljs-string">...</span>
@@ -110,7 +110,7 @@ title: Docker Compose を使用して GPU 対応の Milvus を実行する
             <span class="hljs-attr">device_ids:</span> [<span class="hljs-string">&#x27;0&#x27;</span>, <span class="hljs-string">&#x27;1&#x27;</span>]
 <span class="hljs-string">...</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="2-Start-Milvus" class="common-anchor-header">2. Milvusの起動<button data-href="#2-Start-Milvus" class="anchor-icon" translate="no">
+<h3 id="2-Start-Milvus" class="common-anchor-header">2. Start Milvus<button data-href="#2-Start-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -125,43 +125,43 @@ title: Docker Compose を使用して GPU 対応の Milvus を実行する
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>docker-compose.yml が存在するディレクトリで、以下のコマンドを実行して Milvus を起動します:</p>
+    </button></h3><p>In the directory that holds docker-compose.yml, start Milvus by running:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>上記のコマンドが実行できなかった場合は、システムに Docker Compose V1 がインストールされているかどうかを確認してください。インストールされている場合は、<a href="https://docs.docker.com/compose/">このページ</a>に記載されている注意事項に基づき、Docker Compose V2 への移行を推奨します。</p>
+<p>If you failed to run the above command, check whether your system has Docker Compose V1 installed. If this is the case, you are advised to migrate to Docker Compose V2 due to the notes on <a href="https://docs.docker.com/compose/">this page</a>.</p>
 </div>
-<p>Milvusの起動後、</p>
+<p>After starting up Milvus,</p>
 <ul>
-<li><strong>milvus-standalone</strong>、<strong>milvus-minio</strong>、および<strong>milvus-etcd</strong>という名前のコンテナが起動します。
+<li>Containers named <strong>milvus-standalone</strong>, <strong>milvus-minio</strong>, and <strong>milvus-etcd</strong> are up.
 <ul>
-<li><strong>milvus-etcd</strong>コンテナはホストに対してポートを公開しておらず、そのデータは現在のフォルダ内の<strong>volumes/etcd</strong>にマッピングされます。</li>
-<li><strong>milvus-minio</strong>コンテナは、デフォルトの認証情報を使用してポート<strong>9000</strong>および<strong>9001</strong>を提供し、そのデータを現在のフォルダ内の<strong>volumes/minio</strong>にマッピングします。</li>
-<li><strong>milvus-standalone</strong>コンテナは、デフォルト設定でポート<strong>19530</strong>および<strong>9091</strong>を提供し、そのデータを現在のフォルダ内の<strong>volumes/milvus</strong>にマッピングします。</li>
+<li>The <strong>milvus-etcd</strong> container does not expose any ports to the host and maps its data to <strong>volumes/etcd</strong> in the current folder.</li>
+<li>The <strong>milvus-minio</strong> container serves ports <strong>9000</strong> and <strong>9001</strong> with the default authentication credentials and maps its data to <strong>volumes/minio</strong> in the current folder.</li>
+<li>The <strong>milvus-standalone</strong> container serves ports <strong>19530</strong> and <strong>9091</strong> with the default settings and maps its data to <strong>volumes/milvus</strong> in the current folder.</li>
 </ul></li>
 </ul>
-<p><code translate="no">standalone</code> サービスは<code translate="no">security_opt: seccomp:unconfined</code> を設定するため、MilvusコンテナはデフォルトのDocker seccompプロファイルなしで実行されます。</p>
+<p>The <code translate="no">standalone</code> service sets <code translate="no">security_opt: seccomp:unconfined</code>, so the Milvus container runs without the default Docker seccomp profile.</p>
 <div class="alert warning">
 <blockquote>
-<p>Compose ファイルでは、これらのポートをホスト IP なしで公開しているため、Docker はそれらをホストのすべてのネットワークインターフェースにバインドし、このホストにアクセス可能な他のマシンから Milvus および MinIO に接続できるようになります。MinIO は、Compose ファイルで設定されているアクセスキーとシークレットキー<code translate="no">minioadmin</code> を使用します。 ポートをループバックアドレスのみに公開するには、<code translate="no">docker-compose.yml</code> 内の<code translate="no">minio</code> および<code translate="no">standalone</code> サービスの<code translate="no">ports</code> エントリに<code translate="no">127.0.0.1:</code> を追加します（例：<code translate="no">&quot;127.0.0.1:19530:19530&quot;</code> ）。その後、<code translate="no">sudo docker compose up -d</code> を再度実行してください。 詳細については、「<a href="https://docs.docker.com/engine/network/port-publishing/">ポートの公開とマッピング</a>」を参照してください。他の MinIO 認証情報を使用するには、<code translate="no">minio</code> サービスの<code translate="no">MINIO_ACCESS_KEY</code> および<code translate="no">MINIO_SECRET_KEY</code> を変更し、Milvus 設定の<code translate="no">minio.accessKeyID</code> および<code translate="no">minio.secretAccessKey</code> に同じ値を設定してください。Milvus へのクライアント接続にユーザー名とパスワードを必須にするには、<a href="/docs/ja/authenticate.md">「ユーザーアクセスの認証」を</a>参照してください。</p>
+<p>The Compose file publishes these ports without a host IP, so Docker binds them to all network interfaces of the host, and other machines that can reach this host can connect to Milvus and MinIO. MinIO uses the access key and secret key <code translate="no">minioadmin</code>, which are set in the Compose file. To publish the ports on the loopback address only, add <code translate="no">127.0.0.1:</code> to the <code translate="no">ports</code> entries of the <code translate="no">minio</code> and <code translate="no">standalone</code> services in <code translate="no">docker-compose.yml</code>, for example <code translate="no">&quot;127.0.0.1:19530:19530&quot;</code>, and run <code translate="no">sudo docker compose up -d</code> again. For details, see <a href="https://docs.docker.com/engine/network/port-publishing/">Port publishing and mapping</a>. To use other MinIO credentials, change <code translate="no">MINIO_ACCESS_KEY</code> and <code translate="no">MINIO_SECRET_KEY</code> of the <code translate="no">minio</code> service, and set the same values in <code translate="no">minio.accessKeyID</code> and <code translate="no">minio.secretAccessKey</code> of the Milvus configuration. To require a user name and password for client connections to Milvus, see <a href="/docs/ja/authenticate.md">Authenticate User Access</a>.</p>
 </blockquote>
 </div>
-<p>以下のコマンドを使用して、コンテナが起動して実行中かどうかを確認できます。</p>
+<p>You can check if the containers are up and running using the following command:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose ps</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>デフォルトでは、このコマンドは実行中のコンテナのみを表示します。出力に<strong>milvus-etcd</strong>、<strong>milvus-minio</strong>、および<strong>milvus-standalone</strong>コンテナが一覧表示され、それぞれの「<code translate="no">STATUS</code> 」列が<code translate="no">Up</code> で始まっていることを確認してください。</p>
-<p>また、<code translate="no">http://127.0.0.1:9091/webui/</code> から Milvus WebUI にアクセスして、お使いの Milvus インスタンスに関する詳細を確認することもできます。詳細については、<a href="/docs/ja/milvus-webui.md">Milvus WebUI</a> を参照してください。</p>
-<p>Milvusの起動後に使用するGPUデバイスを変更するには、手順1に示すように、docker-compose.yml内の<code translate="no">standalone</code> サービスの<code translate="no">deploy.resources.reservations.devices</code> の下にある<code translate="no">device_ids</code> フィールドを編集し、次のコマンドを実行します。サービス設定が変更されたため、<code translate="no">docker compose up</code> は停止し、<strong>milvus-standalone</strong>コンテナを再作成します。 詳細については、「<a href="https://docs.docker.com/compose/how-tos/gpu-support/">GPU アクセス可能な Docker Compose サービスの実行</a>」を参照してください。</p>
+<p>By default, the command lists only running containers. Check that the output lists the <strong>milvus-etcd</strong>, <strong>milvus-minio</strong>, and <strong>milvus-standalone</strong> containers, and that the <code translate="no">STATUS</code> column of each of them starts with <code translate="no">Up</code>.</p>
+<p>You can also access Milvus WebUI at <code translate="no">http://127.0.0.1:9091/webui/</code> to learn more about the your Milvus instance. For details, refer to <a href="/docs/ja/milvus-webui.md">Milvus WebUI</a>.</p>
+<p>To change the GPU devices that Milvus uses after it has started, edit the <code translate="no">device_ids</code> field under <code translate="no">deploy.resources.reservations.devices</code> of the <code translate="no">standalone</code> service in docker-compose.yml as shown in step 1, and then run the following command. Because the service configuration has changed, <code translate="no">docker compose up</code> stops and recreates the <strong>milvus-standalone</strong> container. For details, see <a href="https://docs.docker.com/compose/how-tos/gpu-support/">Run Docker Compose services with GPU access</a>.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>このコンテナは、次のように停止および削除できます。</p>
+<p>You can stop and delete this container as follows.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_"># </span><span class="language-bash">Stop Milvus</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose down</span>
 <span class="hljs-meta prompt_">
 # </span><span class="language-bash">Delete service data</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> <span class="hljs-built_in">rm</span> -rf volumes</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Configure-memory-pool" class="common-anchor-header">メモリプールの設定<button data-href="#Configure-memory-pool" class="anchor-icon" translate="no">
+<h2 id="Configure-memory-pool" class="common-anchor-header">Configure memory pool<button data-href="#Configure-memory-pool" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -176,22 +176,22 @@ title: Docker Compose を使用して GPU 対応の Milvus を実行する
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus が起動して実行された後、Milvus 設定の `<code translate="no">gpu</code> ` セクションにある `<code translate="no">initMemSize</code> ` および `<code translate="no">maxMemSize</code> ` の設定を変更することで、メモリプールをカスタマイズできます。</p>
+    </button></h2><p>After Milvus is up and running, you can customize the memory pool by changing the <code translate="no">initMemSize</code> and <code translate="no">maxMemSize</code> settings in the <code translate="no">gpu</code> section of the Milvus configuration.</p>
 <div class="alert note">
-<p><code translate="no">milvus.yaml</code> ファイルは、Milvusコンテナ内の<code translate="no">/milvus/configs/</code> ディレクトリにあります。同じディレクトリにある<code translate="no">user.yaml</code> ファイルの設定は、<code translate="no">milvus.yaml</code> 内の値よりも優先されます。</p>
+<p>The <code translate="no">milvus.yaml</code> file is located in the <code translate="no">/milvus/configs/</code> directory inside the Milvus container. Settings in a <code translate="no">user.yaml</code> file in the same directory override the values in <code translate="no">milvus.yaml</code>.</p>
 </div>
-<p>コンテナが再作成された際にも設定を維持するには、ホスト上の<code translate="no">user.yaml</code> ファイルに設定を保存し、次のようにそのファイルをコンテナにマウントします。</p>
+<p>To keep your settings when the container is recreated, store them in a <code translate="no">user.yaml</code> file on the host and mount the file into the container as follows.</p>
 <ol>
-<li><p>docker-compose.yml があるディレクトリに、変更したい設定を記述した<code translate="no">user.yaml</code> という名前のファイルを作成します。以下の例は、<code translate="no">gpu</code> セクションのデフォルト値を示しています。必要に応じて、これらの値を適切なサイズに置き換えてください:</p>
+<li><p>In the directory that holds docker-compose.yml, create a file named <code translate="no">user.yaml</code> with the settings you want to change. The following example shows the <code translate="no">gpu</code> section with its default values. Replace them with the sizes you need:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">gpu:</span>
   <span class="hljs-attr">initMemSize:</span> <span class="hljs-number">2048</span>
   <span class="hljs-attr">maxMemSize:</span> <span class="hljs-number">4096</span>
 <button class="copy-code-btn"></button></code></pre>
 <ul>
-<li><code translate="no">initMemSize</code>: メモリプールの初期サイズ（MB単位）。デフォルトは 2048 です。</li>
-<li><code translate="no">maxMemSize</code>: メモリプールの最大サイズ（MB単位）。デフォルトは 4096 です。</li>
+<li><code translate="no">initMemSize</code>: Initial size of the memory pool, in MB. Defaults to 2048.</li>
+<li><code translate="no">maxMemSize</code>: Maximum size of the memory pool, in MB. Defaults to 4096.</li>
 </ul></li>
-<li><p>docker-compose.yml 内で、<code translate="no">standalone</code> サービスの `<code translate="no">volumes</code> ` リストに `<code translate="no">user.yaml</code> ` ファイルを追加します:</p>
+<li><p>In docker-compose.yml, add the <code translate="no">user.yaml</code> file to the <code translate="no">volumes</code> list of the <code translate="no">standalone</code> service:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">...</span>
 <span class="hljs-attr">standalone:</span>
   <span class="hljs-string">...</span>
@@ -200,17 +200,17 @@ title: Docker Compose を使用して GPU 対応の Milvus を実行する
     <span class="hljs-bullet">-</span> <span class="hljs-string">./user.yaml:/milvus/configs/user.yaml</span>
 <span class="hljs-string">...</span>
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>変更を反映するために、Milvusコンテナを再作成します:</p>
+<li><p>Recreate the Milvus container to apply the changes:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre></li>
 </ol>
-<p>ファイルのマウントが完了したら、<code translate="no">standalone</code> サービスを再起動して、<code translate="no">user.yaml</code> への後続の変更を反映させます:</p>
+<p>After the file is mounted, restart the <code translate="no">standalone</code> service to apply later changes to <code translate="no">user.yaml</code>:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose restart standalone</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Storage V3はデフォルトで無効になっています。Storage V3に依存する機能を使用する前に、有効にしてください。要件および互換性に関する注意事項については、「<a href="/docs/ja/storage-v3.md">Storage V3</a>」を参照してください。</p>
+<p>Storage V3 is disabled by default. Enable it before using features that depend on it. For requirements and compatibility considerations, see <a href="/docs/ja/storage-v3.md">Storage V3</a>.</p>
 </div>
-<h2 id="Whats-next" class="common-anchor-header">次の手順<button data-href="#Whats-next" class="anchor-icon" translate="no">
+<h2 id="Whats-next" class="common-anchor-header">What’s next<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -225,30 +225,30 @@ title: Docker Compose を使用して GPU 対応の Milvus を実行する
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Docker に Milvus をインストールしたら、次のことができます:</p>
+    </button></h2><p>Having installed Milvus in Docker, you can:</p>
 <ul>
-<li><p><a href="/docs/ja/quickstart.md">クイックスタートを</a>参照して、Milvusの機能を確認してください。</p></li>
-<li><p><a href="/docs/ja/milvus-webui.md">Milvus WebUI</a>を確認して、Milvusインスタンスについてさらに詳しく学びましょう。</p></li>
-<li><p>Milvusの基本的な操作を学びましょう：</p>
+<li><p>Check <a href="/docs/ja/quickstart.md">Quickstart</a> to see what Milvus can do.</p></li>
+<li><p>Check <a href="/docs/ja/milvus-webui.md">Milvus WebUI</a> to learn more about the Milvus instance.</p></li>
+<li><p>Learn the basic operations of Milvus:</p>
 <ul>
-<li><a href="/docs/ja/manage_databases.md">データベースの管理</a></li>
-<li><a href="/docs/ja/manage-collections.md">コレクションの管理</a></li>
-<li><a href="/docs/ja/manage-partitions.md">パーティションの管理</a></li>
-<li><a href="/docs/ja/insert-update-delete.md">挿入、Upsert、削除</a></li>
-<li><a href="/docs/ja/single-vector-search.md">単一ベクトル検索</a></li>
-<li><a href="/docs/ja/multi-vector-search.md">ハイブリッド検索</a></li>
+<li><a href="/docs/ja/manage_databases.md">Manage Databases</a></li>
+<li><a href="/docs/ja/manage-collections.md">Manage Collections</a></li>
+<li><a href="/docs/ja/manage-partitions.md">Manage Partitions</a></li>
+<li><a href="/docs/ja/insert-update-delete.md">Insert, Upsert & Delete</a></li>
+<li><a href="/docs/ja/single-vector-search.md">Single-Vector Search</a></li>
+<li><a href="/docs/ja/multi-vector-search.md">Hybrid Search</a></li>
 </ul></li>
-<li><p><a href="/docs/ja/upgrade_milvus_standalone-docker.md">Docker Compose を使用して Milvus Standalone をアップグレードします</a>。そのページには CPU イメージのタグが表示されています。この GPU 展開では、<code translate="no">-gpu</code> というサフィックス（<code translate="no">milvusdb/milvus:v3.0.7-gpu</code> ）を維持し、<code translate="no">deploy</code> および<code translate="no">user.yaml</code> の設定もそのままにしてください。</p></li>
-<li><p>Kubernetes 上で<a href="/docs/ja/scaleout.md">Milvus クラスタをスケールアウトします</a>。この手順では Helm を使用するため、この Docker デプロイには適用されません。</p></li>
-<li><p>クラウド上でMilvusクラスターをデプロイする:</p>
+<li><p><a href="/docs/ja/upgrade_milvus_standalone-docker.md">Upgrade Milvus Standalone with Docker Compose</a>. That page shows the CPU image tag. For this GPU deployment, keep the <code translate="no">-gpu</code> suffix (<code translate="no">milvusdb/milvus:v3.0.7-gpu</code>) and keep your <code translate="no">deploy</code> and <code translate="no">user.yaml</code> settings.</p></li>
+<li><p><a href="/docs/ja/scaleout.md">Scale a Milvus cluster</a> on Kubernetes. That procedure uses Helm and does not apply to this Docker deployment.</p></li>
+<li><p>Deploy your Milvu cluster on clouds:</p>
 <ul>
 <li><a href="/docs/ja/eks.md">Amazon EKS</a></li>
 <li><a href="/docs/ja/gcp.md">Google Cloud</a></li>
 <li><a href="/docs/ja/azure.md">Microsoft Azure</a></li>
 </ul></li>
-<li><p>Milvusの可観測性と管理のための直感的なWebインターフェースである「<a href="/docs/ja/milvus-webui.md">Milvus WebUI</a>」をご覧ください。</p></li>
-<li><p>Milvusデータのバックアップを行うオープンソースツール「<a href="/docs/ja/milvus_backup_overview.md">Milvus Backup</a>」をご覧ください。</p></li>
-<li><p>Milvusのデバッグや動的な構成更新を行うためのオープンソースツール「<a href="/docs/ja/birdwatcher_overview.md">Birdwatcher</a>」をご覧ください。</p></li>
-<li><p>直感的な Milvus 管理のためのオープンソース GUI ツール「<a href="https://github.com/zilliztech/attu">Attu</a>」をご覧ください。</p></li>
-<li><p><a href="/docs/ja/monitor.md">Prometheus を使用して Milvus を監視しましょう</a>。</p></li>
+<li><p>Explore <a href="/docs/ja/milvus-webui.md">Milvus WebUI</a>, an intuitive web interface for Milvus observability and management.</p></li>
+<li><p>Explore <a href="/docs/ja/milvus_backup_overview.md">Milvus Backup</a>, an open-source tool for Milvus data backups.</p></li>
+<li><p>Explore <a href="/docs/ja/birdwatcher_overview.md">Birdwatcher</a>, an open-source tool for debugging Milvus and dynamic configuration updates.</p></li>
+<li><p>Explore <a href="https://github.com/zilliztech/attu">Attu</a>, an open-source GUI tool for intuitive Milvus management.</p></li>
+<li><p><a href="/docs/ja/monitor.md">Monitor Milvus with Prometheus</a>.</p></li>
 </ul>

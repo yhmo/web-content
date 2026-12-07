@@ -2,11 +2,11 @@
 id: index-vector-fields.md
 order: 1
 summary: >-
-  В данном руководстве подробно описаны основные операции по созданию и
-  управлению индексами для векторных полей в коллекции.
-title: Индексы векторных полей
+  This guide walks you through the basic operations on creating and managing
+  indexes on vector fields in a collection.
+title: Index Vector Fields
 ---
-<h1 id="Index-Vector-Fields" class="common-anchor-header">Индексы векторных полей<button data-href="#Index-Vector-Fields" class="anchor-icon" translate="no">
+<h1 id="Index-Vector-Fields" class="common-anchor-header">Index Vector Fields<button data-href="#Index-Vector-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -21,11 +21,11 @@ title: Индексы векторных полей
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>В этом руководстве описаны основные операции по созданию и управлению индексами векторных полей в коллекции.</p>
+    </button></h1><p>This guide walks you through the basic operations on creating and managing indexes on vector fields in a collection.</p>
 <div class="alert warning">
-<p>Эта страница устарела. Информацию о новейших реализациях см. в разделах <a href="/docs/ru/ivf-flat.md">IVF_FLAT</a>, <a href="/docs/ru/hnsw.md">HNSW</a> и др.</p>
+<p>This page has been deprecated. For the latest implementation, refer to <a href="/docs/ru/ivf-flat.md">IVF_FLAT</a>, <a href="/docs/ru/hnsw.md">HNSW</a>, and more.</p>
 </div>
-<h2 id="Overview" class="common-anchor-header">Обзор<button data-href="#Overview" class="anchor-icon" translate="no">
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -40,24 +40,24 @@ title: Индексы векторных полей
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Используя метаданные, хранящиеся в файле индекса, Milvus организует ваши данные в специализированную структуру, что облегчает быстрый поиск запрашиваемой информации при выполнении поисковых запросов.</p>
-<p>Milvus предоставляет несколько типов индексов и метрик для сортировки значений полей, что обеспечивает эффективный поиск по схожести. В следующей таблице перечислены поддерживаемые типы индексов и метрики для различных типов векторных полей. В настоящее время Milvus поддерживает различные типы векторных данных, включая вложения с плавающей запятой (часто называемые векторами с плавающей запятой или плотными векторами), двоичные вложения (также известные как двоичные векторы) и разреженные вложения (также известные как разреженные векторы). Подробности см. в разделах <a href="/docs/ru/index.md">«Индекс в памяти</a> » и <a href="/docs/ru/metric.md">«Метрики сходства</a>».</p>
+    </button></h2><p>Leveraging the metadata stored in an index file, Milvus organizes your data in a specialized structure, facilitating rapid retrieval of requested information during searches or queries.</p>
+<p>Milvus provides several index types and metrics to sort field values for efficient similarity searches. The following table lists the supported index types and metrics for different vector field types. Currently, Milvus supports various types of vector data, including floating point embeddings (often known as floating point vectors or dense vectors), binary embeddings (also known as binary vectors), and sparse embeddings (also known as sparse vectors). For details, refer to <a href="/docs/ru/index.md">In-memory Index</a> and <a href="/docs/ru/metric.md">Similarity Metrics</a>.</p>
 <div class="filter">
- <a href="#floating">Вложения с плавающей запятой</a>
- <a href="#binary"> Бинарные вложения</a>
- <a href="#sparse"> Редкие вложения</a>
+  <a href="#floating">Floating point embeddings</a>
+  <a href="#binary">Binary embeddings</a>
+  <a href="#sparse">Sparse embeddings</a>
 </div>
 <div class="filter-floating table-wrapper" markdown="block">
 <table class="tg">
 <thead>
   <tr>
-    <th class="tg-0pky" style="width: 204px;">Типы метрик</th>
-    <th class="tg-0pky">Типы индексов</th>
+    <th class="tg-0pky" style="width: 204px;">Metric Types</th>
+    <th class="tg-0pky">Index Types</th>
   </tr>
 </thead>
 <tbody>
   <tr>
-    <td class="tg-0pky"><ul><li>Евклидово расстояние (L2)</li><li>Внутреннее произведение (IP)</li><li>Косинусное сходство (COSINE)</li></td>
+    <td class="tg-0pky"><ul><li>Euclidean distance (L2)</li><li>Inner product (IP)</li><li>Cosine similarity (COSINE)</li></td>
     <td class="tg-0pky" rowspan="2"><ul><li>FLAT</li><li>IVF_FLAT</li><li>IVF_SQ8</li><li>IVF_PQ</li><li>GPU_IVF_FLAT</li><li>GPU_IVF_PQ</li><li>HNSW</li><li>DISKANN</li></ul></td>
   </tr>
 </tbody>
@@ -67,13 +67,13 @@ title: Индексы векторных полей
 <table class="tg">
 <thead>
   <tr>
-    <th class="tg-0pky" style="width: 204px;">Типы метрик</th>
-    <th class="tg-0pky">Типы индексов</th>
+    <th class="tg-0pky" style="width: 204px;">Metric Types</th>
+    <th class="tg-0pky">Index Types</th>
   </tr>
 </thead>
 <tbody>
   <tr>
-    <td class="tg-0pky"><ul><li>Джаккарда (JACCARD)</li><li>Хэмминга (HAMMING)</li></ul></td>
+    <td class="tg-0pky"><ul><li>Jaccard (JACCARD)</li><li>Hamming (HAMMING)</li></ul></td>
     <td class="tg-0pky"><ul><li>BIN_FLAT</li><li>BIN_IVF_FLAT</li></ul></td>
   </tr>
 </tbody>
@@ -83,8 +83,8 @@ title: Индексы векторных полей
 <table class="tg">
 <thead>
   <tr>
-    <th class="tg-0pky" style="width: 204px;">Типы метрик</th>
-    <th class="tg-0pky">Типы индексов</th>
+    <th class="tg-0pky" style="width: 204px;">Metric Types</th>
+    <th class="tg-0pky">Index Types</th>
   </tr>
 </thead>
 <tbody>
@@ -101,11 +101,11 @@ title: Индексы векторных полей
 </tbody>
 </table>
 <div class="alert note">
-<p>Начиная с версии Milvus 2.5.4, индекс « <code translate="no">SPARSE_WAND</code> » считается устаревшим. Вместо него рекомендуется использовать индекс « <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> », который обеспечивает эквивалентность при сохранении совместимости. Дополнительную информацию см. в разделе <a href="/docs/ru/sparse_vector.md#Set-index-params-for-vector-field">«Редкий вектор</a>».</p>
+<p>From Milvus 2.5.4 onward, <code translate="no">SPARSE_WAND</code> is being deprecated. Instead, it is recommended to use <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> for equivalency while maintaining compatibility. For more information, refer to <a href="/docs/ru/sparse_vector.md#Set-index-params-for-vector-field">Sparse Vector</a>.</p>
 </div>
 </div>
-<p>Рекомендуется создавать индексы как для векторных полей, так и для скалярных полей, к которым часто осуществляется доступ.</p>
-<h2 id="Preparations" class="common-anchor-header">Подготовка<button data-href="#Preparations" class="anchor-icon" translate="no">
+<p>It is recommended to create indexes for both the vector field and scalar fields that are frequently accessed.</p>
+<h2 id="Preparations" class="common-anchor-header">Preparations<button data-href="#Preparations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -120,25 +120,25 @@ title: Индексы векторных полей
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Как описано в <a href="/docs/ru/manage-collections.md">разделе «Управление коллекциями»</a>, при создании коллекции Milvus автоматически генерирует индекс и загружает его в память, если в запросе на создание коллекции указано любое из следующих условий:</p>
+    </button></h2><p>As explained in <a href="/docs/ru/manage-collections.md">Manage Collections</a>, Milvus automatically generates an index and loads it into memory when creating a collection if any of the following conditions are specified in the collection creation request:</p>
 <ul>
-<li><p>размерность векторного поля и тип метрики, либо</p></li>
-<li><p>Схема и параметры индекса.</p></li>
+<li><p>The dimensionality of the vector field and the metric type, or</p></li>
+<li><p>The schema and the index parameters.</p></li>
 </ul>
-<p>В приведённом ниже фрагменте кода переработан существующий код для установления соединения с экземпляром Milvus и создания коллекции без указания её параметров индекса. В этом случае коллекция не имеет индекса и остаётся незагруженной.</p>
+<p>The code snippet below repurposes the existing code to establish a connection to a Milvus instance and create a collection without specifying its index parameters. In this case, the collection lacks an index and remains unloaded.</p>
 <div class="language-python">
-<p>Для подготовки к индексированию используйте <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Client/MilvusClient.md"><code translate="no">MilvusClient</code></a> для подключения к серверу Milvus и настройте коллекцию с помощью <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a>, <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a>, и <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_collection.md"><code translate="no">create_collection()</code></a>.</p>
+<p>To prepare for indexing, use <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Client/MilvusClient.md"><code translate="no">MilvusClient</code></a> to connect to the Milvus server and set up a collection by using <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a>, <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a>, and <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_collection.md"><code translate="no">create_collection()</code></a>.</p>
 </div>
 <div class="language-java">
-<p>Чтобы подготовиться к индексированию, используйте <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Client/MilvusClientV2.md"><code translate="no">MilvusClientV2</code></a> для подключения к серверу Milvus и настройки коллекции с помощью <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Collections/createSchema.md"><code translate="no">createSchema()</code></a>, <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/addField.md"><code translate="no">addField()</code></a>, и <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Collections/createCollection.md"><code translate="no">createCollection()</code></a>.</p>
+<p>To prepare for indexing, use <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Client/MilvusClientV2.md"><code translate="no">MilvusClientV2</code></a> to connect to the Milvus server and set up a collection by using <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Collections/createSchema.md"><code translate="no">createSchema()</code></a>, <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/addField.md"><code translate="no">addField()</code></a>, and <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Collections/createCollection.md"><code translate="no">createCollection()</code></a>.</p>
 </div>
 <div class="language-javascript">
-<p>Чтобы подготовиться к индексированию, воспользуйтесь <a href="https://milvus.io/api-reference/node/v2.4.x/Client/MilvusClient.md"><code translate="no">MilvusClient</code></a> для подключения к серверу Milvus и настройте коллекцию с помощью <a href="https://milvus.io/api-reference/node/v2.4.x/Collections/createCollection.md"><code translate="no">createCollection()</code></a>.</p>
+<p>To prepare for indexing, use <a href="https://milvus.io/api-reference/node/v2.4.x/Client/MilvusClient.md"><code translate="no">MilvusClient</code></a> to connect to the Milvus server and set up a collection by using <a href="https://milvus.io/api-reference/node/v2.4.x/Collections/createCollection.md"><code translate="no">createCollection()</code></a>.</p>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType
 
@@ -226,7 +226,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
 <span class="hljs-comment">// Success</span>
 <span class="hljs-comment">// </span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Index-a-Collection" class="common-anchor-header">Индексирование коллекции<button data-href="#Index-a-Collection" class="anchor-icon" translate="no">
+<h2 id="Index-a-Collection" class="common-anchor-header">Index a Collection<button data-href="#Index-a-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -242,18 +242,18 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
         ></path>
       </svg>
     </button></h2><div class="language-python">
-<p>Чтобы создать индекс для коллекции или проиндексировать коллекцию, используйте <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/prepare_index_params.md"><code translate="no">prepare_index_params()</code></a> для подготовки параметров индекса и <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/create_index.md"><code translate="no">create_index()</code></a> для создания индекса.</p>
+<p>To create an index for a collection or index a collection, use <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/prepare_index_params.md"><code translate="no">prepare_index_params()</code></a> to prepare index parameters and <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/create_index.md"><code translate="no">create_index()</code></a> to create the index.</p>
 </div>
 <div class="language-java">
-<p>Чтобы создать индекс для коллекции или проиндексировать коллекцию, используйте <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/IndexParam.md"><code translate="no">IndexParam</code></a> для подготовки параметров индекса и <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/createIndex.md"><code translate="no">createIndex()</code></a> для создания индекса.</p>
+<p>To create an index for a collection or index a collection, use <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/IndexParam.md"><code translate="no">IndexParam</code></a> to prepare index parameters and <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/createIndex.md"><code translate="no">createIndex()</code></a> to create the index.</p>
 </div>
 <div class="language-javascript">
-<p>Чтобы создать индекс для коллекции или проиндексировать коллекцию, используйте <a href="https://milvus.io/api-reference/node/v2.4.x/Management/createIndex.md"><code translate="no">createIndex()</code></a>.</p>
+<p>To create an index for a collection or index a collection, use <a href="https://milvus.io/api-reference/node/v2.4.x/Management/createIndex.md"><code translate="no">createIndex()</code></a>.</p>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 4.1. Set up the index parameters</span>
 index_params = MilvusClient.prepare_index_params()
@@ -320,114 +320,114 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
 <table class="language-python">
   <thead>
     <tr>
-      <th>Параметр</th>
-      <th>Описание</th>
+      <th>Parameter</th>
+      <th>Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code translate="no">field_name</code></td>
-      <td>Имя целевого файла, к которому применяется данный объект.</td>
+      <td>The name of the target file to apply this object applies.</td>
     </tr>
     <tr>
       <td><code translate="no">metric_type</code></td>
-      <td>Алгоритм, используемый для измерения сходства между векторами. Возможные значения: <strong>IP</strong>, <strong>L2</strong>, <strong>COSINE</strong>, <strong>JACCARD</strong>, <strong>HAMMING</strong>. Этот параметр доступен только в том случае, если указанное поле является векторным. Дополнительную информацию см. в разделе <a href="https://milvus.io/docs/index.md#Indexes-supported-in-Milvus">«Индексы, поддерживаемые в Milvus</a>».</td>
+      <td>The algorithm that is used to measure similarity between vectors. Possible values are <strong>IP</strong>, <strong>L2</strong>, <strong>COSINE</strong>, <strong>JACCARD</strong>, <strong>HAMMING</strong>. This is available only when the specified field is a vector field. For more information, refer to <a href="https://milvus.io/docs/index.md#Indexes-supported-in-Milvus">Indexes supported in Milvus</a>.</td>
     </tr>
     <tr>
       <td><code translate="no">index_type</code></td>
-      <td>Имя алгоритма, используемого для упорядочивания данных в конкретном поле. Список применимых алгоритмов см. в разделах <a href="https://milvus.io/docs/index.md">«Индекс в памяти</a> » и <a href="https://milvus.io/docs/disk_index.md">«Индекс на диске</a>».</td>
+      <td>The name of the algorithm used to arrange data in the specific field. For applicable algorithms, refer to <a href="https://milvus.io/docs/index.md">In-memory Index</a> and <a href="https://milvus.io/docs/disk_index.md">On-disk Index</a>.</td>
     </tr>
     <tr>
       <td><code translate="no">index_name</code></td>
-      <td>Имя файла индекса, сгенерированного после применения данного объекта.</td>
+      <td>The name of the index file generated after this object has been applied.</td>
     </tr>
     <tr>
       <td><code translate="no">params</code></td>
-      <td>Параметры тонкой настройки для указанного типа индекса. Подробности о возможных ключах и диапазонах значений см. в разделе <a href="https://milvus.io/docs/index.md">«Индекс в памяти</a>».</td>
+      <td>The fine-tuning parameters for the specified index type. For details on possible keys and value ranges, refer to <a href="https://milvus.io/docs/index.md">In-memory Index</a>.</td>
     </tr>
     <tr>
       <td><code translate="no">collection_name</code></td>
-      <td>Имя существующей коллекции.</td>
+      <td>The name of an existing collection.</td>
     </tr>
     <tr>
       <td><code translate="no">index_params</code></td>
-      <td>Объект <strong>IndexParams</strong>, содержащий список объектов <strong>IndexParam</strong>.</td>
+      <td>An <strong>IndexParams</strong> object containing a list of <strong>IndexParam</strong> objects.</td>
     </tr>
     <tr>
       <td><code translate="no">sync</code></td>
-      <td>Управляет способом построения индекса в зависимости от запроса клиента. Допустимые значения:<br><ul><li><code translate="no">True</code> (по умолчанию): клиент ожидает, пока индекс не будет полностью построен, прежде чем вернуть результат. Это означает, что вы не получите ответ до завершения процесса.</li><li><code translate="no">False</code>: Клиент возвращает результат сразу после получения запроса, а индекс формируется в фоновом режиме. Чтобы узнать, завершилось ли создание индекса, используйте метод <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>.</li></ul></td>
+      <td>Controls how the index is built in relation to the client’s request. Valid values:<br><ul><li><code translate="no">True</code> (default): The client waits until the index is fully built before it returns. This means you will not get a response until the process is complete.</li><li><code translate="no">False</code>: The client returns immediately after the request is received and the index is being built in the background. To find out if index creation has been completed, use the <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a> method.</li></ul></td>
     </tr>
   </tbody>
 </table>
 <table class="language-java">
   <thead>
     <tr>
-      <th>Параметр</th>
-      <th>Описание</th>
+      <th>Parameter</th>
+      <th>Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code translate="no">fieldName</code></td>
-      <td>Имя целевого поля, к которому применяется данный объект IndexParam.</td>
+      <td>The name of the target field to apply this IndexParam object applies.</td>
     </tr>
     <tr>
       <td><code translate="no">indexName</code></td>
-      <td>Имя файла индекса, сгенерированного после применения данного объекта.</td>
+      <td>The name of the index file generated after this object has been applied.</td>
     </tr>
     <tr>
       <td><code translate="no">indexType</code></td>
-      <td>Имя алгоритма, используемого для упорядочивания данных в конкретном поле. Допустимые алгоритмы см. в разделах <a href="https://milvus.io/docs/index.md">«Индекс в памяти</a> » и <a href="https://milvus.io/docs/disk_index.md">«Индекс на диске</a>».</td>
+      <td>The name of the algorithm used to arrange data in the specific field. For applicable algorithms, refer to <a href="https://milvus.io/docs/index.md">In-memory Index</a> and <a href="https://milvus.io/docs/disk_index.md">On-disk Index</a>.</td>
     </tr>
     <tr>
       <td><code translate="no">metricType</code></td>
-      <td>Метрика расстояния, используемая для индекса. Возможные значения: <strong>IP</strong>, <strong>L2</strong>, <strong>COSINE</strong>, <strong>JACCARD</strong>, <strong>HAMMING</strong>.</td>
+      <td>The distance metric to use for the index. Possible values are <strong>IP</strong>, <strong>L2</strong>, <strong>COSINE</strong>, <strong>JACCARD</strong>, <strong>HAMMING</strong>.</td>
     </tr>
     <tr>
       <td><code translate="no">extraParams</code></td>
-      <td>Дополнительные параметры индекса. Подробности см. в разделах <a href="https://milvus.io/docs/index.md">«Индекс в памяти</a> » и <a href="https://milvus.io/docs/disk_index.md">«Индекс на диске</a>».</td>
+      <td>Extra index parameters. For details, refer to <a href="https://milvus.io/docs/index.md">In-memory Index</a> and <a href="https://milvus.io/docs/disk_index.md">On-disk Index</a>.</td>
     </tr>
   </tbody>
 </table>
 <table class="language-javascript">
   <thead>
     <tr>
-      <th>Параметр</th>
-      <th>Описание</th>
+      <th>Parameter</th>
+      <th>Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code translate="no">collection_name</code></td>
-      <td>Имя существующей коллекции.</td>
+      <td>The name of an existing collection.</td>
     </tr>
     <tr>
       <td><code translate="no">field_name</code></td>
-      <td>Имя поля, в котором необходимо создать индекс.</td>
+      <td>The name of the field in which to create an index.</td>
     </tr>
     <tr>
       <td><code translate="no">index_type</code></td>
-      <td>Тип создаваемого индекса.</td>
+      <td>The type of the index to create.</td>
     </tr>
     <tr>
       <td><code translate="no">metric_type</code></td>
-      <td>Тип метрики, используемый для измерения векторного расстояния.</td>
+      <td>The metric type used to measure vector distance.</td>
     </tr>
     <tr>
       <td><code translate="no">index_name</code></td>
-      <td>Имя создаваемого индекса.</td>
+      <td>The name of the index to create.</td>
     </tr>
     <tr>
       <td><code translate="no">params</code></td>
-      <td>Другие параметры, специфичные для индекса.</td>
+      <td>Other index-specific parameters.</td>
     </tr>
   </tbody>
 </table>
 <div class="admonition note">
-<p><strong>Примечания</strong></p>
-<p>В настоящее время для каждого поля в коллекции можно создать только один файл индекса.</p>
+<p><strong>notes</strong></p>
+<p>Currently, you can create only one index file for each field in a collection.</p>
 </div>
-<h2 id="Check-Index-Details" class="common-anchor-header">Проверка сведений об индексе<button data-href="#Check-Index-Details" class="anchor-icon" translate="no">
+<h2 id="Check-Index-Details" class="common-anchor-header">Check Index Details<button data-href="#Check-Index-Details" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -442,20 +442,20 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>После создания индекса можно проверить его сведения.</p>
+    </button></h2><p>Once you have created an index, you can check its details.</p>
 <div class="language-python">
-<p>Чтобы проверить сведения об индексе, используйте <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/list_indexes.md"><code translate="no">list_indexes()</code></a> для вывода списка имен индексов и <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md"><code translate="no">describe_index()</code></a> для получения сведений об индексе.</p>
+<p>To check the index details, use <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/list_indexes.md"><code translate="no">list_indexes()</code></a> to list the index names and <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md"><code translate="no">describe_index()</code></a> to get the index details.</p>
 </div>
 <div class="language-java">
-<p>Чтобы проверить сведения об индексе, используйте <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/describeIndex.md"><code translate="no">describeIndex()</code></a> для получения сведений об индексе.</p>
+<p>To check the index details, use <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/describeIndex.md"><code translate="no">describeIndex()</code></a> to get the index details.</p>
 </div>
 <div class="language-javascript">
-<p>Чтобы проверить сведения об индексе, используйте <a href="https://milvus.io/api-reference/node/v2.4.x/Management/describeIndex.md"><code translate="no">describeIndex()</code></a> для получения сведений об индексе.</p>
+<p>To check the index details, use <a href="https://milvus.io/api-reference/node/v2.4.x/Management/describeIndex.md"><code translate="no">describeIndex()</code></a> to get the index details.</p>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 5. Describe index</span>
 res = client.list_indexes(
@@ -556,8 +556,8 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
 <span class="hljs-comment">// ]</span>
 <span class="hljs-comment">// </span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Вы можете проверить файл индекса, созданный для конкретного поля, и собрать статистику по количеству строк, проиндексированных с помощью этого файла индекса.</p>
-<h2 id="Drop-an-Index" class="common-anchor-header">Удаление индекса<button data-href="#Drop-an-Index" class="anchor-icon" translate="no">
+<p>You can check the index file created on a specific field, and collect the statistics on the number of rows indexed using this index file.</p>
+<h2 id="Drop-an-Index" class="common-anchor-header">Drop an Index<button data-href="#Drop-an-Index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -572,23 +572,23 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Если индекс больше не нужен, его можно просто удалить.</p>
+    </button></h2><p>You can simply drop an index if it is no longer needed.</p>
 <div class="alert note">
-<p>Перед удалением индекса убедитесь, что он был сначала освобожден.</p>
+<p>Before dropping an index, make sure it has been released first.</p>
 </div>
 <div class="language-python">
-<p>Чтобы удалить индекс, используйте <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/drop_index.md"><code translate="no">drop_index()</code></a>.</p>
+<p>To drop an index, use <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/drop_index.md"><code translate="no">drop_index()</code></a>.</p>
 </div>
 <div class="language-java">
-<p>Чтобы удалить индекс, используйте <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/dropIndex.md"><code translate="no">dropIndex()</code></a>.</p>
+<p>To drop an index, use <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/dropIndex.md"><code translate="no">dropIndex()</code></a>.</p>
 </div>
 <div class="language-javascript">
-<p>Чтобы удалить индекс, используйте <a href="https://milvus.io/api-reference/node/v2.4.x/Management/dropIndex.md"><code translate="no">dropIndex()</code></a>.</p>
+<p>To drop an index, use <a href="https://milvus.io/api-reference/node/v2.4.x/Management/dropIndex.md"><code translate="no">dropIndex()</code></a>.</p>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 6. Drop index</span>
 client.drop_index(

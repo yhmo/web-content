@@ -1,7 +1,9 @@
 ---
 id: add-fields-to-an-existing-collection.md
 title: Alter Collection Schema
-summary: 透過新增或刪除使用者自訂欄位及其所產生的向量欄位，來修改現有的集合模式。
+summary: >-
+  Alter an existing collection schema by adding or dropping user-defined fields
+  or Functions with their generated vector fields.
 ---
 <h1 id="Alter-Collection-Schema" class="common-anchor-header">Alter Collection Schema<button data-href="#Alter-Collection-Schema" class="anchor-icon" translate="no">
       <svg translate="no"

@@ -1,15 +1,13 @@
 ---
 id: schema-hands-on.md
-title: Проектирование модели данных для поиска
+title: Data Model Design for Search
 summary: >-
-  Системы поиска информации, также известные как поисковые системы, играют
-  ключевую роль в различных приложениях искусственного интеллекта, таких как
-  генерация с использованием результатов поиска (RAG), визуальный поиск и
-  рекомендации товаров. Основой этих систем служит тщательно разработанная
-  модель данных, предназначенная для систематизации, индексирования и извлечения
-  информации.
+  Information Retrieval systems, also known as search engines, are essential for
+  various AI applications such as Retrieval-augmented generation (RAG), visual
+  search, and product recommendation. At the core of these systems is a
+  carefully-designed data model to organize, index and retrieve the information.
 ---
-<h1 id="Data-Model-Design-for-Search" class="common-anchor-header">Проектирование модели данных для поиска<button data-href="#Data-Model-Design-for-Search" class="anchor-icon" translate="no">
+<h1 id="Data-Model-Design-for-Search" class="common-anchor-header">Data Model Design for Search<button data-href="#Data-Model-Design-for-Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -24,15 +22,15 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Системы поиска информации, также известные как поисковые системы, играют важную роль в различных приложениях искусственного интеллекта, таких как генерация с использованием результатов поиска (RAG), визуальный поиск и рекомендации товаров. Основой этих систем является тщательно разработанная модель данных, предназначенная для организации, индексирования и извлечения информации.</p>
-<p>Milvus позволяет задавать модель данных для поиска с помощью схемы коллекции, организуя неструктурированные данные, их плотные или разреженные векторные представления, а также структурированные метаданные. Независимо от того, работаете ли вы с текстом, изображениями или другими типами данных, это практическое руководство поможет вам понять и применить ключевые концепции схем для проектирования модели данных для поиска на практике.</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/data-model-anatomy.png" alt="Data Model Anatomy" class="doc-image" id="data-model-anatomy" /> 
-   <span>Строение модели данных</span>
-  
- </span></p>
-<h2 id="Data-Model" class="common-anchor-header">Модель данных<button data-href="#Data-Model" class="anchor-icon" translate="no">
+    </button></h1><p>Information Retrieval systems, also known as search engines, are essential for various AI applications such as Retrieval-augmented generation (RAG), visual search, and product recommendation. At the core of these systems is a carefully-designed data model to organize, index and retrieve the information.</p>
+<p>Milvus allows you to specify the search data model through a collection schema, organizing unstructured data, their dense or sparse vector representations, and structured metadata. Whether you’re working with text, images, or other data types, this hands-on guide will help you understand and apply key schema concepts to design a search data model in practice.</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/data-model-anatomy.png" alt="Data Model Anatomy" class="doc-image" id="data-model-anatomy" />
+    <span>Data Model Anatomy</span>
+  </span>
+</p>
+<h2 id="Data-Model" class="common-anchor-header">Data Model<button data-href="#Data-Model" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -47,8 +45,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Проектирование модели данных поисковой системы включает в себя анализ бизнес-потребностей и абстрагирование информации в модель данных, выраженную в виде схемы. Чётко определённая схема важна для согласования модели данных с бизнес-целями, обеспечения согласованности данных и качества обслуживания. Кроме того, выбор подходящих типов данных и индекса важен для экономичного достижения бизнес-целей.</p>
-<h3 id="Analyzing-Business-Needs" class="common-anchor-header">Анализ бизнес-потребностей<button data-href="#Analyzing-Business-Needs" class="anchor-icon" translate="no">
+    </button></h2><p>The data model design of a search system involves analyzing business needs and abstracting information into a schema-expressed data model. A well-defined schema is important for aligning the data model with business objectives, ensuring data consistency and quality of service.  In addition, choosing proper data types and index is important in achieving the business goal economically.</p>
+<h3 id="Analyzing-Business-Needs" class="common-anchor-header">Analyzing Business Needs<button data-href="#Analyzing-Business-Needs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -63,52 +61,24 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Эффективное удовлетворение бизнес-потребностей начинается с анализа типов запросов, которые будут выполнять пользователи, и определения наиболее подходящих методов поиска.</p>
+    </button></h3><p>Effectively addressing business needs begins with analyzing the types of queries users will perform and determining the most suitable search methods.</p>
 <ul>
-<li><p><strong>Пользовательские запросы:</strong> определите типы запросов, которые, как ожидается, будут выполнять пользователи. Это поможет обеспечить поддержку вашей схемой реальных сценариев использования и оптимизировать производительность поиска. К ним могут относиться:</p>
+<li><p><strong>User Queries:</strong> Identify the types of queries users are expected to perform. This helps ensure your schema supports real-world use cases and optimizes search performance. These may include:</p>
 <ul>
-<li><p>Поиск документов, соответствующих запросу на естественном языке</p></li>
-<li><p>Поиск изображений, похожих на эталонное изображение или соответствующих текстовому описанию</p></li>
-<li><p>Поиск товаров по таким атрибутам, как название, категория или бренд</p></li>
-<li><p>Фильтрацию элементов на основе структурированных метаданных (например, даты публикации, тегов, оценок)</p></li>
-<li><p>Объединение нескольких критериев в гибридных запросах (например, при визуальном поиске с учетом семантического сходства как изображений, так и их подписей)</p></li>
+<li><p>Retrieving documents that match a natural language query</p></li>
+<li><p>Finding images similar to a reference image or matching a text description</p></li>
+<li><p>Searching for products by attributes like name, category, or brand</p></li>
+<li><p>Filtering items based on structured metadata (e.g., publication date, tags, ratings)</p></li>
+<li><p>Combining multiple criteria in hybrid queries (e.g., in visual search, considering semantic similarity of both images and their captions)</p></li>
 </ul></li>
-<li><p><strong>Методы поиска:</strong> выберите подходящие методы поиска, соответствующие типам запросов, которые будут выполнять ваши пользователи. Различные методы служат разным целям и часто могут комбинироваться для получения более эффективных результатов:</p>
+<li><p><strong>Search Methods:</strong> Choose the appropriate search techniques that align with the types of queries your users will perform. Different methods serve different purposes and can often be combined for more powerful results:</p>
 <ul>
-<li><p><strong>Семантический поиск</strong>: использует плотное векторное сходство для поиска элементов с похожим значением; идеально подходит для неструктурированных данных, таких как текст или изображения.</p></li>
-<li><p><strong>Полнотекстовый поиск</strong>: дополняет семантический поиск сопоставлением по ключевым словам. Полнотекстовый поиск может использовать лексический анализ, чтобы избежать разбиения длинных слов на фрагменты и правильно распознавать специальные термины при поиске.</p></li>
-<li><p><strong>Фильтрация по метаданным</strong>: в дополнение к векторному поиску применяются ограничения, такие как диапазоны дат, категории или теги.</p></li>
-</ul></li>
-</ul>
-<h3 id="Translates-Business-Requirements-into-a-Search-Data-Model" class="common-anchor-header">Преобразование бизнес-требований в модель данных для поиска<button data-href="#Translates-Business-Requirements-into-a-Search-Data-Model" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h3><p>Следующим шагом является преобразование ваших бизнес-требований в конкретную модель данных путем определения основных компонентов вашей информации и методов их поиска:</p>
-<ul>
-<li><p>Определите данные, которые необходимо хранить, такие как исходный контент (текст, изображения, аудио), связанные метаданные (заголовки, теги, авторство) и контекстные атрибуты (метки времени, поведение пользователей и т. д.)</p></li>
-<li><p>Определите подходящие типы и форматы данных для каждого элемента. Например:</p>
-<ul>
-<li><p>Текстовые описания → строка</p></li>
-<li><p>Вложения изображений или документов → плотные или разреженные векторы</p></li>
-<li><p>Категории, теги или флаги → строка, массив и логическое значение</p></li>
-<li><p>Числовые атрибуты, такие как цена или рейтинг → целое число или число с плавающей запятой</p></li>
-<li><p>Структурированная информация, такая как сведения об авторе → JSON</p></li>
+<li><p><strong>Semantic search</strong>: Uses dense vector similarity to find items with similar meaning, ideal for unstructured data like text or images.</p></li>
+<li><p><strong>Full-text search</strong>: Complementing semantic search with keyword matching.  Full-text search can utilize lexical analysis to avoid breaking long words into fragmented tokens, grasping the special terms during retrieval.</p></li>
+<li><p><strong>Metadata filtering</strong>: On top of vector search, applying constraints like date ranges, categories, or tags.</p></li>
 </ul></li>
 </ul>
-<p>Чёткое определение этих элементов обеспечивает согласованность данных, точность результатов поиска и простоту интеграции с последующими этапами логики приложения.</p>
-<h2 id="Schema-Design" class="common-anchor-header">Проектирование схемы<button data-href="#Schema-Design" class="anchor-icon" translate="no">
+<h3 id="Translates-Business-Requirements-into-a-Search-Data-Model" class="common-anchor-header">Translates Business Requirements into a Search Data Model<button data-href="#Translates-Business-Requirements-into-a-Search-Data-Model" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -123,9 +93,20 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>В Milvus модель данных выражается через схему коллекции. Правильное проектирование полей в схеме коллекции является ключом к обеспечению эффективного извлечения данных. Каждое поле определяет конкретный тип данных, хранящихся в коллекции, и играет свою роль в процессе поиска. На высоком уровне Milvus поддерживает два основных типа полей: <strong>векторные</strong> и <strong>скалярные</strong>.</p>
-<p>Теперь вы можете отобразить свою модель данных в схему полей, включая векторы и любые вспомогательные скалярные поля. Убедитесь, что каждое поле соответствует атрибутам вашей модели данных; особое внимание уделите типу вектора (плотный или разреженный) и его размерности.</p>
-<h3 id="Vector-Field" class="common-anchor-header">Векторное поле<button data-href="#Vector-Field" class="anchor-icon" translate="no">
+    </button></h3><p>The next step is to translate your business requirements into a concrete data model, by identifying the core components of your information and their search methods:</p>
+<ul>
+<li><p>Define the data you need to store, such as raw content (text, images, audio), associated metadata (titles, tags, authorship), and contextual attributes (timestamps, user behavior, etc.)</p></li>
+<li><p>Determine the appropriate data types and formats for each element. For example:</p>
+<ul>
+<li><p>Text descriptions → string</p></li>
+<li><p>Image or document embeddings → dense or sparse vectors</p></li>
+<li><p>Categories, tags, or flags → string, array, and bool</p></li>
+<li><p>Numeric attributes like price or rating → integer or float</p></li>
+<li><p>Structured information such as author details -> json</p></li>
+</ul></li>
+</ul>
+<p>A clear definition of these elements ensures data consistency, accurate search results, and ease of integration with downstream application logics.</p>
+<h2 id="Schema-Design" class="common-anchor-header">Schema Design<button data-href="#Schema-Design" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -140,9 +121,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Векторные поля хранят вложения для неструктурированных типов данных, таких как текст, изображения и аудио. Эти вложения могут быть плотными, разреженными или бинарными в зависимости от типа данных и используемого метода поиска. Как правило, плотные векторы используются для семантического поиска, тогда как разреженные векторы лучше подходят для полнотекстового или лексического сопоставления. Бинарные векторы полезны в случаях, когда ресурсы хранения и вычислительные ресурсы ограничены. Коллекция может содержать несколько векторных полей, что позволяет реализовывать мультимодальные или гибридные стратегии поиска. Подробное руководство по этой теме см. в разделе <a href="/docs/ru/multi-vector-search.md">«Гибридный поиск с использованием нескольких векторов</a>».</p>
-<p>Milvus поддерживает следующие типы векторных данных: <code translate="no">FLOAT_VECTOR</code> для <a href="/docs/ru/dense-vector.md">плотных векторов</a>, <code translate="no">SPARSE_FLOAT_VECTOR</code> для <a href="/docs/ru/sparse_vector.md">разреженных векторов</a> и <code translate="no">BINARY_VECTOR</code> для <a href="/docs/ru/binary-vector.md">бинарных векторов</a></p>
-<h3 id="Scalar-Field" class="common-anchor-header">Скалярное поле<button data-href="#Scalar-Field" class="anchor-icon" translate="no">
+    </button></h2><p>In Milvus, the data model is expressed through a collection schema. Designing the right fields within a collection schema is key to enabling effective retrieval. Each field defines a particular type of data stored in the collection and plays a distinct role in the search process. On the high level, Milvus supports two main types of fields: <strong>vector fields</strong> and <strong>scalar fields</strong>.</p>
+<p>Now, you can map your data model into a schema of fields, including vectors and any auxiliary scalar fields. Ensure that each field correlates with the attributes from your data model, especially pay attention to your vector type (dense or spase) and its dimension.</p>
+<h3 id="Vector-Field" class="common-anchor-header">Vector Field<button data-href="#Vector-Field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -157,9 +138,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Скалярные поля хранят примитивные структурированные значения — обычно называемые метаданными — такие как числа, строки или даты. Эти значения могут возвращаться вместе с результатами векторного поиска и необходимы для фильтрации и сортировки. Они позволяют сужать результаты поиска на основе определённых атрибутов, например, ограничивая документы определённой категорией или заданным временным диапазоном.</p>
-<p>Milvus поддерживает скалярные типы, такие как <code translate="no">BOOL</code>, <code translate="no">INT8/16/32/64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>, <code translate="no">VARCHAR</code>, <code translate="no">JSON</code> и <code translate="no">ARRAY</code>, для хранения и фильтрации невекторных данных. Эти типы повышают точность и расширяют возможности настройки поисковых операций.</p>
-<h2 id="Leverage-Advanced-Features-in-Schema-Design" class="common-anchor-header">Использование расширенных возможностей при проектировании схемы<button data-href="#Leverage-Advanced-Features-in-Schema-Design" class="anchor-icon" translate="no">
+    </button></h3><p>Vector fields store embeddings for unstructured data types such as text, images, and audio. These embeddings may be dense, sparse, or binary, depending on the data type and the retrieval method utilized. Typically, dense vectors are used for semantic search, while sparse vectors are better suited for full-text or lexical matching. Binary vectors are useful when storage and computational resources are limited. A collection may contain several vector fields to enable multi-modal or hybrid retrieval strategies. For a detailed guide on this topic, please refer to the <a href="/docs/ru/multi-vector-search.md">Multi-Vector Hybrid Search</a>.</p>
+<p>Milvus supports the vector data types: <code translate="no">FLOAT_VECTOR</code> for <a href="/docs/ru/dense-vector.md">Dense Vector</a>, <code translate="no">SPARSE_FLOAT_VECTOR</code> for <a href="/docs/ru/sparse_vector.md">Sparse Vector</a>, and <code translate="no">BINARY_VECTOR</code> for <a href="/docs/ru/binary-vector.md">Binary Vector</a></p>
+<h3 id="Scalar-Field" class="common-anchor-header">Scalar Field<button data-href="#Scalar-Field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -174,8 +155,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>При проектировании схемы недостаточно просто сопоставить данные с полями, используя поддерживаемые типы данных. Крайне важно иметь глубокое понимание взаимосвязей между полями и доступных стратегий настройки. Учет ключевых возможностей на этапе проектирования гарантирует, что схема не только будет отвечать текущим требованиям к обработке данных, но и будет масштабируемой и адаптируемой к будущим потребностям. Тщательно интегрируя эти возможности, вы сможете построить надёжную архитектуру данных, которая максимально раскроет потенциал Milvus и будет поддерживать вашу общую стратегию и цели в области данных. Ниже приведён обзор ключевых возможностей при создании схемы коллекции:</p>
-<h3 id="Primary-Key" class="common-anchor-header">Первичный ключ<button data-href="#Primary-Key" class="anchor-icon" translate="no">
+    </button></h3><p>Scalar fields store primitive, structured values—commonly referred to as metadata—such as numbers, strings, or dates. These values can be returned alongside vector search results and are essential for filtering and sorting. They allow you to narrow search results based on specific attributes, like limiting documents to a particular category or a defined time range.</p>
+<p>Milvus supports scalar types such as <code translate="no">BOOL</code>, <code translate="no">INT8/16/32/64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>, <code translate="no">VARCHAR</code>, <code translate="no">JSON</code>, and <code translate="no">ARRAY</code> for storing and filtering non-vector data. These types enhance the precision and customization of search operations.</p>
+<h2 id="Leverage-Advanced-Features-in-Schema-Design" class="common-anchor-header">Leverage Advanced Features in Schema Design<button data-href="#Leverage-Advanced-Features-in-Schema-Design" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -190,9 +172,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Поле первичного ключа является фундаментальным компонентом схемы, поскольку оно однозначно идентифицирует каждую сущность в коллекции. Определение первичного ключа является обязательным. Это должно быть скалярное поле типа «целое число» или «строка», помеченное как « <code translate="no">is_primary=True</code> ». По желанию вы можете включить функцию « <code translate="no">auto_id</code> » для первичного ключа, при этом ему будут автоматически назначаться целые числа, которые будут монолитно увеличиваться по мере поступления новых данных в коллекцию.</p>
-<p>Более подробную информацию см. в разделах <a href="/docs/ru/primary-field.md">«Первичное поле» и «AutoID</a>».</p>
-<h3 id="Partitioning" class="common-anchor-header">Разбиение на партиции<button data-href="#Partitioning" class="anchor-icon" translate="no">
+    </button></h2><p>When designing a schema, simply mapping your data to fields using the supported data types is not enough. It is essential to have a thorough understanding of the relationships between fields and the strategies available for configuration. Keeping key features in mind during the design phase ensures that the schema not only meets immediate data handling requirements, but is also scalable and adaptable for future needs. By carefully integrating these features, you can build a strong data architecture that maximizes the capabilities of Milvus and supports your broader data strategy and objectives. Here is an overview of the key features creating a collection schema:</p>
+<h3 id="Primary-Key" class="common-anchor-header">Primary Key<button data-href="#Primary-Key" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -207,9 +188,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Для ускорения поиска можно дополнительно включить разбиение на партиции. Указав конкретное скалярное поле для разбиения и задав критерии фильтрации на основе этого поля при поиске, можно эффективно ограничить область поиска только соответствующими партициями. Этот метод значительно повышает эффективность операций извлечения за счёт сокращения области поиска.</p>
-<p>Дополнительные сведения см. в разделе <a href="/docs/ru/use-partition-key.md">«Использование ключа раздела</a>».</p>
-<h3 id="Analyzer" class="common-anchor-header">Анализатор<button data-href="#Analyzer" class="anchor-icon" translate="no">
+    </button></h3><p>A primary key field is a fundamental component of a schema, as it uniquely identifies each entity within a collection. Defining a primary key is mandatory. It shall be scalar field of integer or string type and marked as <code translate="no">is_primary=True</code>. Optionally, you can enable <code translate="no">auto_id</code> for the primary key, which is automatically assigned integer numbers that monolithically grow as more data is ingested into the collection.</p>
+<p>For further details, refer to <a href="/docs/ru/primary-field.md">Primary Field & AutoID</a>.</p>
+<h3 id="Partitioning" class="common-anchor-header">Partitioning<button data-href="#Partitioning" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -224,9 +205,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Анализатор — это важный инструмент для обработки и преобразования текстовых данных. Его основная функция заключается в преобразовании исходного текста в лексемы и их структурировании для индексирования и поиска. Для этого он разбивает строку на лексемы, удаляет стоп-слова и преобразует отдельные слова в лексемы с помощью стемминга.</p>
-<p>Дополнительные сведения см. в разделе <a href="/docs/ru/analyzer-overview.md">«Обзор анализатора</a>».</p>
-<h3 id="Function" class="common-anchor-header">Функция<button data-href="#Function" class="anchor-icon" translate="no">
+    </button></h3><p>To speed up the search, you can optionally turn on partitioning. By designating a specific scalar field for partitioning and specifying filtering criteria based on this field during searches, the search scope can be effectively limited to only the relevant partitions. This method significantly enhances the efficiency of retrieval operations by reducing the search domain.</p>
+<p>For further details, refer to <a href="/docs/ru/use-partition-key.md">Use Partition Key</a>.</p>
+<h3 id="Analyzer" class="common-anchor-header">Analyzer<button data-href="#Analyzer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -241,9 +222,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus позволяет определять встроенные функции в рамках схемы для автоматического вывода определенных полей. Например, можно добавить встроенную функцию BM25, которая генерирует разреженный вектор из поля « <code translate="no">VARCHAR</code> » для поддержки полнотекстового поиска. Эти поля, полученные с помощью функций, оптимизируют предварительную обработку и гарантируют, что коллекция останется самодостаточной и готовой к запросам.</p>
-<p>Дополнительные сведения см. в разделе <a href="/docs/ru/full-text-search.md">«Полнотекстовый поиск</a>».</p>
-<h2 id="A-Real-World-Example" class="common-anchor-header">Пример из реальной практики<button data-href="#A-Real-World-Example" class="anchor-icon" translate="no">
+    </button></h3><p>An analyzer is an essential tool for processing and transforming text data. Its main function is to convert raw text into tokens and to structure them for indexing and retrieval. It does that by tokenizing the string, dropping the stop words, and stemming the individual words into tokens.</p>
+<p>For further details, refer to <a href="/docs/ru/analyzer-overview.md">Analyzer Overview</a>.</p>
+<h3 id="Function" class="common-anchor-header">Function<button data-href="#Function" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -258,57 +239,74 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>В этом разделе мы опишем структуру схемы и приведём пример кода для приложения поиска мультимедийных документов, показанного на приведённой выше схеме. Эта схема предназначена для управления набором данных, содержащим статьи с сопоставлением данных следующим полям:</p>
+    </button></h3><p>Milvus allows you to define built-in functions as part of the schema to automatically derive certain fields. For instance, you can add a built-in BM25 function that generates a sparse vector from a <code translate="no">VARCHAR</code> field to support full-text search. These function-derived fields streamline preprocessing and ensure that the collection remains self-contained and query-ready.</p>
+<p>For further details, refer to <a href="/docs/ru/full-text-search.md">Full Text Search</a>.</p>
+<h2 id="A-Real-World-Example" class="common-anchor-header">A Real World Example<button data-href="#A-Real-World-Example" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>In this section, we will outline the schema design and code example for a multimedia document search application shown in above diagram. This schema is designed to manage a dataset containing articles with data mapping to the following fields:</p>
 <table>
    <tr>
-     <th><p><strong>Поле</strong></p></th>
-     <th><p><strong>Источник данных</strong></p></th>
-     <th><p><strong>Используется методами поиска</strong></p></th>
-     <th><p><strong>Первичный ключ</strong></p></th>
-     <th><p><strong>Ключ разбиения</strong></p></th>
-     <th><p><strong>Анализатор</strong></p></th>
-     <th><p><strong>Входные/выходные данные функции</strong></p></th>
+     <th><p><strong>Field</strong></p></th>
+     <th><p><strong>Data Source</strong></p></th>
+     <th><p><strong>Used By Search Methods</strong></p></th>
+     <th><p><strong>Primary Key</strong></p></th>
+     <th><p><strong>Partition Key</strong></p></th>
+     <th><p><strong>Analyzer</strong></p></th>
+     <th><p><strong>Function Input/Output</strong></p></th>
    </tr>
    <tr>
      <td><p>article_id (<code translate="no">INT64</code>)</p></td>
-     <td><p>генерируется автоматически при включенной функции <code translate="no">auto_id</code></p></td>
-     <td><p><a href="/docs/ru/get-and-scalar-query.md">Запрос с использованием Get</a></p></td>
+     <td><p>auto-generated with enabled <code translate="no">auto_id</code></p></td>
+     <td><p><a href="/docs/ru/get-and-scalar-query.md">Query using Get</a></p></td>
      <td><p>Y</p></td>
-     <td><p>Н</p></td>
-     <td><p>Н</p></td>
-     <td><p>Н</p></td>
-   </tr>
-   <tr>
-     <td><p>заголовок (<code translate="no">VARCHAR</code>)</p></td>
-     <td><p>заголовок статьи</p></td>
-     <td><p><a href="/docs/ru/keyword-match.md">Совпадение текста</a></p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
-     <td><p>Y</p></td>
      <td><p>N</p></td>
    </tr>
    <tr>
-     <td><p>метаданные (<code translate="no">INT32</code>)</p></td>
-     <td><p>дата публикации</p></td>
-     <td><p><a href="/docs/ru/use-partition-key.md">Фильтрация по ключу раздела</a></p></td>
-     <td><p>Н</p></td>
+     <td><p>title (<code translate="no">VARCHAR</code>)</p></td>
+     <td><p>article title</p></td>
+     <td><p><a href="/docs/ru/keyword-match.md">Text Match</a></p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
      <td><p>Y</p></td>
-     <td><p>Н</p></td>
-     <td><p>Н</p></td>
+     <td><p>N</p></td>
    </tr>
    <tr>
-     <td><p>текст (<code translate="no">VARCHAR</code>)</p></td>
-     <td><p>исходный текст статьи</p></td>
-     <td><p><a href="/docs/ru/multi-vector-search.md">Многовекторный гибридный поиск</a></p></td>
+     <td><p>timestamp (<code translate="no">INT32</code>)</p></td>
+     <td><p>publish date</p></td>
+     <td><p><a href="/docs/ru/use-partition-key.md">Filter by Partition Key</a></p></td>
+     <td><p>N</p></td>
+     <td><p>Y</p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+   </tr>
+   <tr>
+     <td><p>text (<code translate="no">VARCHAR</code>)</p></td>
+     <td><p>raw text of the article</p></td>
+     <td><p><a href="/docs/ru/multi-vector-search.md">Multi-Vector Hybrid Search</a></p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
      <td><p>Y</p></td>
-     <td><p>входные данные</p></td>
+     <td><p>input</p></td>
    </tr>
    <tr>
      <td><p>text_dense_vector (<code translate="no">FLOAT_VECTOR</code>)</p></td>
-     <td><p>плотный вектор, сгенерированный моделью вложения текста</p></td>
-     <td><p><a href="/docs/ru/single-vector-search.md">Базовый векторный поиск</a></p></td>
+     <td><p>dense vector generated by a text embedding model</p></td>
+     <td><p><a href="/docs/ru/single-vector-search.md">Basic Vector Search</a></p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
@@ -316,16 +314,16 @@ summary: >-
    </tr>
    <tr>
      <td><p>text_sparse_vector (<code translate="no">SPARSE_FLOAT_VECTOR</code>)</p></td>
-     <td><p>разреженный вектор, автоматически сгенерированный встроенной функцией BM25</p></td>
-     <td><p><a href="/docs/ru/full-text-search.md">Полнотекстовый поиск</a></p></td>
+     <td><p>sparse vector auto-generated by a built-in BM25 function</p></td>
+     <td><p><a href="/docs/ru/full-text-search.md">Full Text Search</a></p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
      <td><p>N</p></td>
-     <td><p>вывод</p></td>
+     <td><p>output</p></td>
    </tr>
 </table>
-<p>Для получения дополнительной информации о схемах и подробных инструкций по добавлению различных типов полей, пожалуйста, ознакомьтесь с <a href="/docs/ru/schema.md">разделом «Объяснение схем</a>».</p>
-<h3 id="Initialize-schema" class="common-anchor-header">Инициализация схемы<button data-href="#Initialize-schema" class="anchor-icon" translate="no">
+<p>For more information on schemas and detailed guidance on adding various types of fields, please refer to <a href="/docs/ru/schema.md">Schema Explained</a>.</p>
+<h3 id="Initialize-schema" class="common-anchor-header">Initialize schema<button data-href="#Initialize-schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -340,13 +338,13 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Для начала нам нужно создать пустую схему. Этот шаг закладывает основу для определения модели данных.</p>
+    </button></h3><p>To begin, we need to create an empty schema. This step establishes a foundational structure for defining the data model.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -376,7 +374,7 @@ schema := entity.NewSchema()
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Skip this step using cURL</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Add-fields" class="common-anchor-header">Добавление полей<button data-href="#Add-fields" class="anchor-icon" translate="no">
+<h3 id="Add-fields" class="common-anchor-header">Add fields<button data-href="#Add-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -391,13 +389,13 @@ schema := entity.NewSchema()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>После создания схемы следующим шагом является указание полей, из которых будут состоять ваши данные. Каждое поле связано со своими соответствующими типами данных и атрибутами.</p>
+    </button></h3><p>Once the schema is created, the next step is to specify the fields that will comprise your data. Each field is associated with their respective data types and attributes.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType
 
@@ -558,13 +556,13 @@ schema.addField(AddFieldReq.builder()
     \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>В данном примере для полей указаны следующие атрибуты:</p>
+<p>In this example, the following attributes are specified for fields:</p>
 <ul>
-<li><p>Первичный ключ: в качестве первичного ключа используется « <code translate="no">article_id</code> », что позволяет автоматически присваивать первичные ключи входящим сущностям.</p></li>
-<li><p>Ключ раздела: поле « <code translate="no">timestamp</code> » назначается в качестве ключа раздела, что позволяет осуществлять фильтрацию по разделам. Это может быть</p></li>
-<li><p>Текстовый анализатор: текстовый анализатор применяется к двум строковым полям <code translate="no">title</code> и <code translate="no">text</code> для поддержки соответственно сопоставления текста и полнотекстового поиска.</p></li>
+<li><p>Primary key: the <code translate="no">article_id</code> is used as the primary key enabling automatically allocation of primary keys for incoming entities.</p></li>
+<li><p>Partition key: the <code translate="no">timestamp</code> is assigned as a partition key allowing filtering by partitions. This might be</p></li>
+<li><p>Text analyzer: text analyzer is applied to 2 string fields <code translate="no">title</code> and <code translate="no">text</code> to support text match and full-text search respectively.</p></li>
 </ul>
-<h3 id="Optional-Add-functions" class="common-anchor-header">(Необязательно) Добавление функций<button data-href="#Optional-Add-functions" class="anchor-icon" translate="no">
+<h3 id="Optional-Add-functions" class="common-anchor-header">(Optional) Add functions<button data-href="#Optional-Add-functions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -579,13 +577,13 @@ schema.addField(AddFieldReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Для расширения возможностей запросов к данным в схему можно включить функции. Например, можно создать функцию для обработки данных, связанных с конкретными полями.</p>
+    </button></h3><p>To enhance data querying capabilities, functions can be incorporated into the schema. For instance, a function can be created to process related to specific fields.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
 
@@ -646,8 +644,8 @@ schema.WithFunction(function)
     \&quot;functions\&quot;: <span class="hljs-variable">$myFunctions</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>В этом примере в схему добавляется встроенная функция BM25, использующая поле <code translate="no">text</code> в качестве входных данных и сохраняющая полученные разреженные векторы в поле <code translate="no">text_sparse_vector</code>.</p>
-<h2 id="Next-Steps" class="common-anchor-header">Следующие шаги<button data-href="#Next-Steps" class="anchor-icon" translate="no">
+<p>This example adds a built-in BM25 function in schema, utilizing the <code translate="no">text</code> field as input and storing the resulting sparse vectors in the <code translate="no">text_sparse_vector</code> field.</p>
+<h2 id="Next-Steps" class="common-anchor-header">Next Steps<button data-href="#Next-Steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -663,6 +661,6 @@ schema.WithFunction(function)
         ></path>
       </svg>
     </button></h2><ul>
-<li><p><a href="/docs/ru/create-collection.md">Создать коллекцию</a></p></li>
-<li><p><a href="/docs/ru/alter-collection-field.md">Изменение поля коллекции</a></p></li>
+<li><p><a href="/docs/ru/create-collection.md">Create Collection</a></p></li>
+<li><p><a href="/docs/ru/alter-collection-field.md">Alter Collection Field</a></p></li>
 </ul>

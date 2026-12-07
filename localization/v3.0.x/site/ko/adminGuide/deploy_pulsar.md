@@ -1,10 +1,10 @@
 ---
 id: deploy_pulsar.md
-title: Docker Compose 또는 Helm을 사용하여 메시지 저장소 구성
+title: Configure Message Storage with Docker Compose or Helm
 related_key: 'Pulsar, storage'
-summary: Docker Compose 또는 Helm을 사용하여 메시지 저장소를 구성하는 방법을 알아보세요.
+summary: Learn how to configure message storage with Docker Compose or Helm.
 ---
-<h1 id="Configure-Message-Storage-with-Docker-Compose-or-Helm" class="common-anchor-header">Docker Compose 또는 Helm을 사용하여 메시지 저장소 구성<button data-href="#Configure-Message-Storage-with-Docker-Compose-or-Helm" class="anchor-icon" translate="no">
+<h1 id="Configure-Message-Storage-with-Docker-Compose-or-Helm" class="common-anchor-header">Configure Message Storage with Docker Compose or Helm<button data-href="#Configure-Message-Storage-with-Docker-Compose-or-Helm" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,12 +19,12 @@ summary: Docker Compose 또는 Helm을 사용하여 메시지 저장소를 구�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus는 최근 변경 내역의 로그 관리, 스트림 로그 출력 및 로그 구독 제공을 위해 메시지 큐를 사용합니다. Milvus 3.0.x부터 Woodpecker가 기본 권장 메시지 큐로 지정되었으며, 이 문서에서는 Docker Compose 또는 Helm을 사용하여 Pulsar 또는 Kafka를 구성하는 방법을 설명합니다.</p>
-<p>Pulsar는 <a href="https://docs.docker.com/get-started/overview/">Docker Compose</a> 또는 K8s에서 구성할 수 있으며, Kafka는 K8s에서 구성할 수 있습니다.</p>
+    </button></h1><p>Milvus uses a message queue for managing logs of recent changes, outputting stream logs, and providing log subscriptions. Starting from Milvus 3.0.x, Woodpecker is the default recommended message queue; this topic introduces how to configure Pulsar or Kafka with Docker Compose or Helm.</p>
+<p>You can configure Pulsar with <a href="https://docs.docker.com/get-started/overview/">Docker Compose</a> or on K8s and configure Kafka on K8s.</p>
 <div class="alert note">
-<p><strong>메시지 큐 제한 사항</strong>: Milvus v3.0.7로 업그레이드할 때는 현재 사용 중인 메시지 큐를 그대로 유지해야 합니다. 업그레이드 과정에서 다른 메시지 큐 시스템으로 전환하는 것은 지원되지 않습니다. 메시지 큐 시스템 변경에 대한 지원은 향후 버전에서 제공될 예정입니다.</p>
+<p><strong>Message Queue limitations</strong>: When upgrading to Milvus v3.0.7, you must maintain your current message queue choice. Switching between different message queue systems during the upgrade is not supported. Support for changing message queue systems will be available in future versions.</p>
 </div>
-<h2 id="Configure-Pulsar-with-Docker-Compose" class="common-anchor-header">Docker Compose를 사용하여 Pulsar 구성<button data-href="#Configure-Pulsar-with-Docker-Compose" class="anchor-icon" translate="no">
+<h2 id="Configure-Pulsar-with-Docker-Compose" class="common-anchor-header">Configure Pulsar with Docker Compose<button data-href="#Configure-Pulsar-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -39,7 +39,7 @@ summary: Docker Compose 또는 Helm을 사용하여 메시지 저장소를 구�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="1-Configure-Pulsar" class="common-anchor-header">1. Pulsar 구성<button data-href="#1-Configure-Pulsar" class="anchor-icon" translate="no">
+    </button></h2><h3 id="1-Configure-Pulsar" class="common-anchor-header">1. Configure Pulsar<button data-href="#1-Configure-Pulsar" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -54,13 +54,13 @@ summary: Docker Compose 또는 Helm을 사용하여 메시지 저장소를 구�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus 릴리스에 포함된 Docker Compose 구성에는 Pulsar 서비스가 포함되어 있지 않습니다. Milvus 독립 실행형(standalone) 환경에서 기존 Pulsar 서비스를 사용하려면 <code translate="no">user.yaml</code> 파일을 생성하고, <code translate="no">pulsar</code> 섹션에 해당 값을 입력하십시오.</p>
+    </button></h3><p>The Docker Compose configuration attached to the Milvus release does not include a Pulsar service. To use an existing Pulsar service with Milvus standalone, create a <code translate="no">user.yaml</code> file and provide your values for the <code translate="no">pulsar</code> section:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">pulsar:</span>
   <span class="hljs-attr">address:</span> <span class="hljs-string">&lt;your_pulsar_address&gt;</span> <span class="hljs-comment"># Address of pulsar</span>
   <span class="hljs-attr">port:</span> <span class="hljs-number">6650</span> <span class="hljs-comment"># Port of pulsar</span>
   <span class="hljs-attr">maxMessageSize:</span> <span class="hljs-number">2097152</span> <span class="hljs-comment"># 2 * 1024 * 1024 Bytes, Maximum size of each message in pulsar.</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Docker Compose 파일에서, <code translate="no">standalone</code> 서비스의 <code translate="no">environment</code> 섹션에 <code translate="no">MQ_TYPE</code> 를 <code translate="no">pulsar</code> 로 설정하고, <code translate="no">volumes</code> 섹션에서 <code translate="no">user.yaml</code> 파일의 로컬 경로를 <code translate="no">/milvus/configs/user.yaml</code> 에 매핑하십시오. 두 섹션의 기존 항목은 그대로 유지하십시오:</p>
+<p>In your Docker Compose file, set <code translate="no">MQ_TYPE</code> to <code translate="no">pulsar</code> in the <code translate="no">environment</code> section of the <code translate="no">standalone</code> service, and map the local path to your <code translate="no">user.yaml</code> file onto <code translate="no">/milvus/configs/user.yaml</code> in its <code translate="no">volumes</code> section. Keep the existing entries in both sections:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">services:</span>
   <span class="hljs-attr">standalone:</span>
     <span class="hljs-attr">environment:</span>
@@ -72,10 +72,10 @@ summary: Docker Compose 또는 Helm을 사용하여 메시지 저장소를 구�
       <span class="hljs-bullet">-</span> <span class="hljs-string">${DOCKER_VOLUME_DIRECTORY:-.}/volumes/milvus:/var/lib/milvus</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">/local/path/to/your/user.yaml:/milvus/configs/user.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Milvus는 <code translate="no">milvus.yaml</code> 다음으로 <code translate="no">/milvus/configs/user.yaml</code> 를 읽으므로, <code translate="no">user.yaml</code> 의 값이 기본값보다 우선 적용됩니다. <code translate="no">MQ_TYPE</code> 환경 변수는 메시지 큐를 선택하는 <code translate="no">mq.type</code> 를 설정하며, 구성 파일보다 우선 순위가 높습니다.</p>
-<p>새로운 배포를 처음 시작할 때 메시지 큐를 설정하십시오. Milvus는 처음 시작될 때 <code translate="no">mq.type</code> 를 etcd에 기록하며, 이후에는 기록된 값을 덮어쓰지 않습니다.</p>
-<p>자세한 내용은 <a href="/docs/ko/configure_pulsar.md">Pulsar 관련 구성을</a> 참조하십시오.</p>
-<h3 id="2-Run-Milvus" class="common-anchor-header">2. Milvus 실행<button data-href="#2-Run-Milvus" class="anchor-icon" translate="no">
+<p>Milvus reads <code translate="no">/milvus/configs/user.yaml</code> after <code translate="no">milvus.yaml</code>, so the values in <code translate="no">user.yaml</code> override the defaults. The <code translate="no">MQ_TYPE</code> environment variable sets <code translate="no">mq.type</code>, which selects the message queue, and takes precedence over the configuration files.</p>
+<p>Set the message queue before you start a new deployment for the first time. Milvus records <code translate="no">mq.type</code> in etcd when it first starts and does not overwrite the recorded value later.</p>
+<p>See <a href="/docs/ko/configure_pulsar.md">Pulsar-related configurations</a> for more information.</p>
+<h3 id="2-Run-Milvus" class="common-anchor-header">2. Run Milvus<button data-href="#2-Run-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -90,11 +90,11 @@ summary: Docker Compose 또는 Helm을 사용하여 메시지 저장소를 구�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>다음 명령어를 실행하여 Pulsar 구성을 사용하는 Milvus를 시작하십시오.</p>
+    </button></h3><p>Run the following command to start Milvus that uses the Pulsar configurations.</p>
 <pre><code translate="no"><span class="hljs-attribute">docker</span> compose up
 <button class="copy-code-btn"></button></code></pre>
-<div class="alert note">구성은 Milvus가 시작된 후에만 적용됩니다. 자세한 내용은 <a href="/docs/ko/install_standalone-docker-compose.md#Install-Milvus">Milvus 설치를</a> 참조하십시오.</div>
-<h2 id="Configure-Pulsar-with-Helm" class="common-anchor-header">Helm을 사용하여 Pulsar 구성<button data-href="#Configure-Pulsar-with-Helm" class="anchor-icon" translate="no">
+<div class="alert note">Configurations only take effect after Milvus starts. See <a href="/docs/ko/install_standalone-docker-compose.md#Install-Milvus">Install Milvus</a> for more information.</div>
+<h2 id="Configure-Pulsar-with-Helm" class="common-anchor-header">Configure Pulsar with Helm<button data-href="#Configure-Pulsar-with-Helm" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -109,13 +109,13 @@ summary: Docker Compose 또는 Helm을 사용하여 메시지 저장소를 구�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>K8s상의 Milvus 클러스터의 경우, Milvus를 시작하는 동일한 명령어에서 Pulsar를 구성할 수 있습니다. 또는 Milvus를 시작하기 전에 <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a> 저장소의 /charts/milvus 경로에 있는 ` <code translate="no">values.yaml</code> ` 파일을 사용하여 Pulsar를 구성할 수도 있습니다.</p>
-<p>Helm을 사용하여 Milvus를 구성하는 방법에 대한 자세한 내용은 <a href="/docs/ko/configure-helm.md">‘Helm 차트를 사용하여 Milvus 구성’을</a> 참조하십시오. Pulsar 관련 구성 항목에 대한 자세한 내용은 <a href="/docs/ko/configure_pulsar.md">‘Pulsar 관련 구성’을</a> 참조하십시오.</p>
-<p>이 페이지에 나와 있는 Helm 명령어 중 하나를 사용하여 Milvus를 설치하기 전에 Milvus Helm 차트 저장소를 추가하고 로컬 차트 인덱스를 업데이트하십시오.</p>
+    </button></h2><p>For Milvus clusters on K8s, you can configure Pulsar in the same command that starts Milvus. Alternatively, you can configure Pulsar using the <code translate="no">values.yaml</code> file on the /charts/milvus path in the <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a> repository before you start Milvus.</p>
+<p>For details on how to configure Milvus using Helm, refer to <a href="/docs/ko/configure-helm.md">Configure Milvus with Helm Charts</a>. For details on Pulsar-related configuration items, refer to <a href="/docs/ko/configure_pulsar.md">Pulsar-related configurations</a>.</p>
+<p>Add the Milvus Helm chart repository and update the local chart index before you install Milvus with any of the Helm commands on this page:</p>
 <pre><code translate="no" class="language-shell">helm repo add zilliztech https://zilliztech.github.io/milvus-helm/
 helm repo update
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Using-the-YAML-file" class="common-anchor-header">YAML 파일 사용<button data-href="#Using-the-YAML-file" class="anchor-icon" translate="no">
+<h3 id="Using-the-YAML-file" class="common-anchor-header">Using the YAML file<button data-href="#Using-the-YAML-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -131,7 +131,7 @@ helm repo update
         ></path>
       </svg>
     </button></h3><ol>
-<li><code translate="no">values.yaml</code> 파일의 <code translate="no">extraConfigFiles</code> 섹션을 구성하십시오.</li>
+<li>Configure the <code translate="no">extraConfigFiles</code> section in the <code translate="no">values.yaml</code> file.</li>
 </ol>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
@@ -144,11 +144,11 @@ helm repo update
       namespace: default    
 </span><button class="copy-code-btn"></button></code></pre>
 <ol start="2">
-<li>앞서 설명한 섹션을 구성하고 <code translate="no">values.yaml</code> 파일을 저장한 후, 다음 명령을 실행하여 Pulsar 구성을 사용하는 Milvus를 설치하십시오.</li>
+<li>After configuring the preceding sections and saving the <code translate="no">values.yaml</code> file, run the following command to install Milvus which uses the Pulsar configurations.</li>
 </ol>
 <pre><code translate="no" class="language-shell">helm install &lt;your_release_name&gt; zilliztech/milvus -f values.yaml
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Configure-Woodpecker-with-Helm" class="common-anchor-header">Helm을 사용하여 Woodpecker 구성<button data-href="#Configure-Woodpecker-with-Helm" class="anchor-icon" translate="no">
+<h2 id="Configure-Woodpecker-with-Helm" class="common-anchor-header">Configure Woodpecker with Helm<button data-href="#Configure-Woodpecker-with-Helm" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -163,9 +163,9 @@ helm repo update
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>K8s상의 Milvus 클러스터의 경우, Milvus를 시작하는 동일한 명령어로 Woodpecker를 구성할 수 있습니다. 또는 Milvus를 시작하기 전에 <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a> 저장소의 /charts/milvus 경로에 있는 <code translate="no">values.yaml</code> 파일을 사용하여 Woodpecker를 구성할 수도 있습니다.</p>
-<p>Helm을 사용하여 Milvus를 구성하는 방법에 대한 자세한 내용은 <a href="/docs/ko/configure-helm.md">Helm 차트를 사용하여 Milvus 구성하기를</a> 참조하십시오. Woodpecker 관련 구성 항목에 대한 자세한 내용은 <a href="/docs/ko/woodpecker.md">woodpecker 관련 구성을</a> 참조하십시오.</p>
-<h3 id="Using-the-YAML-file" class="common-anchor-header">YAML 파일 사용<button data-href="#Using-the-YAML-file" class="anchor-icon" translate="no">
+    </button></h2><p>For Milvus clusters on K8s, you can configure Woodpecker in the same command that starts Milvus. Alternatively, you can configure Woodpecker using the <code translate="no">values.yaml</code> file on the /charts/milvus path in the <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a> repository before you start Milvus.</p>
+<p>For details on how to configure Milvus using Helm, refer to <a href="/docs/ko/configure-helm.md">Configure Milvus with Helm Charts</a>. For details on Woodpecker-related configuration items, refer to <a href="/docs/ko/woodpecker.md">woodpecker-related configurations</a>.</p>
+<h3 id="Using-the-YAML-file" class="common-anchor-header">Using the YAML file<button data-href="#Using-the-YAML-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -181,7 +181,7 @@ helm repo update
         ></path>
       </svg>
     </button></h3><ol>
-<li><code translate="no">values.yaml</code> 파일의 <code translate="no">extraConfigFiles</code> 섹션을 구성하십시오.</li>
+<li>Configure the <code translate="no">extraConfigFiles</code> section in the <code translate="no">values.yaml</code> file.</li>
 </ol>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
@@ -221,11 +221,11 @@ helm repo update
         rootPath: /var/lib/milvus/woodpecker # The root path of the storage provider.    
 </span><button class="copy-code-btn"></button></code></pre>
 <ol start="2">
-<li>앞서 설명한 섹션을 구성하고 ` <code translate="no">values.yaml</code> ` 파일을 저장한 후, 다음 명령어를 실행하여 Woodpecker 구성을 사용하는 Milvus를 설치하십시오.</li>
+<li>After configuring the preceding sections and saving the <code translate="no">values.yaml</code> file, run the following command to install Milvus which uses the Woodpecker configurations.</li>
 </ol>
 <pre><code translate="no" class="language-shell">helm install &lt;your_release_name&gt; zilliztech/milvus -f values.yaml
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Configure-Kafka-with-Helm" class="common-anchor-header">Helm을 사용하여 Kafka 구성<button data-href="#Configure-Kafka-with-Helm" class="anchor-icon" translate="no">
+<h2 id="Configure-Kafka-with-Helm" class="common-anchor-header">Configure Kafka with Helm<button data-href="#Configure-Kafka-with-Helm" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -240,9 +240,9 @@ helm repo update
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>K8s상의 Milvus 클러스터의 경우, Milvus를 시작하는 동일한 명령어에서 Kafka를 구성할 수 있습니다. 또는 Milvus를 시작하기 전에 <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a> 저장소의 /charts/milvus 경로에 있는 <code translate="no">values.yaml</code> 파일을 사용하여 Kafka를 구성할 수도 있습니다.</p>
-<p>Helm을 사용하여 Milvus를 구성하는 방법에 대한 자세한 내용은 <a href="/docs/ko/configure-helm.md">Helm 차트를 사용하여 Milvus 구성하기를</a> 참조하십시오. Pulsar 관련 구성 항목에 대한 자세한 내용은 <a href="/docs/ko/configure_pulsar.md">Pulsar 관련 구성을</a> 참조하십시오.</p>
-<h3 id="Using-the-YAML-file" class="common-anchor-header">YAML 파일 사용<button data-href="#Using-the-YAML-file" class="anchor-icon" translate="no">
+    </button></h2><p>For Milvus clusters on K8s, you can configure Kafka in the same command that starts Milvus. Alternatively, you can configure Kafka using the <code translate="no">values.yaml</code> file on the /charts/milvus path in the <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a> repository before you start Milvus.</p>
+<p>For details on how to configure Milvus using Helm, refer to <a href="/docs/ko/configure-helm.md">Configure Milvus with Helm Charts</a>. For details on Pulsar-related configuration items, refer to <a href="/docs/ko/configure_pulsar.md">Pulsar-related configurations</a>.</p>
+<h3 id="Using-the-YAML-file" class="common-anchor-header">Using the YAML file<button data-href="#Using-the-YAML-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -258,7 +258,7 @@ helm repo update
         ></path>
       </svg>
     </button></h3><ol>
-<li>Kafka를 메시지 저장 시스템으로 사용하려면 <code translate="no">values.yaml</code> 파일의 <code translate="no">extraConfigFiles</code> 섹션을 구성하십시오.</li>
+<li>Configure the <code translate="no">extraConfigFiles</code> section in the <code translate="no">values.yaml</code> file if you want to use Kafka as the message storage system.</li>
 </ol>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
@@ -271,11 +271,11 @@ helm repo update
       securityProtocol: SASL_SSL    
 </span><button class="copy-code-btn"></button></code></pre>
 <ol start="2">
-<li>앞서 설명한 섹션을 구성하고 ` <code translate="no">values.yaml</code> ` 파일을 저장한 후, 다음 명령어를 실행하여 Kafka 구성을 사용하는 Milvus를 설치하십시오.</li>
+<li>After configuring the preceding sections and saving the <code translate="no">values.yaml</code> file, run the following command to install Milvus that uses the Kafka configurations.</li>
 </ol>
 <pre><code translate="no" class="language-shell">helm install &lt;your_release_name&gt; zilliztech/milvus -f values.yaml
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Configure-RocksMQ-with-Helm" class="common-anchor-header">Helm을 사용하여 RocksMQ 구성<button data-href="#Configure-RocksMQ-with-Helm" class="anchor-icon" translate="no">
+<h2 id="Configure-RocksMQ-with-Helm" class="common-anchor-header">Configure RocksMQ with Helm<button data-href="#Configure-RocksMQ-with-Helm" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -290,10 +290,10 @@ helm repo update
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>RocksMQ는 2.5.x 버전까지 Milvus 독립 실행형 버전의 기본 메시지 저장소였으며, 2.6.x 버전부터는 Woodpecker가 기본값으로 설정됩니다. Helm을 사용하여 Milvus를 구성하는 자세한 단계는 <a href="/docs/ko/configure-helm.md">Helm 차트를 사용하여 Milvus 구성하기를</a> 참조하십시오. RocksMQ 관련 구성 항목에 대한 자세한 내용은 <a href="/docs/ko/configure_rocksmq.md">'RocksMQ 관련 구성'을</a> 참조하십시오.</p>
+    </button></h2><p>RocksMQ was the default message storage in Milvus standalone up to 2.5.x; from 2.6.x the default is Woodpecker. For detailed steps on how to configure Milvus with Helm, refer to <a href="/docs/ko/configure-helm.md">Configure Milvus with Helm Charts</a>. For details on RocksMQ-related configuration items, refer to <a href="/docs/ko/configure_rocksmq.md">RocksMQ-related configurations</a>.</p>
 <ul>
-<li><p>RocksMQ로 Milvus를 시작한 후 설정을 변경하려면, 다음 YAML 파일에 변경된 설정을 포함하여 ` <code translate="no">helm upgrade -f</code> `를 실행하면 됩니다.</p></li>
-<li><p>Helm을 사용하여 RocksMQ 이외의 메시지 저장소를 지정해 Milvus를 독립형으로 설치한 후, 이를 다시 RocksMQ로 변경하려면 모든 컬렉션을 플러시하고 Milvus를 중지한 후, 다음 YAML 파일을 사용하여 ` <code translate="no">helm upgrade -f</code> `를 실행하십시오.</p></li>
+<li><p>If you start Milvus with RocksMQ and want to change its settings, you can run <code translate="no">helm upgrade -f</code> with the changed settings in the following YAML file.</p></li>
+<li><p>If you have installed Milvus standalone using Helm with a message store other than RocksMQ and want to change it back to RocksMQ, run <code translate="no">helm upgrade -f</code> with the following YAML file after you have flushed all collections and stopped Milvus.</p></li>
 </ul>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
@@ -312,9 +312,9 @@ helm repo update
       compressionTypes: [0, 0, 7, 7, 7]    
 </span><button class="copy-code-btn"></button></code></pre>
 <div class="alert warning">
-<p>메시지 저장소를 변경하는 것은 권장되지 않습니다. 그래도 변경을 원하신다면, 모든 DDL 작업을 중지한 후 FlushAll API를 호출하여 모든 컬렉션을 플러시하고, 마지막으로 Milvus를 중지한 다음 메시지 저장소를 실제로 변경하십시오.</p>
+<p>Changing the message store is not recommended. If this is you want to do this, stop all DDL operations, then call the FlushAll API to flush all collections, and finally stop Milvus in the end before you actually change the message store.</p>
 </div>
-<h2 id="Whats-next" class="common-anchor-header">다음 단계<button data-href="#Whats-next" class="anchor-icon" translate="no">
+<h2 id="Whats-next" class="common-anchor-header">What’s next<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -329,8 +329,8 @@ helm repo update
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Docker Compose 또는 Helm을 사용하여 다른 Milvus 종속성을 구성하는 방법을 알아보세요:</p>
+    </button></h2><p>Learn how to configure other Milvus dependencies with Docker Compose or Helm:</p>
 <ul>
-<li><a href="/docs/ko/deploy_s3.md">Docker Compose 또는 Helm을 사용하여 객체 스토리지 구성</a></li>
-<li><a href="/docs/ko/deploy_etcd.md">Docker Compose 또는 Helm을 사용하여 메타 스토어 구성하기</a></li>
+<li><a href="/docs/ko/deploy_s3.md">Configure Object Storage with Docker Compose or Helm</a></li>
+<li><a href="/docs/ko/deploy_etcd.md">Configure Meta Storage with Docker Compose or Helm</a></li>
 </ul>

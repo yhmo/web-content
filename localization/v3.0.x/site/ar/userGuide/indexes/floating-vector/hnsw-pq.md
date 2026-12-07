@@ -2,11 +2,11 @@
 id: hnsw-pq.md
 title: HNSW_PQ
 summary: >-
-  يستفيد HNSW_PQ من الرسوم البيانية «العالم الصغير القابل للتنقل الهرمي» (HNSW)
-  مع «تكمية المنتج» (PQ)، مما ينتج عنه طريقة متقدمة لفهرسة المتجهات توفر توازنًا
-  قابلًا للتحكم بين الحجم والدقة. وبالمقارنة مع HNSW_SQ، يوفر هذا النوع من
-  الفهرس معدل استرجاع أعلى عند نفس مستوى الضغط، وإن كان ذلك مع سرعة معالجة
-  استعلامات أقل ووقت أطول لإنشاء الفهرس.
+  HNSW_PQ leverages Hierarchical Navigable Small World (HNSW) graphs with
+  Product Quantization (PQ), creating an advanced vector indexing method that
+  offers a controllable size-versus-accuracy trade-off. Compared to HNSW_SQ,
+  this index type delivers a higher recall rate at the same compression level,
+  albeit with lower query processing speed and longer index construction time.
 ---
 <h1 id="HNSWPQ" class="common-anchor-header">HNSW_PQ<button data-href="#HNSWPQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -23,8 +23,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>يستفيد<strong>HNSW_PQ</strong> من الرسوم البيانية Hierarchical Navigable Small World (HNSW) مع تقنية Product Quantization (PQ)، مما ينتج عنه طريقة متقدمة لفهرسة المتجهات توفر توازنًا قابلًا للتحكم بين الحجم والدقة. بالمقارنة مع <a href="/docs/ar/hnsw-sq.md">HNSW_SQ</a>، يوفر هذا النوع من الفهرس معدل استرجاع أعلى عند نفس مستوى الضغط، وإن كان ذلك مع سرعة معالجة استعلامات أقل ووقت أطول لإنشاء الفهرس.</p>
-<h2 id="Overview" class="common-anchor-header">نظرة عامة<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p><strong>HNSW_PQ</strong> leverages Hierarchical Navigable Small World (HNSW) graphs with Product Quantization (PQ), creating an advanced vector indexing method that offers a controllable size-versus-accuracy trade-off. Compared to <a href="/docs/ar/hnsw-sq.md">HNSW_SQ</a>, this index type delivers a higher recall rate at the same compression level, albeit with lower query processing speed and longer index construction time.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -39,7 +39,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يجمع HNSW_PQ بين تقنيتين للفهرسة: <strong>HNSW</strong> للتنقل السريع القائم على الرسوم البيانية <strong>وPQ</strong> لضغط المتجهات بكفاءة.</p>
+    </button></h2><p>HNSW_PQ combines two indexing techniques: <strong>HNSW</strong> for fast graph-based navigation and <strong>PQ</strong> for efficient vector compression.</p>
 <h3 id="HNSW" class="common-anchor-header">HNSW<button data-href="#HNSW" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -55,8 +55,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يقوم HNSW بإنشاء رسم بياني متعدد الطبقات حيث تتوافق كل عقدة مع متجه في مجموعة البيانات. في هذا الرسم البياني، يتم ربط العقد بناءً على تشابهها، مما يتيح التنقل السريع عبر مساحة البيانات. تسمح البنية الهرمية لخوارزمية البحث بتضييق نطاق الجيران المرشحين، مما يؤدي إلى تسريع عملية البحث بشكل كبير في المساحات عالية الأبعاد.</p>
-<p>لمزيد من المعلومات، راجع <a href="/docs/ar/hnsw.md">HNSW</a>.</p>
+    </button></h3><p>HNSW constructs a multi-layer graph where each node corresponds to a vector in the dataset. In this graph, nodes are connected based on their similarity, enabling rapid traversal through the data space. The hierarchical structure allows the search algorithm to narrow down the candidate neighbors, significantly accelerating the search process in high-dimensional spaces.</p>
+<p>For more information, refer to <a href="/docs/ar/hnsw.md">HNSW</a>.</p>
 <h3 id="PQ" class="common-anchor-header">PQ<button data-href="#PQ" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -72,8 +72,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>PQ هي تقنية ضغط متجهات تعمل على تقسيم المتجهات عالية الأبعاد إلى متجهات فرعية أصغر، ثم يتم تكمية هذه المتجهات الفرعية وضغطها. يقلل الضغط بشكل كبير من متطلبات الذاكرة ويسرع حسابات المسافات.</p>
-<p>لمزيد من المعلومات، راجع <a href="/docs/ar/ivf-pq.md#PQ">IVF_PQ</a>.</p>
+    </button></h3><p>PQ is a vector compression technique that breaks down high-dimensional vectors into smaller sub-vectors, which are then quantized and compressed. The compression dramatically reduces memory requirements and accelerates distance computations.</p>
+<p>For more information, refer to <a href="/docs/ar/ivf-pq.md#PQ">IVF_PQ</a>.</p>
 <h3 id="HNSW-+-PQ" class="common-anchor-header">HNSW + PQ<button data-href="#HNSW-+-PQ" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -89,20 +89,20 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يجمع HNSW_PQ بين مزايا HNSW و PQ لتمكين البحث التقريبي الفعال عن أقرب جار. ويستخدم PQ لضغط البيانات (مما يقلل من استخدام الذاكرة)، ثم يبني مخطط HNSW على هذه المتجهات المضغوطة لتمكين الاسترجاع السريع للنتائج المرشحة. أثناء البحث، يمكن للخوارزمية اختياريًا تحسين النتائج المرشحة باستخدام بيانات ذات دقة أعلى لتحسين الدقة. وإليك كيفية عمل هذه العملية:</p>
+    </button></h3><p>HNSW_PQ combines the strengths of HNSW and PQ to enable efficient approximate nearest neighbor search. It uses PQ to compress the data (thus reducing memory usage), and then builds an HNSW graph on these compressed vectors to enable rapid candidate retrieval. During the search, the algorithm can optionally refine the candidate results using higher-precision data for improved accuracy. Here’s how the process works:</p>
 <ol>
-<li><p><strong>ضغط البيانات</strong>: يقسم PQ كل متجه إلى عدة متجهات فرعية ويقوم بتكميتها باستخدام دليل ترميز للمراكز، يتم التحكم فيه بواسطة معلمات مثل <code translate="no">m</code> (عدد المتجهات الفرعية) و <code translate="no">nbits</code> (عدد البتات لكل متجه فرعي).</p></li>
-<li><p><strong>بناء الرسم البياني</strong>: تُستخدم المتجهات المضغوطة بعد ذلك لبناء رسم بياني HNSW. ونظرًا لأن المتجهات مخزنة في شكل مضغوط، فإن الرسم البياني الناتج يكون عادةً أصغر حجمًا، ويستهلك ذاكرة أقل، ويمكن تجاوزه بسرعة أكبر — مما يؤدي إلى تسريع خطوة استرجاع المرشحين بشكل ملحوظ.</p></li>
-<li><p><strong>استرجاع المرشحين</strong>: عند تنفيذ استعلام، تستخدم الخوارزمية البيانات المضغوطة في مخطط HNSW لتحديد مجموعة من الجيران المرشحين بكفاءة. يقلل هذا البحث القائم على المخطط بشكل كبير من عدد المتجهات التي يجب أخذها في الاعتبار، مما يحسن زمن استجابة الاستعلام مقارنة بعمليات البحث بالقوة الغاشمة.</p></li>
-<li><p><strong>(اختياري) تحسين النتائج</strong>: يمكن تحسين النتائج المرشحة الأولية للحصول على دقة أفضل، بناءً على المعلمات التالية:</p>
+<li><p><strong>Data Compression</strong>: PQ splits each vector into multiple sub-vectors and quantizes them using a codebook of centroids, controlled by parameters like <code translate="no">m</code> (sub-vector count) and <code translate="no">nbits</code> (bits per sub-vector).</p></li>
+<li><p><strong>Graph Construction</strong>: The compressed vectors are then used to build an HNSW graph. Because the vectors are stored in a compressed form, the resulting graph is typically smaller, requires less memory, and can be traversed more quickly—significantly accelerating the candidate retrieval step.</p></li>
+<li><p><strong>Candidate Retrieval</strong>: When a query is executed, the algorithm uses the compressed data in the HNSW graph to efficiently identify a pool of candidate neighbors. This graph-based lookup drastically reduces the number of vectors that must be considered, improving query latency compared to brute-force searches.</p></li>
+<li><p><strong>(Optional) Result Refinement</strong>: The initial candidate results can be refined for better accuracy, based on the following parameters:</p>
 <ul>
-<li><p><code translate="no">refine</code>: يتحكم في تفعيل خطوة التحسين هذه أم لا. عند ضبطه على « <code translate="no">true</code> » (دقة عالية)، يعيد النظام حساب المسافات باستخدام تمثيلات ذات دقة أعلى أو غير مضغوطة.</p></li>
-<li><p><code translate="no">refine_type</code>: يحدد مستوى دقة البيانات المستخدمة أثناء التحسين (على سبيل المثال، SQ6، SQ8، BF16). يمكن أن يؤدي اختيار دقة أعلى مثل « <code translate="no">FP32</code> » إلى نتائج أكثر دقة، ولكنه يتطلب ذاكرة أكبر. ويجب أن تتجاوز هذه الدقة دقة مجموعة البيانات المضغوطة الأصلية المحددة بواسطة « <code translate="no">sq_type</code> ».</p></li>
-<li><p><code translate="no">refine_k</code>: يعمل كعامل تكبير. على سبيل المثال، إذا كان عدد <em>k</em> الأعلى هو 100 و <code translate="no">refine_k</code> هو 2، فإن النظام يعيد ترتيب أفضل 200 مرشح ويعرض أفضل 100 منهم، مما يعزز الدقة الإجمالية.</p></li>
+<li><p><code translate="no">refine</code>: Controls whether this refinement step is activated. When set to <code translate="no">true</code>, the system recalculates distances using higher-precision or uncompressed representations.</p></li>
+<li><p><code translate="no">refine_type</code>: Specifies the precision level of data used during refinement (e.g., SQ6, SQ8, BF16). A higher-precision choice such as <code translate="no">FP32</code> can yield more accurate results but requires more memory. This must exceed the precision of the original compressed data set by <code translate="no">sq_type</code>.</p></li>
+<li><p><code translate="no">refine_k</code>: Acts as a magnification factor. For instance, if your top <em>k</em> is 100 and <code translate="no">refine_k</code> is 2, the system re-ranks the top 200 candidates and returns the best 100, enhancing overall accuracy.</p></li>
 </ul></li>
 </ol>
-<p>للحصول على قائمة كاملة بالمعلمات والقيم الصالحة، راجع <a href="/docs/ar/hnsw-sq.md#Index-params">معلمات الفهرس</a>.</p>
-<h2 id="Build-index" class="common-anchor-header">إنشاء الفهرس<button data-href="#Build-index" class="anchor-icon" translate="no">
+<p>For a full list of parameters and valid values, refer to <a href="/docs/ar/hnsw-sq.md#Index-params">Index params</a>.</p>
+<h2 id="Build-index" class="common-anchor-header">Build index<button data-href="#Build-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -117,7 +117,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>لبناء فهرس " <code translate="no">HNSW_PQ</code> " على حقل متجه في Milvus، استخدم طريقة " <code translate="no">add_index()</code> "، مع تحديد " <code translate="no">index_type</code>" و" <code translate="no">metric_type</code>" والمعلمات الإضافية للفهرس.</p>
+    </button></h2><p>To build an <code translate="no">HNSW_PQ</code> index on a vector field in Milvus, use the <code translate="no">add_index()</code> method, specifying the <code translate="no">index_type</code>, <code translate="no">metric_type</code>, and additional parameters for the index.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 <span class="hljs-comment"># Prepare index building params</span>
@@ -138,14 +138,14 @@ index_params.add_index(
     } <span class="hljs-comment"># Index building params</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>في هذا التكوين:</p>
+<p>In this configuration:</p>
 <ul>
-<li><p><code translate="no">index_type</code>: نوع الفهرس المراد إنشاؤه. في هذا المثال، اضبط القيمة على <code translate="no">HNSW_PQ</code>.</p></li>
-<li><p><code translate="no">metric_type</code>: الطريقة المستخدمة لحساب المسافة بين المتجهات. تشمل القيم المدعومة <code translate="no">COSINE</code> و <code translate="no">L2</code> و <code translate="no">IP</code>. لمزيد من التفاصيل، راجع <a href="/docs/ar/metric.md">أنواع المقاييس</a>.</p></li>
-<li><p><code translate="no">params</code>: خيارات تكوين إضافية لإنشاء الفهرس. لمزيد من التفاصيل، راجع <a href="/docs/ar/hnsw-pq.md#Index-building-params">معلمات إنشاء الفهرس</a>.</p></li>
+<li><p><code translate="no">index_type</code>: The type of index to be built. In this example, set the value to <code translate="no">HNSW_PQ</code>.</p></li>
+<li><p><code translate="no">metric_type</code>: The method used to calculate the distance between vectors. Supported values include <code translate="no">COSINE</code>, <code translate="no">L2</code>, and <code translate="no">IP</code>. For details, refer to <a href="/docs/ar/metric.md">Metric Types</a>.</p></li>
+<li><p><code translate="no">params</code>: Additional configuration options for building the index. For details, refer to <a href="/docs/ar/hnsw-pq.md#Index-building-params">Index building params</a>.</p></li>
 </ul>
-<p>بمجرد تكوين معلمات الفهرس، يمكنك إنشاء الفهرس باستخدام الطريقة <code translate="no">create_index()</code> مباشرةً أو بتمرير معلمات الفهرس في الطريقة <code translate="no">create_collection</code>. لمزيد من التفاصيل، راجع <a href="/docs/ar/create-collection.md">إنشاء مجموعة</a>.</p>
-<h2 id="Search-on-index" class="common-anchor-header">البحث في الفهرس<button data-href="#Search-on-index" class="anchor-icon" translate="no">
+<p>Once the index parameters are configured, you can create the index by using the <code translate="no">create_index()</code> method directly or passing the index params in the <code translate="no">create_collection</code> method. For details, refer to <a href="/docs/ar/create-collection.md">Create Collection</a>.</p>
+<h2 id="Search-on-index" class="common-anchor-header">Search on index<button data-href="#Search-on-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -160,7 +160,7 @@ index_params.add_index(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>بمجرد إنشاء الفهرس وإدراج الكيانات، يمكنك إجراء عمليات بحث عن التشابه في الفهرس.</p>
+    </button></h2><p>Once the index is built and entities are inserted, you can perform similarity searches on the index.</p>
 <pre><code translate="no" class="language-python">search_params = {
     <span class="hljs-string">&quot;params&quot;</span>: {
         <span class="hljs-string">&quot;ef&quot;</span>: <span class="hljs-number">10</span>, <span class="hljs-comment"># Parameter controlling query time/accuracy trade-off</span>
@@ -176,11 +176,11 @@ res = MilvusClient.search(
     search_params=search_params
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>في هذا التكوين:</p>
+<p>In this configuration:</p>
 <ul>
-<li><code translate="no">params</code>: خيارات تكوين إضافية للبحث في الفهرس. لمزيد من التفاصيل، راجع <a href="/docs/ar/hnsw-pq.md#Index-specific-search-params">معلمات البحث الخاصة بالفهرس</a>.</li>
+<li><code translate="no">params</code>: Additional configuration options for searching on the index. For details, refer to <a href="/docs/ar/hnsw-pq.md#Index-specific-search-params">Index-specific search params</a>.</li>
 </ul>
-<h2 id="Index-params" class="common-anchor-header">معلمات الفهرس<button data-href="#Index-params" class="anchor-icon" translate="no">
+<h2 id="Index-params" class="common-anchor-header">Index params<button data-href="#Index-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -195,8 +195,8 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يقدم هذا القسم نظرة عامة على المعلمات المستخدمة لإنشاء الفهرس وإجراء عمليات البحث فيه.</p>
-<h3 id="Index-building-params" class="common-anchor-header">معلمات إنشاء الفهرس<button data-href="#Index-building-params" class="anchor-icon" translate="no">
+    </button></h2><p>This section provides an overview of the parameters used for building an index and performing searches on the index.</p>
+<h3 id="Index-building-params" class="common-anchor-header">Index building params<button data-href="#Index-building-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -211,84 +211,84 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يسرد الجدول التالي المعلمات التي يمكن تكوينها في <code translate="no">params</code> عند <a href="/docs/ar/hnsw-pq.md#Build-index">إنشاء فهرس</a>.</p>
+    </button></h3><p>The following table lists the parameters that can be configured in <code translate="no">params</code> when <a href="/docs/ar/hnsw-pq.md#Build-index">building an index</a>.</p>
 <table>
    <tr>
      <th></th>
-     <th><p>المعلمة</p></th>
-     <th><p>الوصف</p></th>
-     <th><p>نطاق القيمة</p></th>
-     <th><p>اقتراح الضبط</p></th>
+     <th><p>Parameter</p></th>
+     <th><p>Description</p></th>
+     <th><p>Value Range</p></th>
+     <th><p>Tuning Suggestion</p></th>
    </tr>
    <tr>
      <td><p>HNSW</p></td>
      <td><p><code translate="no">M</code></p></td>
-     <td><p>العدد الأقصى للوصلات (أو الحواف) التي يمكن أن تحتوي عليها كل عقدة في الرسم البياني، بما في ذلك الحواف الصادرة والواردة.
-يؤثر هذا المعامل بشكل مباشر على كل من بناء الفهرس وعملية البحث.</p></td>
-     <td><p><strong>النوع</strong>: عدد صحيح
- <strong>النطاق</strong>: [2، 2048]</p>
-<p><strong>القيمة الافتراضية</strong>: <code translate="no">30</code> (ما يصل إلى 30 حافة صادرة و30 حافة واردة لكل عقدة)</p></td>
-     <td><p>عادةً ما يؤدي ارتفاع قيمة <code translate="no">M</code> إلى <strong>دقة أعلى</strong> ، لكنه <strong>يزيد من استهلاك الذاكرة</strong> <strong>ويبطئ كل من عملية إنشاء الفهرس وعملية البحث</strong>.
-ضع في اعتبارك زيادة <code translate="no">M</code> للمجموعات البيانات ذات الأبعاد العالية أو عندما يكون تحقيق نسبة استرجاع عالية أمرًا بالغ الأهمية.</p>
-<p>فكر في تقليل قيمة <code translate="no">M</code> عندما يكون استهلاك الذاكرة وسرعة البحث من الأولويات الرئيسية.</p>
-<p>في معظم الحالات، نوصي بتعيين قيمة ضمن هذا النطاق: [5، 100].</p></td>
+     <td><p>Maximum number of connections （or edges) each node can have in the graph, including both outgoing and incoming edges.
+ This parameter directly affects both index construction and search.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [2, 2048]</p>
+<p><strong>Default value</strong>: <code translate="no">30</code> (up to 30 outgoing and 30 incoming edges per node)</p></td>
+     <td><p>A larger <code translate="no">M</code> generally leads to <strong>higher accuracy</strong> but <strong>increases memory overhead</strong> and <strong>slows down both index building and search</strong>.
+ Consider increasing <code translate="no">M</code> for datasets with high dimensionality or when high recall is crucial.</p>
+<p>Consider decreasing <code translate="no">M</code> when memory usage and search speed are primary concerns.</p>
+<p>In most cases, we recommend you set a value within this range: [5, 100].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">efConstruction</code></p></td>
-     <td><p>عدد الجيران المرشحين الذين يتم أخذهم في الاعتبار للاتصال أثناء إنشاء الفهرس.
-يتم تقييم مجموعة أكبر من المرشحين لكل عنصر جديد، لكن العدد الأقصى للاتصالات التي يتم إنشاؤها فعليًّا لا يزال محدودًا بقيمة <code translate="no">M</code>.</p></td>
-     <td><p><strong>النوع</strong>: عدد صحيح
- <strong>النطاق</strong>: [1, <em>int_max</em>]</p>
-<p><strong>القيمة الافتراضية</strong>: <code translate="no">360</code></p></td>
-     <td><p>عادةً ما يؤدي ارتفاع قيمة <code translate="no">efConstruction</code> إلى <strong>فهرس أكثر دقة</strong>، حيث يتم استكشاف المزيد من الوصلات المحتملة. ومع ذلك، يؤدي هذا أيضًا إلى <strong>إطالة وقت الفهرسة وزيادة استخدام الذاكرة</strong> أثناء الإنشاء.
-ضع في اعتبارك زيادة قيمة <code translate="no">efConstruction</code> لتحسين الدقة، خاصةً في السيناريوهات التي يكون فيها وقت الفهرسة أقل أهمية.</p>
-<p>فكر في تقليل قيمة <code translate="no">efConstruction</code> لتسريع عملية إنشاء الفهرس عندما تكون قيود الموارد مصدر قلق.</p>
-<p>في معظم الحالات، نوصي بتعيين قيمة ضمن هذا النطاق: [50، 500].</p></td>
+     <td><p>Number of candidate neighbors considered for connection during index construction.
+ A larger pool of candidates is evaluated for each new element, but the maximum number of connections actually established is still limited by <code translate="no">M</code>.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [1, <em>int_max</em>]</p>
+<p><strong>Default value</strong>: <code translate="no">360</code></p></td>
+     <td><p>A higher <code translate="no">efConstruction</code> typically results in a <strong>more accurate index</strong>, as more potential connections are explored. However, this also leads to <strong>longer indexing time and increased memory usage</strong> during construction.
+ Consider increasing <code translate="no">efConstruction</code> for improved accuracy, especially in scenarios where indexing time is less critical.</p>
+<p>Consider decreasing <code translate="no">efConstruction</code> to speed up index construction when resource constraints are a concern.</p>
+<p>In most cases, we recommend you set a value within this range: [50, 500].</p></td>
    </tr>
    <tr>
      <td><p>PQ</p></td>
      <td><p><code translate="no">m</code></p></td>
-     <td><p>عدد المتجهات الفرعية (المستخدمة في التكمية) التي يُقسَّم إليها كل متجه عالي الأبعاد أثناء عملية التكمية.</p></td>
-     <td><p><strong>النوع</strong>: عدد صحيح
- <strong>النطاق</strong>: [1، 65536]</p>
-<p><strong>القيمة الافتراضية</strong>: لا شيء</p></td>
-     <td><p>يمكن أن تؤدي قيمة <code translate="no">m</code> الأعلى إلى تحسين الدقة، ولكنها تزيد أيضًا من التعقيد الحسابي واستخدام الذاكرة.
-يجب أن يكون <code translate="no">m</code> قاسمًا لأبعاد المتجه (<em>D</em>) لضمان التفكيك الصحيح. القيمة الموصى بها عادةً هي <em>m = D/2</em>.</p>
-<p>في معظم الحالات، نوصي بتعيين قيمة ضمن هذا النطاق: [D/8، D].</p></td>
+     <td><p>The number of sub-vectors (used for quantization) to divide each high-dimensional vector into during the quantization process.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [1, 65536]</p>
+<p><strong>Default value</strong>: None</p></td>
+     <td><p>A higher <code translate="no">m</code> value can improve accuracy, but it also increases the computational complexity and memory usage.
+ <code translate="no">m</code> must be a divisor of the vector dimension (<em>D</em>) to ensure proper decomposition. A commonly recommended value is <em>m = D/2</em>.</p>
+<p>In most cases, we recommend you set a value within this range: [D/8, D].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">nbits</code></p></td>
-     <td><p>عدد البتات المستخدمة لتمثيل مؤشر مركز كل متجه فرعي في الشكل المضغوط. وهو يحدد بشكل مباشر حجم كل دفتر تشفير.
- سيحتوي كل دفتر رموز على<sup>2n بت من</sup> مراكز الثقل. على سبيل المثال، إذا تم تعيين <code translate="no">nbits</code> على 8، فسيتم تمثيل كل متجه فرعي بفهرس مركز ثقل مكون من 8 بت. وهذا يسمح بوجود<sup>2⁸</sup> (256) مركز ثقل محتمل في دفتر الرموز لذلك المتجه الفرعي.</p></td>
-     <td><p><strong>النوع</strong>: عدد صحيح
- <strong>النطاق</strong>: [1، 24]</p>
-<p><strong>القيمة الافتراضية</strong>: <code translate="no">8</code></p></td>
-     <td><p>تسمح قيمة <code translate="no">nbits</code> الأعلى بإنشاء دفاتر ترميز أكبر، مما قد يؤدي إلى تمثيلات أكثر دقة للمتجهات الأصلية. ومع ذلك، فإن هذا يعني أيضًا استخدام المزيد من البتات لتخزين كل مؤشر، مما يؤدي إلى انخفاض معدل الضغط.
-في معظم الحالات، نوصي بتعيين قيمة ضمن هذا النطاق: [1، 16].</p></td>
+     <td><p>The number of bits used to represent each sub-vector's centroid index in the compressed form. It directly determines the size of each codebook.
+ Each codebook will contain 2<sup>nbits</sup> centroids. For example, if <code translate="no">nbits</code> is set to 8, each sub-vector will be represented by an 8-bit centroid's index. This allows for 2<sup>8</sup> (256) possible centroids in the codebook for that sub-vector.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [1, 24]</p>
+<p><strong>Default value</strong>: <code translate="no">8</code></p></td>
+     <td><p>A higher <code translate="no">nbits</code> value allows for larger codebooks, potentially leading to more accurate representations of the original vectors. However, it also means using more bits to store each index, resulting in less compression.
+ In most cases, we recommend you set a value within this range: [1, 16].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">refine</code></p></td>
-     <td><p>علامة منطقية تتحكم في ما إذا كانت خطوة التحسين تُطبق أثناء البحث. يتضمن التحسين إعادة ترتيب النتائج الأولية عن طريق حساب المسافات الدقيقة بين متجه الاستعلام والمرشحين.</p></td>
-     <td><p><strong>النوع</strong>: منطقية
- <strong>النطاق</strong>: [<code translate="no">true</code> ، <code translate="no">false</code>]</p>
-<p><strong>القيمة الافتراضية</strong>: <code translate="no">false</code></p></td>
-     <td><p>اضبطه على <code translate="no">true</code> إذا كانت الدقة العالية أمرًا ضروريًا ويمكنك تحمل أوقات بحث أبطأ قليلاً. استخدم <code translate="no">false</code> إذا كانت السرعة أولوية وكان التنازل الطفيف في الدقة مقبولاً.</p></td>
+     <td><p>A boolean flag that controls whether a refinement step is applied during search. Refinement involves reranking the initial results by computing exact distances between the query vector and candidates.</p></td>
+     <td><p><strong>Type</strong>: Boolean
+ <strong>Range</strong>: [<code translate="no">true</code>, <code translate="no">false</code>]</p>
+<p><strong>Default value</strong>: <code translate="no">false</code></p></td>
+     <td><p>Set to <code translate="no">true</code> if high accuracy is essential and you can tolerate slightly slower search times. Use <code translate="no">false</code> if speed is a priority and a minor compromise in accuracy is acceptable.</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">refine_type</code></p></td>
-     <td><p>يحدد دقة البيانات المستخدمة أثناء عملية التحسين.
- يجب أن تكون هذه الدقة أعلى من دقة المتجهات المضغوطة (كما هو محدد بواسطة المعلمات <code translate="no">m</code> و <code translate="no">nbits</code> ).</p></td>
-     <td><p><strong>النوع</strong>: سلسلة
- <strong>النطاق</strong>: [ <code translate="no">SQ6</code> ، <code translate="no">SQ8</code> ، <code translate="no">BF16</code> ، <code translate="no">FP16</code> ، <code translate="no">FP32</code> ]</p>
-<p><strong>القيمة الافتراضية</strong>: لا شيء</p></td>
-     <td><p>استخدم <code translate="no">FP32</code> للحصول على أقصى دقة بتكلفة ذاكرة أعلى، أو <code translate="no">SQ6</code>/<code translate="no">SQ8</code> للحصول على ضغط أفضل. يوفر <code translate="no">BF16</code> و <code translate="no">FP16</code> بديلاً متوازناً.</p></td>
+     <td><p>Determines the precision of the data used during the refinement process.
+ This precision must be higher than that of the compressed vectors (as set by <code translate="no">m</code> and <code translate="no">nbits</code> parameters).</p></td>
+     <td><p><strong>Type</strong>: String
+ <strong>Range</strong>:[ <code translate="no">SQ6</code>, <code translate="no">SQ8</code>, <code translate="no">BF16</code>, <code translate="no">FP16</code>, <code translate="no">FP32</code> ]</p>
+<p><strong>Default value</strong>: None</p></td>
+     <td><p>Use <code translate="no">FP32</code> for maximum precision at a higher memory cost, or <code translate="no">SQ6</code>/<code translate="no">SQ8</code> for better compression. <code translate="no">BF16</code> and <code translate="no">FP16</code> offer a balanced alternative.</p></td>
    </tr>
 </table>
-<h3 id="Index-specific-search-params" class="common-anchor-header">معلمات البحث الخاصة بالفهرس<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
+<h3 id="Index-specific-search-params" class="common-anchor-header">Index-specific search params<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -303,35 +303,35 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يسرد الجدول التالي المعلمات التي يمكن تكوينها في <code translate="no">search_params.params</code> عند <a href="/docs/ar/hnsw-pq.md#Search-on-index">البحث في الفهرس</a>.</p>
+    </button></h3><p>The following table lists the parameters that can be configured in <code translate="no">search_params.params</code> when <a href="/docs/ar/hnsw-pq.md#Search-on-index">searching on the index</a>.</p>
 <table>
    <tr>
      <th></th>
-     <th><p>المعلمة</p></th>
-     <th><p>الوصف</p></th>
-     <th><p>نطاق القيمة</p></th>
-     <th><p>اقتراح الضبط</p></th>
+     <th><p>Parameter</p></th>
+     <th><p>Description</p></th>
+     <th><p>Value Range</p></th>
+     <th><p>Tuning Suggestion</p></th>
    </tr>
    <tr>
      <td><p>HNSW</p></td>
      <td><p><code translate="no">ef</code></p></td>
-     <td><p>يتحكم في نطاق البحث أثناء استرجاع أقرب الجيران. ويحدد عدد العقد التي يتم زيارتها وتقييمها كأقرب جيران محتملين. 
- تؤثر هذه المعلمة على عملية البحث فقط وتطبق حصريًا على الطبقة السفلية من الرسم البياني.</p></td>
-     <td><p><strong>النوع</strong>: عدد صحيح
- <strong>النطاق</strong>: [1, <em>int_max</em>]</p>
-<p><strong>القيمة الافتراضية</strong>: <em>limit</em> (أقرب جيران TopK المطلوب إرجاعهم)</p></td>
-     <td><p>عادةً ما يؤدي زيادة القيمة <code translate="no">ef</code> إلى <strong>دقة بحث أعلى</strong> ، حيث يتم أخذ المزيد من الجيران المحتملين في الاعتبار. ومع ذلك، <strong>فإن</strong> هذا <strong>يؤدي</strong> أيضًا <strong>إلى زيادة وقت البحث</strong>.
- فكر في زيادة القيمة <code translate="no">ef</code> عندما يكون تحقيق نسبة استرجاع عالية أمرًا بالغ الأهمية، ولا تكون سرعة البحث من الأمور المهمة.</p>
-<p>فكر في تقليل <code translate="no">ef</code> لإعطاء الأولوية لعمليات البحث الأسرع، خاصة في الحالات التي يكون فيها انخفاض طفيف في الدقة مقبولًا.</p>
-<p>في معظم الحالات، نوصيك بتعيين قيمة ضمن هذا النطاق: [K، 10K].</p></td>
+     <td><p>Controls the breadth of search during nearest neighbor retrieval. It determines how many nodes are visited and evaluated as potential nearest neighbors. 
+ This parameter affects only the search process and applies exclusively to the bottom layer of the graph.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [1, <em>int_max</em>]</p>
+<p><strong>Default value</strong>: <em>limit</em> (TopK nearest neighbors to return)</p></td>
+     <td><p>A larger <code translate="no">ef</code> generally leads to <strong>higher search accuracy</strong> as more potential neighbors are considered. However, this also <strong>increases search time</strong>.
+ Consider increasing <code translate="no">ef</code> when achieving high recall is critical and search speed is less of a concern.</p>
+<p>Consider decreasing <code translate="no">ef</code> to prioritize faster searches, especially in scenarios where a slight reduction in accuracy is acceptable.</p>
+<p>In most cases, we recommend you set a value within this range: [K, 10K].</p></td>
    </tr>
    <tr>
      <td><p>PQ</p></td>
      <td><p><code translate="no">refine_k</code></p></td>
-     <td><p>عامل التكبير الذي يتحكم في عدد المرشحين الإضافيين الذين يتم فحصهم خلال مرحلة التحسين (إعادة الترتيب)، بالنسبة إلى أفضل K نتائج مطلوبة.</p></td>
-     <td><p><strong>النوع</strong>: عدد عائم
- <strong>النطاق</strong>: [1, <em>float_max</em>)</p>
-<p><strong>القيمة الافتراضية</strong>: 1</p></td>
-     <td><p>يمكن أن تؤدي القيم الأعلى لـ <code translate="no">refine_k</code> إلى تحسين معدل الاسترجاع والدقة، ولكنها ستؤدي أيضًا إلى زيادة وقت البحث واستهلاك الموارد. تعني القيمة 1 أن عملية التحسين تأخذ في الاعتبار النتائج K الأولى فقط.</p></td>
+     <td><p>The magnification factor that controls how many extra candidates are examined during the refinement (reranking) stage, relative to the requested top K results.</p></td>
+     <td><p><strong>Type</strong>: Float
+ <strong>Range</strong>: [1, <em>float_max</em>)</p>
+<p><strong>Default value</strong>: 1</p></td>
+     <td><p>Higher values of <code translate="no">refine_k</code> can improve recall and accuracy but will also increase search time and resource usage. A value of 1 means the refinement process considers only the initial top K results.</p></td>
    </tr>
 </table>

@@ -1,10 +1,12 @@
 ---
 id: rerank-with-xgboost.md
-title: 使用XGBoost进行重新排序Compatible with Milvus 3.0.0+
-summary: 将一个经过训练的 UBJ XGBoost 模型注册为文件资源，并在函数链中使用它，对 QueryNode 上的搜索候选项进行重新排序。
+title: Rerank with XGBoostCompatible with Milvus 3.0.0+
+summary: >-
+  Register a trained UBJ XGBoost model as a file resource and use it in a
+  Function Chain to rerank search candidates on QueryNode.
 beta: Milvus 3.0.0+
 ---
-<h1 id="Rerank-with-XGBoost" class="common-anchor-header">使用XGBoost进行重新排序<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Rerank-with-XGBoost" class="anchor-icon" translate="no">
+<h1 id="Rerank-with-XGBoost" class="common-anchor-header">Rerank with XGBoost<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Rerank-with-XGBoost" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,9 +21,9 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>推荐和学习排序管道通常根据向量相似度检索候选项，然后使用基于表格的梯度提升决策树模型，根据价格、点击率或人气等标量业务特征对它们进行评分。 借助 Function Chain，Milvus 可在搜索过程中直接在 QueryNode 内评估您已训练好的 XGBoost 模型，从而避免了外部重新查询和重新排序的往返过程。</p>
-<p>本指南将演示如何将 XGBoost 模型导出为 UBJ 格式，将其注册为<a href="/docs/zh/manage-file-resources.md">文件资源</a>，并利用它对搜索候选项进行重新排序。</p>
-<h2 id="Limits" class="common-anchor-header">限制<button data-href="#Limits" class="anchor-icon" translate="no">
+    </button></h1><p>Recommendation and learning-to-rank pipelines often recall candidates by vector similarity and then score them with a tabular gradient-boosted decision tree model over scalar business features such as price, click-through rate, or popularity. With Function Chain, Milvus evaluates your trained XGBoost model directly inside QueryNode during search, avoiding an external re-query and rerank round trip.</p>
+<p>This guide shows how to export an XGBoost model in UBJ format, register it as a <a href="/docs/zh/manage-file-resources.md">file resource</a>, and use it to rerank search candidates.</p>
+<h2 id="Limits" class="common-anchor-header">Limits<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,15 +38,15 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在将 XGBoost 模型部署用于 Function Chain 重新排序之前，请确认您的模型和 Schema 满足以下限制：</p>
+    </button></h2><p>Before deploying an XGBoost model for Function Chain reranking, verify that your model and schema satisfy the following constraints:</p>
 <ul>
-<li><strong>模型格式</strong>：仅支持通用二进制 JSON（<strong>UBJ</strong>，<code translate="no">.ubj</code> ）。不支持 JSON 和旧版二进制 XGBoost 格式。</li>
-<li><strong>增强器与树</strong>：仅支持<code translate="no">gbtree</code> ，且仅支持<code translate="no">num_parallel_tree=1</code> 和数值型特征拆分。类别型拆分、<code translate="no">gblinear</code> 以及<code translate="no">dart</code> 将被拒绝。</li>
-<li><strong>支持的目标函数</strong>：仅支持<code translate="no">reg:squarederror</code> 和<code translate="no">binary:logistic</code> 。</li>
-<li><strong>特征字段</strong>：仅支持位置型数值标量字段（<code translate="no">INT8</code> 、<code translate="no">INT16</code> 、<code translate="no">INT32</code> 、<code translate="no">INT64</code> 、<code translate="no">FLOAT</code> 、<code translate="no">DOUBLE</code> ）。参数个数和顺序必须与训练好的模型一致。不支持字面量参数。<code translate="no">NULL</code> 特征值将被视为缺失（<code translate="no">NaN</code> ），并遵循每个节点的训练默认分割方向。</li>
-<li><strong>阶段可用性</strong>：<code translate="no">fn.xgboost(...)</code> 在<code translate="no">L0_RERANK</code> 上运行（在 QueryNode 上进行按分段评分），但在<code translate="no">L2_RERANK</code> 上不可用，因为 Proxy 不同步文件资源。如果您不熟悉 L0、L1 和 L2 阶段，请参阅《<a href="/docs/zh/function-chain-overview.md">函数链概述》</a>。</li>
+<li><strong>Model format</strong>: Universal Binary JSON (<strong>UBJ</strong>, <code translate="no">.ubj</code>) only. JSON and legacy binary XGBoost formats are not supported.</li>
+<li><strong>Booster and trees</strong>: Supports <code translate="no">gbtree</code> with <code translate="no">num_parallel_tree=1</code> and numeric feature splits only. Categorical splits, <code translate="no">gblinear</code>, and <code translate="no">dart</code> are rejected.</li>
+<li><strong>Supported objectives</strong>: Supports <code translate="no">reg:squarederror</code> and <code translate="no">binary:logistic</code> only.</li>
+<li><strong>Feature fields</strong>: Positional numeric scalar fields only (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>). Argument count and order must match the trained model. Literal arguments are not supported. <code translate="no">NULL</code> feature values are evaluated as missing (<code translate="no">NaN</code>) and follow each node’s trained default split direction.</li>
+<li><strong>Stage availability</strong>: <code translate="no">fn.xgboost(...)</code> runs at <code translate="no">L0_RERANK</code> (per-segment scoring on QueryNode) and is unavailable at <code translate="no">L2_RERANK</code> because Proxy does not synchronize file resources. If you are new to L0, L1, and L2 stages, see <a href="/docs/zh/function-chain-overview.md">Function Chain Overview</a>.</li>
 </ul>
-<h2 id="Prerequisites" class="common-anchor-header">先决条件<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+<h2 id="Prerequisites" class="common-anchor-header">Prerequisites<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -59,14 +61,14 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>请准备以下环境以导出并注册模型文件：</p>
+    </button></h2><p>Prepare the following setup for exporting and registering the model file:</p>
 <ul>
-<li>已为<a href="/docs/zh/manage-file-resources.md">文件资源</a>配置好的远程对象存储，以及您的存储桶名称和<code translate="no">rootPath</code> 前缀（例如，<code translate="no">minio.bucketName</code> 和<code translate="no">minio.rootPath</code> ）。</li>
-<li>用于训练示例 UBJ 模型、将其上传至 S3/MinIO 以及调用客户端 SDK 的 Python 包：</li>
+<li>Remote object storage configured for <a href="/docs/zh/manage-file-resources.md">file resources</a>, along with your bucket name and <code translate="no">rootPath</code> prefix (for example, <code translate="no">minio.bucketName</code> and <code translate="no">minio.rootPath</code>).</li>
+<li>Python packages for training a sample UBJ model, uploading it to S3/MinIO, and calling the client SDK:</li>
 </ul>
 <pre><code translate="no" class="language-bash">python -m pip install -U pymilvus xgboost minio numpy
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Train-and-export-a-UBJ-model" class="common-anchor-header">训练并导出 UBJ 模型<button data-href="#Train-and-export-a-UBJ-model" class="anchor-icon" translate="no">
+<h2 id="Train-and-export-a-UBJ-model" class="common-anchor-header">Train and export a UBJ model<button data-href="#Train-and-export-a-UBJ-model" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -81,7 +83,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>针对两个数值特征（<code translate="no">price_score</code> 和<code translate="no">popularity</code> ）训练一个小型<code translate="no">binary:logistic</code> XGBoost 模型，并将其保存为<code translate="no">.ubj</code> 格式。训练时使用的特征顺序（<code translate="no">[price_score, popularity]</code> ）将决定在搜索时传递给<code translate="no">fn.xgboost(...)</code> 的确切位置顺序：</p>
+    </button></h2><p>Train a small <code translate="no">binary:logistic</code> XGBoost model over two numeric features (<code translate="no">price_score</code> and <code translate="no">popularity</code>) and save it in <code translate="no">.ubj</code> format. The feature order used during training (<code translate="no">[price_score, popularity]</code>) defines the exact positional order you pass to <code translate="no">fn.xgboost(...)</code> at search time:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 <span class="hljs-keyword">import</span> xgboost <span class="hljs-keyword">as</span> xgb
 
@@ -116,7 +118,7 @@ booster = xgb.train(
 
 <span class="highlighted-wrapper-line">booster.save_model(<span class="hljs-string">&quot;product_ranker.ubj&quot;</span>)</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Upload-and-register-the-model-as-a-file-resource" class="common-anchor-header">上传并注册模型作为文件资源<button data-href="#Upload-and-register-the-model-as-a-file-resource" class="anchor-icon" translate="no">
+<h2 id="Upload-and-register-the-model-as-a-file-resource" class="common-anchor-header">Upload and register the model as a file resource<button data-href="#Upload-and-register-the-model-as-a-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -131,8 +133,8 @@ booster = xgb.train(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>将<code translate="no">product_ranker.ubj</code> 上传至 Milvus 使用的对象存储桶，然后通过<code translate="no">add_file_resource()</code> 注册该对象键。</p>
-<p>请将 MinIO 端点、凭据、存储桶名称以及<code translate="no">remote_path</code> 前缀（<code translate="no">file/...</code> ）替换为与您的部署对象存储配置相匹配的内容（有关对象键前缀规则，请参阅<a href="/docs/zh/manage-file-resources.md">《管理文件资源</a>》）：</p>
+    </button></h2><p>Upload <code translate="no">product_ranker.ubj</code> to the object store bucket used by Milvus, then register the object key with <code translate="no">add_file_resource()</code>.</p>
+<p>Replace the MinIO endpoint, credentials, bucket name, and <code translate="no">remote_path</code> prefix (<code translate="no">file/...</code>) to match your deployment’s object-storage configuration (see <a href="/docs/zh/manage-file-resources.md">Manage File Resources</a> for object-key prefix rules):</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 <span class="hljs-keyword">from</span> minio <span class="hljs-keyword">import</span> Minio
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
@@ -161,8 +163,8 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
 <span class="highlighted-comment-line">    path=remote_path,</span>
 <span class="highlighted-comment-line">)</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">add_file_resource()</code> 会同步验证该对象是否存在于配置的存储桶中的<code translate="no">remote_path</code> 路径下。当首次收到引用<code translate="no">product_xgb_ranker</code> 的搜索请求时，QueryNodes 会延迟加载 UBJ 模型到内存缓存中。</p>
-<h2 id="Run-L0-reranking-with-fnxgboost" class="common-anchor-header">运行 L0 重新排序时，请使用<code translate="no">fn.xgboost</code><button data-href="#Run-L0-reranking-with-fnxgboost" class="anchor-icon" translate="no">
+<p><code translate="no">add_file_resource()</code> validates synchronously that the object exists at <code translate="no">remote_path</code> in the configured bucket. QueryNodes lazily load the UBJ model into an in-memory cache on the first search request that references <code translate="no">product_xgb_ranker</code>.</p>
+<h2 id="Run-L0-reranking-with-fnxgboost" class="common-anchor-header">Run L0 reranking with <code translate="no">fn.xgboost</code><button data-href="#Run-L0-reranking-with-fnxgboost" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -177,8 +179,8 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">1</code><code translate="no">Budget cable</code> <code translate="no">[1.0, 0.0]</code> <code translate="no">price_score</code><code translate="no">0.15</code> <code translate="no">popularity</code><code translate="no">0.20</code> <code translate="no">2</code><code translate="no">Flagship headphones</code> <code translate="no">4</code><code translate="no">Studio microphone</code> <code translate="no">3</code><code translate="no">Travel adapter</code></p>
-<p>创建Collection，插入这四款产品，并在<code translate="no">L0_RERANK</code> 上对检索到的候选项进行重新排序：</p>
+    </button></h2><p>Consider a four-product catalog where product <code translate="no">1</code> (<code translate="no">Budget cable</code>) matches the query vector <code translate="no">[1.0, 0.0]</code> exactly but has low <code translate="no">price_score</code> (<code translate="no">0.15</code>) and <code translate="no">popularity</code> (<code translate="no">0.20</code>), whereas products <code translate="no">2</code> (<code translate="no">Flagship headphones</code>) and <code translate="no">4</code> (<code translate="no">Studio microphone</code>) have much higher feature scores and product <code translate="no">3</code> (<code translate="no">Travel adapter</code>) sits in the middle.</p>
+<p>Create the collection, insert the four products, and rerank the recalled candidates at <code translate="no">L0_RERANK</code>:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -236,20 +238,20 @@ results = client.search(
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>预期输出（与本地<code translate="no">binary:logistic</code> 的概率一致）：</p>
+<p>Expected output (matching the local <code translate="no">binary:logistic</code> probabilities):</p>
 <pre><code translate="no" class="language-plaintext">2 0.7982 Flagship headphones
 4 0.7754 Studio microphone
 3 0.4066 Travel adapter
 1 0.1912 Budget cable
 <button class="copy-code-btn"></button></code></pre>
-<p>产品<code translate="no">1</code> 从第一名（基于纯向量相似度）跌至第四名，而产品<code translate="no">2</code> 和<code translate="no">4</code> 则根据其预测的<code translate="no">binary:logistic</code> 概率跃居前两名。</p>
-<p>由于<code translate="no">xgb_chain</code> 运行于<code translate="no">L0_RERANK</code> ，Milvus 会在段落缩减前，自动按 XGBoost 预测的<code translate="no">$score</code> 降序（若并列则以<code translate="no">$id</code> 升序作为决胜条件）对每个段落的候选词进行排序。您无需在 L0 层添加<code translate="no">sort</code> 操作符。</p>
+<p>Product <code translate="no">1</code> drops from first place (on pure vector similarity) to fourth, while products <code translate="no">2</code> and <code translate="no">4</code> move to the top two based on their predicted <code translate="no">binary:logistic</code> probabilities.</p>
+<p>Because <code translate="no">xgb_chain</code> runs at <code translate="no">L0_RERANK</code>, Milvus automatically sorts each segment’s candidates by the XGBoost-predicted <code translate="no">$score</code> descending (with <code translate="no">$id</code> ascending as tie-breaker) before segment reduction. You do not add a <code translate="no">sort</code> operator at L0.</p>
 <div class="alert note">
 <blockquote>
-<p>如果您的模型是在将向量相似度分数作为输入特征的情况下训练的，您还可以将<code translate="no">col(&quot;$score&quot;)</code> 作为位置特征之一传递给<code translate="no">fn.xgboost(...)</code> 。请保持与训练时完全一致的特征位置。</p>
+<p>You can also pass <code translate="no">col(&quot;$score&quot;)</code> as one of the positional features to <code translate="no">fn.xgboost(...)</code> if your model was trained with the vector similarity score as an input feature. Keep the exact feature position used during training.</p>
 </blockquote>
 </div>
-<h2 id="Choose-between-default-and-raw-output" class="common-anchor-header">在<code translate="no">default</code> 和<code translate="no">raw</code> 输出之间进行选择<button data-href="#Choose-between-default-and-raw-output" class="anchor-icon" translate="no">
+<h2 id="Choose-between-default-and-raw-output" class="common-anchor-header">Choose between <code translate="no">default</code> and <code translate="no">raw</code> output<button data-href="#Choose-between-default-and-raw-output" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -264,17 +266,17 @@ results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>根据下游评分是否需要转换后的概率或原始树边际，设置<code translate="no">output</code> 参数：</p>
+    </button></h2><p>Set the <code translate="no">output</code> parameter based on whether downstream scoring expects transformed probabilities or raw tree margins:</p>
 <table>
 <thead>
 <tr><th style="text-align:left"><code translate="no">output</code></th><th style="text-align:left"><code translate="no">binary:logistic</code></th><th style="text-align:left"><code translate="no">reg:squarederror</code></th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">&quot;default&quot;</code> （默认）</td><td style="text-align:left">应用 sigmoid 变换，并在<code translate="no">(0, 1)</code> 中返回概率值。</td><td style="text-align:left">返回原始回归预测值。</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;raw&quot;</code></td><td style="text-align:left">返回经 sigmoid 变换前的原始对数 odds 边际值。</td><td style="text-align:left">返回原始回归预测值。</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;default&quot;</code> (default)</td><td style="text-align:left">Applies the sigmoid transform and returns a probability in <code translate="no">(0, 1)</code>.</td><td style="text-align:left">Returns the raw regression prediction.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;raw&quot;</code></td><td style="text-align:left">Returns the raw log-odds margin before sigmoid.</td><td style="text-align:left">Returns the raw regression prediction.</td></tr>
 </tbody>
 </table>
-<p>若要查看原始树边际值而非 sigmoid 概率，请设置<code translate="no">output=&quot;raw&quot;</code> ：</p>
+<p>To inspect raw tree margins instead of sigmoid probabilities, set <code translate="no">output=&quot;raw&quot;</code>:</p>
 <pre><code translate="no" class="language-python">xgb_raw_chain = FunctionChain(FunctionChainStage.L0_RERANK, name=<span class="hljs-string">&quot;xgb_raw_margin&quot;</span>).<span class="hljs-built_in">map</span>(
     <span class="hljs-string">&quot;$score&quot;</span>,
     fn.xgboost(
@@ -298,14 +300,14 @@ raw_results = client.search(
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> raw_results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>预期输出（sigmoid变换前的原始对数 odds 边际值）：</p>
+<p>Expected output (raw log-odds margins before sigmoid):</p>
 <pre><code translate="no" class="language-plaintext">2 1.3752 Flagship headphones
 4 1.2390 Studio microphone
 3 -0.3780 Travel adapter
 1 -1.4422 Budget cable
 <button class="copy-code-btn"></button></code></pre>
-<p>由于 sigmoid 函数具有单调性，排名顺序保持不变，而返回的分数反映了原始对数 odds 边际（排名越高的产品分数越大，排名越低的产品分数越小）。</p>
-<h2 id="Update-or-remove-a-model-resource" class="common-anchor-header">更新或删除模型资源<button data-href="#Update-or-remove-a-model-resource" class="anchor-icon" translate="no">
+<p>The ranking order stays identical because sigmoid is monotonic, while the returned scores reflect raw log-odds margins (positive for higher-ranked products, negative for lower-ranked ones).</p>
+<h2 id="Update-or-remove-a-model-resource" class="common-anchor-header">Update or remove a model resource<button data-href="#Update-or-remove-a-model-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -320,11 +322,11 @@ raw_results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>若要在不重启 QueryNodes 的情况下部署重新训练的 UBJ 模型，请将新的 `<code translate="no">.ubj</code> ` 对象上传至新的对象键，并将其注册到新的 `<code translate="no">model_resource</code> ` 名称下（或删除并重新添加该资源名称）。当文件资源同步时，QueryNodes 会自动清除过期的缓存模型句柄。</p>
-<p>在没有活跃搜索引用该模型资源后，将其移除：</p>
+    </button></h2><p>To roll out a retrained UBJ model without restarting QueryNodes, upload the new <code translate="no">.ubj</code> object to a new object key and register it under a new <code translate="no">model_resource</code> name (or remove and re-add the resource name). QueryNodes evict stale cached model handles automatically when file resources synchronize.</p>
+<p>Remove a model resource after no active searches reference it:</p>
 <pre><code translate="no" class="language-python">client.remove_file_resource(name=resource_name)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Clean-up" class="common-anchor-header">清理<button data-href="#Clean-up" class="anchor-icon" translate="no">
+<h2 id="Clean-up" class="common-anchor-header">Clean up<button data-href="#Clean-up" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -339,11 +341,11 @@ raw_results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>完成后，删除示例 Collection 并移除示例文件资源：</p>
+    </button></h2><p>Drop the sample collection and remove the sample file resource when finished:</p>
 <pre><code translate="no" class="language-python">client.drop_collection(collection_name)
 client.remove_file_resource(name=resource_name)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Next-steps" class="common-anchor-header">后续步骤<button data-href="#Next-steps" class="anchor-icon" translate="no">
+<h2 id="Next-steps" class="common-anchor-header">Next steps<button data-href="#Next-steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -359,7 +361,7 @@ client.remove_file_resource(name=resource_name)
         ></path>
       </svg>
     </button></h2><ul>
-<li>请查阅《<a href="/docs/zh/function-chain-reference.md">函数链参考指南</a>》中所有<code translate="no">fn.xgboost</code> 参数和阶段规则。</li>
-<li>在《<a href="/docs/zh/rerank-hybrid-search-with-function-chain.md">使用函数链进行混合搜索的重新排序</a>》中，将 L0 XGBoost 评分与顶级融合相结合。</li>
-<li>在<a href="/docs/zh/manage-file-resources.md">“管理文件资源</a>”中管理跨部署的远程文件资源。</li>
+<li>Review all <code translate="no">fn.xgboost</code> parameters and stage rules in <a href="/docs/zh/function-chain-reference.md">Function Chain Reference</a>.</li>
+<li>Combine L0 XGBoost scoring with top-level fusion in <a href="/docs/zh/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search with Function Chain</a>.</li>
+<li>Manage remote file resources across deployments in <a href="/docs/zh/manage-file-resources.md">Manage File Resources</a>.</li>
 </ul>

@@ -2,8 +2,11 @@
 id: hnsw-pq.md
 title: HNSW_PQ
 summary: >-
-  HNSW_PQ 结合了分层可导航小世界（HNSW）图与产品量化（PQ）技术，形成了一种先进的向量索引方法，可在大小与精度之间实现可控的权衡。 与
-  HNSW_SQ 相比，该索引类型在相同的压缩级别下可提供更高的召回率，但查询处理速度较低，且索引构建时间较长。
+  HNSW_PQ leverages Hierarchical Navigable Small World (HNSW) graphs with
+  Product Quantization (PQ), creating an advanced vector indexing method that
+  offers a controllable size-versus-accuracy trade-off. Compared to HNSW_SQ,
+  this index type delivers a higher recall rate at the same compression level,
+  albeit with lower query processing speed and longer index construction time.
 ---
 <h1 id="HNSWPQ" class="common-anchor-header">HNSW_PQ<button data-href="#HNSWPQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,8 +23,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><strong>HNSW_PQ</strong>结合了分层可导航小世界（HNSW）图与产品量化（PQ）技术，形成了一种先进的向量索引方法，可在大小与精度之间实现可控的权衡。 与<a href="/docs/zh/hnsw-sq.md">HNSW_SQ</a> 相比，该索引类型在相同的压缩级别下可提供更高的召回率，但查询处理速度较低，且索引构建时间较长。</p>
-<h2 id="Overview" class="common-anchor-header">概述<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p><strong>HNSW_PQ</strong> leverages Hierarchical Navigable Small World (HNSW) graphs with Product Quantization (PQ), creating an advanced vector indexing method that offers a controllable size-versus-accuracy trade-off. Compared to <a href="/docs/zh/hnsw-sq.md">HNSW_SQ</a>, this index type delivers a higher recall rate at the same compression level, albeit with lower query processing speed and longer index construction time.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,7 +39,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>HNSW_PQ 结合了两种索引技术：用于快速图导航的<strong>HNSW</strong>和用于高效向量压缩的<strong>PQ</strong>。</p>
+    </button></h2><p>HNSW_PQ combines two indexing techniques: <strong>HNSW</strong> for fast graph-based navigation and <strong>PQ</strong> for efficient vector compression.</p>
 <h3 id="HNSW" class="common-anchor-header">HNSW<button data-href="#HNSW" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -52,8 +55,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>HNSW 构建了一个多层图，其中每个节点对应数据集中的一个向量。在这个图中，节点根据其相似度相互连接，从而能够快速遍历数据空间。这种分层结构使搜索算法能够缩小候选邻居的范围，从而显著加快高维空间中的搜索过程。</p>
-<p>更多信息，请参阅<a href="/docs/zh/hnsw.md">HNSW</a>。</p>
+    </button></h3><p>HNSW constructs a multi-layer graph where each node corresponds to a vector in the dataset. In this graph, nodes are connected based on their similarity, enabling rapid traversal through the data space. The hierarchical structure allows the search algorithm to narrow down the candidate neighbors, significantly accelerating the search process in high-dimensional spaces.</p>
+<p>For more information, refer to <a href="/docs/zh/hnsw.md">HNSW</a>.</p>
 <h3 id="PQ" class="common-anchor-header">PQ<button data-href="#PQ" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -69,8 +72,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>PQ 是一种向量压缩技术，它将高维向量分解为较小的子向量，然后对这些子向量进行量化与压缩。该压缩技术可大幅降低内存需求，并加速距离计算。</p>
-<p>更多信息，请参阅<a href="/docs/zh/ivf-pq.md#PQ">IVF_PQ</a>。</p>
+    </button></h3><p>PQ is a vector compression technique that breaks down high-dimensional vectors into smaller sub-vectors, which are then quantized and compressed. The compression dramatically reduces memory requirements and accelerates distance computations.</p>
+<p>For more information, refer to <a href="/docs/zh/ivf-pq.md#PQ">IVF_PQ</a>.</p>
 <h3 id="HNSW-+-PQ" class="common-anchor-header">HNSW + PQ<button data-href="#HNSW-+-PQ" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -86,20 +89,20 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>HNSW_PQ 结合了 HNSW 和 PQ 的优势，可实现高效的近似最近邻搜索。它利用 PQ 对数据进行压缩（从而减少内存占用），然后基于这些压缩后的向量构建 HNSW 图，以实现快速的候选结果检索。 在搜索过程中，该算法可选择性地使用更高精度的数据来优化候选结果，从而提高准确性。具体工作流程如下：</p>
+    </button></h3><p>HNSW_PQ combines the strengths of HNSW and PQ to enable efficient approximate nearest neighbor search. It uses PQ to compress the data (thus reducing memory usage), and then builds an HNSW graph on these compressed vectors to enable rapid candidate retrieval. During the search, the algorithm can optionally refine the candidate results using higher-precision data for improved accuracy. Here’s how the process works:</p>
 <ol>
-<li><p><strong>数据压缩</strong>：PQ 将每个向量拆分为多个子向量，并利用由参数（如<code translate="no">m</code> （子向量数量）和<code translate="no">nbits</code> （每个子向量的位数））控制的质心码本对其进行量化。</p></li>
-<li><p><strong>图构建</strong>：随后利用压缩后的向量构建 HNSW 图。由于向量以压缩形式存储，生成的图通常体积更小、占用内存更少，且遍历速度更快——这显著加快了候选项检索步骤。</p></li>
-<li><p><strong>候选项检索</strong>：执行查询时，算法利用 HNSW 图中的压缩数据，高效地识别出一组候选邻居。这种基于图的查找方式极大地减少了需要考虑的向量数量，与暴力搜索相比，显著降低了查询延迟。</p></li>
-<li><p><strong>（可选）结果精炼</strong>：为了提高准确性，可以基于以下参数对初始候选结果进行精炼：</p>
+<li><p><strong>Data Compression</strong>: PQ splits each vector into multiple sub-vectors and quantizes them using a codebook of centroids, controlled by parameters like <code translate="no">m</code> (sub-vector count) and <code translate="no">nbits</code> (bits per sub-vector).</p></li>
+<li><p><strong>Graph Construction</strong>: The compressed vectors are then used to build an HNSW graph. Because the vectors are stored in a compressed form, the resulting graph is typically smaller, requires less memory, and can be traversed more quickly—significantly accelerating the candidate retrieval step.</p></li>
+<li><p><strong>Candidate Retrieval</strong>: When a query is executed, the algorithm uses the compressed data in the HNSW graph to efficiently identify a pool of candidate neighbors. This graph-based lookup drastically reduces the number of vectors that must be considered, improving query latency compared to brute-force searches.</p></li>
+<li><p><strong>(Optional) Result Refinement</strong>: The initial candidate results can be refined for better accuracy, based on the following parameters:</p>
 <ul>
-<li><p><code translate="no">refine</code>: 控制是否启用此精炼步骤。当设置为<code translate="no">true</code> 时，系统将使用更高精度或未压缩的表示形式重新计算距离。</p></li>
-<li><p><code translate="no">refine_type</code>: 指定精简过程中使用的数据精度级别（例如，SQ6、SQ8、BF16）。选择更高精度（如<code translate="no">FP32</code> ）可获得更准确的结果，但需要更多内存。该精度必须比原始压缩数据集的精度高出<code translate="no">sq_type</code> 。</p></li>
-<li><p><code translate="no">refine_k</code>: 作为放大因子。例如，如果您的前<em>k 项</em>为 100，且<code translate="no">refine_k</code> 为 2，系统将对前 200 个候选项进行重新排序并返回最佳的 100 个，从而提高整体准确率。</p></li>
+<li><p><code translate="no">refine</code>: Controls whether this refinement step is activated. When set to <code translate="no">true</code>, the system recalculates distances using higher-precision or uncompressed representations.</p></li>
+<li><p><code translate="no">refine_type</code>: Specifies the precision level of data used during refinement (e.g., SQ6, SQ8, BF16). A higher-precision choice such as <code translate="no">FP32</code> can yield more accurate results but requires more memory. This must exceed the precision of the original compressed data set by <code translate="no">sq_type</code>.</p></li>
+<li><p><code translate="no">refine_k</code>: Acts as a magnification factor. For instance, if your top <em>k</em> is 100 and <code translate="no">refine_k</code> is 2, the system re-ranks the top 200 candidates and returns the best 100, enhancing overall accuracy.</p></li>
 </ul></li>
 </ol>
-<p>有关参数和有效值的完整列表，请参阅<a href="/docs/zh/hnsw-sq.md#Index-params">“索引参数</a>”。</p>
-<h2 id="Build-index" class="common-anchor-header">构建索引<button data-href="#Build-index" class="anchor-icon" translate="no">
+<p>For a full list of parameters and valid values, refer to <a href="/docs/zh/hnsw-sq.md#Index-params">Index params</a>.</p>
+<h2 id="Build-index" class="common-anchor-header">Build index<button data-href="#Build-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -114,7 +117,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>要在 Milvus 中针对向量字段构建<code translate="no">HNSW_PQ</code> 索引，请使用<code translate="no">add_index()</code> 方法，并指定<code translate="no">index_type</code> 、<code translate="no">metric_type</code> 以及索引的其他参数。</p>
+    </button></h2><p>To build an <code translate="no">HNSW_PQ</code> index on a vector field in Milvus, use the <code translate="no">add_index()</code> method, specifying the <code translate="no">index_type</code>, <code translate="no">metric_type</code>, and additional parameters for the index.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 <span class="hljs-comment"># Prepare index building params</span>
@@ -135,14 +138,14 @@ index_params.add_index(
     } <span class="hljs-comment"># Index building params</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>在此配置中：</p>
+<p>In this configuration:</p>
 <ul>
-<li><p><code translate="no">index_type</code>: 要构建的索引类型。在此示例中，将值设置为<code translate="no">HNSW_PQ</code> 。</p></li>
-<li><p><code translate="no">metric_type</code>: 用于计算向量之间距离的方法。支持的值包括<code translate="no">COSINE</code> 、<code translate="no">L2</code> 和<code translate="no">IP</code> 。有关详细信息，请参阅《<a href="/docs/zh/metric.md">度量类型</a>》。</p></li>
-<li><p><code translate="no">params</code>: 用于构建索引的其他配置选项。详情请参阅<a href="/docs/zh/hnsw-pq.md#Index-building-params">“索引构建参数</a>”。</p></li>
+<li><p><code translate="no">index_type</code>: The type of index to be built. In this example, set the value to <code translate="no">HNSW_PQ</code>.</p></li>
+<li><p><code translate="no">metric_type</code>: The method used to calculate the distance between vectors. Supported values include <code translate="no">COSINE</code>, <code translate="no">L2</code>, and <code translate="no">IP</code>. For details, refer to <a href="/docs/zh/metric.md">Metric Types</a>.</p></li>
+<li><p><code translate="no">params</code>: Additional configuration options for building the index. For details, refer to <a href="/docs/zh/hnsw-pq.md#Index-building-params">Index building params</a>.</p></li>
 </ul>
-<p>配置好索引参数后，您可以直接使用<code translate="no">create_index()</code> 方法，或在<code translate="no">create_collection</code> 方法中传入索引参数来创建索引。详情请参阅<a href="/docs/zh/create-collection.md">“创建Collection”</a>。</p>
-<h2 id="Search-on-index" class="common-anchor-header">在索引上进行搜索<button data-href="#Search-on-index" class="anchor-icon" translate="no">
+<p>Once the index parameters are configured, you can create the index by using the <code translate="no">create_index()</code> method directly or passing the index params in the <code translate="no">create_collection</code> method. For details, refer to <a href="/docs/zh/create-collection.md">Create Collection</a>.</p>
+<h2 id="Search-on-index" class="common-anchor-header">Search on index<button data-href="#Search-on-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -157,7 +160,7 @@ index_params.add_index(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>索引构建完成且实体插入后，即可对索引执行相似度搜索。</p>
+    </button></h2><p>Once the index is built and entities are inserted, you can perform similarity searches on the index.</p>
 <pre><code translate="no" class="language-python">search_params = {
     <span class="hljs-string">&quot;params&quot;</span>: {
         <span class="hljs-string">&quot;ef&quot;</span>: <span class="hljs-number">10</span>, <span class="hljs-comment"># Parameter controlling query time/accuracy trade-off</span>
@@ -173,11 +176,11 @@ res = MilvusClient.search(
     search_params=search_params
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>在此配置中：</p>
+<p>In this configuration:</p>
 <ul>
-<li><code translate="no">params</code>：针对索引搜索的附加配置选项。详情请参阅《<a href="/docs/zh/hnsw-pq.md#Index-specific-search-params">索引特定搜索参数</a>》。</li>
+<li><code translate="no">params</code>: Additional configuration options for searching on the index. For details, refer to <a href="/docs/zh/hnsw-pq.md#Index-specific-search-params">Index-specific search params</a>.</li>
 </ul>
-<h2 id="Index-params" class="common-anchor-header">索引参数<button data-href="#Index-params" class="anchor-icon" translate="no">
+<h2 id="Index-params" class="common-anchor-header">Index params<button data-href="#Index-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -192,8 +195,8 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>本节概述了用于构建索引和在索引上执行搜索的参数。</p>
-<h3 id="Index-building-params" class="common-anchor-header">索引构建参数<button data-href="#Index-building-params" class="anchor-icon" translate="no">
+    </button></h2><p>This section provides an overview of the parameters used for building an index and performing searches on the index.</p>
+<h3 id="Index-building-params" class="common-anchor-header">Index building params<button data-href="#Index-building-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -208,84 +211,84 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>下表列出了在<code translate="no">params</code> 中<a href="/docs/zh/hnsw-pq.md#Build-index">构建索引</a>时可配置的参数。</p>
+    </button></h3><p>The following table lists the parameters that can be configured in <code translate="no">params</code> when <a href="/docs/zh/hnsw-pq.md#Build-index">building an index</a>.</p>
 <table>
    <tr>
      <th></th>
-     <th><p>参数</p></th>
-     <th><p>描述</p></th>
-     <th><p>值范围</p></th>
-     <th><p>调优建议</p></th>
+     <th><p>Parameter</p></th>
+     <th><p>Description</p></th>
+     <th><p>Value Range</p></th>
+     <th><p>Tuning Suggestion</p></th>
    </tr>
    <tr>
      <td><p>HNSW</p></td>
      <td><p><code translate="no">M</code></p></td>
-     <td><p>每个节点在图中可拥有的最大连接数（或边数），包括出边和入边。
- 该参数直接影响索引构建和搜索。</p></td>
-     <td><p><strong>类型</strong>：整数
-<strong>范围</strong>：[2, 2048]</p>
-<p><strong>默认值</strong>：<code translate="no">30</code> （每个节点最多 30 条出边和 30 条入边）</p></td>
-     <td><p>较大的<code translate="no">M</code> 通常能<strong>提高准确率</strong>，但<strong>会增加内存开销</strong>，并<strong>减慢索引构建和搜索的速度</strong>。
-对于高维数据集，或者当高召回率至关重要时，请考虑增加<code translate="no">M</code> 。</p>
-<p>当内存使用和搜索速度是主要考虑因素时，请考虑降低<code translate="no">M</code> 。</p>
-<p>在大多数情况下，我们建议您将该值设置在 [5, 100] 范围内。</p></td>
+     <td><p>Maximum number of connections （or edges) each node can have in the graph, including both outgoing and incoming edges.
+ This parameter directly affects both index construction and search.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [2, 2048]</p>
+<p><strong>Default value</strong>: <code translate="no">30</code> (up to 30 outgoing and 30 incoming edges per node)</p></td>
+     <td><p>A larger <code translate="no">M</code> generally leads to <strong>higher accuracy</strong> but <strong>increases memory overhead</strong> and <strong>slows down both index building and search</strong>.
+ Consider increasing <code translate="no">M</code> for datasets with high dimensionality or when high recall is crucial.</p>
+<p>Consider decreasing <code translate="no">M</code> when memory usage and search speed are primary concerns.</p>
+<p>In most cases, we recommend you set a value within this range: [5, 100].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">efConstruction</code></p></td>
-     <td><p>在构建索引时，用于连接的候选邻居数量。
-对于每个新元素，系统会评估更大的候选邻居池，但实际建立的连接最大数量仍受<code translate="no">M</code> 的限制。</p></td>
-     <td><p><strong>类型</strong>：整数
-<strong>范围</strong>：[1,<em>int_max</em>]</p>
-<p><strong>默认值</strong>：<code translate="no">360</code></p></td>
-     <td><p>较高的<code translate="no">efConstruction</code> 通常会生成<strong>更精确的索引，</strong>因为会探索更多的潜在连接。但这也会导致<strong>索引构建时间延长，并增加</strong>构建过程中的<strong>内存占用</strong>。
- 建议提高<code translate="no">efConstruction</code> 以提升精度，特别是在索引构建时间不是关键因素的情况下。</p>
-<p>当资源受限时，可考虑降低<code translate="no">efConstruction</code> 以加快索引构建速度。</p>
-<p>在大多数情况下，建议将该值设置在 [50, 500] 范围内。</p></td>
+     <td><p>Number of candidate neighbors considered for connection during index construction.
+ A larger pool of candidates is evaluated for each new element, but the maximum number of connections actually established is still limited by <code translate="no">M</code>.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [1, <em>int_max</em>]</p>
+<p><strong>Default value</strong>: <code translate="no">360</code></p></td>
+     <td><p>A higher <code translate="no">efConstruction</code> typically results in a <strong>more accurate index</strong>, as more potential connections are explored. However, this also leads to <strong>longer indexing time and increased memory usage</strong> during construction.
+ Consider increasing <code translate="no">efConstruction</code> for improved accuracy, especially in scenarios where indexing time is less critical.</p>
+<p>Consider decreasing <code translate="no">efConstruction</code> to speed up index construction when resource constraints are a concern.</p>
+<p>In most cases, we recommend you set a value within this range: [50, 500].</p></td>
    </tr>
    <tr>
      <td><p>PQ</p></td>
      <td><p><code translate="no">m</code></p></td>
-     <td><p>在量化过程中，将每个高维向量划分为若干子向量（用于量化）的数量。</p></td>
-     <td><p><strong>类型</strong>：整数
-<strong>范围</strong>：[1, 65536]</p>
-<p><strong>默认值</strong>：无</p></td>
-     <td><p>较高的<code translate="no">m</code> 值可以提高精度，但也会增加计算复杂度和内存占用。
-为确保正确分解，<code translate="no">m</code> 必须是向量维度 (<em>D</em>) 的因数。通常推荐的值为<em>m = D/2</em>。</p>
-<p>在大多数情况下，建议将该值设置在 [D/8, D] 范围内。</p></td>
+     <td><p>The number of sub-vectors (used for quantization) to divide each high-dimensional vector into during the quantization process.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [1, 65536]</p>
+<p><strong>Default value</strong>: None</p></td>
+     <td><p>A higher <code translate="no">m</code> value can improve accuracy, but it also increases the computational complexity and memory usage.
+ <code translate="no">m</code> must be a divisor of the vector dimension (<em>D</em>) to ensure proper decomposition. A commonly recommended value is <em>m = D/2</em>.</p>
+<p>In most cases, we recommend you set a value within this range: [D/8, D].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">nbits</code></p></td>
-     <td><p>用于在压缩形式中表示每个子向量质心索引的位数。它直接决定了每个码本的大小。
- 每个码本将包含<sup>2n 位</sup>聚类中心。例如，若将<code translate="no">nbits</code> 设为 8，则每个子向量将由一个 8 位的聚类中心索引表示。这意味着该子向量的码本中可能包含<sup>2⁸</sup>（即 256）个聚类中心。</p></td>
-     <td><p><strong>类型</strong>：整数
-<strong>范围</strong>：[1, 24]</p>
-<p><strong>默认值</strong>：<code translate="no">8</code></p></td>
-     <td><p><code translate="no">nbits</code> 值越大，编码本的规模就越大，这可能导致对原始向量的表示更加精确。但这也意味着需要使用更多的位来存储每个索引，从而导致压缩率降低。
-在大多数情况下，我们建议您将该值设置在此范围内：[1, 16]。</p></td>
+     <td><p>The number of bits used to represent each sub-vector's centroid index in the compressed form. It directly determines the size of each codebook.
+ Each codebook will contain 2<sup>nbits</sup> centroids. For example, if <code translate="no">nbits</code> is set to 8, each sub-vector will be represented by an 8-bit centroid's index. This allows for 2<sup>8</sup> (256) possible centroids in the codebook for that sub-vector.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [1, 24]</p>
+<p><strong>Default value</strong>: <code translate="no">8</code></p></td>
+     <td><p>A higher <code translate="no">nbits</code> value allows for larger codebooks, potentially leading to more accurate representations of the original vectors. However, it also means using more bits to store each index, resulting in less compression.
+ In most cases, we recommend you set a value within this range: [1, 16].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">refine</code></p></td>
-     <td><p>一个布尔标志，用于控制搜索过程中是否应用精化步骤。精化是指通过计算查询向量与候选向量之间的精确距离，对初始结果进行重新排序。</p></td>
-     <td><p><strong>类型</strong>：布尔型
-<strong>范围</strong>：[<code translate="no">true</code>,<code translate="no">false</code>]</p>
-<p><strong>默认值</strong>：<code translate="no">false</code></p></td>
-     <td><p>若高精度至关重要且可容忍搜索速度略有降低，请设置为<code translate="no">true</code> 。若速度是首要考虑因素且可接受精度上的轻微妥协，请使用<code translate="no">false</code> 。</p></td>
+     <td><p>A boolean flag that controls whether a refinement step is applied during search. Refinement involves reranking the initial results by computing exact distances between the query vector and candidates.</p></td>
+     <td><p><strong>Type</strong>: Boolean
+ <strong>Range</strong>: [<code translate="no">true</code>, <code translate="no">false</code>]</p>
+<p><strong>Default value</strong>: <code translate="no">false</code></p></td>
+     <td><p>Set to <code translate="no">true</code> if high accuracy is essential and you can tolerate slightly slower search times. Use <code translate="no">false</code> if speed is a priority and a minor compromise in accuracy is acceptable.</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">refine_type</code></p></td>
-     <td><p>确定在精化过程中所用数据的精度。
-该精度必须高于压缩向量的精度（由<code translate="no">m</code> 和<code translate="no">nbits</code> 参数设定）。</p></td>
-     <td><p><strong>类型</strong>：字符串
-<strong>取值范围</strong>：[<code translate="no">SQ6</code>,<code translate="no">SQ8</code>,<code translate="no">BF16</code>,<code translate="no">FP16</code>,<code translate="no">FP32</code> ]</p>
-<p><strong>默认值</strong>：无</p></td>
-     <td><p>若需最高精度（但会消耗更多内存），请使用<code translate="no">FP32</code> ；若需更好的压缩效果，请使用<code translate="no">SQ6</code> 或<code translate="no">SQ8</code> 。<code translate="no">BF16</code> 和<code translate="no">FP16</code> 则提供了折中方案。</p></td>
+     <td><p>Determines the precision of the data used during the refinement process.
+ This precision must be higher than that of the compressed vectors (as set by <code translate="no">m</code> and <code translate="no">nbits</code> parameters).</p></td>
+     <td><p><strong>Type</strong>: String
+ <strong>Range</strong>:[ <code translate="no">SQ6</code>, <code translate="no">SQ8</code>, <code translate="no">BF16</code>, <code translate="no">FP16</code>, <code translate="no">FP32</code> ]</p>
+<p><strong>Default value</strong>: None</p></td>
+     <td><p>Use <code translate="no">FP32</code> for maximum precision at a higher memory cost, or <code translate="no">SQ6</code>/<code translate="no">SQ8</code> for better compression. <code translate="no">BF16</code> and <code translate="no">FP16</code> offer a balanced alternative.</p></td>
    </tr>
 </table>
-<h3 id="Index-specific-search-params" class="common-anchor-header">索引特定搜索参数<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
+<h3 id="Index-specific-search-params" class="common-anchor-header">Index-specific search params<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -300,35 +303,35 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>下表列出了在<code translate="no">search_params.params</code> 中<a href="/docs/zh/hnsw-pq.md#Search-on-index">对索引进行搜索</a>时可配置的参数。</p>
+    </button></h3><p>The following table lists the parameters that can be configured in <code translate="no">search_params.params</code> when <a href="/docs/zh/hnsw-pq.md#Search-on-index">searching on the index</a>.</p>
 <table>
    <tr>
      <th></th>
-     <th><p>参数</p></th>
-     <th><p>描述</p></th>
-     <th><p>值范围</p></th>
-     <th><p>调优建议</p></th>
+     <th><p>Parameter</p></th>
+     <th><p>Description</p></th>
+     <th><p>Value Range</p></th>
+     <th><p>Tuning Suggestion</p></th>
    </tr>
    <tr>
      <td><p>HNSW</p></td>
      <td><p><code translate="no">ef</code></p></td>
-     <td><p>控制最近邻检索过程中的搜索范围。它决定了将访问并评估多少个节点作为潜在的最近邻。
- 该参数仅影响搜索过程，且仅适用于图的最底层。</p></td>
-     <td><p><strong>类型</strong>：整数
-<strong>范围</strong>：[1,<em>int_max</em>]</p>
-<p><strong>默认值</strong>：<em>limit</em>（要返回的前K个最近邻）</p></td>
-     <td><p>通常，更大的<code translate="no">ef</code> 值会带来<strong>更高的搜索准确率</strong>，因为会考虑更多的潜在邻居。但这也会<strong>增加搜索时间</strong>。
-当实现高召回率至关重要，且搜索速度不是主要考虑因素时，建议增加<code translate="no">ef</code> 值。</p>
-<p>若需优先保证搜索速度，特别是当允许精度略有降低时，请考虑降低<code translate="no">ef</code> 。</p>
-<p>在大多数情况下，建议将该值设置在 [K, 10K] 范围内。</p></td>
+     <td><p>Controls the breadth of search during nearest neighbor retrieval. It determines how many nodes are visited and evaluated as potential nearest neighbors. 
+ This parameter affects only the search process and applies exclusively to the bottom layer of the graph.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [1, <em>int_max</em>]</p>
+<p><strong>Default value</strong>: <em>limit</em> (TopK nearest neighbors to return)</p></td>
+     <td><p>A larger <code translate="no">ef</code> generally leads to <strong>higher search accuracy</strong> as more potential neighbors are considered. However, this also <strong>increases search time</strong>.
+ Consider increasing <code translate="no">ef</code> when achieving high recall is critical and search speed is less of a concern.</p>
+<p>Consider decreasing <code translate="no">ef</code> to prioritize faster searches, especially in scenarios where a slight reduction in accuracy is acceptable.</p>
+<p>In most cases, we recommend you set a value within this range: [K, 10K].</p></td>
    </tr>
    <tr>
      <td><p>PQ</p></td>
      <td><p><code translate="no">refine_k</code></p></td>
-     <td><p>该放大因子控制在细化（重新排序）阶段，相对于请求的前 K 个结果，将额外检查多少个候选项。</p></td>
-     <td><p><strong>类型</strong>：浮点数
-<strong>范围</strong>：[1,<em>float_max</em>)</p>
-<p><strong>默认值</strong>：1</p></td>
-     <td><p><code translate="no">refine_k</code> 的值越大，召回率和准确率越高，但搜索时间和资源消耗也会增加。值为 1 表示细化过程仅考虑最初的前 K 个结果。</p></td>
+     <td><p>The magnification factor that controls how many extra candidates are examined during the refinement (reranking) stage, relative to the requested top K results.</p></td>
+     <td><p><strong>Type</strong>: Float
+ <strong>Range</strong>: [1, <em>float_max</em>)</p>
+<p><strong>Default value</strong>: 1</p></td>
+     <td><p>Higher values of <code translate="no">refine_k</code> can improve recall and accuracy but will also increase search time and resource usage. A value of 1 means the refinement process considers only the initial top K results.</p></td>
    </tr>
 </table>

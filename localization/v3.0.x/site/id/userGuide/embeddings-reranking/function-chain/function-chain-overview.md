@@ -1,13 +1,12 @@
 ---
 id: function-chain-overview.md
-title: Gambaran Umum Rantai FungsiCompatible with Milvus 3.0.0+
+title: Function Chain OverviewCompatible with Milvus 3.0.0+
 summary: >-
-  Pelajari bagaimana Function Chain mendefinisikan alur kerja (pipeline)
-  pengurutan ulang yang terurut dan menyadari tahap (stage-aware) di seluruh L0,
-  L1, dan L2 untuk pencarian dan pencarian hibrida.
+  Learn how Function Chain defines ordered, stage-aware rerank pipelines across
+  L0, L1, and L2 for search and hybrid search.
 beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Overview" class="common-anchor-header">Gambaran Umum Rantai Fungsi<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Overview" class="common-anchor-header">Function Chain Overview<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -22,8 +21,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Rantai Fungsi mendefinisikan pipa pengurutan ulang yang terurut dan per-permintaan atas kandidat yang dihasilkan oleh pencarian Milvus dan <a href="/docs/id/multi-vector-search.md">pencarian hibrida</a>. Karena setiap operasi dapat menggunakan nilai yang dihasilkan sebelumnya dalam rantai yang sama, Anda dapat secara eksplisit menyatakan kebijakan fusi multi-langkah, penilaian, pengurutan, dan pemangkasan kandidat.</p>
-<h2 id="Why-function-chains-exist" class="common-anchor-header">Mengapa rantai fungsi ada<button data-href="#Why-function-chains-exist" class="anchor-icon" translate="no">
+    </button></h1><p>Function Chain defines an ordered, per-request rerank pipeline over candidates produced by Milvus search and <a href="/docs/id/multi-vector-search.md">hybrid search</a>. Because each operation can consume values produced earlier in the same chain, you can express multi-step fusion, scoring, ordering, and candidate trimming policies explicitly.</p>
+<h2 id="Why-function-chains-exist" class="common-anchor-header">Why function chains exist<button data-href="#Why-function-chains-exist" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -38,15 +37,15 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Pertimbangkan aplikasi pencarian konten. Pencarian vektor memeringkat artikel berdasarkan kesamaan semantik, tetapi kesamaan semantik saja jarang mencerminkan kebijakan peringkat secara menyeluruh. Aplikasi tersebut mungkin juga perlu memprioritaskan artikel terbaru dan konten yang dianggap populer oleh pembaca.</p>
-<p>Kebijakan peringkat tersebut bukanlah perhitungan tunggal: setiap langkah bergantung pada nilai yang dihasilkan oleh langkah-langkah sebelumnya. Rantai Fungsi memodelkan ketergantungan ini sebagai pipa yang terurut:</p>
+    </button></h2><p>Consider a content search application. Vector search ranks articles by semantic similarity, but similarity alone rarely reflects the full ranking policy. The application may also need to favor recent articles and content that readers have found popular.</p>
+<p>That ranking policy is not a single calculation: each step depends on values produced by earlier steps. Function Chain models this dependency as an ordered pipeline:</p>
 <ol>
-<li>Ubah waktu publikasi setiap artikel menjadi skor kemutakhiran.</li>
-<li>Gabungkan kesamaan vektor, kemutakhiran, dan popularitas yang dinormalisasi menjadi satu skor peringkat.</li>
-<li>Urutkan kandidat berdasarkan skor gabungan tersebut.</li>
-<li>Simpan kandidat teratas.</li>
+<li>Convert each article’s publication time into a recency score.</li>
+<li>Combine vector similarity, recency, and normalized popularity into one ranking score.</li>
+<li>Sort the candidates by the combined score.</li>
+<li>Retain the top candidates.</li>
 </ol>
-<h2 id="How-a-function-chain-works" class="common-anchor-header">Cara kerja Function Chain<button data-href="#How-a-function-chain-works" class="anchor-icon" translate="no">
+<h2 id="How-a-function-chain-works" class="common-anchor-header">How a function chain works<button data-href="#How-a-function-chain-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -61,8 +60,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Rantai Fungsi memproses kandidat pencarian melalui urutan <strong>operator</strong>yang teratur—langkah-langkah individual yang mengubah kumpulan kandidat, seperti menghitung nilai (<code translate="no">map</code>), menyusun ulang hasil pencarian (<code translate="no">sort</code>), memangkas hasil (<code translate="no">limit</code>), atau menggabungkan sub-pencarian hibrida (<code translate="no">merge</code>). Contoh pencarian artikel di bawah ini mengikuti satu rantai mulai dari masukan, melalui setiap operator, hingga respons pencarian akhir.</p>
-<h3 id="Inputs" class="common-anchor-header">Masukan<button data-href="#Inputs" class="anchor-icon" translate="no">
+    </button></h2><p>A Function Chain processes search candidates through an ordered sequence of <strong>operators</strong>—individual steps that transform the candidate set, such as computing values (<code translate="no">map</code>), reordering hits (<code translate="no">sort</code>), trimming results (<code translate="no">limit</code>), or fusing hybrid sub-searches (<code translate="no">merge</code>). The article-search example below follows a single chain from its inputs, through each operator, to the final search response.</p>
+<h3 id="Inputs" class="common-anchor-header">Inputs<button data-href="#Inputs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -77,20 +76,20 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Sebelum operator mana pun dijalankan, pencarian vektor membandingkan vektor kueri dengan bidang " <code translate="no">embedding</code> " yang tersimpan dan menghasilkan himpunan kandidat awal. Diagram ini menunjukkan bagaimana bidang dari koleksi dan nilai dari pencarian vektor masuk ke dalam rantai:</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v3.0.x/assets/function-chain-inputs.png" alt="Candidate inputs entering a Function Chain" class="doc-image" id="candidate-inputs-entering-a-function-chain" /> 
-   <span>Masukan kandidat yang masuk ke Rantai Fungsi</span>
-  
- </span></p>
-<p>Setiap kandidat memasuki rantai dengan tiga kategori nilai:</p>
+    </button></h3><p>Before any operator runs, vector search compares the query vector against the stored <code translate="no">embedding</code> field and produces an initial candidate set. The diagram shows how fields from the collection and values from vector search enter the chain:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v3.0.x/assets/function-chain-inputs.png" alt="Candidate inputs entering a Function Chain" class="doc-image" id="candidate-inputs-entering-a-function-chain" />
+    <span>Candidate inputs entering a Function Chain</span>
+  </span>
+</p>
+<p>Each candidate enters the chain with three categories of values:</p>
 <ul>
-<li><strong>Bidang sistem</strong>: Milvus menyediakan kunci utama di <code translate="no">$id</code> (hanya baca) dan hasil pencarian vektor awal di <code translate="no">$score</code> (dapat dibaca dan ditulis).</li>
-<li><strong>Kolom masukan koleksi</strong>: Milvus secara otomatis mengambil kolom koleksi apa pun yang dirujuk oleh ekspresi rantai—dalam hal ini, <code translate="no">published_at</code> dan <code translate="no">popularity</code>.</li>
-<li><strong>Sinyal turunan</strong>: <code translate="no">published_at</code> adalah nilai <code translate="no">TIMESTAMPTZ</code> yang mewakili waktu absolut, bukan sinyal peringkat yang dapat dibandingkan, sehingga rantai mengubahnya menjadi skor numerik. Sebaliknya, <code translate="no">popularity</code> sudah menyimpan skor yang telah dihitung sebelumnya, dengan prinsip semakin tinggi semakin baik, yang dinormalisasi ke <code translate="no">[0, 1]</code>, sehingga rantai menggunakannya secara langsung.</li>
+<li><strong>System fields</strong>: Milvus supplies the primary key in <code translate="no">$id</code> (read-only) and the initial vector-search result in <code translate="no">$score</code> (readable and writable).</li>
+<li><strong>Collection input fields</strong>: Milvus automatically fetches any collection fields referenced by the chain’s expressions—here, <code translate="no">published_at</code> and <code translate="no">popularity</code>.</li>
+<li><strong>Derived signals</strong>: <code translate="no">published_at</code> is a <code translate="no">TIMESTAMPTZ</code> value representing an absolute time rather than a comparable ranking signal, so the chain transforms it into a numeric score. By contrast, <code translate="no">popularity</code> already stores a precomputed, higher-is-better score normalized to <code translate="no">[0, 1]</code>, so the chain uses it directly.</li>
 </ul>
-<h3 id="Step-by-step-execution" class="common-anchor-header">Eksekusi langkah demi langkah<button data-href="#Step-by-step-execution" class="anchor-icon" translate="no">
+<h3 id="Step-by-step-execution" class="common-anchor-header">Step-by-step execution<button data-href="#Step-by-step-execution" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -105,27 +104,27 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Setiap operator mengubah himpunan kandidat dan meneruskan kandidat yang telah diperbarui ke operator berikutnya. Diagram ini menelusuri lima kandidat yang sama melalui empat operator:</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v3.0.x/assets/function-chain-flow.png" alt="Step-by-step candidate flow through map, sort, and limit" class="doc-image" id="step-by-step-candidate-flow-through-map,-sort,-and-limit" /> 
-   <span>Alur kandidat langkah demi langkah melalui map, sort, dan limit</span>
-  
- </span></p>
-<p>Rantai tersebut memproses kandidat secara berurutan:</p>
+    </button></h3><p>Each operator transforms the candidate set and passes the updated candidates to the next operator. The diagram traces the same five candidates through four operators:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v3.0.x/assets/function-chain-flow.png" alt="Step-by-step candidate flow through map, sort, and limit" class="doc-image" id="step-by-step-candidate-flow-through-map,-sort,-and-limit" />
+    <span>Step-by-step candidate flow through map, sort, and limit</span>
+  </span>
+</p>
+<p>The chain processes the candidates in order:</p>
 <ol>
-<li><strong>Menurunkan skor " <code translate="no">freshness</code> "</strong>: Operator " <code translate="no">map</code> " pertama mengevaluasi ekspresi peluruhan atas " <code translate="no">published_at</code> " dan menulis skor "recency" ke variabel perantara bernama " <code translate="no">freshness</code>". Variabel perantara hanya ada selama eksekusi permintaan.</li>
-<li><strong>Menulis ulang <code translate="no">$score</code></strong>: Operator <code translate="no">map</code> kedua menghitung kombinasi tertimbang (<code translate="no">0.7 × $score + 0.2 × freshness + 0.1 × popularity</code>) dan menulis hasilnya kembali ke <code translate="no">$score</code>. Memperbarui <code translate="no">$score</code> mengubah skor kandidat tanpa mengubah urutan atau jumlah kandidat.</li>
-<li><strong>Mengurutkan kandidat</strong>: Operator ` <code translate="no">sort</code> ` mengurutkan ulang kandidat berdasarkan nilai ` <code translate="no">$score</code> ` yang telah ditulis ulang secara menurun dan menggunakan ` <code translate="no">$id</code> ` secara naik sebagai penentu urutan yang pasti jika terjadi seri.</li>
-<li><strong>Pertahankan kandidat teratas</strong>: Operator ` <code translate="no">limit(3)</code> ` mempertahankan tiga kandidat pertama dalam urutan tersebut dan menghapus sisanya.</li>
+<li><strong>Derive <code translate="no">freshness</code></strong>: The first <code translate="no">map</code> operator evaluates a decay expression over <code translate="no">published_at</code> and writes the recency score to an intermediate variable named <code translate="no">freshness</code>. Intermediate variables exist only during request execution.</li>
+<li><strong>Rewrite <code translate="no">$score</code></strong>: The second <code translate="no">map</code> operator computes a weighted combination (<code translate="no">0.7 × $score + 0.2 × freshness + 0.1 × popularity</code>) and writes the result back to <code translate="no">$score</code>. Updating <code translate="no">$score</code> changes candidate scores without changing candidate order or count.</li>
+<li><strong>Sort the candidates</strong>: The <code translate="no">sort</code> operator reorders candidates by the rewritten <code translate="no">$score</code> descending and uses <code translate="no">$id</code> ascending as a deterministic tie-breaker.</li>
+<li><strong>Retain the top candidates</strong>: The <code translate="no">limit(3)</code> operator keeps the first three candidates in that order and removes the rest.</li>
 </ol>
 <div class="alert note">
 <blockquote>
-<p><strong>Periksa arah dan skala sinyal sebelum menggabungkan input.</strong> Kombinasi tertimbang menerapkan bobot Anda secara langsung ke nilai input mentah tanpa menormalkannya. Sebelum menggabungkan <code translate="no">$score</code> dengan sinyal bisnis, pastikan setiap sinyal mengarah ke arah yang sama dan mencakup rentang yang sebanding—misalnya, skor <code translate="no">COSINE</code> tidak dijamin berada dalam rentang <code translate="no">[0, 1]</code> untuk setiap dataset. Lihat <a href="/docs/id/metric.md">Jenis Metrik</a> untuk semantik skor jarak dan kemiripan.</p>
+<p><strong>Check signal direction and scale before combining inputs.</strong> Weighted combination applies your weights directly to raw input values without normalizing them. Before combining <code translate="no">$score</code> with business signals, verify that every signal points in the same direction and spans a comparable range—for example, <code translate="no">COSINE</code> scores are not guaranteed to fall within <code translate="no">[0, 1]</code> for every dataset. See <a href="/docs/id/metric.md">Metric Types</a> for distance and similarity score semantics.</p>
 </blockquote>
 </div>
-<p>Ketika permintaan pencarian berisi beberapa vektor kueri, Milvus menerapkan rantai tersebut secara independen pada kandidat masing-masing vektor kueri.</p>
-<h3 id="What-the-search-returns" class="common-anchor-header">Hasil yang dikembalikan oleh pencarian<button data-href="#What-the-search-returns" class="anchor-icon" translate="no">
+<p>When a search request contains multiple query vectors, Milvus applies the chain independently to each query vector’s candidates.</p>
+<h3 id="What-the-search-returns" class="common-anchor-header">What the search returns<button data-href="#What-the-search-returns" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -140,19 +139,19 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Rantai Fungsi tidak mengubah bidang koleksi mana yang muncul dalam respons pencarian, dan tidak pernah memodifikasi entitas yang disimpan. Diagram ini mengilustrasikan pemisahan ini menggunakan contoh artikel dengan <code translate="no">output_fields=[&quot;title&quot;]</code>:</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v3.0.x/assets/function-chain-output.png" alt="Function Chain inputs versus search response output projection" class="doc-image" id="function-chain-inputs-versus-search-response-output-projection" /> 
-   <span>Masukan Rantai Fungsi versus proyeksi keluaran respons pencarian</span>
-  
- </span></p>
+    </button></h3><p>A Function Chain does not change which collection fields appear in the search response, and it never modifies stored entities. The diagram illustrates this separation using the article example with <code translate="no">output_fields=[&quot;title&quot;]</code>:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v3.0.x/assets/function-chain-output.png" alt="Function Chain inputs versus search response output projection" class="doc-image" id="function-chain-inputs-versus-search-response-output-projection" />
+    <span>Function Chain inputs versus search response output projection</span>
+  </span>
+</p>
 <ul>
-<li><strong>Input peringkat diambil secara internal</strong>: Milvus membaca <code translate="no">published_at</code> dan <code translate="no">popularity</code> karena ekspresi rantai merujuknya, tanpa menambahkannya ke respons.</li>
-<li><strong>Variabel perantara tetap berada di dalam sistem</strong>: Nilai seperti <code translate="no">freshness</code> hanya ada selama eksekusi rantai dan tidak pernah muncul di <code translate="no">output_fields</code>.</li>
-<li><strong>Kolom respons tetap dikendalikan oleh <code translate="no">output_fields</code></strong>: Setiap hasil yang dikembalikan mencakup ID-nya, skor akhir, dan hanya kolom koleksi yang diminta di <code translate="no">output_fields</code> (di sini, <code translate="no">title</code>). Sertakan <code translate="no">published_at</code> atau <code translate="no">popularity</code> di <code translate="no">output_fields</code> hanya jika aplikasi Anda membutuhkannya dikembalikan.</li>
+<li><strong>Ranking inputs are fetched internally</strong>: Milvus reads <code translate="no">published_at</code> and <code translate="no">popularity</code> because the chain expressions reference them, without adding them to the response.</li>
+<li><strong>Intermediate variables stay internal</strong>: Values such as <code translate="no">freshness</code> exist only during chain execution and never appear in <code translate="no">output_fields</code>.</li>
+<li><strong>Response fields stay controlled by <code translate="no">output_fields</code></strong>: Each returned hit includes its ID, final score, and only the collection fields requested in <code translate="no">output_fields</code> (here, <code translate="no">title</code>). Include <code translate="no">published_at</code> or <code translate="no">popularity</code> in <code translate="no">output_fields</code> only if your application needs them returned.</li>
 </ul>
-<h2 id="Choosing-a-stage-L0-L1-and-L2" class="common-anchor-header">Memilih tahap: L0, L1, dan L2<button data-href="#Choosing-a-stage-L0-L1-and-L2" class="anchor-icon" translate="no">
+<h2 id="Choosing-a-stage-L0-L1-and-L2" class="common-anchor-header">Choosing a stage: L0, L1, and L2<button data-href="#Choosing-a-stage-L0-L1-and-L2" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -167,33 +166,33 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Setiap <code translate="no">FunctionChain</code> mendeklarasikan tahap eksekusi (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, atau <code translate="no">L2_RERANK</code>). Di Milvus, pencarian dieksekusi secara bertahap di seluruh QueryNodes dan Proxy: setiap QueryNode mencari segmen yang dimuatnya dan menggabungkan hasilnya, sedangkan Proxy menggabungkan hasil dari semua QueryNode yang berpartisipasi sebelum mengembalikan respons.</p>
-<p>Diagram ini menunjukkan letak ketiga tahap tersebut dalam alur tersebut. QueryNode × N mewakili QueryNodes yang berpartisipasi, sedangkan Proxy merupakan komponen terpisah:</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v3.0.x/assets/function-chain-stages.png" alt="Function Chain execution stages across QueryNodes and Proxy" class="doc-image" id="function-chain-execution-stages-across-querynodes-and-proxy" /> 
-   <span>Tahapan eksekusi Rantai Fungsi di seluruh QueryNodes dan Proxy</span>
-  
- </span></p>
-<p>Pilih tahap yang sesuai dengan cakupan dan kemampuan yang dibutuhkan oleh kebijakan peringkat Anda:</p>
+    </button></h2><p>Every <code translate="no">FunctionChain</code> declares an execution stage (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, or <code translate="no">L2_RERANK</code>). In Milvus, search executes in stages across QueryNodes and Proxy: each QueryNode searches its loaded segments and combines their results, and Proxy combines results from all participating QueryNodes before returning the response.</p>
+<p>The diagram shows where the three stages sit in that flow. QueryNode × N represents the participating QueryNodes, and Proxy is a separate component:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v3.0.x/assets/function-chain-stages.png" alt="Function Chain execution stages across QueryNodes and Proxy" class="doc-image" id="function-chain-execution-stages-across-querynodes-and-proxy" />
+    <span>Function Chain execution stages across QueryNodes and Proxy</span>
+  </span>
+</p>
+<p>Choose the stage that matches the candidate scope and capabilities your ranking policy needs:</p>
 <table>
 <thead>
-<tr><th style="text-align:left">Tahap</th><th style="text-align:left">Di mana dijalankan</th><th style="text-align:left">Kapan memilihnya</th></tr>
+<tr><th style="text-align:left">Stage</th><th style="text-align:left">Where it runs</th><th style="text-align:left">When to choose it</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><strong><code translate="no">L0_RERANK</code></strong></td><td style="text-align:left">Per segmen di QueryNode, sebelum hasil segmen digabungkan</td><td style="text-align:left">Lakukan penilaian ulang kandidat lebih awal agar mereka lolos dari pengurangan segmen, atau jalankan penilaian lokal di QueryNode seperti <code translate="no">fn.xgboost(...)</code>.</td></tr>
-<tr><td style="text-align:left"><strong><code translate="no">L1_RERANK</code></strong></td><td style="text-align:left">Per QueryNode setelah pengurangan segmen lokal, sebelum mengembalikan kandidat ke hulu</td><td style="text-align:left">Atur ulang atau pangkas kandidat secara lokal di setiap QueryNode untuk mengurangi data yang dikirim ke hulu.</td></tr>
-<tr><td style="text-align:left"><strong><code translate="no">L2_RERANK</code></strong></td><td style="text-align:left">Secara global di Proxy setelah hasil dari semua QueryNode digabungkan</td><td style="text-align:left"><strong>Pilihan default</strong> untuk peringkat multi-sinyal akhir, penataan ulang model eksternal (<code translate="no">fn.rerank_model(...)</code>), atau penggabungan sub-pencarian pencarian hibrida (<code translate="no">merge</code>).</td></tr>
+<tr><td style="text-align:left"><strong><code translate="no">L0_RERANK</code></strong></td><td style="text-align:left">Per segment on a QueryNode, before segment results are combined</td><td style="text-align:left">Rescore candidates early so they survive segment reduction, or run QueryNode-local scoring such as <code translate="no">fn.xgboost(...)</code>.</td></tr>
+<tr><td style="text-align:left"><strong><code translate="no">L1_RERANK</code></strong></td><td style="text-align:left">Per QueryNode after local segment reduction, before returning candidates upstream</td><td style="text-align:left">Reorder or trim candidates locally on each QueryNode to reduce what gets sent upstream.</td></tr>
+<tr><td style="text-align:left"><strong><code translate="no">L2_RERANK</code></strong></td><td style="text-align:left">Globally in Proxy after results from all QueryNodes are combined</td><td style="text-align:left"><strong>Default choice</strong> for final multi-signal ranking, external model reranking (<code translate="no">fn.rerank_model(...)</code>), or fusing hybrid search sub-searches (<code translate="no">merge</code>).</td></tr>
 </tbody>
 </table>
-<p>Perhatikan tiga aturan praktis berikut saat menetapkan tahap dalam kode:</p>
+<p>Keep three practical rules in mind when assigning stages in code:</p>
 <ul>
-<li><strong>Konfigurasikan hanya tahap yang Anda butuhkan</strong>: Sebagian besar alur kerja hanya memerlukan satu rantai <code translate="no">L2_RERANK</code>. Saat permintaan mencakup beberapa tahap, Milvus selalu menjalankannya dalam urutan <strong>L0 → L1 → L2</strong> terlepas dari urutan permintaan; variabel perantara tidak diteruskan antar tahap, dan tahap selanjutnya tidak dapat memulihkan kandidat yang telah dibuang sebelumnya.</li>
-<li><strong>L0 dan L1 melakukan penyortiran secara otomatis; L2 tidak</strong>: Setelah rantai L0 atau L1 selesai, Milvus secara otomatis mengurutkan kandidat yang tersisa berdasarkan nilai " <code translate="no">$score</code> " yang menurun (dengan " <code translate="no">$id</code> " yang meningkat sebagai penentu jika terjadi seri) untuk reduksi hulu. Di L2, penulisan ulang " <code translate="no">$score</code> " tidak akan mengubah urutan hasil kecuali Anda menambahkan " <code translate="no">sort</code>" secara eksplisit.</li>
-<li><strong>Pencarian biasa versus pencarian hibrida</strong>: Dalam pencarian biasa, L0, L1, dan L2 semuanya terikat pada satu permintaan pencarian. Dalam <a href="/docs/id/multi-vector-search.md">pencarian hibrida</a>, setiap sub-pencarian dapat secara opsional menjalankan rantai L0 atau L1-nya sendiri sebelum fusi, sementara satu rantai L2 tingkat atas dimulai dengan <code translate="no">merge</code> untuk menggabungkan sub-pencarian dan menerapkan penataan ulang peringkat akhir.</li>
+<li><strong>Configure only the stages you need</strong>: Most workflows need only a single <code translate="no">L2_RERANK</code> chain. When a request includes multiple stages, Milvus always executes them in <strong>L0 → L1 → L2</strong> order regardless of request order; intermediate variables do not carry across stages, and a later stage cannot recover candidates discarded earlier.</li>
+<li><strong>L0 and L1 sort automatically; L2 does not</strong>: After an L0 or L1 chain finishes, Milvus automatically orders the surviving candidates by <code translate="no">$score</code> descending (with <code translate="no">$id</code> ascending as tie-breaker) for upstream reduction. At L2, rewriting <code translate="no">$score</code> does not reorder results unless you add an explicit <code translate="no">sort</code>.</li>
+<li><strong>Ordinary search versus hybrid search</strong>: In ordinary search, L0, L1, and L2 all attach to the single search request. In <a href="/docs/id/multi-vector-search.md">hybrid search</a>, each sub-search can optionally run its own L0 or L1 chain before fusion, while one top-level L2 chain starts with <code translate="no">merge</code> to fuse the sub-searches and apply final reranking.</li>
 </ul>
-<p>Rantai Fungsi tidak dapat digabungkan dalam permintaan yang sama dengan pengurut ulang warisan (<code translate="no">ranker</code> / <code translate="no">function_score</code>), <a href="/docs/id/with-iterators.md">iterator pencarian</a>, atau <code translate="no">order_by</code>. Untuk daftar operator yang diizinkan secara tepat, persyaratan versi, dan batasan kompatibilitas, lihat <a href="/docs/id/function-chain-reference.md">Referensi Rantai Fungsi</a>.</p>
-<h2 id="Next-steps" class="common-anchor-header">Langkah Selanjutnya<button data-href="#Next-steps" class="anchor-icon" translate="no">
+<p>Function Chain cannot be combined in the same request with legacy rerankers (<code translate="no">ranker</code> / <code translate="no">function_score</code>), <a href="/docs/id/with-iterators.md">search iterators</a>, or <code translate="no">order_by</code>. For exact operator allowlists, version requirements, and compatibility limits, see <a href="/docs/id/function-chain-reference.md">Function Chain Reference</a>.</p>
+<h2 id="Next-steps" class="common-anchor-header">Next steps<button data-href="#Next-steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -209,9 +208,9 @@ beta: Milvus 3.0.0+
         ></path>
       </svg>
     </button></h2><ul>
-<li>Ikuti <a href="/docs/id/get-started-with-function-chain.md">panduan Memulai dengan Function Chain</a> untuk membangun dan menjalankan contoh peringkat artikel dari awal hingga akhir.</li>
-<li>Gabungkan dan lakukan reranking kueri multi-vektor dalam <a href="/docs/id/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search dengan Function Chain</a>.</li>
-<li>Hitung skor fitur tabel pada QueryNode di <a href="/docs/id/rerank-with-xgboost.md">Rerank menggunakan XGBoost</a>.</li>
-<li>Bandingkan pendekatan dan konversikan pemeringkat yang sudah ada di <a href="/docs/id/choose-between-function-chain-and-rerank-functions.md">Pilih Antara Function Chain dan Fungsi Rerank</a>.</li>
-<li>Lihat <a href="/docs/id/function-chain-reference.md">Referensi Function Chain</a> untuk mengetahui semua tahap yang didukung, operator (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), ekspresi bawaan (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), versi minimum, dan aturan kompatibilitas.</li>
+<li>Follow <a href="/docs/id/get-started-with-function-chain.md">Get Started with Function Chain</a> to build and run the article-ranking example end to end.</li>
+<li>Fuse and rerank multi-vector queries in <a href="/docs/id/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search with Function Chain</a>.</li>
+<li>Score tabular features on QueryNode in <a href="/docs/id/rerank-with-xgboost.md">Rerank with XGBoost</a>.</li>
+<li>Compare approaches and convert existing rankers in <a href="/docs/id/choose-between-function-chain-and-rerank-functions.md">Choose Between Function Chain and Rerank Functions</a>.</li>
+<li>Consult <a href="/docs/id/function-chain-reference.md">Function Chain Reference</a> for all supported stages, operators (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), built-in expressions (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), minimum versions, and compatibility rules.</li>
 </ul>

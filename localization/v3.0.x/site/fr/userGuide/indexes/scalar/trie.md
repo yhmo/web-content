@@ -2,8 +2,8 @@
 id: trie.md
 title: TRIE
 summary: >-
-  Utilisez TRIE pour accélérer les recherches exactes de chaînes de caractères
-  et les filtrages par préfixe sur les champs VARCHAR.
+  Use TRIE to accelerate exact string lookups and prefix filters on VARCHAR
+  fields.
 ---
 <h1 id="TRIE" class="common-anchor-header">TRIE<button data-href="#TRIE" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,8 +20,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">TRIE</code> organise les chaînes de caractères dans un arbre de préfixes afin d'accélérer les recherches exactes et les filtrages par préfixe, comme par exemple <code translate="no">name LIKE &quot;abc%&quot;</code>.</p>
-<h2 id="Overview" class="common-anchor-header">Présentation<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">TRIE</code> organizes strings in a prefix tree to accelerate exact lookups and prefix filters such as <code translate="no">name LIKE &quot;abc%&quot;</code>.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,7 +36,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">Types de données pris en charge<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">Supported data types<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -51,10 +51,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Uniquement <a href="/docs/fr/string.md">les champs VARCHAR</a>. Pour les chemins de chaînes JSON, choisissez un index compatible dans <a href="/docs/fr/json-indexing.md">l’indexation JSON</a>.</p>
+    </button></h3><p>Only <a href="/docs/fr/string.md">VARCHAR fields</a>. For JSON string paths, choose a compatible index in <a href="/docs/fr/json-indexing.md">JSON Indexing</a>.</p>
 <p><a id="Queries-accelerated-by-TRIE"></a></p>
 <p><a id="Supported-filters"></a></p>
-<h3 id="Filter-acceleration" class="common-anchor-header">Accélération des filtres<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
+<h3 id="Filter-acceleration" class="common-anchor-header">Filter acceleration<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -69,30 +69,30 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Un index « <code translate="no">TRIE</code> » peut faciliter l’évaluation des conditions suivantes sur un champ de type « <code translate="no">VARCHAR</code> ». Les expressions ci-dessous sont données à titre d’exemple :</p>
+    </button></h3><p>A <code translate="no">TRIE</code> index can help evaluate the following conditions on a <code translate="no">VARCHAR</code> field. The expressions are examples:</p>
 <table>
 <thead>
-<tr><th>Filtres pouvant utiliser l’index</th><th>Exemple d’expression</th></tr>
+<tr><th>Filters that can use the index</th><th>Example expression</th></tr>
 </thead>
 <tbody>
-<tr><td>Égalité (<code translate="no">==</code>, <code translate="no">!=</code>)</td><td><code translate="no">category == &quot;books&quot;</code></td></tr>
-<tr><td>Appartenance (<code translate="no">in</code>, <code translate="no">not in</code>)</td><td><code translate="no">category in [&quot;books&quot;, &quot;electronics&quot;]</code></td></tr>
-<tr><td>Correspondance de préfixe</td><td><code translate="no">category LIKE &quot;elec%&quot;</code></td></tr>
-<tr><td>Intervalle (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>)</td><td><code translate="no">category &gt;= &quot;a&quot; and category &lt; &quot;m&quot;</code></td></tr>
+<tr><td>Equality (<code translate="no">==</code>, <code translate="no">!=</code>)</td><td><code translate="no">category == &quot;books&quot;</code></td></tr>
+<tr><td>Membership (<code translate="no">in</code>, <code translate="no">not in</code>)</td><td><code translate="no">category in [&quot;books&quot;, &quot;electronics&quot;]</code></td></tr>
+<tr><td>Prefix match</td><td><code translate="no">category LIKE &quot;elec%&quot;</code></td></tr>
+<tr><td>Range (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>)</td><td><code translate="no">category &gt;= &quot;a&quot; and category &lt; &quot;m&quot;</code></td></tr>
 </tbody>
 </table>
-<p>Pour la syntaxe des expressions, voir <a href="/docs/fr/basic-operators.md">Opérateurs de base</a> et <a href="/docs/fr/pattern-matching.md">correspondance de motifs</a>.</p>
-<p>L'évaluation d'une plage peut impliquer l'examen de plusieurs chaînes indexées. Les motifs de suffixe, de sous-chaîne, d'<code translate="no">LIKE</code> s générales et d'expressions régulières peuvent également être évalués par rapport aux chaînes indexées, mais ils peuvent nécessiter l'examen de nombreuses valeurs distinctes. Pour les charges de travail de sous-chaînes ou d'expressions régulières, comparez <a href="/docs/fr/fmindex.md">FMINDEX</a> et <a href="/docs/fr/ngram.md">NGRAM</a> en fonction de leurs règles d'éligibilité des motifs.</p>
+<p>For expression syntax, see <a href="/docs/fr/basic-operators.md">Basic Operators</a> and <a href="/docs/fr/pattern-matching.md">Pattern Matching</a>.</p>
+<p>Range evaluation may visit multiple indexed strings. Suffix, substring, general <code translate="no">LIKE</code>, and regex patterns can also be evaluated against the indexed strings, but they may require visiting many distinct values. For substring or regex workloads, compare <a href="/docs/fr/fmindex.md">FMINDEX</a> and <a href="/docs/fr/ngram.md">NGRAM</a> using their pattern eligibility rules.</p>
 <p><a id="Best-practices"></a></p>
-<p>Comparez la latence des requêtes avec des longueurs de chaînes, des préfixes et des nombres de résultats représentatifs.</p>
+<p>Compare query latency with representative string lengths, prefixes, and result counts.</p>
 <p><a id="Usage-notes"></a></p>
 <div class="alert note">
 <blockquote>
-<p>Il s’agit là de capacités de l’index, et non de limites imposées aux expressions de filtrage valides. Reportez-vous à la section <a href="/docs/fr/scalar_index.md#Filter-execution">« Index scalaire</a> » pour les contraintes de recherche partagées. Pour les tests d’ <code translate="no">AND</code>, d’ <code translate="no">OR</code>, d’ <code translate="no">NOT</code> et de NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), consultez la section « <a href="/docs/fr/basic-operators.md">Opérateurs de base</a> ».</p>
+<p>These are index capabilities, not limits on valid filter expressions. See <a href="/docs/fr/scalar_index.md#Filter-execution">Scalar Index</a> for shared lookup constraints. For <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, and NULL tests (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), see <a href="/docs/fr/basic-operators.md">Basic Operators</a>.</p>
 </blockquote>
 </div>
 <p><a id="How-it-works"></a></p>
-<h3 id="How-TRIE-works" class="common-anchor-header">Fonctionnement du TRIE<button data-href="#How-TRIE-works" class="anchor-icon" translate="no">
+<h3 id="How-TRIE-works" class="common-anchor-header">How TRIE works<button data-href="#How-TRIE-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -108,12 +108,12 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p><details>
-<summary><strong>Découvrez le processus de recherche dans l’arbre de préfixes</strong></summary></p>
-<p>Lors de la création de l’index, Milvus insère des chaînes de caractères dans un arbre de préfixes et le sauvegarde. Les caractères sont stockés le long des arêtes, les préfixes communs ne sont stockés qu’une seule fois, et chaque nœud terminal enregistre les identifiants d’entité associés à cette chaîne.</p>
-<p>Pour vérifier l’égalité, il suffit de parcourir l’arbre jusqu’au nœud terminal correspondant à la chaîne exacte. Pour un préfixe, il faut trouver le nœud de préfixe et collecter les identifiants de son sous-arbre. L’exécuteur de requêtes reçoit les identifiants d’entités correspondants.</p>
-<p>Le parcours jusqu’au nœud de la chaîne ou du préfixe dépend de la longueur du motif ; le renvoi des correspondances nécessite également la collecte des identifiants d’entité associés.</p>
+<summary><strong>View the prefix tree lookup process</strong></summary></p>
+<p>During index building, Milvus inserts strings into a prefix tree and persists it. Characters are stored along edges, shared prefixes are stored once, and each terminal node records the entity IDs with that string.</p>
+<p>For equality, traverse the tree to the exact string’s terminal node. For a prefix, find the prefix node and collect IDs from its subtree. The query executor receives the matching entity IDs.</p>
+<p>Traversing to the string or prefix node depends on the pattern length; returning matches also requires collecting the associated entity IDs.</p>
 <p></details></p>
-<h2 id="Create-a-TRIE-index" class="common-anchor-header">Créer un index TRIE<button data-href="#Create-a-TRIE-index" class="anchor-icon" translate="no">
+<h2 id="Create-a-TRIE-index" class="common-anchor-header">Create a TRIE index<button data-href="#Create-a-TRIE-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -128,15 +128,15 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Définissez ` <code translate="no">index_type</code> ` sur ` <code translate="no">TRIE</code>` ; aucun paramètre d’index supplémentaire n’est requis :</p>
+    </button></h2><p>Set <code translate="no">index_type</code> to <code translate="no">TRIE</code>; no extra index parameters are required:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -276,7 +276,7 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Drop-an-index" class="common-anchor-header">Supprimer un index<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
+<h2 id="Drop-an-index" class="common-anchor-header">Drop an index<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -291,20 +291,20 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Utilisez la méthode ` <code translate="no">drop_index()</code> ` pour supprimer un index existant d’une collection.</p>
+    </button></h2><p>Use the <code translate="no">drop_index()</code> method to remove an existing index from a collection.</p>
 <div class="alert note">
 <blockquote>
-<p>Pour connaître les exigences de version lors de la suppression d’un index scalaire, consultez la section <a href="/docs/fr/scalar_index.md#Drop-index-compatibility">Index scalaire</a>.</p>
+<p>For release requirements when dropping a scalar index, see <a href="/docs/fr/scalar_index.md#Drop-index-compatibility">Scalar Index</a>.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_index(
     collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,   <span class="hljs-comment"># Name of the collection</span>

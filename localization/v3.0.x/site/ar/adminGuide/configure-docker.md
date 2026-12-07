@@ -2,10 +2,10 @@
 id: configure-docker.md
 label: Docker Compose
 related_key: configure
-summary: تكوين Milvus باستخدام Docker Compose.
-title: تكوين Milvus باستخدام Docker Compose
+summary: Configure Milvus with Docker Compose.
+title: Configure Milvus with Docker Compose
 ---
-<h1 id="Configure-Milvus-with-Docker-Compose" class="common-anchor-header">تكوين Milvus باستخدام Docker Compose<button data-href="#Configure-Milvus-with-Docker-Compose" class="anchor-icon" translate="no">
+<h1 id="Configure-Milvus-with-Docker-Compose" class="common-anchor-header">Configure Milvus with Docker Compose<button data-href="#Configure-Milvus-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,11 +20,11 @@ title: تكوين Milvus باستخدام Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>يصف هذا الموضوع كيفية تكوين مكونات Milvus وتبعياته الخارجية باستخدام Docker Compose.</p>
+    </button></h1><p>This topic describes how to configure Milvus components and its third-party dependencies with Docker Compose.</p>
 <div class="alert note">
-يمكن تغيير بعض المعلمات أثناء تشغيل Milvus. لمزيد من التفاصيل، راجع <a href="/docs/ar/dynamic_config.md">«تكوين Milvus أثناء التشغيل</a>». لتطبيق التغييرات على المعلمات الأخرى، أعد تشغيل Milvus.
+Some parameters can be changed while Milvus is running. For details, see <a href="/docs/ar/dynamic_config.md">Configure Milvus on the Fly</a>. To apply changes to other parameters, restart Milvus.
 </div>
-<h2 id="Download-a-configuration-file" class="common-anchor-header">تنزيل ملف التكوين<button data-href="#Download-a-configuration-file" class="anchor-icon" translate="no">
+<h2 id="Download-a-configuration-file" class="common-anchor-header">Download a configuration file<button data-href="#Download-a-configuration-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -39,10 +39,10 @@ title: تكوين Milvus باستخدام Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml">قم بتنزيل</a> ملف « <code translate="no">milvus.yaml</code> » مباشرةً أو باستخدام الأمر التالي.</p>
+    </button></h2><p><a href="https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml">Download</a> <code translate="no">milvus.yaml</code> directly or with the following command.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Modify-the-configuration-file" class="common-anchor-header">تعديل ملف التكوين<button data-href="#Modify-the-configuration-file" class="anchor-icon" translate="no">
+<h2 id="Modify-the-configuration-file" class="common-anchor-header">Modify the configuration file<button data-href="#Modify-the-configuration-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -57,21 +57,21 @@ title: تكوين Milvus باستخدام Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>قم بتكوين مثيل Milvus الخاص بك ليناسب سيناريوهات التطبيق الخاصة بك في ملف <code translate="no">user.yaml</code>. أضف فقط المعلمات التي تريد تغييرها، واستخدم ملف <code translate="no">milvus.yaml</code> الذي تم تنزيله كمرجع لأسمائها وقيمها الافتراضية. يقرأ Milvus ملف <code translate="no">user.yaml</code> بعد ملف <code translate="no">milvus.yaml</code> ، لذا فإن القيم الموجودة في ملف <code translate="no">user.yaml</code> تتجاوز القيم الافتراضية. المثال التالي يغير مستوى السجل:</p>
+    </button></h2><p>Configure your Milvus instance to suit your application scenarios in a <code translate="no">user.yaml</code> file. Add only the parameters that you want to change, and use the downloaded <code translate="no">milvus.yaml</code> file as a reference for their names and default values. Milvus reads <code translate="no">user.yaml</code> after <code translate="no">milvus.yaml</code>, so the values in <code translate="no">user.yaml</code> override the defaults. The following example changes the log level:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">log:</span>
   <span class="hljs-attr">level:</span> <span class="hljs-string">warn</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>راجع الروابط التالية للحصول على مزيد من المعلومات حول كل معلمة.</p>
-<p>مرتبة حسب:</p>
+<p>Check the following links for more information about each parameter.</p>
+<p>Sorted by:</p>
 <div class="filter">
-<a href="#component">المكونات أو التبعيات</a> <a href="#purpose">أغراض التكوين</a> 
+<a href="#component">Components or dependencies</a> <a href="#purpose">Configuration purposes</a> 
 </div>
 <div class="filter-component table-wrapper">
 <table id="component">
 <thead>
   <tr>
-    <th>التبعيات</th>
-    <th>المكونات</th>
+    <th>Dependencies</th>
+    <th>Components</th>
   </tr>
 </thead>
 <tbody>
@@ -79,7 +79,7 @@ title: تكوين Milvus باستخدام Docker Compose
     <td>
         <ul>
             <li><a href="/docs/ar/configure_etcd.md">etcd</a></li>
-            <li><a href="/docs/ar/configure_minio.md">MinIO أو S3</a></li>
+            <li><a href="/docs/ar/configure_minio.md">MinIO or S3</a></li>
             <li><a href="/docs/ar/configure_pulsar.md">Pulsar</a></li>
             <li><a href="/docs/ar/configure_rocksmq.md">RocksMQ</a></li>
         </ul>
@@ -87,24 +87,24 @@ title: تكوين Milvus باستخدام Docker Compose
     <td>
         <ul>
             <li><a href="/docs/ar/configure_rootcoord.md">Root coord</a></li>
-            <li><a href="/docs/ar/configure_proxy.md">الوكيل</a></li>
-            <li><a href="/docs/ar/configure_querycoord.md">تنسيق الاستعلام</a></li>
-            <li><a href="/docs/ar/configure_querynode.md">عقدة الاستعلام</a></li>
-            <li><a href="/docs/ar/configure_indexnode.md">عقدة الفهرس (قديمة)</a></li>
-            <li><a href="/docs/ar/configure_datacoord.md">إحداثيات البيانات</a></li>
-            <li><a href="/docs/ar/configure_datanode.md">عقدة البيانات</a></li>
-            <li><a href="/docs/ar/configure_localstorage.md">التخزين المحلي</a></li>
-            <li><a href="/docs/ar/configure_log.md">السجل</a></li>
-            <li><a href="/docs/ar/configure_msgchannel.md">قناة الرسائل</a></li>
-            <li><a href="/docs/ar/configure_common.md">عام</a></li>
-            <li><a href="/docs/ar/configure_gpu.md">وحدة معالجة الرسومات (GPU)</a></li>
+            <li><a href="/docs/ar/configure_proxy.md">Proxy</a></li>
+            <li><a href="/docs/ar/configure_querycoord.md">Query coord</a></li>
+            <li><a href="/docs/ar/configure_querynode.md">Query node</a></li>
+            <li><a href="/docs/ar/configure_indexnode.md">Index node (legacy)</a></li>
+            <li><a href="/docs/ar/configure_datacoord.md">Data coord</a></li>
+            <li><a href="/docs/ar/configure_datanode.md">Data node</a></li>
+            <li><a href="/docs/ar/configure_localstorage.md">Local storage</a></li>
+            <li><a href="/docs/ar/configure_log.md">Log</a></li>
+            <li><a href="/docs/ar/configure_msgchannel.md">Message channel</a></li>
+            <li><a href="/docs/ar/configure_common.md">Common</a></li>
+            <li><a href="/docs/ar/configure_gpu.md">GPU</a></li>
             <li><a href="/docs/ar/configure_grpc.md">GRPC</a></li>
-            <li><a href="/docs/ar/configure_indexcoord.md">إحداثيات الفهرس (قديمة)</a></li>
-            <li><a href="/docs/ar/configure_metastore.md">المخزن الفرعي</a></li>
-            <li><a href="/docs/ar/configure_mq.md">قائمة انتظار الرسائل</a></li>
+            <li><a href="/docs/ar/configure_indexcoord.md">Index coord (legacy)</a></li>
+            <li><a href="/docs/ar/configure_metastore.md">Metastore</a></li>
+            <li><a href="/docs/ar/configure_mq.md">Message Queue</a></li>
             <li><a href="/docs/ar/configure_tikv.md">Tikv</a></li>
-            <li><a href="/docs/ar/configure_trace.md">التتبع</a></li>
-            <li><a href="/docs/ar/configure_quotaandlimits.md">الحصص والحدود</a></li>
+            <li><a href="/docs/ar/configure_trace.md">Trace</a></li>
+            <li><a href="/docs/ar/configure_quotaandlimits.md">Quota and Limits</a></li>
         </ul>
     </td>
   </tr>
@@ -115,13 +115,13 @@ title: تكوين Milvus باستخدام Docker Compose
 <table id="purpose">
 <thead>
   <tr>
-    <th>الغرض</th>
-    <th>المعلمات</th>
+    <th>Purpose</th>
+    <th>Parameters</th>
   </tr>
 </thead>
 <tbody>
   <tr>
-    <td>ضبط الأداء</td>
+    <td>Performance tuning</td>
     <td>
         <ul>
             <li><a href="/docs/ar/configure_common.md#commongracefulTime"><code translate="no">common.gracefulTime</code></a></li>
@@ -135,7 +135,7 @@ title: تكوين Milvus باستخدام Docker Compose
     </td>
   </tr>
   <tr>
-    <td>البيانات والبيانات الوصفية</td>
+    <td>Data and meta</td>
     <td>
         <ul>
             <li><a href="/docs/ar/configure_rocksmq.md#rocksmqretentionTimeInMinutes"><code translate="no">rocksmq.retentionTimeInMinutes</code></a></li>
@@ -146,7 +146,7 @@ title: تكوين Milvus باستخدام Docker Compose
     </td>
   </tr>
   <tr>
-    <td>الإدارة</td>
+    <td>Administration</td>
     <td>
         <ul>
             <li><a href="/docs/ar/configure_log.md#loglevel"><code translate="no">log.level</code></a></li>
@@ -158,7 +158,7 @@ title: تكوين Milvus باستخدام Docker Compose
     </td>
   </tr>
   <tr>
-    <td>الحصص والحدود</td>
+    <td>Quota and Limits</td>
     <td>
         <ul>
             <li><a href="/docs/ar/configure_quotaandlimits.md#quotaAndLimitsddlenabled"><code translate="no">quotaAndLimits.ddl.enabled</code></a></li>
@@ -193,7 +193,7 @@ title: تكوين Milvus باستخدام Docker Compose
 </tbody>
 </table>
 </div>
-<h2 id="Download-an-installation-file" class="common-anchor-header">تنزيل ملف التثبيت<button data-href="#Download-an-installation-file" class="anchor-icon" translate="no">
+<h2 id="Download-an-installation-file" class="common-anchor-header">Download an installation file<button data-href="#Download-an-installation-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -208,12 +208,12 @@ title: تكوين Milvus باستخدام Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>قم بتنزيل ملف التثبيت الخاص بـ Milvus <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml">المستقل،</a> واحفظه باسم <code translate="no">docker-compose.yml</code>.</p>
-<p>يمكنك أيضًا تشغيل الأمر التالي ببساطة.</p>
+    </button></h2><p>Download the installation file for Milvus <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml">standalone</a>, and save it as <code translate="no">docker-compose.yml</code>.</p>
+<p>You can also simply run the following command.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_"># </span><span class="language-bash">For Milvus standalone</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Modify-the-installation-file" class="common-anchor-header">تعديل ملف التثبيت<button data-href="#Modify-the-installation-file" class="anchor-icon" translate="no">
+<h2 id="Modify-the-installation-file" class="common-anchor-header">Modify the installation file<button data-href="#Modify-the-installation-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -228,7 +228,7 @@ title: تكوين Milvus باستخدام Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>في ملف <code translate="no">docker-compose.yml</code> ، قم بتعيين المسار المحلي لملف <code translate="no">user.yaml</code> الخاص بك إلى <code translate="no">/milvus/configs/user.yaml</code> في قسم <code translate="no">volumes</code> الخاص بخدمة <code translate="no">standalone</code>. احتفظ بإدخالات وحدة التخزين الحالية والإعدادات الأخرى للخدمة، مثل الصورة ومتغيرات البيئة وفحص الحالة والتبعيات:</p>
+    </button></h2><p>In <code translate="no">docker-compose.yml</code>, map the local path to your <code translate="no">user.yaml</code> file onto <code translate="no">/milvus/configs/user.yaml</code> in the <code translate="no">volumes</code> section of the <code translate="no">standalone</code> service. Keep the existing volume entries and the other settings of the service, such as the image, environment variables, health check, and dependencies:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">services:</span>
   <span class="hljs-attr">standalone:</span>
     <span class="hljs-attr">volumes:</span>
@@ -236,9 +236,9 @@ title: تكوين Milvus باستخدام Docker Compose
       <span class="hljs-bullet">-</span> <span class="hljs-string">/local/path/to/your/user.yaml:/milvus/configs/user.yaml</span>   <span class="hljs-comment"># Map the local path to the container path</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-يتم تخزين البيانات في المجلد <code translate="no">./volumes</code> وفقًا للتكوين الافتراضي في <code translate="no">docker-compose.yml</code>. لتغيير المجلد المخصص لتخزين البيانات، قم بتحرير <code translate="no">docker-compose.yml</code> أو قم بتشغيل <code translate="no">$ export DOCKER_VOLUME_DIRECTORY=</code>.
+Data are stored in the <code translate="no">./volumes</code> folder according to the default configuration in <code translate="no">docker-compose.yml</code>. To change the folder to store data, edit <code translate="no">docker-compose.yml</code> or run <code translate="no">$ export DOCKER_VOLUME_DIRECTORY=</code>.
 </div>
-<h2 id="Start-Milvus" class="common-anchor-header">بدء تشغيل Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
+<h2 id="Start-Milvus" class="common-anchor-header">Start Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -253,10 +253,10 @@ title: تكوين Milvus باستخدام Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>بعد الانتهاء من تعديل ملف التكوين وملف التثبيت، يمكنك عندئذٍ تشغيل Milvus.</p>
+    </button></h2><p>Having finished modifying the configuration file and installation file, you can then start Milvus.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Whats-next" class="common-anchor-header">الخطوة التالية<button data-href="#Whats-next" class="anchor-icon" translate="no">
+<h2 id="Whats-next" class="common-anchor-header">What’s next<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -272,10 +272,10 @@ title: تكوين Milvus باستخدام Docker Compose
         ></path>
       </svg>
     </button></h2><ul>
-<li>تعرف على كيفية إدارة التبعيات التالية لـ Milvus باستخدام Docker Compose أو Helm:
+<li>Learn how to manage the following Milvus dependencies with Docker Compose or Helm:
 <ul>
-<li><a href="/docs/ar/deploy_s3.md">تكوين تخزين الكائنات باستخدام Docker Compose أو Helm</a></li>
-<li><a href="/docs/ar/deploy_etcd.md">تكوين تخزين البيانات الوصفية باستخدام Docker Compose أو Helm</a></li>
-<li><a href="/docs/ar/deploy_pulsar.md">تكوين تخزين الرسائل باستخدام Docker Compose أو Helm</a></li>
+<li><a href="/docs/ar/deploy_s3.md">Configure Object Storage with Docker Compose or Helm</a></li>
+<li><a href="/docs/ar/deploy_etcd.md">Configure Meta Storage with Docker Compose or Helm</a></li>
+<li><a href="/docs/ar/deploy_pulsar.md">Configure Message Storage with Docker Compose or Helm</a></li>
 </ul></li>
 </ul>

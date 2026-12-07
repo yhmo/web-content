@@ -2,10 +2,10 @@
 id: configure-docker.md
 label: Docker Compose
 related_key: configure
-summary: Настройте Milvus с помощью Docker Compose.
-title: Настройка Milvus с помощью Docker Compose
+summary: Configure Milvus with Docker Compose.
+title: Configure Milvus with Docker Compose
 ---
-<h1 id="Configure-Milvus-with-Docker-Compose" class="common-anchor-header">Настройка Milvus с помощью Docker Compose<button data-href="#Configure-Milvus-with-Docker-Compose" class="anchor-icon" translate="no">
+<h1 id="Configure-Milvus-with-Docker-Compose" class="common-anchor-header">Configure Milvus with Docker Compose<button data-href="#Configure-Milvus-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,11 +20,11 @@ title: Настройка Milvus с помощью Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>В этом разделе описано, как настроить компоненты Milvus и его сторонние зависимости с помощью Docker Compose.</p>
+    </button></h1><p>This topic describes how to configure Milvus components and its third-party dependencies with Docker Compose.</p>
 <div class="alert note">
-Некоторые параметры можно изменять во время работы Milvus. Подробнее см. в разделе <a href="/docs/ru/dynamic_config.md">«Настройка Milvus на лету</a>». Чтобы применить изменения к другим параметрам, перезапустите Milvus.
+Some parameters can be changed while Milvus is running. For details, see <a href="/docs/ru/dynamic_config.md">Configure Milvus on the Fly</a>. To apply changes to other parameters, restart Milvus.
 </div>
-<h2 id="Download-a-configuration-file" class="common-anchor-header">Загрузите файл конфигурации<button data-href="#Download-a-configuration-file" class="anchor-icon" translate="no">
+<h2 id="Download-a-configuration-file" class="common-anchor-header">Download a configuration file<button data-href="#Download-a-configuration-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -39,10 +39,10 @@ title: Настройка Milvus с помощью Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml">Загрузите</a> файл « <code translate="no">milvus.yaml</code> » напрямую или с помощью следующей команды.</p>
+    </button></h2><p><a href="https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml">Download</a> <code translate="no">milvus.yaml</code> directly or with the following command.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Modify-the-configuration-file" class="common-anchor-header">Изменение файла конфигурации<button data-href="#Modify-the-configuration-file" class="anchor-icon" translate="no">
+<h2 id="Modify-the-configuration-file" class="common-anchor-header">Modify the configuration file<button data-href="#Modify-the-configuration-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -57,21 +57,21 @@ title: Настройка Milvus с помощью Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Настройте экземпляр Milvus в соответствии с вашими сценариями применения в файле ` <code translate="no">user.yaml</code> `. Добавляйте только те параметры, которые хотите изменить, и используйте загруженный файл ` <code translate="no">milvus.yaml</code> ` в качестве справочника для их имен и значений по умолчанию. Milvus считывает файл ` <code translate="no">user.yaml</code> ` после файла ` <code translate="no">milvus.yaml</code>`, поэтому значения в файле ` <code translate="no">user.yaml</code> ` переопределяют значения по умолчанию. В следующем примере изменяется уровень журнала:</p>
+    </button></h2><p>Configure your Milvus instance to suit your application scenarios in a <code translate="no">user.yaml</code> file. Add only the parameters that you want to change, and use the downloaded <code translate="no">milvus.yaml</code> file as a reference for their names and default values. Milvus reads <code translate="no">user.yaml</code> after <code translate="no">milvus.yaml</code>, so the values in <code translate="no">user.yaml</code> override the defaults. The following example changes the log level:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">log:</span>
   <span class="hljs-attr">level:</span> <span class="hljs-string">warn</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Дополнительную информацию о каждом параметре см. по следующим ссылкам.</p>
-<p>Отсортировано по:</p>
+<p>Check the following links for more information about each parameter.</p>
+<p>Sorted by:</p>
 <div class="filter">
-<a href="#component">Компоненты или зависимости</a> <a href="#purpose">Цели настройки</a> 
+<a href="#component">Components or dependencies</a> <a href="#purpose">Configuration purposes</a> 
 </div>
 <div class="filter-component table-wrapper">
 <table id="component">
 <thead>
   <tr>
-    <th>Зависимости</th>
-    <th>Компоненты</th>
+    <th>Dependencies</th>
+    <th>Components</th>
   </tr>
 </thead>
 <tbody>
@@ -79,32 +79,32 @@ title: Настройка Milvus с помощью Docker Compose
     <td>
         <ul>
             <li><a href="/docs/ru/configure_etcd.md">etcd</a></li>
-            <li><a href="/docs/ru/configure_minio.md">MinIO или S3</a></li>
+            <li><a href="/docs/ru/configure_minio.md">MinIO or S3</a></li>
             <li><a href="/docs/ru/configure_pulsar.md">Pulsar</a></li>
             <li><a href="/docs/ru/configure_rocksmq.md">RocksMQ</a></li>
         </ul>
     </td>
     <td>
         <ul>
-            <li><a href="/docs/ru/configure_rootcoord.md">Координатная система Root</a></li>
-            <li><a href="/docs/ru/configure_proxy.md">Прокси</a></li>
-            <li><a href="/docs/ru/configure_querycoord.md">Координаты запроса</a></li>
-            <li><a href="/docs/ru/configure_querynode.md">Узел запроса</a></li>
-            <li><a href="/docs/ru/configure_indexnode.md">Узел индекса (устаревший)</a></li>
-            <li><a href="/docs/ru/configure_datacoord.md">Координаты данных</a></li>
-            <li><a href="/docs/ru/configure_datanode.md">Узел данных</a></li>
-            <li><a href="/docs/ru/configure_localstorage.md">Локальное хранилище</a></li>
-            <li><a href="/docs/ru/configure_log.md">Журнал</a></li>
-            <li><a href="/docs/ru/configure_msgchannel.md">Канал сообщений</a></li>
-            <li><a href="/docs/ru/configure_common.md">Общие</a></li>
+            <li><a href="/docs/ru/configure_rootcoord.md">Root coord</a></li>
+            <li><a href="/docs/ru/configure_proxy.md">Proxy</a></li>
+            <li><a href="/docs/ru/configure_querycoord.md">Query coord</a></li>
+            <li><a href="/docs/ru/configure_querynode.md">Query node</a></li>
+            <li><a href="/docs/ru/configure_indexnode.md">Index node (legacy)</a></li>
+            <li><a href="/docs/ru/configure_datacoord.md">Data coord</a></li>
+            <li><a href="/docs/ru/configure_datanode.md">Data node</a></li>
+            <li><a href="/docs/ru/configure_localstorage.md">Local storage</a></li>
+            <li><a href="/docs/ru/configure_log.md">Log</a></li>
+            <li><a href="/docs/ru/configure_msgchannel.md">Message channel</a></li>
+            <li><a href="/docs/ru/configure_common.md">Common</a></li>
             <li><a href="/docs/ru/configure_gpu.md">GPU</a></li>
             <li><a href="/docs/ru/configure_grpc.md">GRPC</a></li>
-            <li><a href="/docs/ru/configure_indexcoord.md">Координаты индекса (устаревшее)</a></li>
-            <li><a href="/docs/ru/configure_metastore.md">Метахранилище</a></li>
-            <li><a href="/docs/ru/configure_mq.md">Очередь сообщений</a></li>
+            <li><a href="/docs/ru/configure_indexcoord.md">Index coord (legacy)</a></li>
+            <li><a href="/docs/ru/configure_metastore.md">Metastore</a></li>
+            <li><a href="/docs/ru/configure_mq.md">Message Queue</a></li>
             <li><a href="/docs/ru/configure_tikv.md">Tikv</a></li>
-            <li><a href="/docs/ru/configure_trace.md">Трейс</a></li>
-            <li><a href="/docs/ru/configure_quotaandlimits.md">Квоты и ограничения</a></li>
+            <li><a href="/docs/ru/configure_trace.md">Trace</a></li>
+            <li><a href="/docs/ru/configure_quotaandlimits.md">Quota and Limits</a></li>
         </ul>
     </td>
   </tr>
@@ -115,13 +115,13 @@ title: Настройка Milvus с помощью Docker Compose
 <table id="purpose">
 <thead>
   <tr>
-    <th>Назначение</th>
-    <th>Параметры</th>
+    <th>Purpose</th>
+    <th>Parameters</th>
   </tr>
 </thead>
 <tbody>
   <tr>
-    <td>Настройка производительности</td>
+    <td>Performance tuning</td>
     <td>
         <ul>
             <li><a href="/docs/ru/configure_common.md#commongracefulTime"><code translate="no">common.gracefulTime</code></a></li>
@@ -135,7 +135,7 @@ title: Настройка Milvus с помощью Docker Compose
     </td>
   </tr>
   <tr>
-    <td>Данные и метаданные</td>
+    <td>Data and meta</td>
     <td>
         <ul>
             <li><a href="/docs/ru/configure_rocksmq.md#rocksmqretentionTimeInMinutes"><code translate="no">rocksmq.retentionTimeInMinutes</code></a></li>
@@ -146,7 +146,7 @@ title: Настройка Milvus с помощью Docker Compose
     </td>
   </tr>
   <tr>
-    <td>Администрирование</td>
+    <td>Administration</td>
     <td>
         <ul>
             <li><a href="/docs/ru/configure_log.md#loglevel"><code translate="no">log.level</code></a></li>
@@ -158,7 +158,7 @@ title: Настройка Milvus с помощью Docker Compose
     </td>
   </tr>
   <tr>
-    <td>Квоты и ограничения</td>
+    <td>Quota and Limits</td>
     <td>
         <ul>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitsddlenabled"><code translate="no">quotaAndLimits.ddl.enabled</code></a></li>
@@ -193,7 +193,7 @@ title: Настройка Milvus с помощью Docker Compose
 </tbody>
 </table>
 </div>
-<h2 id="Download-an-installation-file" class="common-anchor-header">Скачать установочный файл<button data-href="#Download-an-installation-file" class="anchor-icon" translate="no">
+<h2 id="Download-an-installation-file" class="common-anchor-header">Download an installation file<button data-href="#Download-an-installation-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -208,12 +208,12 @@ title: Настройка Milvus с помощью Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Загрузите установочный файл <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml">автономной</a> версии Milvus и сохраните его как « <code translate="no">docker-compose.yml</code> ».</p>
-<p>Вы также можете просто выполнить следующую команду.</p>
+    </button></h2><p>Download the installation file for Milvus <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml">standalone</a>, and save it as <code translate="no">docker-compose.yml</code>.</p>
+<p>You can also simply run the following command.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_"># </span><span class="language-bash">For Milvus standalone</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Modify-the-installation-file" class="common-anchor-header">Изменение установочного файла<button data-href="#Modify-the-installation-file" class="anchor-icon" translate="no">
+<h2 id="Modify-the-installation-file" class="common-anchor-header">Modify the installation file<button data-href="#Modify-the-installation-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -228,7 +228,7 @@ title: Настройка Milvus с помощью Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>В файле ` <code translate="no">docker-compose.yml</code>` сопоставьте локальный путь к вашему файлу ` <code translate="no">user.yaml</code> ` с ` <code translate="no">/milvus/configs/user.yaml</code> ` в разделе ` <code translate="no">volumes</code> ` службы ` <code translate="no">standalone</code> `. Сохраните существующие записи о томах и другие настройки службы, такие как образ, переменные среды, проверка работоспособности и зависимости:</p>
+    </button></h2><p>In <code translate="no">docker-compose.yml</code>, map the local path to your <code translate="no">user.yaml</code> file onto <code translate="no">/milvus/configs/user.yaml</code> in the <code translate="no">volumes</code> section of the <code translate="no">standalone</code> service. Keep the existing volume entries and the other settings of the service, such as the image, environment variables, health check, and dependencies:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">services:</span>
   <span class="hljs-attr">standalone:</span>
     <span class="hljs-attr">volumes:</span>
@@ -236,9 +236,9 @@ title: Настройка Milvus с помощью Docker Compose
       <span class="hljs-bullet">-</span> <span class="hljs-string">/local/path/to/your/user.yaml:/milvus/configs/user.yaml</span>   <span class="hljs-comment"># Map the local path to the container path</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-Данные хранятся в папке <code translate="no">./volumes</code> в соответствии с конфигурацией по умолчанию, указанной в файле <code translate="no">docker-compose.yml</code>. Чтобы изменить папку для хранения данных, отредактируйте файл <code translate="no">docker-compose.yml</code> или запустите команду <code translate="no">$ export DOCKER_VOLUME_DIRECTORY=</code>.
+Data are stored in the <code translate="no">./volumes</code> folder according to the default configuration in <code translate="no">docker-compose.yml</code>. To change the folder to store data, edit <code translate="no">docker-compose.yml</code> or run <code translate="no">$ export DOCKER_VOLUME_DIRECTORY=</code>.
 </div>
-<h2 id="Start-Milvus" class="common-anchor-header">Запуск Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
+<h2 id="Start-Milvus" class="common-anchor-header">Start Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -253,10 +253,10 @@ title: Настройка Milvus с помощью Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Завершив изменение файла конфигурации и установочного файла, вы можете запустить Milvus.</p>
+    </button></h2><p>Having finished modifying the configuration file and installation file, you can then start Milvus.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Whats-next" class="common-anchor-header">Что дальше<button data-href="#Whats-next" class="anchor-icon" translate="no">
+<h2 id="Whats-next" class="common-anchor-header">What’s next<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -272,10 +272,10 @@ title: Настройка Milvus с помощью Docker Compose
         ></path>
       </svg>
     </button></h2><ul>
-<li>Узнайте, как управлять следующими зависимостями Milvus с помощью Docker Compose или Helm:
+<li>Learn how to manage the following Milvus dependencies with Docker Compose or Helm:
 <ul>
-<li><a href="/docs/ru/deploy_s3.md">Настройка объектного хранилища с помощью Docker Compose или Helm</a></li>
-<li><a href="/docs/ru/deploy_etcd.md">Настройте хранилище метаданных с помощью Docker Compose или Helm</a></li>
-<li><a href="/docs/ru/deploy_pulsar.md">Настройка хранилища сообщений с помощью Docker Compose или Helm</a></li>
+<li><a href="/docs/ru/deploy_s3.md">Configure Object Storage with Docker Compose or Helm</a></li>
+<li><a href="/docs/ru/deploy_etcd.md">Configure Meta Storage with Docker Compose or Helm</a></li>
+<li><a href="/docs/ru/deploy_pulsar.md">Configure Message Storage with Docker Compose or Helm</a></li>
 </ul></li>
 </ul>

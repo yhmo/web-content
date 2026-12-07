@@ -2,13 +2,12 @@
 id: json-field-overview.md
 title: JSON Field Overview
 summary: >-
-  Saat mengembangkan aplikasi seperti katalog produk, sistem manajemen konten,
-  atau mesin preferensi pengguna, Anda sering kali perlu menyimpan metadata yang
-  fleksibel bersamaan dengan embedding vektor Anda. Atribut produk bervariasi
-  menurut kategori, preferensi pengguna berubah seiring waktu, dan properti
-  dokumen memiliki struktur bersarang yang kompleks. Bidang JSON di Milvus
-  mengatasi tantangan ini dengan memungkinkan Anda menyimpan dan melakukan kueri
-  terhadap data terstruktur yang fleksibel tanpa mengorbankan kinerja.
+  When building applications like product catalogs, content management systems,
+  or user preference engines, you often need to store flexible metadata
+  alongside your vector embeddings. Product attributes vary by category, user
+  preferences evolve over time, and document properties have complex nested
+  structures. JSON fields in Milvus solve this challenge by allowing you to
+  store and query flexible structured data without sacrificing performance.
 ---
 <h1 id="JSON-Field-Overview" class="common-anchor-header">JSON Field Overview<button data-href="#JSON-Field-Overview" class="anchor-icon" translate="no">
       <svg translate="no"

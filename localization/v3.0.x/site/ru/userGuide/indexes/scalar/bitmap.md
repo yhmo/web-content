@@ -2,8 +2,8 @@
 id: bitmap.md
 title: BITMAP
 summary: >-
-  Используйте BITMAP для скалярной фильтрации с низкой кардинальностью.
-  Проверьте поддерживаемые фильтры, ограничения по полям и создание индексов.
+  Use BITMAP for low-cardinality scalar filtering. Check supported filters,
+  field restrictions, and index creation.
 ---
 <h1 id="BITMAP" class="common-anchor-header">BITMAP<button data-href="#BITMAP" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,8 +20,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">BITMAP</code> ускоряет скалярную фильтрацию по полям с небольшим количеством различных значений, таким как коды статуса и категории. Кардинальность — это количество различных значений в поле. На этой странице описаны поддерживаемые фильтры, ограничения по полям и создание индексов.</p>
-<h2 id="Overview" class="common-anchor-header">Обзор<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">BITMAP</code> accelerates scalar filtering on fields with few distinct values, such as status codes and categories. Cardinality is the number of distinct values in a field. This page describes supported filters, field restrictions, and index creation.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -39,7 +39,7 @@ summary: >-
     </button></h2><!-- Preserve the published #Limits link and the filter link used by related pages. These anchors are not headings. -->
 <a id="Limits"></a>
 <a id="Queries-accelerated-by-BITMAP"></a>
-<h3 id="Index-targets-and-filters" class="common-anchor-header">Целевые объекты и фильтры для индексов<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
+<h3 id="Index-targets-and-filters" class="common-anchor-header">Index targets and filters<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -54,32 +54,32 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Чтобы явно создать индекс « <code translate="no">BITMAP</code> », выберите цель, не являющуюся первичным ключом, из приведенной ниже таблицы. В каждой строке указана пара из поддерживаемой цели и фильтров, оценке которых может помочь индекс:</p>
+    </button></h3><p>To create a <code translate="no">BITMAP</code> index explicitly, choose a non-primary-key target from the table below. Each row pairs a supported target with the filters the index can help evaluate:</p>
 <table>
 <thead>
-<tr><th>Цель индекса</th><th>Фильтры, в которых можно использовать индекс</th></tr>
+<tr><th>Index target</th><th>Filters that can use the index</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">BOOL</code> поле</td><td>Равенство (<code translate="no">==</code>, <code translate="no">!=</code>) и принадлежность (<code translate="no">in</code>, <code translate="no">not in</code>).</td></tr>
-<tr><td>Целочисленное поле (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>)</td><td>Равенство, принадлежность и интервалы (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>).</td></tr>
-<tr><td><code translate="no">VARCHAR</code> поле</td><td>Равенство, принадлежность, диапазоны и <a href="/docs/ru/pattern-matching.md">шаблоны LIKE или регулярных выражений</a>. При оценке шаблона могут проверяться многие различные индексированные строки.</td></tr>
-<tr><td>Обычное поле <code translate="no">ARRAY</code> с элементами <code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code> или <code translate="no">VARCHAR</code> </td><td><code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ANY</code>, <code translate="no">ARRAY_CONTAINS_ALL</code>. См. раздел <a href="/docs/ru/array_data_type.md#Array-index-support">«Поддержка индексов массива</a>».</td></tr>
-<tr><td>JSON-путь преобразуется в <code translate="no">BOOL</code> или <code translate="no">VARCHAR</code></td><td>фильтры для соответствующих вышеуказанных булевых значений или строк, с учётом <a href="/docs/ru/json-indexing.md#Index-requirements">требований</a> к <a href="/docs/ru/json-indexing.md#Index-requirements">индексам JSON</a>.</td></tr>
+<tr><td><code translate="no">BOOL</code> field</td><td>Equality (<code translate="no">==</code>, <code translate="no">!=</code>) and membership (<code translate="no">in</code>, <code translate="no">not in</code>).</td></tr>
+<tr><td>Integer field (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>)</td><td>Equality, membership, and ranges (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>).</td></tr>
+<tr><td><code translate="no">VARCHAR</code> field</td><td>Equality, membership, ranges, and <a href="/docs/ru/pattern-matching.md">LIKE or regex patterns</a>. Pattern evaluation can visit many distinct indexed strings.</td></tr>
+<tr><td>Ordinary <code translate="no">ARRAY</code> field with <code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, or <code translate="no">VARCHAR</code> elements</td><td><code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ANY</code>, <code translate="no">ARRAY_CONTAINS_ALL</code>. See <a href="/docs/ru/array_data_type.md#Array-index-support">Array index support</a>.</td></tr>
+<tr><td>JSON path cast to <code translate="no">BOOL</code> or <code translate="no">VARCHAR</code></td><td>Filters for the corresponding Boolean or string values above, subject to the <a href="/docs/ru/json-indexing.md#Index-requirements">JSON index requirements</a>.</td></tr>
 </tbody>
 </table>
 <div class="alert note">
 <blockquote>
-<p>Скалярные индексы, включая <code translate="no">AUTOINDEX</code>, не поддерживают рекурсивные поля ARRAY или массивы с элементами, допускающими значение null. См. раздел <a href="/docs/ru/array_data_type.md#Array-index-support">«Поддержка индексов массивов»</a> для фильтров обычных массивов и раздел <a href="/docs/ru/index-structarray-fields.md#Create-scalar-indexes">«Индексирование полей StructArray»</a> для правил, касающихся подполей.</p>
+<p>Scalar indexes, including <code translate="no">AUTOINDEX</code>, do not support recursive ARRAY fields or arrays with nullable elements. See <a href="/docs/ru/array_data_type.md#Array-index-support">Array index support</a> for ordinary-array filters and <a href="/docs/ru/index-structarray-fields.md#Create-scalar-indexes">Index StructArray Fields</a> for subfield rules.</p>
 </blockquote>
 </div>
-<p>Для целей типа ARRAY оператор « <code translate="no">BITMAP</code> » используется для фильтров по наличию элементов, а не для равенства всего массива, доступа к элементам по позиции или длины массива. См. раздел <a href="/docs/ru/array_data_type.md#Array-index-support">«Поддержка индексов массивов</a>».</p>
-<p>Что касается автоматического выбора за пределами этих явных целей, см. раздел <a href="/docs/ru/scalar_index.md#AUTOINDEX-behavior">«Поведение AUTOINDEX</a>».</p>
+<p>For ARRAY targets, <code translate="no">BITMAP</code> serves element-containment filters, not whole-array equality, element access by position, or array length. See <a href="/docs/ru/array_data_type.md#Array-index-support">Array index support</a>.</p>
+<p>For automatic selection beyond these explicit targets, see <a href="/docs/ru/scalar_index.md#AUTOINDEX-behavior">AUTOINDEX behavior</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>Речь идет о возможностях индексации, а не об ограничениях на допустимые выражения фильтров. См. <a href="/docs/ru/scalar_index.md#Filter-execution">раздел «Скалярный индекс»</a> для ознакомления с ограничениями на совместный поиск. Информацию о тестах <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code> и NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>) см. в разделе <a href="/docs/ru/basic-operators.md">«Основные операторы</a>».</p>
+<p>These are index capabilities, not limits on valid filter expressions. See <a href="/docs/ru/scalar_index.md#Filter-execution">Scalar Index</a> for shared lookup constraints. For <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, and NULL tests (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), see <a href="/docs/ru/basic-operators.md">Basic Operators</a>.</p>
 </blockquote>
 </div>
-<h3 id="Memory-considerations" class="common-anchor-header">Вопросы, связанные с памятью<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
+<h3 id="Memory-considerations" class="common-anchor-header">Memory considerations<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -94,15 +94,15 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Затраты памяти и время выполнения запросов зависят от количества уникальных значений и их распределения. Сравнивайте индексы с типичными фильтрами, а не рассматривайте фиксированную кардинальность как универсальный критерий производительности.</p>
-<p>Для плотных битовых карт приблизительная оценка в байтах равна <code translate="no">(D + 1) * N / 8</code>, где <code translate="no">N</code> — количество сущностей, а <code translate="no">D</code> — количество уникальных значений. Это включает одну битовую карту на каждое уникальное значение и одну для проверки достоверности. К этой оценке добавляются затраты на хранение значений и другие накладные расходы; опциональный кэш смещений добавляет примерно <code translate="no">8 * N</code> байт в 64-битной системе. Сжатые представления растровых карт могут значительно отличаться по объему занимаемой памяти.</p>
-<p>Эти приблизительные оценки относятся к памяти загруженного индекса с отключенным отображением в память. Рассчитайте их для каждого сегмента, а затем суммируйте по загруженным сегментам и репликам.</p>
+    </button></h3><p>Memory and query costs depend on the number of distinct values and their distribution. Compare indexes with representative filters rather than treating a fixed cardinality as a universal performance cutoff.</p>
+<p>For dense bitmaps, a rough estimate in bytes is <code translate="no">(D + 1) * N / 8</code>, where <code translate="no">N</code> is the number of entities and <code translate="no">D</code> the number of distinct values. This includes one bitmap per distinct value and one for validity. Value storage and other overhead add to the estimate; an optional offset cache adds approximately <code translate="no">8 * N</code> bytes on a 64-bit system. Compressed bitmap representations can have substantially different memory use.</p>
+<p>These rough estimates cover loaded index memory with memory mapping disabled. Calculate them per segment, then sum across loaded segments and replicas.</p>
 <div class="alert note">
 <blockquote>
-<p>Предусмотрите дополнительную память для загруженных данных полей, векторных индексов, накладных расходов коллекций и индексов, а также для временных выделений памяти. Проведите проверку с использованием репрезентативных данных и запросов; массивы, JSON, устаревшие форматы индексов и отображение памяти требуют отдельных измерений.</p>
+<p>Allow extra memory for loaded field data, vector indexes, collection and index overhead, and temporary allocations. Validate with representative data and queries; arrays, JSON, older index formats, and memory mapping require separate measurement.</p>
 </blockquote>
 </div>
-<h3 id="How-BITMAP-works" class="common-anchor-header">Как работает BITMAP<button data-href="#How-BITMAP-works" class="anchor-icon" translate="no">
+<h3 id="How-BITMAP-works" class="common-anchor-header">How BITMAP works<button data-href="#How-BITMAP-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -118,27 +118,27 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p><details>
-<summary><strong>Посмотреть пример фильтрации по растровому изображению</strong></summary></p>
-<p>Битовый индекс связывает каждое уникальное значение поля с битовой картой. Каждый бит соответствует сущности: <strong>1</strong> означает, что сущность имеет данное значение, а <strong>0</strong> — что нет.</p>
-<p>Например, чтобы найти общедоступные документы в категории <strong>«Технологии»</strong>, объедините битовые карты для условий <strong>«Категория = Технологии»</strong> и <strong>«Общедоступный = true</strong>»:</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/bitmap.png" alt="Bitmap" class="doc-image" id="bitmap" /> 
-   <span>Растровое изображение</span>
-  
- </span></p>
-<p>Как показано на рисунке, битовые индексы для полей <strong>«Категория»</strong> и <strong>«Общедоступный»</strong> выглядят следующим образом:</p>
+<summary><strong>View a bitmap filtering example</strong></summary></p>
+<p>A bitmap index associates each distinct field value with a bitmap. Each bit corresponds to an entity: <strong>1</strong> means the entity has that value, and <strong>0</strong> means it does not.</p>
+<p>For example, to find public documents in the <strong>Tech</strong> category, combine the bitmaps for <strong>Category = Tech</strong> and <strong>Public = true</strong>:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/bitmap.png" alt="Bitmap" class="doc-image" id="bitmap" />
+    <span>Bitmap</span>
+  </span>
+</p>
+<p>As shown in the figure, the bitmap indexes for <strong>Category</strong> and <strong>Public</strong> are:</p>
 <ul>
-<li><p><strong>«Tech</strong>»: [1, 0, 1, 0, 0], что показывает, что только 1-й и 3-й документы относятся к категории <strong>«Tech</strong> ».</p></li>
-<li><p><strong>Public</strong>: [1, 0, 0, 1, 0], что показывает, что только первый и четвёртый документы доступны для <strong>общественности</strong>.</p></li>
+<li><p><strong>Tech</strong>: [1, 0, 1, 0, 0], which shows that only the 1st and 3rd documents fall into the <strong>Tech</strong> category.</p></li>
+<li><p><strong>Public</strong>: [1, 0, 0, 1, 0], which shows that only the 1st and 4th documents are open to the <strong>Public</strong>.</p></li>
 </ul>
-<p>Чтобы найти документы, соответствующие обоим критериям, мы выполняем битовую операцию «И» над этими двумя битовыми картами:</p>
+<p>To find the documents that match both criteria, we perform a bitwise AND operation on these two bitmaps:</p>
 <ul>
-<li><strong>«Техника»</strong> И <strong>«Общедоступные</strong>»: [1, 0, 0, 0, 0]</li>
+<li><strong>Tech</strong> AND <strong>Public</strong>: [1, 0, 0, 0, 0]</li>
 </ul>
-<p>Только первый документ (<strong>ID 1</strong>) удовлетворяет обоим критериям.</p>
+<p>Only the first document (<strong>ID 1</strong>) satisfies both criteria.</p>
 <p></details></p>
-<h2 id="Create-a-bitmap-index" class="common-anchor-header">Создание растрового индекса<button data-href="#Create-a-bitmap-index" class="anchor-icon" translate="no">
+<h2 id="Create-a-bitmap-index" class="common-anchor-header">Create a bitmap index<button data-href="#Create-a-bitmap-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -153,16 +153,16 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Чтобы создать растровый индекс в Milvus, воспользуйтесь методом ` <code translate="no">create_index()</code> ` и установите для параметра ` <code translate="no">index_type</code> ` значение ` <code translate="no">&quot;BITMAP&quot;</code>`.</p>
+    </button></h2><p>To create a bitmap index in Milvus, use the <code translate="no">create_index()</code> method and set the <code translate="no">index_type</code> parameter to <code translate="no">&quot;BITMAP&quot;</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -321,8 +321,8 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Это создает индекс на <code translate="no">my_collection.category</code>. Используйте это поле в запросе или поиске <code translate="no">filter</code>; см. раздел <a href="/docs/ru/boolean.md">«Объяснение фильтрации</a>».</p>
-<h2 id="Drop-an-index" class="common-anchor-header">Удаление индекса<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
+<p>This creates an index on <code translate="no">my_collection.category</code>. Use the field in a query or search <code translate="no">filter</code>; see <a href="/docs/ru/boolean.md">Filtering Explained</a>.</p>
+<h2 id="Drop-an-index" class="common-anchor-header">Drop an index<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -337,21 +337,21 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Используйте метод ` <code translate="no">drop_index()</code> `, чтобы удалить существующий индекс из коллекции.</p>
+    </button></h2><p>Use the <code translate="no">drop_index()</code> method to remove an existing index from a collection.</p>
 <div class="alert note">
 <blockquote>
-<p>Требования к версии при удалении скалярного индекса см. в разделе <a href="/docs/ru/scalar_index.md#Drop-index-compatibility">«Скалярный индекс</a>».</p>
+<p>For release requirements when dropping a scalar index, see <a href="/docs/ru/scalar_index.md#Drop-index-compatibility">Scalar Index</a>.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_index(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,   <span class="hljs-comment"># Name of the collection</span>

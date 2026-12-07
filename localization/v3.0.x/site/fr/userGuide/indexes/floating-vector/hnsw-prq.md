@@ -2,16 +2,14 @@
 id: hnsw-prq.md
 title: HNSW_PRQ
 summary: >-
-  HNSW_PRQ exploite les graphes « Hierarchical Navigable Small World » (HNSW)
-  associés à la quantification résiduelle des produits (PRQ), offrant ainsi une
-  méthode avancée d’indexation vectorielle qui permet d’ajuster avec précision
-  le compromis entre la taille de l’index et la précision. La PRQ va au-delà de
-  la quantification de produit (PQ) traditionnelle en introduisant une étape de
-  quantification résiduelle (RQ) afin de capturer des informations
-  supplémentaires, ce qui se traduit par une précision accrue ou des index plus
-  compacts par rapport aux méthodes reposant uniquement sur la PQ. Cependant,
-  ces étapes supplémentaires peuvent entraîner une charge de calcul plus
-  importante lors de la création et de la recherche dans les index.
+  HNSW_PRQ leverages Hierarchical Navigable Small World (HNSW) graphs with
+  Product Residual Quantization (PRQ), offering an advanced vector indexing
+  method that allows you to finely tune the trade-off between index size and
+  accuracy. PRQ goes beyond traditional Product Quantization (PQ) by introducing
+  a residual quantization (RQ) step to capture additional information, resulting
+  in higher accuracy or more compact indexes compared to purely PQ-based
+  methods. However, the extra steps can lead to higher computational overhead
+  during index building and searching.
 ---
 <h1 id="HNSWPRQ" class="common-anchor-header">HNSW_PRQ<button data-href="#HNSWPRQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -28,8 +26,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><strong>HNSW_PRQ</strong> exploite les graphes HNSW (Hierarchical Navigable Small World) associés à la quantification résiduelle des produits (PRQ), offrant ainsi une méthode avancée d'indexation vectorielle qui vous permet d'ajuster avec précision le compromis entre la taille de l'index et la précision. La PRQ va au-delà de la quantification par produit (PQ) traditionnelle en introduisant une étape de quantification résiduelle (RQ) afin de capturer des informations supplémentaires, ce qui se traduit par une précision accrue ou des index plus compacts par rapport aux méthodes basées uniquement sur la PQ. Cependant, ces étapes supplémentaires peuvent entraîner une charge de calcul plus importante lors de la création et de la recherche dans les index.</p>
-<h2 id="Overview" class="common-anchor-header">Présentation<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p><strong>HNSW_PRQ</strong> leverages Hierarchical Navigable Small World (HNSW) graphs with Product Residual Quantization (PRQ), offering an advanced vector indexing method that allows you to finely tune the trade-off between index size and accuracy. PRQ goes beyond traditional Product Quantization (PQ) by introducing a residual quantization (RQ) step to capture additional information, resulting in higher accuracy or more compact indexes compared to purely PQ-based methods. However, the extra steps can lead to higher computational overhead during index building and searching.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -44,7 +42,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>HNSW_PRQ combine deux techniques d’indexation : <strong>HSNW</strong> pour une navigation rapide basée sur des graphes et <strong>PRQ</strong> pour une compression vectorielle efficace.</p>
+    </button></h2><p>HNSW_PRQ combines two indexing techniques: <strong>HSNW</strong> for fast graph-based navigation and <strong>PRQ</strong> for efficient vector compression.</p>
 <h3 id="HNSW" class="common-anchor-header">HNSW<button data-href="#HNSW" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -60,8 +58,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>HNSW construit un graphe multicouche où chaque nœud correspond à un vecteur du jeu de données. Dans ce graphe, les nœuds sont reliés en fonction de leur similarité, ce qui permet un parcours rapide de l’espace de données. La structure hiérarchique permet à l’algorithme de recherche de restreindre le nombre de voisins candidats, accélérant ainsi considérablement le processus de recherche dans les espaces de haute dimension.</p>
-<p>Pour plus d’informations, consultez la section <a href="/docs/fr/hnsw.md">HNSW</a>.</p>
+    </button></h3><p>HNSW constructs a multi-layer graph where each node corresponds to a vector in the dataset. In this graph, nodes are connected based on their similarity, enabling rapid traversal through the data space. The hierarchical structure allows the search algorithm to narrow down the candidate neighbors, significantly accelerating the search process in high-dimensional spaces.</p>
+<p>For more information, refer to <a href="/docs/fr/hnsw.md">HNSW</a>.</p>
 <h3 id="PRQ" class="common-anchor-header">PRQ<button data-href="#PRQ" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -77,22 +75,22 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>PRQ est une approche de compression vectorielle en plusieurs étapes qui combine deux techniques complémentaires : PQ et RQ. En divisant d’abord un vecteur de haute dimension en sous-vecteurs plus petits (via PQ), puis en quantifiant toute différence restante (via RQ), PRQ permet d’obtenir une représentation compacte mais précise des données d’origine.</p>
-<p>La figure suivante illustre son fonctionnement.</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/hnsw-prq.png" alt="Hnsw Prq" class="doc-image" id="hnsw-prq" /> 
-   <span>Hnsw Prq</span>
-  
- </span></p>
+    </button></h3><p>PRQ is a multi-stage vector compression approach that combines two complementary techniques: PQ and RQ. By first splitting a high-dimensional vector into smaller sub-vectors (via PQ) and then quantizing any remaining difference (via RQ), PRQ achieves a compact yet accurate representation of the original data.</p>
+<p>The following figure shows how it works.</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/hnsw-prq.png" alt="Hnsw Prq" class="doc-image" id="hnsw-prq" />
+    <span>Hnsw Prq</span>
+  </span>
+</p>
 <ol>
-<li><p><strong>Quantification par produit (PQ)</strong></p>
-<p>Au cours de cette phase, le vecteur d’origine est divisé en sous-vecteurs plus petits, et chaque sous-vecteur est mappé sur son centroïde le plus proche dans un livre de codes appris. Ce mappage réduit considérablement la taille des données mais introduit une certaine erreur d’arrondi, car chaque sous-vecteur est approximé par un seul centroïde. Pour plus de détails, consultez <a href="/docs/fr/ivf-pq.md#PQ">IVF_PQ</a>.</p></li>
-<li><p><strong>Quantification résiduelle (RQ)</strong></p>
-<p>Après l’étape de PQ, la RQ quantifie le résidu — c’est-à-dire la différence entre le vecteur d’origine et son approximation basée sur la PQ — à l’aide de livres de codes supplémentaires. Ce résidu étant généralement beaucoup plus petit, il peut être encodé avec plus de précision sans augmentation significative de l’espace de stockage.</p>
-<p>Le paramètre « <code translate="no">nrq</code> » (Nombre d’itérations de quantification) détermine le nombre de fois où ce résidu est quantifié de manière itérative, ce qui vous permet d’ajuster avec précision l’équilibre entre l’efficacité de la compression et la précision.</p></li>
-<li><p><strong>Représentation finale de la compression</strong></p>
-<p>Une fois que RQ a terminé la quantification du résidu, les codes entiers issus à la fois de PQ et de RQ sont combinés en un seul index compressé. En capturant des détails affinés que PQ seul pourrait manquer, RQ améliore la précision sans entraîner d’augmentation significative de l’espace de stockage. C’est cette synergie entre PQ et RQ qui définit PRQ.</p></li>
+<li><p><strong>Product Quantization (PQ)</strong></p>
+<p>In this phase, the original vector is divided into smaller sub-vectors, and each sub-vector is mapped to its nearest centroid in a learned codebook. This mapping significantly reduces data size but introduces some rounding error since each sub-vector is approximated by a single centroid. For more details, refer to <a href="/docs/fr/ivf-pq.md#PQ">IVF_PQ</a>.</p></li>
+<li><p><strong>Residual Quantization (RQ)</strong></p>
+<p>After the PQ stage, RQ quantizes the residual—the difference between the original vector and its PQ-based approximation—using additional codebooks. Because this residual is typically much smaller, it can be encoded more precisely without a large increase in storage.</p>
+<p>The parameter <code translate="no">nrq</code> determines how many times this residual is iteratively quantized, allowing you to fine-tune the balance between compression efficiency and accuracy.</p></li>
+<li><p><strong>Final Compression Representation</strong></p>
+<p>Once RQ finishes quantizing the residual, the integer codes from both PQ and RQ are combined into a single compressed index. By capturing refined details that PQ alone might miss, RQ enhances accuracy without causing a significant increase in storage. This synergy between PQ and RQ is what defines PRQ.</p></li>
 </ol>
 <h3 id="HNSW-+-PRQ" class="common-anchor-header">HNSW + PRQ<button data-href="#HNSW-+-PRQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -109,20 +107,20 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>En combinant HNSW et PRQ, <strong>HNSW_PRQ</strong> conserve la recherche rapide basée sur des graphes de HNSW tout en tirant parti de la compression en plusieurs étapes de PRQ. Le flux de travail se présente comme suit :</p>
+    </button></h3><p>By combining HNSW with PRQ, <strong>HNSW_PRQ</strong> retains HNSW’s fast graph-based search while taking advantage of PRQ’s multi-stage compression. The workflow looks like this:</p>
 <ol>
-<li><p><strong>Compression des données :</strong> chaque vecteur est d’abord transformé via PQ en une représentation grossière, puis les résidus sont quantifiés via RQ pour un affinement supplémentaire. Il en résulte un ensemble de codes compacts représentant chaque vecteur.</p></li>
-<li><p><strong>Construction du graphe :</strong> les vecteurs compressés (y compris les codes PQ et RQ) constituent la base de la construction du graphe HNSW. Les données étant stockées sous une forme compacte, le graphe nécessite moins de mémoire et la navigation à travers celui-ci est accélérée.</p></li>
-<li><p><strong>Récupération des candidats :</strong> lors de la recherche, HNSW utilise les représentations compressées pour parcourir le graphe et récupérer un ensemble de candidats. Cela réduit considérablement le nombre de vecteurs à prendre en compte.</p></li>
-<li><p><strong>(Facultatif) Affinement des résultats :</strong> les résultats initiaux peuvent être affinés pour une meilleure précision, en fonction des paramètres suivants :</p>
+<li><p><strong>Data Compression:</strong> Each vector is first transformed via PQ to a coarse representation, and then residuals are quantized through RQ for further refinement. The result is a set of compact codes representing each vector.</p></li>
+<li><p><strong>Graph Construction:</strong> The compressed vectors (including both the PQ and RQ codes) form the basis for building the HNSW graph. Because data is stored in a compact form, the graph requires less memory, and navigation through it is accelerated.</p></li>
+<li><p><strong>Candidate Retrieval:</strong> During search, HNSW uses the compressed representations to traverse the graph and retrieve a pool of candidates. This dramatically cuts down the number of vectors needing consideration.</p></li>
+<li><p><strong>(Optional) Result Refinement:</strong> The initial candidate results can be refined for better accuracy, based on the following parameters:</p>
 <ul>
-<li><p><code translate="no">refine</code>: Détermine si cette étape d’affinage est activée. Lorsqu’elle est définie sur « <code translate="no">true</code> », le système recalcule les distances à l’aide de représentations de plus haute précision ou non compressées.</p></li>
-<li><p><code translate="no">refine_type</code>: Spécifie le niveau de précision des données utilisées lors de l’affinage (par exemple, SQ6, SQ8, BF16). Un choix de précision plus élevée, tel que « <code translate="no">FP32</code> », peut donner des résultats plus précis mais nécessite davantage de mémoire. Ce niveau doit dépasser la précision de l’ensemble de données compressé d’origine de <code translate="no">sq_type</code>.</p></li>
-<li><p><code translate="no">refine_k</code>: Agit comme un facteur d’agrandissement. Par exemple, si votre « top <em>k »</em> est égal à 100 et que « <code translate="no">refine_k</code> » est égal à 2, le système reclassifie les 200 meilleurs candidats et renvoie les 100 meilleurs, améliorant ainsi la précision globale.</p></li>
+<li><p><code translate="no">refine</code>: Controls whether this refinement step is activated. When set to <code translate="no">true</code>, the system recalculates distances using higher-precision or uncompressed representations.</p></li>
+<li><p><code translate="no">refine_type</code>: Specifies the precision level of data used during refinement (e.g., SQ6, SQ8, BF16). A higher-precision choice such as <code translate="no">FP32</code> can yield more accurate results but requires more memory. This must exceed the precision of the original compressed data set by <code translate="no">sq_type</code>.</p></li>
+<li><p><code translate="no">refine_k</code>: Acts as a magnification factor. For instance, if your top <em>k</em> is 100 and <code translate="no">refine_k</code> is 2, the system re-ranks the top 200 candidates and returns the best 100, enhancing overall accuracy.</p></li>
 </ul></li>
 </ol>
-<p>Pour obtenir la liste complète des paramètres et des valeurs valides, consultez la section « <a href="/docs/fr/hnsw-prq.md#Index-params">Paramètres d’index</a> ».</p>
-<h2 id="Build-index" class="common-anchor-header">Créer un index<button data-href="#Build-index" class="anchor-icon" translate="no">
+<p>For a full list of parameters and valid values, refer to <a href="/docs/fr/hnsw-prq.md#Index-params">Index params</a>.</p>
+<h2 id="Build-index" class="common-anchor-header">Build index<button data-href="#Build-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -137,7 +135,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Pour créer un index « <code translate="no">HNSW_PRQ</code> » sur un champ vectoriel dans Milvus, utilisez la méthode « <code translate="no">add_index()</code> » en spécifiant « <code translate="no">index_type</code> », « <code translate="no">metric_type</code> » et les paramètres supplémentaires pour l’index.</p>
+    </button></h2><p>To build an <code translate="no">HNSW_PRQ</code> index on a vector field in Milvus, use the <code translate="no">add_index()</code> method, specifying the <code translate="no">index_type</code>, <code translate="no">metric_type</code>, and additional parameters for the index.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 <span class="hljs-comment"># Prepare index building params</span>
@@ -159,14 +157,14 @@ index_params.add_index(
     } <span class="hljs-comment"># Index building params</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Dans cette configuration :</p>
+<p>In this configuration:</p>
 <ul>
-<li><p><code translate="no">index_type</code>: Le type d’index à créer. Dans cet exemple, définissez la valeur sur ` <code translate="no">HNSW_PQ</code>`.</p></li>
-<li><p><code translate="no">metric_type</code>: Méthode utilisée pour calculer la distance entre les vecteurs. Les valeurs prises en charge sont notamment <code translate="no">COSINE</code>, <code translate="no">L2</code> et <code translate="no">IP</code>. Pour plus de détails, reportez-vous à <a href="/docs/fr/metric.md">la section Types de métriques</a>.</p></li>
-<li><p><code translate="no">params</code>: Options de configuration supplémentaires pour la création de l’index. Pour plus de détails, reportez-vous à la section « <a href="/docs/fr/hnsw-prq.md#Index-building-params">Paramètres de création d’index</a> ».</p></li>
+<li><p><code translate="no">index_type</code>: The type of index to be built. In this example, set the value to <code translate="no">HNSW_PQ</code>.</p></li>
+<li><p><code translate="no">metric_type</code>: The method used to calculate the distance between vectors. Supported values include <code translate="no">COSINE</code>, <code translate="no">L2</code>, and <code translate="no">IP</code>. For details, refer to <a href="/docs/fr/metric.md">Metric Types</a>.</p></li>
+<li><p><code translate="no">params</code>: Additional configuration options for building the index. For details, refer to <a href="/docs/fr/hnsw-prq.md#Index-building-params">Index building params</a>.</p></li>
 </ul>
-<p>Une fois les paramètres d’index configurés, vous pouvez créer l’index en utilisant directement la méthode ` <code translate="no">create_index()</code> ` ou en transmettant les paramètres d’index à la méthode ` <code translate="no">create_collection</code> `. Pour plus de détails, consultez la section <a href="/docs/fr/create-collection.md">Créer une collection</a>.</p>
-<h2 id="Search-on-index" class="common-anchor-header">Recherche dans l’index<button data-href="#Search-on-index" class="anchor-icon" translate="no">
+<p>Once the index parameters are configured, you can create the index by using the <code translate="no">create_index()</code> method directly or passing the index params in the <code translate="no">create_collection</code> method. For details, refer to <a href="/docs/fr/create-collection.md">Create Collection</a>.</p>
+<h2 id="Search-on-index" class="common-anchor-header">Search on index<button data-href="#Search-on-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -181,7 +179,7 @@ index_params.add_index(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Une fois l’index créé et les entités insérées, vous pouvez effectuer des recherches de similarité sur l’index.</p>
+    </button></h2><p>Once the index is built and entities are inserted, you can perform similarity searches on the index.</p>
 <pre><code translate="no" class="language-python">search_params = {
     <span class="hljs-string">&quot;params&quot;</span>: {
         <span class="hljs-string">&quot;ef&quot;</span>: <span class="hljs-number">10</span>, <span class="hljs-comment"># Parameter controlling query time/accuracy trade-off</span>
@@ -197,11 +195,11 @@ res = MilvusClient.search(
     search_params=search_params
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Dans cette configuration :</p>
+<p>In this configuration:</p>
 <ul>
-<li><code translate="no">params</code>: Options de configuration supplémentaires pour la recherche sur l’index. Pour plus de détails, consultez la section « <a href="/docs/fr/hnsw-prq.md#Index-specific-search-params">Paramètres de recherche spécifiques à l’index</a> ».</li>
+<li><code translate="no">params</code>: Additional configuration options for searching on the index. For details, refer to <a href="/docs/fr/hnsw-prq.md#Index-specific-search-params">Index-specific search params</a>.</li>
 </ul>
-<h2 id="Index-params" class="common-anchor-header">Paramètres d’index<button data-href="#Index-params" class="anchor-icon" translate="no">
+<h2 id="Index-params" class="common-anchor-header">Index params<button data-href="#Index-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -216,8 +214,8 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Cette section présente une vue d'ensemble des paramètres utilisés pour créer un index et effectuer des recherches sur celui-ci.</p>
-<h3 id="Index-building-params" class="common-anchor-header">Paramètres de création d’index<button data-href="#Index-building-params" class="anchor-icon" translate="no">
+    </button></h2><p>This section provides an overview of the parameters used for building an index and performing searches on the index.</p>
+<h3 id="Index-building-params" class="common-anchor-header">Index building params<button data-href="#Index-building-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -232,93 +230,93 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Le tableau suivant répertorie les paramètres pouvant être configurés dans <code translate="no">params</code> lors de <a href="/docs/fr/hnsw-prq.md#Build-index">la création d’un index</a>.</p>
+    </button></h3><p>The following table lists the parameters that can be configured in <code translate="no">params</code> when <a href="/docs/fr/hnsw-prq.md#Build-index">building an index</a>.</p>
 <table>
    <tr>
      <th></th>
-     <th><p>Paramètre</p></th>
+     <th><p>Parameter</p></th>
      <th><p>Description</p></th>
-     <th><p>Plage de valeurs</p></th>
-     <th><p>Suggestion d'optimisation</p></th>
+     <th><p>Value Range</p></th>
+     <th><p>Tuning Suggestion</p></th>
    </tr>
    <tr>
      <td><p>HNSW</p></td>
      <td><p><code translate="no">M</code></p></td>
-     <td><p>Nombre maximal de connexions (ou arêtes) que chaque nœud peut avoir dans le graphe, y compris les arêtes sortantes et entrantes.
- Ce paramètre affecte directement la construction de l'index et la recherche.</p></td>
-     <td><p><strong>Type</strong>: Entier
- <strong>Plage</strong>: [2, 2048]</p>
-<p><strong>Valeur par défaut</strong>: <code translate="no">30</code> (jusqu’à 30 arêtes sortantes et 30 arêtes entrantes par nœud)</p></td>
-     <td><p>Un <code translate="no">M</code> plus élevé offre généralement <strong>une meilleure précision</strong>, mais <strong>augmente la consommation de mémoire</strong> et <strong>ralentit à la fois la construction de l’index et la recherche</strong>.
- Envisagez d’augmenter <code translate="no">M</code> pour les ensembles de données de grande dimension ou lorsqu’un taux de rappel élevé est crucial.</p>
-<p>Envisagez de réduire l’ <code translate="no">M</code> lorsque l’utilisation de la mémoire et la vitesse de recherche sont des priorités.</p>
-<p>Dans la plupart des cas, nous vous recommandons de définir une valeur comprise dans cette plage : [5, 100].</p></td>
+     <td><p>Maximum number of connections （or edges) each node can have in the graph, including both outgoing and incoming edges.
+ This parameter directly affects both index construction and search.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [2, 2048]</p>
+<p><strong>Default value</strong>: <code translate="no">30</code> (up to 30 outgoing and 30 incoming edges per node)</p></td>
+     <td><p>A larger <code translate="no">M</code> generally leads to <strong>higher accuracy</strong> but <strong>increases memory overhead</strong> and <strong>slows down both index building and search</strong>.
+ Consider increasing <code translate="no">M</code> for datasets with high dimensionality or when high recall is crucial.</p>
+<p>Consider decreasing <code translate="no">M</code> when memory usage and search speed are primary concerns.</p>
+<p>In most cases, we recommend you set a value within this range: [5, 100].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">efConstruction</code></p></td>
-     <td><p>Nombre de voisins candidats pris en compte pour une connexion lors de la construction de l’index.
-Un ensemble plus large de candidats est évalué pour chaque nouvel élément, mais le nombre maximal de connexions effectivement établies reste limité par <code translate="no">M</code>.</p></td>
-     <td><p><strong>Type</strong>: Entier
- <strong>Plage</strong>: [1, <em>int_max</em>]</p>
-<p><strong>Valeur par défaut</strong>: <code translate="no">360</code></p></td>
-     <td><p>Une valeur plus élevée pour « <code translate="no">efConstruction</code> » se traduit généralement par un <strong>index plus précis</strong>, car davantage de connexions potentielles sont explorées. Cependant, cela entraîne également <strong>un temps d’indexation plus long et une utilisation accrue de la mémoire</strong> pendant la construction.
-Envisagez d’augmenter la valeur de « <code translate="no">efConstruction</code> » pour améliorer la précision, en particulier dans les cas où le temps d’indexation est moins critique.</p>
-<p>Envisagez de réduire la valeur d’ <code translate="no">efConstruction</code> pour accélérer la construction de l’index lorsque les contraintes de ressources sont un facteur important.</p>
-<p>Dans la plupart des cas, nous vous recommandons de définir une valeur comprise dans cette plage : [50, 500].</p></td>
+     <td><p>Number of candidate neighbors considered for connection during index construction.
+ A larger pool of candidates is evaluated for each new element, but the maximum number of connections actually established is still limited by <code translate="no">M</code>.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [1, <em>int_max</em>]</p>
+<p><strong>Default value</strong>: <code translate="no">360</code></p></td>
+     <td><p>A higher <code translate="no">efConstruction</code> typically results in a <strong>more accurate index</strong>, as more potential connections are explored. However, this also leads to <strong>longer indexing time and increased memory usage</strong> during construction.
+ Consider increasing <code translate="no">efConstruction</code> for improved accuracy, especially in scenarios where indexing time is less critical.</p>
+<p>Consider decreasing <code translate="no">efConstruction</code> to speed up index construction when resource constraints are a concern.</p>
+<p>In most cases, we recommend you set a value within this range: [50, 500].</p></td>
    </tr>
    <tr>
      <td><p>PRQ</p></td>
      <td><p><code translate="no">m</code></p></td>
-     <td><p>Nombre de sous-vecteurs (utilisés pour la quantification) en lesquels chaque vecteur de haute dimension doit être divisé au cours du processus de quantification.</p></td>
-     <td><p><strong>Type</strong>: Entier
- <strong>Plage</strong>: [1, 65536]</p>
-<p><strong>Valeur par défaut</strong>: Aucune</p></td>
-     <td><p>Une valeur plus élevée pour l'<code translate="no">m</code> e peut améliorer la précision, mais elle augmente également la complexité de calcul et l'utilisation de la mémoire.
- <code translate="no">m</code> doit être un diviseur de la dimension du vecteur (<em>D</em>) pour garantir une décomposition correcte. Une valeur couramment recommandée est <em>m = D/2</em>.</p>
-<p>Dans la plupart des cas, nous vous recommandons de définir une valeur comprise dans l’intervalle suivant : [D/8, D].</p></td>
+     <td><p>The number of sub-vectors (used for quantization) to divide each high-dimensional vector into during the quantization process.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [1, 65536]</p>
+<p><strong>Default value</strong>: None</p></td>
+     <td><p>A higher <code translate="no">m</code> value can improve accuracy, but it also increases the computational complexity and memory usage.
+ <code translate="no">m</code> must be a divisor of the vector dimension (<em>D</em>) to ensure proper decomposition. A commonly recommended value is <em>m = D/2</em>.</p>
+<p>In most cases, we recommend you set a value within this range: [D/8, D].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">nbits</code></p></td>
-     <td><p>Nombre de bits utilisés pour représenter l’indice du centroïde de chaque sous-vecteur sous forme compressée. Il détermine directement la taille de chaque livre de codes.
- Chaque livre de codes contiendra<sup>2nbits</sup> de centroïdes. Par exemple, si <code translate="no">nbits</code> est défini sur 8, chaque sous-vecteur sera représenté par un indice de centroïde de 8 bits. Cela permet d’avoir<sup>2⁸</sup> (256) centroïdes possibles dans le livre de codes pour ce sous-vecteur.</p></td>
-     <td><p><strong>Type</strong>: Entier
- <strong>Plage</strong>: [1, 24]</p>
-<p><strong>Valeur par défaut</strong>: <code translate="no">8</code></p></td>
-     <td><p>Une valeur plus élevée pour « <code translate="no">nbits</code> » permet d’obtenir des livres de codes plus volumineux, ce qui peut conduire à des représentations plus précises des vecteurs d’origine. Cependant, cela implique également d’utiliser davantage de bits pour stocker chaque index, ce qui réduit le taux de compression.
-Dans la plupart des cas, nous vous recommandons de définir une valeur comprise dans cette plage : [1, 16].</p></td>
+     <td><p>The number of bits used to represent each sub-vector's centroid index in the compressed form. It directly determines the size of each codebook.
+ Each codebook will contain 2<sup>nbits</sup> centroids. For example, if <code translate="no">nbits</code> is set to 8, each sub-vector will be represented by an 8-bit centroid's index. This allows for 2<sup>8</sup> (256) possible centroids in the codebook for that sub-vector.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [1, 24]</p>
+<p><strong>Default value</strong>: <code translate="no">8</code></p></td>
+     <td><p>A higher <code translate="no">nbits</code> value allows for larger codebooks, potentially leading to more accurate representations of the original vectors. However, it also means using more bits to store each index, resulting in less compression.
+ In most cases, we recommend you set a value within this range: [1, 16].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">nrq</code></p></td>
-     <td><p>Détermine le nombre de sous-quantificateurs résiduels utilisés lors de l’étape RQ. Un nombre plus élevé de sous-quantificateurs permet potentiellement d’obtenir une meilleure compression, mais peut entraîner une perte d’information plus importante.</p></td>
-     <td><p><strong>Type</strong>: Entier
- <strong>Plage</strong>: [1, 16]</p>
-<p><strong>Valeur par défaut</strong>: <code translate="no">2</code></p></td>
-     <td><p>Une valeur d’ <code translate="no">nrq</code> e plus élevée permet d’effectuer des étapes de sous-quantification résiduelle supplémentaires, ce qui peut conduire à une reconstruction plus précise des vecteurs d’origine. Cependant, cela implique également de stocker et de calculer davantage de sous-quantificateurs, ce qui se traduit par une taille d’index plus importante et une charge de calcul plus élevée.</p></td>
+     <td><p>Controls how many residual subquantizers are used in the RQ stage. More subquantizers potentially achieve greater compression but might introduce more information loss.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [1, 16]</p>
+<p><strong>Default value</strong>: <code translate="no">2</code></p></td>
+     <td><p>A higher <code translate="no">nrq</code> value allows for additional residual subquantization steps, potentially leading to a more precise reconstruction of the original vectors. However, it also means storing and computing more subquantizers, resulting in a larger index size and greater computational overhead.</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">refine</code></p></td>
-     <td><p>Indicateur booléen qui détermine si une étape de raffinement est appliquée pendant la recherche. Le raffinement consiste à reclasser les résultats initiaux en calculant les distances exactes entre le vecteur de requête et les candidats.</p></td>
-     <td><p><strong>Type</strong>: Booléen
- <strong>Plage</strong>: [<code translate="no">true</code>, <code translate="no">false</code>]</p>
-<p><strong>Valeur par défaut</strong>: <code translate="no">false</code></p></td>
-     <td><p>Définissez la valeur sur <code translate="no">true</code> si une grande précision est essentielle et que vous pouvez tolérer des temps de recherche légèrement plus longs. Utilisez <code translate="no">false</code> si la vitesse est une priorité et qu’un léger compromis en matière de précision est acceptable.</p></td>
+     <td><p>A boolean flag that controls whether a refinement step is applied during search. Refinement involves reranking the initial results by computing exact distances between the query vector and candidates.</p></td>
+     <td><p><strong>Type</strong>: Boolean
+ <strong>Range</strong>: [<code translate="no">true</code>, <code translate="no">false</code>]</p>
+<p><strong>Default value</strong>: <code translate="no">false</code></p></td>
+     <td><p>Set to <code translate="no">true</code> if high accuracy is essential and you can tolerate slightly slower search times. Use <code translate="no">false</code> if speed is a priority and a minor compromise in accuracy is acceptable.</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">refine_type</code></p></td>
-     <td><p>Détermine la précision des données utilisées pendant le processus de raffinement.
- Cette précision doit être supérieure à celle des vecteurs compressés (telle que définie par les paramètres <code translate="no">m</code> et <code translate="no">nbits</code> ).</p></td>
-     <td><p><strong>Type</strong>: Chaîne de caractères
- <strong>Plage</strong>: [ <code translate="no">SQ6</code>, <code translate="no">SQ8</code>, <code translate="no">BF16</code>, <code translate="no">FP16</code>, <code translate="no">FP32</code> ]</p>
-<p><strong>Valeur par défaut</strong>: Aucune</p></td>
-     <td><p>Utilisez <code translate="no">FP32</code> pour une précision maximale au prix d’une consommation de mémoire plus importante, ou <code translate="no">SQ6</code>/<code translate="no">SQ8</code> pour une meilleure compression. <code translate="no">BF16</code> et <code translate="no">FP16</code> offrent une alternative équilibrée.</p></td>
+     <td><p>Determines the precision of the data used during the refinement process.
+ This precision must be higher than that of the compressed vectors (as set by <code translate="no">m</code> and <code translate="no">nbits</code> parameters).</p></td>
+     <td><p><strong>Type</strong>: String
+ <strong>Range</strong>:[ <code translate="no">SQ6</code>, <code translate="no">SQ8</code>, <code translate="no">BF16</code>, <code translate="no">FP16</code>, <code translate="no">FP32</code> ]</p>
+<p><strong>Default value</strong>: None</p></td>
+     <td><p>Use <code translate="no">FP32</code> for maximum precision at a higher memory cost, or <code translate="no">SQ6</code>/<code translate="no">SQ8</code> for better compression. <code translate="no">BF16</code> and <code translate="no">FP16</code> offer a balanced alternative.</p></td>
    </tr>
 </table>
-<h3 id="Index-specific-search-params" class="common-anchor-header">Paramètres de recherche spécifiques à l’index<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
+<h3 id="Index-specific-search-params" class="common-anchor-header">Index-specific search params<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -333,35 +331,35 @@ Dans la plupart des cas, nous vous recommandons de définir une valeur comprise 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Le tableau suivant répertorie les paramètres pouvant être configurés dans <code translate="no">search_params.params</code> lors <a href="/docs/fr/hnsw-prq.md#Search-on-index">d’une recherche sur l’index</a>.</p>
+    </button></h3><p>The following table lists the parameters that can be configured in <code translate="no">search_params.params</code> when <a href="/docs/fr/hnsw-prq.md#Search-on-index">searching on the index</a>.</p>
 <table>
    <tr>
      <th></th>
-     <th><p>Paramètre</p></th>
+     <th><p>Parameter</p></th>
      <th><p>Description</p></th>
-     <th><p>Plage de valeurs</p></th>
-     <th><p>Suggestion de réglage</p></th>
+     <th><p>Value Range</p></th>
+     <th><p>Tuning Suggestion</p></th>
    </tr>
    <tr>
      <td><p>HNSW</p></td>
      <td><p><code translate="no">ef</code></p></td>
-     <td><p>Contrôle l'étendue de la recherche lors de la récupération du plus proche voisin. Il détermine le nombre de nœuds visités et évalués en tant que plus proches voisins potentiels. 
- Ce paramètre n'affecte que le processus de recherche et s'applique exclusivement à la couche inférieure du graphe.</p></td>
-     <td><p><strong>Type</strong>: Entier
- <strong>Plage</strong>: [1, <em>int_max</em>]</p>
-<p><strong>Valeur par défaut</strong>: <em>limit</em> (nombre de voisins les plus proches à renvoyer)</p></td>
-     <td><p>Une valeur d'<code translate="no">ef</code> plus élevée conduit généralement à <strong>une meilleure précision de recherche</strong>, car un plus grand nombre de voisins potentiels est pris en compte. Cependant, cela <strong>augmente</strong> également <strong>la durée de la recherche</strong>.
- Envisagez d'augmenter la valeur d'<code translate="no">ef</code> lorsque l'obtention d'un rappel élevé est essentielle et que la vitesse de recherche est moins importante.</p>
-<p>Envisagez de réduire l’ <code translate="no">ef</code> pour privilégier des recherches plus rapides, en particulier dans les cas où une légère perte de précision est acceptable.</p>
-<p>Dans la plupart des cas, nous vous recommandons de définir une valeur comprise dans cette plage : [K, 10K].</p></td>
+     <td><p>Controls the breadth of search during nearest neighbor retrieval. It determines how many nodes are visited and evaluated as potential nearest neighbors. 
+ This parameter affects only the search process and applies exclusively to the bottom layer of the graph.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [1, <em>int_max</em>]</p>
+<p><strong>Default value</strong>: <em>limit</em> (TopK nearest neighbors to return)</p></td>
+     <td><p>A larger <code translate="no">ef</code> generally leads to <strong>higher search accuracy</strong> as more potential neighbors are considered. However, this also <strong>increases search time</strong>.
+ Consider increasing <code translate="no">ef</code> when achieving high recall is critical and search speed is less of a concern.</p>
+<p>Consider decreasing <code translate="no">ef</code> to prioritize faster searches, especially in scenarios where a slight reduction in accuracy is acceptable.</p>
+<p>In most cases, we recommend you set a value within this range: [K, 10K].</p></td>
    </tr>
    <tr>
      <td><p>PRQ</p></td>
      <td><p><code translate="no">refine_k</code></p></td>
-     <td><p>Facteur d’amplification qui détermine le nombre de candidats supplémentaires examinés lors de la phase d’affinement (reclassement), par rapport aux K premiers résultats demandés.</p></td>
-     <td><p><strong>Type</strong>: nombre à virgule flottante
- <strong>Plage</strong>: [1, <em>float_max</em>)</p>
-<p><strong>Valeur par défaut</strong>: 1</p></td>
-     <td><p>Des valeurs plus élevées de « <code translate="no">refine_k</code> » peuvent améliorer le rappel et la précision, mais augmentent également la durée de la recherche et la consommation de ressources. Une valeur de 1 signifie que le processus d’affinement ne prend en compte que les K premiers résultats initiaux.</p></td>
+     <td><p>The magnification factor that controls how many extra candidates are examined during the refinement (reranking) stage, relative to the requested top K results.</p></td>
+     <td><p><strong>Type</strong>: Float
+ <strong>Range</strong>: [1, <em>float_max</em>)</p>
+<p><strong>Default value</strong>: 1</p></td>
+     <td><p>Higher values of <code translate="no">refine_k</code> can improve recall and accuracy but will also increase search time and resource usage. A value of 1 means the refinement process considers only the initial top K results.</p></td>
    </tr>
 </table>

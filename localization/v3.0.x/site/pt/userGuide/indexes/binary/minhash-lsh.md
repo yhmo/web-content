@@ -2,8 +2,8 @@
 id: minhash-lsh.md
 title: MINHASH_LSH
 summary: >-
-  Utilize índices LSH MinHash para acelerar a deteção de quase-duplicados e a
-  pesquisa de similaridade de Jaccard em grandes conjuntos de dados de texto.
+  Use MinHash LSH indexes to speed up near-duplicate detection and Jaccard
+  similarity search on large text datasets.
 ---
 <h1 id="MINHASHLSH" class="common-anchor-header">MINHASH_LSH<button data-href="#MINHASHLSH" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,14 +20,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>A deduplicação eficiente e a pesquisa de semelhanças são fundamentais para conjuntos de dados de aprendizagem automática em grande escala, especialmente para tarefas como a limpeza de corpora de treino para Grandes Modelos de Linguagem (LLMs). Ao lidar com milhões ou milhares de milhões de documentos, a correspondência exata tradicional torna-se demasiado lenta e dispendiosa.</p>
-<p>O índice <strong>MINHASH_LSH</strong> no Milvus permite uma deduplicação aproximada rápida, escalável e precisa, combinando duas técnicas poderosas:</p>
+    </button></h1><p>Efficient deduplication and similarity search are critical for large-scale machine learning datasets, especially for tasks like cleaning training corpora for Large Language Models (LLMs). When dealing with millions or billions of documents, traditional exact matching becomes too slow and costly.</p>
+<p>The <strong>MINHASH_LSH</strong> index in Milvus enables fast, scalable, and accurate approximate deduplication by combining two powerful techniques:</p>
 <ul>
-<li><p><a href="https://en.wikipedia.org/wiki/MinHash">MinHash</a>: Gera rapidamente assinaturas compactas (ou «impressões digitais») para estimar a semelhança entre documentos.</p></li>
-<li><p><a href="https://en.wikipedia.org/wiki/Locality-sensitive_hashing">Hashing Sensível à Localidade (LSH)</a>: Identifica rapidamente grupos de documentos semelhantes com base nas suas assinaturas MinHash.</p></li>
+<li><p><a href="https://en.wikipedia.org/wiki/MinHash">MinHash</a>: Quickly generates compact signatures (or “fingerprints”) to estimate document similarity.</p></li>
+<li><p><a href="https://en.wikipedia.org/wiki/Locality-sensitive_hashing">Locality-Sensitive Hashing (LSH)</a>: Rapidly finds groups of similar documents based on their MinHash signatures.</p></li>
 </ul>
-<p>Este guia orienta-o através dos conceitos, pré-requisitos, configuração e melhores práticas para utilizar o MINHASH_LSH no Milvus.</p>
-<h2 id="Overview" class="common-anchor-header">Visão geral<button data-href="#Overview" class="anchor-icon" translate="no">
+<p>This guide walks you through the concepts, prerequisites, setup, and best practices for using MINHASH_LSH in Milvus.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -42,7 +42,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Jaccard-similarity" class="common-anchor-header">Semelhança de Jaccard<button data-href="#Jaccard-similarity" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Jaccard-similarity" class="common-anchor-header">Jaccard similarity<button data-href="#Jaccard-similarity" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -57,11 +57,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>A semelhança de Jaccard mede a sobreposição entre dois conjuntos A e B, formalmente definida como:</p>
+    </button></h3><p>Jaccard similarity measures the overlap between two sets A and B, formally defined as:</p>
 <p><span class="katex-display" translate="no"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><mi>A</mi><mo>∩</mo><mi>B</mi><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">∣</mi><mi>A</mi><mo>∪</mo><mi>B</mi><mi mathvariant="normal">∣</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">J(A, B) = \frac{|A \cap B|}{|A \cup B|}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∪</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord">∣</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
-<p>Onde o seu valor varia entre 0 (completamente disjuntos) e 1 (idênticos).</p>
-<p>No entanto, calcular com exatidão a similaridade de Jaccard entre todos os pares de documentos em conjuntos de dados de grande escala é computacionalmente dispendioso —<strong>O(n²)</strong> em tempo e memória quando <strong>n</strong> é grande. Isto torna-a inviável para casos de utilização como a limpeza de corpora de treino de LLM ou a análise de documentos à escala da Web.</p>
-<h3 id="MinHash-signatures-Approximate-Jaccard-similarity" class="common-anchor-header">Assinaturas MinHash: similaridade de Jaccard aproximada<button data-href="#MinHash-signatures-Approximate-Jaccard-similarity" class="anchor-icon" translate="no">
+<p>Where its value ranges from 0 (completely disjoint) to 1 (identical).</p>
+<p>However, computing Jaccard similarity exactly between all document pairs in large-scale datasets is computationally expensive—<strong>O(n²)</strong> in time and memory when <strong>n</strong> is large. This makes it infeasible for use cases such as LLM training corpus cleaning or web-scale document analysis.</p>
+<h3 id="MinHash-signatures-Approximate-Jaccard-similarity" class="common-anchor-header">MinHash signatures: Approximate Jaccard similarity<button data-href="#MinHash-signatures-Approximate-Jaccard-similarity" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -76,27 +76,27 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><a href="https://en.wikipedia.org/wiki/MinHash">O MinHash</a> é uma técnica probabilística que oferece uma forma eficiente de estimar a similaridade de Jaccard. Funciona transformando cada conjunto num <strong>vetor de assinatura</strong> compacto, preservando informação suficiente para aproximar a similaridade entre conjuntos de forma eficiente.</p>
-<p><strong>A ideia central</strong>:</p>
-<p>Quanto mais semelhantes forem os dois conjuntos, mais provável é que as suas assinaturas MinHash coincidam nas mesmas posições. Esta propriedade permite que o MinHash aproxime a similaridade de Jaccard entre conjuntos.</p>
-<p>Esta propriedade permite que o MinHash <strong>aproxime a similaridade de Jaccard</strong> entre conjuntos sem necessidade de comparar diretamente os conjuntos completos.</p>
-<p>O processo do MinHash envolve:</p>
+    </button></h3><p><a href="https://en.wikipedia.org/wiki/MinHash">MinHash</a> is a probabilistic technique that offers an efficient way to estimate Jaccard similarity. It works by transforming each set into a compact <strong>signature vector</strong>, preserving enough information to approximate set similarity efficiently.</p>
+<p><strong>The core idea</strong>:</p>
+<p>The more similar the two sets are, the more likely their MinHash signatures will match at the same positions. This property enables MinHash to approximate the Jaccard similarity between sets.</p>
+<p>This property allows MinHash to <strong>approximate the Jaccard similarity</strong> between sets without needing to compare the full sets directly.</p>
+<p>The MinHash process involves:</p>
 <ol>
-<li><p><strong>Shingling</strong>: converter documentos em conjuntos de sequências de tokens sobrepostas (shingles)</p></li>
-<li><p><strong>Hashing</strong>: aplicar várias funções de hash independentes a cada shingle</p></li>
-<li><p><strong>Seleção mínima</strong>: para cada função hash, registar o valor hash <strong>mínimo</strong> em todos os shingles</p></li>
+<li><p><strong>Shingling</strong>: Convert documents into sets of overlapping token sequences (shingles)</p></li>
+<li><p><strong>Hashing</strong>: Apply multiple independent hash functions to each shingle</p></li>
+<li><p><strong>Min Selection</strong>: For each hash function, record the <strong>minimum</strong> hash value across all shingles</p></li>
 </ol>
-<p>Pode ver todo o processo ilustrado abaixo:</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v3.0.x/assets/minhash-workflow.png" alt="Minhash Workflow" class="doc-image" id="minhash-workflow" /> 
-   <span>Fluxo de trabalho do MinHash</span>
-  
- </span></p>
+<p>You can see the entire process illustrated below:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v3.0.x/assets/minhash-workflow.png" alt="Minhash Workflow" class="doc-image" id="minhash-workflow" />
+    <span>Minhash Workflow</span>
+  </span>
+</p>
 <div class="alert note">
-<p>O número de funções hash utilizadas determina a dimensionalidade da assinatura MinHash. Dimensões mais elevadas proporcionam uma melhor precisão de aproximação, à custa de um aumento do armazenamento e da computação.</p>
+<p>The number of hash functions used determines the dimensionality of the MinHash signature. Higher dimensions provide better approximation accuracy, at the cost of increased storage and computation.</p>
 </div>
-<h3 id="LSH-for-MinHash" class="common-anchor-header">LSH para MinHash<button data-href="#LSH-for-MinHash" class="anchor-icon" translate="no">
+<h3 id="LSH-for-MinHash" class="common-anchor-header">LSH for MinHash<button data-href="#LSH-for-MinHash" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -111,53 +111,53 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Embora as assinaturas MinHash reduzam significativamente o custo de calcular a similaridade exata de Jaccard entre documentos, a comparação exaustiva de todos os pares de vetores de assinatura continua a ser ineficiente em grande escala.</p>
-<p>Para resolver isto, utiliza-se <a href="https://zilliz.com/learn/Local-Sensitivity-Hashing-A-Comprehensive-Guide">o LSH</a>. O LSH permite uma pesquisa rápida de similaridade aproximada, garantindo que itens semelhantes sejam armazenados no mesmo «bucket» com elevada probabilidade — evitando a necessidade de comparar diretamente cada par.</p>
-<p>O processo envolve:</p>
+    </button></h3><p>While MinHash signatures significantly reduce the cost of computing exact Jaccard similarity between documents, exhaustively comparing every pair of signature vectors is still inefficient at scale.</p>
+<p>To solve this, <a href="https://zilliz.com/learn/Local-Sensitivity-Hashing-A-Comprehensive-Guide">LSH</a> is used. LSH enables fast approximate similarity search by ensuring that similar items are hashed into the same “bucket” with high probability — avoiding the need to compare every pair directly.</p>
+<p>The process involves:</p>
 <ol>
-<li><p><strong>Segmentação da assinatura:</strong></p>
-<p>Uma assinatura MinHash <em>n-dimensional</em> é dividida em <em>b</em> bandas. Cada banda contém <em>r</em> valores de hash consecutivos, pelo que o comprimento total da assinatura satisfaz: <em>n = b × r</em>.</p>
-<p>Por exemplo, se tiver uma assinatura MinHash de 128 dimensões (<em>n = 128</em>) e a dividir em 32 bandas (<em>b = 32</em>), então cada banda contém 4 valores de hash (<em>r = 4</em>).</p></li>
-<li><p><strong>Hash ao nível da banda:</strong></p>
-<p>Após a segmentação, cada banda é processada de forma independente utilizando uma função hash padrão para a atribuir a um bucket. Se duas assinaturas produzirem o mesmo valor hash dentro de uma banda — ou seja, se caírem no mesmo bucket —, são consideradas correspondências potenciais.</p></li>
-<li><p><strong>Seleção de candidatos:</strong></p>
-<p>Os pares que colidem em, pelo menos, uma banda são selecionados como candidatos a semelhança.</p></li>
+<li><p><strong>Signature segmentation:</strong></p>
+<p>An <em>n</em>-dimensional MinHash signature is divided into <em>b</em> bands. Each band contains <em>r</em> consecutive hash values, so the total signature length satisfies: <em>n = b × r</em>.</p>
+<p>For example, if you have a 128-dimensional MinHash signature (<em>n = 128</em>) and divide it into 32 bands (<em>b = 32</em>), then each band contains 4 hash values (<em>r = 4</em>).</p></li>
+<li><p><strong>Band-level hashing:</strong></p>
+<p>After segmentation, each band is independently processed using a standard hash function to assign it to a bucket. If two signatures produce the same hash value within a band—i.e., they fall into the same bucket—they are considered potential matches.</p></li>
+<li><p><strong>Candidate selection:</strong></p>
+<p>Pairs that collide in at least one band are selected as similarity candidates.</p></li>
 </ol>
 <div class="alert note">
-<p>Por que é que isto funciona?</p>
-<p>Matematicamente, se duas assinaturas têm uma similaridade de Jaccard <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><annotation encoding="application/x-tex">ss</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span>,</p>
+<p>Why it works?</p>
+<p>Mathematically, if two signatures have Jaccard similarity <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span>,</p>
 <ul>
-<li><p>A probabilidade de serem idênticas numa linha (posição de hash) é <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><annotation encoding="application/x-tex">ss</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></p></li>
-<li><p>A probabilidade de corresponderem em todas <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><annotation encoding="application/x-tex">as rr</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span> linhas de uma banda é <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><annotation encoding="application/x-tex">srs^r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span></span></span></span></span></span></span></p></li>
-<li><p>A probabilidade de corresponderem em <strong>pelo menos uma banda</strong> é <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>1−</mo><mo stretchy="false">(</mo><msup><mi>1−sr</mi></msup><msup><mo stretchy="false">)</mo></msup></mrow><annotation encoding="application/x-tex">b1 - (1 - s^r)^b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="katex-base"><span class="mopen"></span></span> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen"> </span></span> (<span class="katex-base"><span class="mbin">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="katex-base"><span class="mord"><span class="mord mathnormal"></span></span></span> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord"><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;"> s</span></span><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span></span></span></span></span></span></span></span></p></li>
+<li><p>The probability they are identical in one row (hash position) is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></p></li>
+<li><p>The probability they match in all <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span> rows of a band is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">s^r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span></span></span></span></span></span></span></p></li>
+<li><p>The probability that they match in <strong>at least one band</strong> is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>s</mi><mi>r</mi></msup><msup><mo stretchy="false">)</mo><mi>b</mi></msup></mrow><annotation encoding="application/x-tex">1 - (1 - s^r)^b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span></span></span></span></span></span></span></span></p></li>
 </ul>
-<p>Para mais detalhes, consulte <a href="https://en.wikipedia.org/wiki/Locality-sensitive_hashing">«Hashing sensível</a> à <a href="https://en.wikipedia.org/wiki/Locality-sensitive_hashing">localidade</a>».</p>
+<p>For details, refer to <a href="https://en.wikipedia.org/wiki/Locality-sensitive_hashing">Locality-sensitive hashing</a>.</p>
 </div>
-<p>Considere três documentos com assinaturas MinHash de 128 dimensões:</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v3.0.x/assets/lsh-workflow-1.png" alt="Lsh Workflow 1" class="doc-image" id="lsh-workflow-1" /> 
-   <span>Fluxo de trabalho LSH 1</span>
-  
- </span></p>
-<p>Primeiro, o LSH divide a assinatura de 128 dimensões em 32 faixas de 4 valores consecutivos cada:</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v3.0.x/assets/lsh-workflow-2.png" alt="Lsh Workflow 2" class="doc-image" id="lsh-workflow-2" /> 
-   <span>Fluxo de Trabalho 2 do LSH</span>
-  
- </span></p>
-<p>Em seguida, cada banda é submetida a um processo de hash, sendo distribuída por diferentes compartimentos através de uma função de hash. Os pares de documentos que partilham os mesmos compartimentos são selecionados como candidatos a semelhança. No exemplo abaixo, o Documento A e o Documento B são selecionados como candidatos a semelhança, uma vez que os seus resultados de hash colidem na <strong>Banda 0</strong>:</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v3.0.x/assets/lsh-workflow-3.png" alt="Lsh Workflow 3" class="doc-image" id="lsh-workflow-3" /> 
-   <span>Fluxo de trabalho LSH 3</span>
-  
- </span></p>
+<p>Consider three documents with 128-dimensional MinHash signatures:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v3.0.x/assets/lsh-workflow-1.png" alt="Lsh Workflow 1" class="doc-image" id="lsh-workflow-1" />
+    <span>Lsh Workflow 1</span>
+  </span>
+</p>
+<p>First, LSH divides the 128-dimensional signature into 32 bands of 4 consecutive values each:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v3.0.x/assets/lsh-workflow-2.png" alt="Lsh Workflow 2" class="doc-image" id="lsh-workflow-2" />
+    <span>Lsh Workflow 2</span>
+  </span>
+</p>
+<p>Then, each band is hashed into different buckets using a hash function. Document pairs sharing buckets are selected as similarity candidates. In the example below, Document A and Document B are selected as similarity candidates as their hash results collide in <strong>Band 0</strong>:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v3.0.x/assets/lsh-workflow-3.png" alt="Lsh Workflow 3" class="doc-image" id="lsh-workflow-3" />
+    <span>Lsh Workflow 3</span>
+  </span>
+</p>
 <div class="alert note">
-<p>O número de bandas é controlado pelo parâmetro « <code translate="no">mh_lsh_band</code> ». Para mais informações, consulte <a href="/docs/pt/minhash-lsh.md#Index-building-params">os parâmetros de criação de índices</a>.</p>
+<p>The number of bands is controlled by the <code translate="no">mh_lsh_band</code> parameter. For more information, refer to <a href="/docs/pt/minhash-lsh.md#Index-building-params">Index building params</a>.</p>
 </div>
-<h3 id="MHJACCARD-Comparing-MinHash-signatures" class="common-anchor-header">MHJACCARD: Comparação de assinaturas MinHash<button data-href="#MHJACCARD-Comparing-MinHash-signatures" class="anchor-icon" translate="no">
+<h3 id="MHJACCARD-Comparing-MinHash-signatures" class="common-anchor-header">MHJACCARD: Comparing MinHash signatures<button data-href="#MHJACCARD-Comparing-MinHash-signatures" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -172,17 +172,17 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>As assinaturas MinHash aproximam a similaridade de Jaccard entre conjuntos utilizando vetores binários de comprimento fixo. No entanto, uma vez que estas assinaturas não preservam os conjuntos originais, métricas padrão como <code translate="no">JACCARD</code>, <code translate="no">L2</code> ou <code translate="no">COSINE</code> não podem ser aplicadas diretamente para as comparar.</p>
-<p>Para resolver esta questão, o Milvus introduz um tipo de métrica especializada denominada « <code translate="no">MHJACCARD</code> », concebida especificamente para comparar assinaturas MinHash.</p>
-<p>Ao utilizar o MinHash no Milvus:</p>
+    </button></h3><p>MinHash signatures approximate the Jaccard similarity between sets using fixed-length binary vectors. However, since these signatures do not preserve the original sets, standard metrics such as <code translate="no">JACCARD</code>, <code translate="no">L2</code>, or <code translate="no">COSINE</code> cannot be directly applied to compare them.</p>
+<p>To address this, Milvus introduces a specialized metric type called <code translate="no">MHJACCARD</code>, designed specifically for comparing MinHash signatures.</p>
+<p>When using MinHash in Milvus:</p>
 <ul>
-<li><p>O campo vetorial deve ser do tipo <code translate="no">BINARY_VECTOR</code></p></li>
-<li><p>O « <code translate="no">index_type</code> » deve ser « <code translate="no">MINHASH_LSH</code> » (ou « <code translate="no">BIN_FLAT</code> »)</p></li>
-<li><p>A métrica « <code translate="no">metric_type</code> » deve ser definida como <code translate="no">MHJACCARD</code></p></li>
+<li><p>The vector field must be of type <code translate="no">BINARY_VECTOR</code></p></li>
+<li><p>The <code translate="no">index_type</code> must be <code translate="no">MINHASH_LSH</code> (or <code translate="no">BIN_FLAT</code>)</p></li>
+<li><p>The <code translate="no">metric_type</code> must be set to <code translate="no">MHJACCARD</code></p></li>
 </ul>
-<p>A utilização de outras métricas será inválida ou produzirá resultados incorretos.</p>
-<p>Para mais informações sobre este tipo de métrica, consulte <a href="/docs/pt/metric.md#MHJACCARD">MHJACCARD</a>.</p>
-<h3 id="Deduplication-workflow" class="common-anchor-header">Fluxo de trabalho de deduplicação<button data-href="#Deduplication-workflow" class="anchor-icon" translate="no">
+<p>Using other metrics will either be invalid or yield incorrect results.</p>
+<p>For more information about this metric type, refer to <a href="/docs/pt/metric.md#MHJACCARD">MHJACCARD</a>.</p>
+<h3 id="Deduplication-workflow" class="common-anchor-header">Deduplication workflow<button data-href="#Deduplication-workflow" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -197,22 +197,22 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>O processo de deduplicação baseado no MinHash LSH permite ao Milvus identificar e filtrar de forma eficiente texto ou registos estruturados quase duplicados antes de os inserir na coleção.</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v3.0.x/assets/it9wwbcfwhft0rbwosacgltzneb.png" alt="It9wwbcfwhft0rbwosacgltzneb" class="doc-image" id="it9wwbcfwhft0rbwosacgltzneb" /> 
-   <span>It9wwbcfwhft0rbwosacgltzneb</span>
-  
- </span></p>
+    </button></h3><p>The deduplication process powered by MinHash LSH allows Milvus to efficiently identify and filter out near-duplicate text or structured records before inserting them into the collection.</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v3.0.x/assets/it9wwbcfwhft0rbwosacgltzneb.png" alt="It9wwbcfwhft0rbwosacgltzneb" class="doc-image" id="it9wwbcfwhft0rbwosacgltzneb" />
+    <span>It9wwbcfwhft0rbwosacgltzneb</span>
+  </span>
+</p>
 <ol>
-<li><p><strong>Divisão em blocos e pré-processamento</strong>: Dividir os dados de texto ou dados estruturados recebidos (por exemplo, registos, campos) em blocos; normalizar o texto (converter para minúsculas, remover pontuação) e remover palavras vazias, conforme necessário.</p></li>
-<li><p><strong>Construção de características</strong>: Construir o conjunto de tokens utilizado para o MinHash (por exemplo, fragmentos de texto; tokens de campos concatenados para dados estruturados).</p></li>
-<li><p><strong>Geração de assinaturas MinHash</strong>: Calcular as assinaturas MinHash para cada fragmento ou registo.</p></li>
-<li><p><strong>Conversão para vetor binário</strong>: Converter a assinatura num vetor binário compatível com o Milvus.</p></li>
-<li><p><strong>Pesquisa antes da inserção</strong>: Utilizar o índice LSH do MinHash para pesquisar na coleção de destino por quase-duplicados do item recebido.</p></li>
-<li><p><strong>Inserção e armazenamento</strong>: Inserir apenas itens únicos na coleção. Estes tornam-se pesquisáveis para futuras verificações de deduplicação.</p></li>
+<li><p><strong>Chunk & preprocess</strong>: Split incoming text data or structured data (e.g., records, fields) into chunks; normalize text (lowercasing, punctuation removal), and remove stopwords as needed.</p></li>
+<li><p><strong>Feature construction</strong>: Build the token set used for MinHash (e.g., shingles from text; concatenated field tokens for structured data).</p></li>
+<li><p><strong>MinHash signature generation</strong>: Compute MinHash signatures for each chunk or record.</p></li>
+<li><p><strong>Binary vector conversion</strong>: Convert the signature to a binary vector compatible with Milvus.</p></li>
+<li><p><strong>Search before insert</strong>: Use the MinHash LSH index to search the target collection for near-duplicates of the incoming item.</p></li>
+<li><p><strong>Insert & store</strong>: Insert only unique items into the collection. They become searchable for future dedup checks.</p></li>
 </ol>
-<h2 id="Prerequisites" class="common-anchor-header">Pré-requisitos<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+<h2 id="Prerequisites" class="common-anchor-header">Prerequisites<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -227,15 +227,15 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Antes de utilizar o MinHash LSH no Milvus, deve primeiro gerar <strong>assinaturas MinHash</strong>. Estas assinaturas binárias compactas aproximam a similaridade de Jaccard entre conjuntos e são necessárias para a pesquisa baseada em « <code translate="no">MHJACCARD</code> » no Milvus.</p>
+    </button></h2><p>Before using MinHash LSH in Milvus, you must first generate <strong>MinHash signatures</strong>. These compact binary signatures approximate Jaccard similarity between sets and are required for <code translate="no">MHJACCARD</code>-based search in Milvus.</p>
 <div class="alert note">
-<p>Pode preparar assinaturas MinHash para o índice « <code translate="no">MINHASH_LSH</code> » de duas formas:</p>
+<p>You can prepare MinHash signatures for the <code translate="no">MINHASH_LSH</code> index in two ways:</p>
 <ul>
-<li><p>Gerar as assinaturas manualmente utilizando ferramentas externas e inseri-las num campo BINARY_VECTOR, ou</p></li>
-<li><p>Utilizar a função MinHash integrada para gerar automaticamente vetores binários compatíveis a partir de texto. Para conhecer o fluxo de trabalho completo e as opções de configuração da função MinHash, consulte <a href="/docs/pt/minhash-function.md">Função MinHash</a>.</p></li>
+<li><p>Generate signatures yourself using external tools and insert them into a BINARY_VECTOR field, or</p></li>
+<li><p>Use the built-in MinHash function to automatically generate compatible binary vectors from text. For the end-to-end workflow and configuration options of the MinHash function, see <a href="/docs/pt/minhash-function.md">MinHash Function</a>.</p></li>
 </ul>
 </div>
-<h3 id="Choose-a-method-to-generate-MinHash-signatures" class="common-anchor-header">Escolha um método para gerar assinaturas MinHash<button data-href="#Choose-a-method-to-generate-MinHash-signatures" class="anchor-icon" translate="no">
+<h3 id="Choose-a-method-to-generate-MinHash-signatures" class="common-anchor-header">Choose a method to generate MinHash signatures<button data-href="#Choose-a-method-to-generate-MinHash-signatures" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -250,14 +250,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Dependendo da sua carga de trabalho, pode escolher:</p>
+    </button></h3><p>Depending on your workload, you can choose:</p>
 <ul>
-<li><p>Utilizar o <a href="https://ekzhu.github.io/datasketch/"><code translate="no">datasketch</code></a> para maior simplicidade (recomendado para prototipagem)</p></li>
-<li><p>Utilizar ferramentas distribuídas (por exemplo, Spark, Ray) para conjuntos de dados em grande escala</p></li>
-<li><p>Implementar lógica personalizada (NumPy, C++, etc.) se o ajuste de desempenho for essencial</p></li>
+<li><p>Use Python’s <a href="https://ekzhu.github.io/datasketch/"><code translate="no">datasketch</code></a> for simplicity (recommended for prototyping)</p></li>
+<li><p>Use distributed tools (e.g., Spark, Ray) for large-scale datasets</p></li>
+<li><p>Implement custom logic (NumPy, C++, etc.) if performance tuning is critical</p></li>
 </ul>
-<p>Neste guia, utilizamos o ` <code translate="no">datasketch</code> ` por uma questão de simplicidade e compatibilidade com o formato de entrada do Milvus.</p>
-<h3 id="Install-required-libraries" class="common-anchor-header">Instale as bibliotecas necessárias<button data-href="#Install-required-libraries" class="anchor-icon" translate="no">
+<p>In this guide, we use <code translate="no">datasketch</code> for simplicity and compatibility with Milvus input format.</p>
+<h3 id="Install-required-libraries" class="common-anchor-header">Install required libraries<button data-href="#Install-required-libraries" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -272,10 +272,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Instale os pacotes necessários para este exemplo:</p>
+    </button></h3><p>Install the necessary packages for this example:</p>
 <pre><code translate="no" class="language-bash">pip install pymilvus datasketch numpy
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Generate-MinHash-signatures" class="common-anchor-header">Gerar assinaturas MinHash<button data-href="#Generate-MinHash-signatures" class="anchor-icon" translate="no">
+<h3 id="Generate-MinHash-signatures" class="common-anchor-header">Generate MinHash signatures<button data-href="#Generate-MinHash-signatures" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -290,7 +290,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Vamos gerar assinaturas MinHash de 256 dimensões, com cada valor de hash representado como um inteiro de 64 bits. Isto está em conformidade com o formato de vetor esperado para o ` <code translate="no">MINHASH_LSH</code>`.</p>
+    </button></h3><p>We’ll generate 256-dimensional MinHash signatures, with each hash value represented as a 64-bit integer. This aligns with the expected vector format for <code translate="no">MINHASH_LSH</code>.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> datasketch <span class="hljs-keyword">import</span> MinHash
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -303,8 +303,8 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
         m.update(token.encode(<span class="hljs-string">&quot;utf8&quot;</span>))
     <span class="hljs-keyword">return</span> m.hashvalues.astype(<span class="hljs-string">&#x27;&gt;u8&#x27;</span>).tobytes()  <span class="hljs-comment"># Returns 2048 bytes</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Cada assinatura tem 256 × 64 bits = 2048 bytes. Esta cadeia de bytes pode ser inserida diretamente num campo « <code translate="no">BINARY_VECTOR</code> ». Para mais informações sobre os vetores binários utilizados no Milvus, consulte <a href="/docs/pt/binary-vector.md">«Vetor binário</a>».</p>
-<h3 id="Optional-Prepare-raw-token-sets-for-refined-search" class="common-anchor-header">(Opcional) Preparar conjuntos de tokens brutos (para pesquisa refinada)<button data-href="#Optional-Prepare-raw-token-sets-for-refined-search" class="anchor-icon" translate="no">
+<p>Each signature is 256 × 64 bits = 2048 bytes. This byte string can be directly inserted into a <code translate="no">BINARY_VECTOR</code> field. For more information on binary vectors used in Milvus, refer to <a href="/docs/pt/binary-vector.md">Binary Vector</a>.</p>
+<h3 id="Optional-Prepare-raw-token-sets-for-refined-search" class="common-anchor-header">(Optional) Prepare raw token sets (for refined search)<button data-href="#Optional-Prepare-raw-token-sets-for-refined-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -319,19 +319,19 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Por predefinição, o Milvus utiliza apenas as assinaturas MinHash e o índice LSH para encontrar vizinhos aproximados. Este método é rápido, mas pode devolver falsos positivos ou não detetar correspondências próximas.</p>
-<p>Se pretender <strong>uma similaridade de Jaccard precisa</strong>, o Milvus suporta uma pesquisa refinada que utiliza conjuntos de tokens originais. Para ativá-la:</p>
+    </button></h3><p>By default, Milvus uses only the MinHash signatures and LSH index to find approximate neighbors. This is fast but may return false positives or miss close matches.</p>
+<p>If you want <strong>accurate Jaccard similarity</strong>, Milvus supports refined search that uses original token sets. To enable it:</p>
 <ul>
-<li><p>Armazene os conjuntos de tokens num campo separado « <code translate="no">VARCHAR</code> »</p></li>
-<li><p>Defina « <code translate="no">&quot;with_raw_data&quot;: True</code> » ao <a href="/docs/pt/minhash-lsh.md#Build-index-parameters-and-create-collection">criar os parâmetros do índice</a></p></li>
-<li><p>E ative « <code translate="no">&quot;mh_search_with_jaccard&quot;: True</code> » ao <a href="/docs/pt/minhash-lsh.md#Perform-similarity-search">realizar a pesquisa de similaridade</a></p></li>
+<li><p>Store token sets as a separate <code translate="no">VARCHAR</code> field</p></li>
+<li><p>Set <code translate="no">&quot;with_raw_data&quot;: True</code> when <a href="/docs/pt/minhash-lsh.md#Build-index-parameters-and-create-collection">building index parameters</a></p></li>
+<li><p>And enable <code translate="no">&quot;mh_search_with_jaccard&quot;: True</code> when <a href="/docs/pt/minhash-lsh.md#Perform-similarity-search">performing similarity search</a></p></li>
 </ul>
-<p><strong>Exemplo de extração de conjuntos de tokens</strong>:</p>
+<p><strong>Token set extraction example</strong>:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">extract_token_set</span>(<span class="hljs-params">text: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">str</span>:
     tokens = <span class="hljs-built_in">set</span>(text.lower().split())
     <span class="hljs-keyword">return</span> <span class="hljs-string">&quot; &quot;</span>.join(tokens)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Use-MinHash-LSH" class="common-anchor-header">Utilize o MinHash LSH<button data-href="#Use-MinHash-LSH" class="anchor-icon" translate="no">
+<h2 id="Use-MinHash-LSH" class="common-anchor-header">Use MinHash LSH<button data-href="#Use-MinHash-LSH" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -346,8 +346,8 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Assim que os seus vetores MinHash e conjuntos de tokens originais estiverem prontos, pode armazená-los, indexá-los e pesquisá-los utilizando o Milvus com o « <code translate="no">MINHASH_LSH</code> ».</p>
-<h3 id="Connect-to-your-cluster" class="common-anchor-header">Ligue-se ao seu cluster<button data-href="#Connect-to-your-cluster" class="anchor-icon" translate="no">
+    </button></h2><p>Once your MinHash vectors and original token sets are ready, you can store, index, and search them using Milvus with <code translate="no">MINHASH_LSH</code>.</p>
+<h3 id="Connect-to-your-cluster" class="common-anchor-header">Connect to your cluster<button data-href="#Connect-to-your-cluster" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -363,10 +363,10 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
         ></path>
       </svg>
     </button></h3><div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -404,7 +404,7 @@ client, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
 }
 <span class="hljs-keyword">defer</span> client.Close(ctx)
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Define-collection-schema" class="common-anchor-header">Definir o esquema da coleção<button data-href="#Define-collection-schema" class="anchor-icon" translate="no">
+<h3 id="Define-collection-schema" class="common-anchor-header">Define collection schema<button data-href="#Define-collection-schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -419,19 +419,19 @@ client, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Defina um esquema com:</p>
+    </button></h3><p>Define a schema with:</p>
 <ul>
-<li><p>A chave primária</p></li>
-<li><p>Um campo « <code translate="no">BINARY_VECTOR</code> » para as assinaturas MinHash</p></li>
-<li><p>Um campo « <code translate="no">VARCHAR</code> » para o conjunto de tokens original (se a pesquisa refinada estiver ativada)</p></li>
-<li><p>Opcionalmente, um campo « <code translate="no">document</code> » para o texto original</p></li>
+<li><p>The primary key</p></li>
+<li><p>A <code translate="no">BINARY_VECTOR</code> field for the MinHash signatures</p></li>
+<li><p>A <code translate="no">VARCHAR</code> field for the original token set (if refined search is enabled)</p></li>
+<li><p>Optionally, a <code translate="no">document</code> field for original text</p></li>
 </ul>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType
 
@@ -542,7 +542,7 @@ schema := entity.NewSchema().WithAutoID(<span class="hljs-literal">false</span>)
     ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Build-index-parameters-and-create-collection" class="common-anchor-header">Definir parâmetros de indexação e criar a coleção<button data-href="#Build-index-parameters-and-create-collection" class="anchor-icon" translate="no">
+<h3 id="Build-index-parameters-and-create-collection" class="common-anchor-header">Build index parameters and create collection<button data-href="#Build-index-parameters-and-create-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -557,13 +557,13 @@ schema := entity.NewSchema().WithAutoID(<span class="hljs-literal">false</span>)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Criar um índice « <code translate="no">MINHASH_LSH</code> » com o refinamento de Jaccard ativado:</p>
+    </button></h3><p>Build a <code translate="no">MINHASH_LSH</code> index with Jaccard refinement enabled:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
 index_params.add_index(
@@ -680,8 +680,8 @@ curl --request POST \
     \&quot;indexParams\&quot;: <span class="hljs-variable">$indexParams</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Para mais informações sobre os parâmetros de criação de índices, consulte <a href="/docs/pt/minhash-lsh.md#Index-building-params">Parâmetros de criação</a> de <a href="/docs/pt/minhash-lsh.md#Index-building-params">índices</a>.</p>
-<h3 id="Insert-data" class="common-anchor-header">Inserir dados<button data-href="#Insert-data" class="anchor-icon" translate="no">
+<p>For more information on index building parameters, refer to <a href="/docs/pt/minhash-lsh.md#Index-building-params">Index building params</a>.</p>
+<h3 id="Insert-data" class="common-anchor-header">Insert data<button data-href="#Insert-data" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -696,11 +696,11 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Para cada documento, prepare:</p>
+    </button></h3><p>For each document, prepare:</p>
 <ul>
-<li><p>Uma assinatura MinHash binária</p></li>
-<li><p>Uma cadeia de caracteres com o conjunto de tokens serializados</p></li>
-<li><p>(Opcionalmente) o texto original</p></li>
+<li><p>A binary MinHash signature</p></li>
+<li><p>A serialized token set string</p></li>
+<li><p>(Optionally) the original text</p></li>
 </ul>
 <pre><code translate="no" class="language-python">documents = [
     <span class="hljs-string">&quot;machine learning algorithms process data automatically&quot;</span>,
@@ -721,7 +721,7 @@ insert_data = []
 client.insert(<span class="hljs-string">&quot;minhash_demo&quot;</span>, insert_data)
 client.flush(<span class="hljs-string">&quot;minhash_demo&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Perform-similarity-search" class="common-anchor-header">Efetuar pesquisa de similaridade<button data-href="#Perform-similarity-search" class="anchor-icon" translate="no">
+<h3 id="Perform-similarity-search" class="common-anchor-header">Perform similarity search<button data-href="#Perform-similarity-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -736,22 +736,22 @@ client.flush(<span class="hljs-string">&quot;minhash_demo&quot;</span>)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>O Milvus suporta dois modos de pesquisa de similaridade utilizando MinHash LSH:</p>
+    </button></h3><p>Milvus supports two modes of similarity search using MinHash LSH:</p>
 <ul>
-<li><p><strong>Pesquisa aproximada</strong> — utiliza apenas assinaturas MinHash e LSH para obter resultados rápidos, mas probabilísticos.</p></li>
-<li><p><strong>Pesquisa refinada</strong> — recalcula a semelhança de Jaccard utilizando conjuntos de tokens originais para uma maior precisão.</p></li>
+<li><p><strong>Approximate search</strong> — uses only MinHash signatures and LSH for fast but probabilistic results.</p></li>
+<li><p><strong>Refined search</strong> — re-computes Jaccard similarity using original token sets for improved accuracy.</p></li>
 </ul>
-<h4 id="51-Prepare-the-query" class="common-anchor-header">5.1 Preparar a consulta</h4><p>Para efetuar uma pesquisa de similaridade, gere uma assinatura MinHash para o documento de consulta. Esta assinatura deve corresponder à mesma dimensão e ao mesmo formato de codificação utilizados durante a inserção de dados.</p>
+<h4 id="51-Prepare-the-query" class="common-anchor-header">5.1 Prepare the query</h4><p>To perform a similarity search, generate a MinHash signature for the query document. This signature must match the same dimension and encoding format used during data insertion.</p>
 <pre><code translate="no" class="language-python">query_text = <span class="hljs-string">&quot;neural networks model patterns in data&quot;</span>
 query_sig = generate_minhash_signature(query_text)
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="52-Approximate-search-LSH-only" class="common-anchor-header">5.2 Pesquisa aproximada (apenas LSH)</h4><p>Esta opção é rápida e escalável, mas pode não detetar correspondências próximas ou incluir falsos positivos:</p>
+<h4 id="52-Approximate-search-LSH-only" class="common-anchor-header">5.2 Approximate search (LSH-only)</h4><p>This is fast and scalable but may miss close matches or include false positives:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="highlighted-comment-line">search_params={</span>
 <span class="highlighted-comment-line">    <span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;MHJACCARD&quot;</span>, </span>
@@ -865,13 +865,13 @@ curl --request POST \
     \&quot;consistencyLevel\&quot;: \&quot;Strong\&quot;
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="53-Refined-search-recommended-for-accuracy" class="common-anchor-header">5.3 Pesquisa refinada (recomendada para maior precisão):</h4><p>Permite uma comparação Jaccard precisa utilizando os conjuntos de tokens originais armazenados no Milvus. É ligeiramente mais lenta, mas recomendada para tarefas em que a qualidade é fundamental:</p>
+<h4 id="53-Refined-search-recommended-for-accuracy" class="common-anchor-header">5.3 Refined search (recommended for accuracy):</h4><p>This enables accurate Jaccard comparison using the original token sets stored in Milvus. It’s slightly slower but recommended for quality-sensitive tasks:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="highlighted-comment-line">search_params = {</span>
 <span class="highlighted-comment-line">    <span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;MHJACCARD&quot;</span>,</span>
@@ -1003,7 +1003,7 @@ curl --request POST \
     \&quot;consistencyLevel\&quot;: \&quot;Strong\&quot;
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Index-params" class="common-anchor-header">Parâmetros de indexação<button data-href="#Index-params" class="anchor-icon" translate="no">
+<h2 id="Index-params" class="common-anchor-header">Index params<button data-href="#Index-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1018,8 +1018,8 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Esta secção apresenta uma visão geral dos parâmetros utilizados para criar um índice e realizar pesquisas nesse índice.</p>
-<h3 id="Index-building-params" class="common-anchor-header">Parâmetros de criação do índice<button data-href="#Index-building-params" class="anchor-icon" translate="no">
+    </button></h2><p>This section provides an overview of the parameters used for building an index and performing searches on the index.</p>
+<h3 id="Index-building-params" class="common-anchor-header">Index building params<button data-href="#Index-building-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1034,46 +1034,46 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>A tabela seguinte lista os parâmetros que podem ser configurados no <code translate="no">params</code> ao <a href="/docs/pt/minhash-lsh.md#Build-index-parameters-and-create-collection">criar um índice</a>.</p>
+    </button></h3><p>The following table lists the parameters that can be configured in <code translate="no">params</code> when <a href="/docs/pt/minhash-lsh.md#Build-index-parameters-and-create-collection">building an index</a>.</p>
 <table>
    <tr>
-     <th><p>Parâmetro</p></th>
-     <th><p>Descrição</p></th>
-     <th><p>Intervalo de valores</p></th>
-     <th><p>Sugestão de ajuste</p></th>
+     <th><p>Parameter</p></th>
+     <th><p>Description</p></th>
+     <th><p>Value Range</p></th>
+     <th><p>Tuning Suggestion</p></th>
    </tr>
    <tr>
      <td><p><code translate="no">mh_element_bit_width</code></p></td>
-     <td><p>Largura em bits de cada valor hash na assinatura MinHash. Deve ser divisível por 8.</p></td>
+     <td><p>Bit width of each hash value in the MinHash signature. Must be divisible by 8.</p></td>
      <td><p>8, 16, 32, 64</p></td>
-     <td><p>Utilize <code translate="no">32</code> para um equilíbrio entre desempenho e precisão. Utilize <code translate="no">64</code> para uma maior precisão com conjuntos de dados maiores. Utilize <code translate="no">16</code> para poupar memória com uma perda de precisão aceitável.</p></td>
+     <td><p>Use <code translate="no">32</code> for balanced performance and accuracy. Use <code translate="no">64</code> for higher precision with larger datasets. Use <code translate="no">16</code> to save memory with acceptable accuracy loss.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_band</code></p></td>
-     <td><p>Número de faixas em que a assinatura MinHash é dividida para o LSH. Controla o equilíbrio entre recall e desempenho.</p></td>
-     <td><p>[1, <em>comprimento_da_assinatura</em>]</p></td>
-     <td><p>Para assinaturas de 128 dimensões: comece com 32 bandas (4 valores/banda). Aumente para 64 para obter maior recall, diminua para 16 para obter melhor desempenho. O comprimento da assinatura deve ser dividido uniformemente.</p></td>
+     <td><p>Number of bands to divide the MinHash signature for LSH. Controls the recall-performance tradeoff.</p></td>
+     <td><p>[1, <em>signature_length</em>]</p></td>
+     <td><p>For 128-dim signatures: start with 32 bands (4 values/band). Increase to 64 for higher recall, decrease to 16 for better performance. Must divide signature length evenly.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_code_in_mem</code></p></td>
-     <td><p>Se deve armazenar os códigos hash LSH na memória anónima (<code translate="no">true</code>) ou utilizar o mapeamento de memória (<code translate="no">false</code>).</p></td>
+     <td><p>Whether to store LSH hash codes in anonymous memory (<code translate="no">true</code>) or use memory mapping (<code translate="no">false</code>).</p></td>
      <td><p>true, false</p></td>
-     <td><p>Utilize <code translate="no">false</code> para conjuntos de dados de grande dimensão (&gt;1M conjuntos) para reduzir o consumo de memória. Utilize <code translate="no">true</code> para conjuntos de dados mais pequenos que exijam a máxima velocidade de pesquisa.</p></td>
+     <td><p>Use <code translate="no">false</code> for large datasets (&gt;1M sets) to reduce memory usage. Use <code translate="no">true</code> for smaller datasets requiring maximum search speed.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">with_raw_data</code></p></td>
-     <td><p>Se deve armazenar assinaturas MinHash originais juntamente com os códigos LSH para refinamento.</p></td>
+     <td><p>Whether to store original MinHash signatures alongside LSH codes for refinement.</p></td>
      <td><p>true, false</p></td>
-     <td><p>Utilize <code translate="no">true</code> quando for necessária alta precisão e o custo de armazenamento for aceitável. Utilize <code translate="no">false</code> para minimizar a sobrecarga de armazenamento com uma ligeira redução da precisão.</p></td>
+     <td><p>Use <code translate="no">true</code> when high precision is required and storage cost is acceptable. Use <code translate="no">false</code> to minimize storage overhead with slight accuracy reduction.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_bloom_false_positive_prob</code></p></td>
-     <td><p>Probabilidade de falso positivo para o filtro de Bloom utilizado na otimização dos buckets LSH.</p></td>
-     <td><p>[0,001; 0,1]</p></td>
-     <td><p>Utilize <code translate="no">0.01</code> para um equilíbrio entre utilização de memória e precisão. Valores mais baixos (<code translate="no">0.001</code>) reduzem os falsos positivos, mas aumentam a utilização de memória. Valores mais elevados (<code translate="no">0.05</code>) poupam memória, mas podem reduzir a precisão.</p></td>
+     <td><p>False positive probability for Bloom filter used in LSH bucket optimization.</p></td>
+     <td><p>[0.001, 0.1]</p></td>
+     <td><p>Use <code translate="no">0.01</code> for balanced memory usage and accuracy. Lower values (<code translate="no">0.001</code>) reduce false positives but increase memory. Higher values (<code translate="no">0.05</code>) save memory but may reduce precision.</p></td>
    </tr>
 </table>
-<h3 id="Index-specific-search-params" class="common-anchor-header">Parâmetros de pesquisa específicos do índice<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
+<h3 id="Index-specific-search-params" class="common-anchor-header">Index-specific search params<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1088,30 +1088,30 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>A tabela seguinte lista os parâmetros que podem ser configurados em <code translate="no">search_params.params</code> ao <a href="/docs/pt/minhash-lsh.md#Perform-similarity-search">efetuar uma pesquisa no índice</a>.</p>
+    </button></h3><p>The following table lists the parameters that can be configured in <code translate="no">search_params.params</code> when <a href="/docs/pt/minhash-lsh.md#Perform-similarity-search">searching on the index</a>.</p>
 <table>
    <tr>
-     <th><p>Parâmetro</p></th>
-     <th><p>Descrição</p></th>
-     <th><p>Intervalo de valores</p></th>
-     <th><p>Sugestão de ajuste</p></th>
+     <th><p>Parameter</p></th>
+     <th><p>Description</p></th>
+     <th><p>Value Range</p></th>
+     <th><p>Tuning Suggestion</p></th>
    </tr>
    <tr>
      <td><p><code translate="no">mh_search_with_jaccard</code></p></td>
-     <td><p>Se se deve efetuar o cálculo exato da similaridade de Jaccard nos resultados candidatos para refinamento.</p></td>
+     <td><p>Whether to perform exact Jaccard similarity computation on candidate results for refinement.</p></td>
      <td><p>true, false</p></td>
-     <td><p>Utilize « <code translate="no">true</code> » para aplicações que exijam alta precisão (por exemplo, deduplicação). Utilize « <code translate="no">false</code> » para uma pesquisa aproximada mais rápida, quando uma ligeira perda de precisão for aceitável.</p></td>
+     <td><p>Use <code translate="no">true</code> for applications requiring high precision (e.g., deduplication). Use <code translate="no">false</code> for faster approximate search when slight accuracy loss is acceptable.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">refine_k</code></p></td>
-     <td><p>Número de candidatos a recuperar antes do refinamento de Jaccard. Só é eficaz quando <code translate="no">mh_search_with_jaccard</code> é <code translate="no">true</code>.</p></td>
-     <td><p>[<em>top_k</em>, <em>top_k &amp;ast; 10</em>]</p></td>
-     <td><p>Defina para 2 a 5 vezes o valor desejado <em>de top_k</em> para obter um bom equilíbrio entre recall e desempenho. Valores mais elevados melhoram o recall, mas aumentam o custo computacional.</p></td>
+     <td><p>Number of candidates to retrieve before Jaccard refinement. Only effective when <code translate="no">mh_search_with_jaccard</code> is <code translate="no">true</code>.</p></td>
+     <td><p>[<em>top_k</em>, <em>top_k &ast; 10</em>]</p></td>
+     <td><p>Set to 2-5x the desired <em>top_k</em> for good recall-performance balance. Higher values improve recall but increase computation cost.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_batch_search</code></p></td>
-     <td><p>Se deve ativar a otimização em lote para várias consultas simultâneas.</p></td>
+     <td><p>Whether to enable batch optimization for multiple simultaneous queries.</p></td>
      <td><p>true, false</p></td>
-     <td><p>Utilize <code translate="no">true</code> ao pesquisar com várias consultas em simultâneo para obter um melhor rendimento. Utilize <code translate="no">false</code> em cenários de consulta única para reduzir a sobrecarga de memória.</p></td>
+     <td><p>Use <code translate="no">true</code> when searching with multiple queries simultaneously for better throughput. Use <code translate="no">false</code> for single-query scenarios to reduce memory overhead.</p></td>
    </tr>
 </table>

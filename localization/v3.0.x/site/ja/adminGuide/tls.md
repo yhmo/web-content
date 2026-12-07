@@ -1,9 +1,9 @@
 ---
 id: tls.md
-title: 転送中の暗号化
-summary: Milvus で TLS プロキシを有効にする方法について学びましょう。
+title: Encryption in Transit
+summary: Learn how to enable TLS proxy in Milvus.
 ---
-<h1 id="Encryption-in-Transit" class="common-anchor-header">転送中の暗号化<button data-href="#Encryption-in-Transit" class="anchor-icon" translate="no">
+<h1 id="Encryption-in-Transit" class="common-anchor-header">Encryption in Transit<button data-href="#Encryption-in-Transit" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -18,12 +18,12 @@ summary: Milvus で TLS プロキシを有効にする方法について学び�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>TLS（Transport Layer Security）は、通信のセキュリティを確保するための暗号化プロトコルです。Milvusプロキシでは、TLSによる片方向および双方向認証を使用しています。</p>
-<p>このトピックでは、gRPC および RESTful トラフィックの両方について、Milvus プロキシで TLS を有効にする方法について説明します。</p>
+    </button></h1><p>TLS (Transport Layer Security) is an encryption protocol to ensure communication security. Milvus proxy uses TLS one-way and two-way authentication.</p>
+<p>This topic describes how to enable TLS in Milvus proxy for both gRPC and RESTful traffics.</p>
 <div class="alert note">
-<p>TLSとユーザー認証は、それぞれ異なるセキュリティ対策です。Milvusシステムでユーザー認証とTLSの両方を有効にしている場合は、ユーザー名、パスワード、および証明書ファイルのパスを指定する必要があります。ユーザー認証を有効にする方法については、<a href="/docs/ja/authenticate.md">「ユーザーアクセスの認証</a>」を参照してください。</p>
+<p>TLS and user authentication are two distinct security approaches. If you have enabled both user authentication and TLS in your Milvus system, you will need to provide a username, password, and certificate file paths. For information on how to enable user authentication, refer to <a href="/docs/ja/authenticate.md">Authenticate User Access</a>.</p>
 </div>
-<h2 id="Create-your-own-certificate" class="common-anchor-header">独自の証明書を作成する<button data-href="#Create-your-own-certificate" class="anchor-icon" translate="no">
+<h2 id="Create-your-own-certificate" class="common-anchor-header">Create your own certificate<button data-href="#Create-your-own-certificate" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -38,7 +38,7 @@ summary: Milvus で TLS プロキシを有効にする方法について学び�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Prerequisites" class="common-anchor-header">前提条件<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Prerequisites" class="common-anchor-header">Prerequisites<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -53,13 +53,13 @@ summary: Milvus で TLS プロキシを有効にする方法について学び�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>OpenSSLがインストールされていることを確認してください。インストールされていない場合は、まずOpenSSLを<a href="https://github.com/openssl/openssl/blob/master/INSTALL.md">ビルドしてインストールしてください</a>。</p>
+    </button></h3><p>Make sure OpenSSL is installed. If you have not installed it, <a href="https://github.com/openssl/openssl/blob/master/INSTALL.md">build and install</a> OpenSSL first.</p>
 <pre><code translate="no" class="language-shell">openssl version
 <button class="copy-code-btn"></button></code></pre>
-<p>OpenSSLがインストールされていない場合、Ubuntuでは次のコマンドでインストールできます。</p>
+<p>If OpenSSL is not installed. It can be installed with the following command in Ubuntu.</p>
 <pre><code translate="no" class="language-shell">sudo apt install openssl
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Create-files" class="common-anchor-header">ファイルの作成<button data-href="#Create-files" class="anchor-icon" translate="no">
+<h3 id="Create-files" class="common-anchor-header">Create files<button data-href="#Create-files" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -75,15 +75,15 @@ summary: Milvus で TLS プロキシを有効にする方法について学び�
         ></path>
       </svg>
     </button></h3><ol>
-<li><code translate="no">gen.sh</code> ファイルを作成します。</li>
+<li>Create the <code translate="no">gen.sh</code> file.</li>
 </ol>
 <pre><code translate="no" class="language-shell">mkdir cert &amp;&amp; cd cert
 touch gen.sh
 <button class="copy-code-btn"></button></code></pre>
 <ol start="2">
-<li>以下のスクリプトを<code translate="no">gen.sh</code> にコピーします。</li>
+<li>Copy the following script into the <code translate="no">gen.sh</code>.</li>
 </ol>
-<p>`<code translate="no">gen.sh</code> ` ファイル内で `<code translate="no">CommonName</code> ` を設定する必要があります。`<code translate="no">CommonName</code> ` は、クライアントが接続時に指定すべきサーバー名を指します。</p>
+<p>It is necessary to configure the <code translate="no">CommonName</code> in the <code translate="no">gen.sh</code> file. The <code translate="no">CommonName</code> refers to the server name that the client should specify while connecting.</p>
 <p><details><summary><code translate="no">gen.sh</code></summary></p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">#</span><span class="language-bash">!/usr/bin/env sh</span>
 <span class="hljs-meta prompt_"># </span><span class="language-bash">your variables</span>
@@ -132,8 +132,8 @@ openssl req -new -key client.key\
 
 <button class="copy-code-btn"></button></code></pre>
 <p></details></p>
-<p><code translate="no">gen.sh</code> ファイル内の変数は、証明書署名要求ファイルの作成プロセスにおいて極めて重要です。最初の 5 つの変数は、国、州、所在地、組織、組織単位を含む基本的な署名情報です。<code translate="no">CommonName</code> の設定は、クライアントとサーバー間の通信中に検証されるため、注意が必要です。</p>
-<h3 id="Run-gensh-to-generate-certificate" class="common-anchor-header"><code translate="no">gen.sh</code> を実行して証明書を生成する<button data-href="#Run-gensh-to-generate-certificate" class="anchor-icon" translate="no">
+<p>The variables in the <code translate="no">gen.sh</code> file are crucial to the process of creating a certificate signing request file. The first five variables are the basic signing information, including country, state, location, organization, organization unit. Caution is needed when configuring <code translate="no">CommonName</code> as it will be verified during client-server communication.</p>
+<h3 id="Run-gensh-to-generate-certificate" class="common-anchor-header">Run <code translate="no">gen.sh</code> to generate certificate<button data-href="#Run-gensh-to-generate-certificate" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -148,13 +148,13 @@ openssl req -new -key client.key\
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">gen.sh</code> ファイルを実行して証明書を作成します。</p>
+    </button></h3><p>Run the <code translate="no">gen.sh</code> file to create certificate.</p>
 <pre><code translate="no"><span class="hljs-built_in">chmod</span> +x gen.sh
 ./gen.sh
 <button class="copy-code-btn"></button></code></pre>
-<p>以下の 7 つのファイルが作成されます：<code translate="no">ca.key</code> 、<code translate="no">ca.pem</code> 、<code translate="no">ca.srl</code> 、<code translate="no">server.key</code> 、<code translate="no">server.pem</code> 、<code translate="no">client.key</code> 、<code translate="no">client.pem</code> 。</p>
-<p>後で証明書を更新できるよう、<code translate="no">ca.key</code> 、<code translate="no">ca.pem</code> 、<code translate="no">ca.srl</code> を必ず安全に保管してください。<code translate="no">server.key</code> および<code translate="no">server.pem</code> ファイルはサーバーで使用され、<code translate="no">client.key</code> および<code translate="no">client.pem</code> ファイルはクライアントで使用されます。</p>
-<h3 id="Renew-certificates-optional" class="common-anchor-header">証明書の更新（オプション）<button data-href="#Renew-certificates-optional" class="anchor-icon" translate="no">
+<p>The following seven files will be created: <code translate="no">ca.key</code>, <code translate="no">ca.pem</code>, <code translate="no">ca.srl</code>, <code translate="no">server.key</code>, <code translate="no">server.pem</code>, <code translate="no">client.key</code>, <code translate="no">client.pem</code>.</p>
+<p>Be sure to keep the <code translate="no">ca.key</code>, <code translate="no">ca.pem</code>, <code translate="no">ca.srl</code> secure in order to renew your certificates later. The <code translate="no">server.key</code> and <code translate="no">server.pem</code> files are used by the server, and the <code translate="no">client.key</code> and <code translate="no">client.pem</code> files are used by the client.</p>
+<h3 id="Renew-certificates-optional" class="common-anchor-header">Renew certificates (optional)<button data-href="#Renew-certificates-optional" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -169,8 +169,8 @@ openssl req -new -key client.key\
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>証明書の有効期限が間もなく切れる場合など、証明書を更新したい場合は、以下のスクリプトを使用できます。</p>
-<p>作業ディレクトリに、<code translate="no">ca.key</code> 、<code translate="no">ca.pem</code> 、<code translate="no">ca.srl</code> が必要です。</p>
+    </button></h3><p>If you want to renew the certificates in some cases, for example if they will soon expire. you can use the following script.</p>
+<p>You need <code translate="no">ca.key</code>, <code translate="no">ca.pem</code>, <code translate="no">ca.srl</code> in your working directory.</p>
 <p><details><summary><code translate="no">renew.sh</code></summary></p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">#</span><span class="language-bash">!/usr/bin/env sh</span>
 <span class="hljs-meta prompt_"># </span><span class="language-bash">your variables</span>
@@ -213,11 +213,11 @@ openssl req -new -key client.key\
     -extfile ./openssl.cnf -extensions v3_client
 <button class="copy-code-btn"></button></code></pre>
 <p></details></p>
-<p><code translate="no">renew.sh</code> ファイルを実行して証明書を作成します。</p>
+<p>Run the <code translate="no">renew.sh</code> file to create certificate.</p>
 <pre><code translate="no"><span class="hljs-built_in">chmod</span> +x renew.sh
 ./renew.sh
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Set-up-a-Milvus-server-with-TLS" class="common-anchor-header">TLS を使用した Milvus サーバーの設定<button data-href="#Set-up-a-Milvus-server-with-TLS" class="anchor-icon" translate="no">
+<h2 id="Set-up-a-Milvus-server-with-TLS" class="common-anchor-header">Set up a Milvus server with TLS<button data-href="#Set-up-a-Milvus-server-with-TLS" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -232,8 +232,8 @@ openssl req -new -key client.key\
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>このセクションでは、TLS 暗号化を使用した Milvus サーバーの設定手順について説明します。</p>
-<h3 id="Setup-for-Docker-Compose" class="common-anchor-header">Docker Compose の設定<button data-href="#Setup-for-Docker-Compose" class="anchor-icon" translate="no">
+    </button></h2><p>This section outlines the steps to configure a Milvus server with TLS encryption.</p>
+<h3 id="Setup-for-Docker-Compose" class="common-anchor-header">Setup for Docker Compose<button data-href="#Setup-for-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -248,7 +248,7 @@ openssl req -new -key client.key\
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><h4 id="1-Modify-the-Milvus-server-configuration" class="common-anchor-header">1. Milvus サーバーの設定を変更する</h4><p>外部 TLS を有効にするには、<code translate="no">milvus.yaml</code> ファイルに以下の設定を追加します。</p>
+    </button></h3><h4 id="1-Modify-the-Milvus-server-configuration" class="common-anchor-header">1. Modify the Milvus server configuration</h4><p>To enable external TLS, add the following configurations in the <code translate="no">milvus.yaml</code> file:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">proxy:</span>
   <span class="hljs-attr">http:</span>
     <span class="hljs-comment"># for now milvus do not support config restful on same port with grpc</span>
@@ -263,18 +263,18 @@ openssl req -new -key client.key\
   <span class="hljs-attr">security:</span>
     <span class="hljs-attr">tlsMode:</span> <span class="hljs-number">1</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>パラメータ:</p>
+<p>Parameters:</p>
 <ul>
-<li><code translate="no">serverPemPath</code>: サーバー証明書ファイルへのパス。</li>
-<li><code translate="no">serverKeyPath</code>: サーバー鍵ファイルへのパス。</li>
-<li><code translate="no">caPemPath</code>: CA証明書ファイルへのパス。</li>
-<li><code translate="no">tlsMode</code>: 外部サービス用の TLS モード。有効な値:
+<li><code translate="no">serverPemPath</code>: The path to the server certificate file.</li>
+<li><code translate="no">serverKeyPath</code>: The path to the server key file.</li>
+<li><code translate="no">caPemPath</code>: The path to the CA certificate file.</li>
+<li><code translate="no">tlsMode</code>: The TLS mode for external service. Valid values:
 <ul>
-<li><code translate="no">1</code>: 片方向認証。サーバーのみが証明書を必要とし、クライアントがそれを検証するモードです。このモードでは、サーバー側で `<code translate="no">server.pem</code> ` および `<code translate="no">server.key</code> `、クライアント側で `<code translate="no">server.pem</code> ` が必要です。</li>
-<li><code translate="no">2</code>: 双方向認証。サーバーとクライアントの両方が、安全な接続を確立するために証明書を必要とします。このモードでは、サーバー側で<code translate="no">server.pem</code> 、<code translate="no">server.key</code> 、および<code translate="no">ca.pem</code> が必要であり、クライアント側で<code translate="no">client.pem</code> 、<code translate="no">client.key</code> 、および<code translate="no">ca.pem</code> が必要です。</li>
+<li><code translate="no">1</code>: One-way authentication, where only the server requires a certificate and the client verifies it. This mode requires <code translate="no">server.pem</code> and <code translate="no">server.key</code> from the server side, and <code translate="no">server.pem</code> from the client side.</li>
+<li><code translate="no">2</code>: Two-way authentication, where both the server and the client require certificates to establish a secure connection. This mode requires <code translate="no">server.pem</code>, <code translate="no">server.key</code>, and <code translate="no">ca.pem</code> from the server side, and <code translate="no">client.pem</code>, <code translate="no">client.key</code>, and <code translate="no">ca.pem</code> from the client side.</li>
 </ul></li>
 </ul>
-<p>内部TLSを有効にするには、<code translate="no">milvus.yaml</code> ファイルに以下の設定を追加してください：</p>
+<p>To enable internal TLS, add the following configurations in the <code translate="no">milvus.yaml</code> file:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">internaltls:</span>
   <span class="hljs-attr">serverPemPath:</span> <span class="hljs-string">/milvus/tls/server.pem</span>
   <span class="hljs-attr">serverKeyPath:</span> <span class="hljs-string">/milvus/tls/server.key</span>
@@ -284,19 +284,19 @@ openssl req -new -key client.key\
   <span class="hljs-attr">security:</span>
     <span class="hljs-attr">internaltlsEnabled:</span> <span class="hljs-literal">true</span> 
 <button class="copy-code-btn"></button></code></pre>
-<p>パラメータ：</p>
+<p>Parameters:</p>
 <ul>
-<li><code translate="no">serverPemPath</code>: サーバー証明書ファイルへのパス。</li>
-<li><code translate="no">serverKeyPath</code>: サーバー鍵ファイルへのパス。</li>
-<li><code translate="no">caPemPath</code>: CA証明書ファイルへのパス。</li>
-<li><code translate="no">internaltlsEnabled</code>: 内部TLSを有効にするかどうか。現時点では、一方向TLSのみがサポートされています。</li>
+<li><code translate="no">serverPemPath</code>: The path to the server certificate file.</li>
+<li><code translate="no">serverKeyPath</code>: The path to the server key file.</li>
+<li><code translate="no">caPemPath</code>: The path to the CA certificate file.</li>
+<li><code translate="no">internaltlsEnabled</code>: Whether to enable internal TLS. For now only one-way tls is supported.</li>
 </ul>
 <div class="alert note">
 <blockquote>
-<p>デフォルトでは、<code translate="no">milvus.yaml</code> 内の<code translate="no">tls</code> および<code translate="no">internaltls</code> のパスは、<code translate="no">configs/cert</code> にあるサンプル証明書および鍵ファイルを指しています。これらのファイル（秘密鍵を含む）は、Milvusのソースリポジトリで公開されています。デプロイ時にはこれらを使用しないでください。<code translate="no">serverPemPath</code> 、<code translate="no">serverKeyPath</code> 、および<code translate="no">caPemPath</code> を、ご自身で生成したファイルに設定してください。</p>
+<p>By default, the <code translate="no">tls</code> and <code translate="no">internaltls</code> paths in <code translate="no">milvus.yaml</code> point to the sample certificate and key files under <code translate="no">configs/cert</code>. These files, including their private keys, are published in the Milvus source repository. Do not use them in your deployment. Set <code translate="no">serverPemPath</code>, <code translate="no">serverKeyPath</code>, and <code translate="no">caPemPath</code> to the files that you generated.</p>
 </blockquote>
 </div>
-<h4 id="2-Map-certificate-files-to-the-container" class="common-anchor-header">2. 証明書ファイルをコンテナにマッピングする</h4><h5 id="Prepare-certificate-files" class="common-anchor-header">証明書ファイルの準備</h5><p><code translate="no">docker-compose.yaml</code> と同じディレクトリに、<code translate="no">tls</code> という名前の新しいフォルダを作成します。<code translate="no">server.pem</code> 、<code translate="no">server.key</code> 、および<code translate="no">ca.pem</code> を<code translate="no">tls</code> フォルダにコピーします。以下のディレクトリ構造に従って配置してください：</p>
+<h4 id="2-Map-certificate-files-to-the-container" class="common-anchor-header">2. Map certificate files to the container</h4><h5 id="Prepare-certificate-files" class="common-anchor-header">Prepare certificate files</h5><p>Create a new folder named <code translate="no">tls</code> in the same directory as your <code translate="no">docker-compose.yaml</code>. Copy the <code translate="no">server.pem</code>, <code translate="no">server.key</code>, and <code translate="no">ca.pem</code> into the <code translate="no">tls</code> folder. Place them in a directory structure as follows:</p>
 <pre><code translate="no">├── docker-compose.yml
 ├── milvus.yaml
 └── tls
@@ -304,7 +304,7 @@ openssl req -new -key client.key\
      ├── server.key
      └── ca.pem
 </span><button class="copy-code-btn"></button></code></pre>
-<h4 id="Update-Docker-Compose-configuration" class="common-anchor-header">Docker Compose の設定を更新する</h4><p><code translate="no">docker-compose.yaml</code> ファイルを編集し、以下に示すようにコンテナ内の証明書ファイルのパスを指定します:</p>
+<h4 id="Update-Docker-Compose-configuration" class="common-anchor-header">Update Docker Compose configuration</h4><p>Edit the <code translate="no">docker-compose.yaml</code> file to map the certificate file paths inside the container as shown below:</p>
 <pre><code translate="no" class="language-yaml">  <span class="hljs-attr">standalone:</span>
     <span class="hljs-attr">container_name:</span> <span class="hljs-string">milvus-standalone</span>
     <span class="hljs-attr">image:</span> <span class="hljs-string">milvusdb/milvus:latest</span>
@@ -319,10 +319,10 @@ openssl req -new -key client.key\
       <span class="hljs-bullet">-</span> <span class="hljs-string">${DOCKER_VOLUME_DIRECTORY:-.}/tls:/milvus/tls</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">${DOCKER_VOLUME_DIRECTORY:-.}/milvus.yaml:/milvus/configs/milvus.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<h5 id="Deploy-Milvus-using-Docker-Compose" class="common-anchor-header">Docker Compose を使用して Milvus をデプロイする</h5><p>以下のコマンドを実行して Milvus をデプロイします:</p>
+<h5 id="Deploy-Milvus-using-Docker-Compose" class="common-anchor-header">Deploy Milvus using Docker Compose</h5><p>Execute the following command to deploy Milvus:</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Setup-for-Milvus-Operator" class="common-anchor-header">Milvus Operator のセットアップ<button data-href="#Setup-for-Milvus-Operator" class="anchor-icon" translate="no">
+<h3 id="Setup-for-Milvus-Operator" class="common-anchor-header">Setup for Milvus Operator<button data-href="#Setup-for-Milvus-Operator" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -337,16 +337,16 @@ openssl req -new -key client.key\
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>作業ディレクトリに証明書ファイルを配置します。ディレクトリ構造は次のようになります:</p>
+    </button></h3><p>Put the certificate files in your working directory. The directory structure should look like this:</p>
 <pre><code translate="no">├── milvus.yaml (<span class="hljs-keyword">to</span> be created later)
 ├── server.pem
 ├── server.<span class="hljs-keyword">key</span>
 └── ca.pem
 <button class="copy-code-btn"></button></code></pre>
-<p>証明書ファイルを使用してシークレットを作成します:</p>
+<p>Create a secret with the certificate files:</p>
 <pre><code translate="no" class="language-bash">kubectl create secret generic certs --from-file=server.pem --from-file=server.key --from-file=ca.pem
 <button class="copy-code-btn"></button></code></pre>
-<p>外部TLSを有効にするには、<code translate="no">milvus.yaml</code> ファイルに以下の設定を追加してください:</p>
+<p>To enable external TLS, add the following configurations in the <code translate="no">milvus.yaml</code> file:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -376,8 +376,8 @@ openssl req -new -key client.key\
         <span class="hljs-attr">mountPath:</span> <span class="hljs-string">/certs</span>
         <span class="hljs-attr">readOnly:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>内部TLSを有効にするには、<code translate="no">milvus.yaml</code> ファイルに以下の設定を追加してください:</p>
-<p><code translate="no">internaltls.sni</code> のフィールドは、お使いの証明書の CommonName に置き換えることを忘れないでください。</p>
+<p>To enable internal TLS, add the following configurations in the <code translate="no">milvus.yaml</code> file:</p>
+<p>Remember to replace the <code translate="no">internaltls.sni</code> field with the CommonName in your certificates.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -409,10 +409,10 @@ openssl req -new -key client.key\
         <span class="hljs-attr">mountPath:</span> <span class="hljs-string">/certs</span>
         <span class="hljs-attr">readOnly:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Milvus CRを作成します:</p>
+<p>create the Milvus CR:</p>
 <pre><code translate="no" class="language-bash">kubectl create -f milvus.yaml
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="setup-for-Milvus-Helm" class="common-anchor-header">Milvus Helm のセットアップ<button data-href="#setup-for-Milvus-Helm" class="anchor-icon" translate="no">
+<h3 id="setup-for-Milvus-Helm" class="common-anchor-header">setup for Milvus Helm<button data-href="#setup-for-Milvus-Helm" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -427,16 +427,16 @@ openssl req -new -key client.key\
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>証明書ファイルを作業ディレクトリに配置します。ディレクトリ構造は次のようになります:</p>
+    </button></h3><p>Put the certificate files in your working directory. The directory structure should look like this:</p>
 <pre><code translate="no">├── values.yaml (<span class="hljs-keyword">to</span> be created later)
 ├── server.pem
 ├── server.<span class="hljs-keyword">key</span>
 └── ca.pem
 <button class="copy-code-btn"></button></code></pre>
-<p>証明書ファイルを使用してシークレットを作成します:</p>
+<p>Create a secret with the certificate files:</p>
 <pre><code translate="no" class="language-bash">kubectl create secret generic certs --from-file=server.pem --from-file=server.key --from-file=ca.pem
 <button class="copy-code-btn"></button></code></pre>
-<p>外部TLSを有効にするには、<code translate="no">values.yaml</code> ファイルに以下の設定を追加してください:</p>
+<p>To enable external TLS, add the following configurations in the <code translate="no">values.yaml</code> file:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
     proxy:
@@ -462,8 +462,8 @@ openssl req -new -key client.key\
     <span class="hljs-attr">mountPath:</span> <span class="hljs-string">/certs</span>
     <span class="hljs-attr">readOnly:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>内部TLSを有効にするには、<code translate="no">values.yaml</code> ファイルに以下の設定を追加します:</p>
-<p><code translate="no">internaltls.sni</code> のフィールドは、お使いの証明書の CommonName に置き換えることを忘れないでください。</p>
+<p>To enable internal TLS, add the following configurations in the <code translate="no">values.yaml</code> file:</p>
+<p>Remember to replace the <code translate="no">internaltls.sni</code> field with the CommonName in your certificates.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
     common:
@@ -485,12 +485,12 @@ openssl req -new -key client.key\
     <span class="hljs-attr">mountPath:</span> <span class="hljs-string">/certs</span>
     <span class="hljs-attr">readOnly:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Milvusのリリースを作成します：</p>
+<p>Create the milvus release:</p>
 <pre><code translate="no" class="language-bash">helm repo add zilliztech https://zilliztech.github.io/milvus-helm/
 helm repo update zilliztech
 helm install my-release zilliztech/milvus --version 5.0.22 -f values.yaml
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Verify-Internal-TLS-enabled" class="common-anchor-header">内部TLSが有効になっていることを確認する<button data-href="#Verify-Internal-TLS-enabled" class="anchor-icon" translate="no">
+<h2 id="Verify-Internal-TLS-enabled" class="common-anchor-header">Verify Internal TLS enabled<button data-href="#Verify-Internal-TLS-enabled" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -505,11 +505,11 @@ helm install my-release zilliztech/milvus --version 5.0.22 -f values.yaml
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>内部TLSを直接確認するのは困難です。Milvusのログを確認することで、内部TLSが有効になっているかどうかを確認できます。</p>
-<p>Milvusのログに、内部TLSが有効になっている場合、次のようなメッセージが表示されます:</p>
+    </button></h2><p>It’s difficult to verify internal TLS directly. You can check the Milvus log to see if internal TLS is enabled.</p>
+<p>In the Milvus log, you should see the following message if internal TLS is enabled:</p>
 <pre><code translate="no"><span class="hljs-selector-attr">[...date time...]</span> <span class="hljs-selector-attr">[INFO]</span> <span class="hljs-selector-attr">[utils/util.go:56]</span> <span class="hljs-selector-attr">[<span class="hljs-string">&quot;Internal TLS Enabled&quot;</span>]</span> <span class="hljs-selector-attr">[value=true]</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Connect-to-the-Milvus-server-with-TLS" class="common-anchor-header">TLS を使用して Milvus サーバーに接続する<button data-href="#Connect-to-the-Milvus-server-with-TLS" class="anchor-icon" translate="no">
+<h2 id="Connect-to-the-Milvus-server-with-TLS" class="common-anchor-header">Connect to the Milvus server with TLS<button data-href="#Connect-to-the-Milvus-server-with-TLS" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -524,8 +524,8 @@ helm install my-release zilliztech/milvus --version 5.0.22 -f values.yaml
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>SDK とのやり取りについては、TLS モードに応じて以下の設定を使用してください。</p>
-<h3 id="One-way-TLS-connection" class="common-anchor-header">一方向の TLS 接続<button data-href="#One-way-TLS-connection" class="anchor-icon" translate="no">
+    </button></h2><p>For SDK interactions, use the following setups depending on the TLS mode.</p>
+<h3 id="One-way-TLS-connection" class="common-anchor-header">One-way TLS connection<button data-href="#One-way-TLS-connection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -540,7 +540,7 @@ helm install my-release zilliztech/milvus --version 5.0.22 -f values.yaml
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">server.pem</code> へのパスを指定し、<code translate="no">server_name</code> が証明書で設定された<code translate="no">CommonName</code> と一致していることを確認してください。</p>
+    </button></h3><p>Provide the path to <code translate="no">server.pem</code> and ensure the <code translate="no">server_name</code> matches the <code translate="no">CommonName</code> configured in the certificate.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -550,7 +550,7 @@ client = MilvusClient(
     server_name=<span class="hljs-string">&quot;localhost&quot;</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Two-way-TLS-connection" class="common-anchor-header">双方向 TLS 接続<button data-href="#Two-way-TLS-connection" class="anchor-icon" translate="no">
+<h3 id="Two-way-TLS-connection" class="common-anchor-header">Two-way TLS connection<button data-href="#Two-way-TLS-connection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -565,7 +565,7 @@ client = MilvusClient(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">client.pem</code> 、<code translate="no">client.key</code> 、および<code translate="no">ca.pem</code> へのパスを指定し、<code translate="no">server_name</code> が証明書で設定された<code translate="no">CommonName</code> と一致していることを確認してください。</p>
+    </button></h3><p>Provide paths to <code translate="no">client.pem</code>, <code translate="no">client.key</code>, and <code translate="no">ca.pem</code>, and ensure the <code translate="no">server_name</code> matches the <code translate="no">CommonName</code> configured in the certificate.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -577,8 +577,8 @@ client = MilvusClient(
     server_name=<span class="hljs-string">&quot;localhost&quot;</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>詳細については、<a href="https://github.com/milvus-io/pymilvus/blob/master/examples/cert/example_tls1.py">example_tls1.py</a>および<a href="https://github.com/milvus-io/pymilvus/blob/master/examples/cert/example_tls2.py">example_tls2.py</a>を参照してください。</p>
-<h2 id="Connect-to-the-Milvus-RESTful-server-with-TLS" class="common-anchor-header">TLS を使用して Milvus RESTful サーバーに接続する<button data-href="#Connect-to-the-Milvus-RESTful-server-with-TLS" class="anchor-icon" translate="no">
+<p>See <a href="https://github.com/milvus-io/pymilvus/blob/master/examples/cert/example_tls1.py">example_tls1.py</a> and <a href="https://github.com/milvus-io/pymilvus/blob/master/examples/cert/example_tls2.py">example_tls2.py</a> for more information.</p>
+<h2 id="Connect-to-the-Milvus-RESTful-server-with-TLS" class="common-anchor-header">Connect to the Milvus RESTful server with TLS<button data-href="#Connect-to-the-Milvus-RESTful-server-with-TLS" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -593,8 +593,8 @@ client = MilvusClient(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>RESTful API の場合、<code translate="no">curl</code> コマンドを使用して TLS を確認できます。</p>
-<h3 id="One-way-TLS-connection" class="common-anchor-header">一方向の TLS 接続<button data-href="#One-way-TLS-connection" class="anchor-icon" translate="no">
+    </button></h2><p>For RESTful APIs, you can check tls by using the <code translate="no">curl</code> command.</p>
+<h3 id="One-way-TLS-connection" class="common-anchor-header">One-way TLS connection<button data-href="#One-way-TLS-connection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -613,7 +613,7 @@ client = MilvusClient(
   -H <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
   https://localhost:8080/v2/vectordb/collections/list
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Two-way-TLS-connection" class="common-anchor-header">双方向 TLS 接続<button data-href="#Two-way-TLS-connection" class="anchor-icon" translate="no">
+<h3 id="Two-way-TLS-connection" class="common-anchor-header">Two-way TLS connection<button data-href="#Two-way-TLS-connection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

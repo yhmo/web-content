@@ -1,9 +1,11 @@
 ---
 id: privilege_group.md
-title: إنشاء مجموعة امتيازات
-summary: لتبسيط عملية منح الامتيازات، يُوصى بدمج عدة امتيازات في مجموعة امتيازات واحدة.
+title: Create Privilege Group
+summary: >-
+  To streamline the process of granting privileges, it is recommended that you
+  combine multiple privileges into a privilege group.
 ---
-<h1 id="Create-Privilege-Group" class="common-anchor-header">إنشاء مجموعة امتيازات<button data-href="#Create-Privilege-Group" class="anchor-icon" translate="no">
+<h1 id="Create-Privilege-Group" class="common-anchor-header">Create Privilege Group<button data-href="#Create-Privilege-Group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -18,8 +20,8 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>لتبسيط عملية منح الامتيازات، يوصى بدمج عدة امتيازات في مجموعة امتيازات واحدة.</p>
-<h2 id="Privilege-group-vs-privileges" class="common-anchor-header">مجموعة الامتيازات مقابل الامتيازات<button data-href="#Privilege-group-vs-privileges" class="anchor-icon" translate="no">
+    </button></h1><p>To streamline the process of granting privileges, it is recommended that you combine multiple privileges into a privilege group.</p>
+<h2 id="Privilege-group-vs-privileges" class="common-anchor-header">Privilege group vs. privileges<button data-href="#Privilege-group-vs-privileges" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -34,20 +36,20 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>تتكون مجموعة الامتيازات من عدة امتيازات.</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/privilege-group-illustrated.png" alt="Privilege Group Illustrated" class="doc-image" id="privilege-group-illustrated" /> 
-   <span>توضيح مجموعة الامتيازات</span>
-  
- </span></p>
-<p>كما هو موضح في الشكل أعلاه، لنفترض أنك بحاجة إلى منح ثلاثة امتيازات مختلفة لدور ما.</p>
+    </button></h2><p>A privilege group consists of multiple privileges.</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/privilege-group-illustrated.png" alt="Privilege Group Illustrated" class="doc-image" id="privilege-group-illustrated" />
+    <span>Privilege Group Illustrated</span>
+  </span>
+</p>
+<p>As shown in the figure above, suppose you need to grant three different privileges to a role.</p>
 <ul>
-<li><p>إذا لم تستخدم مجموعة امتيازات، فستحتاج إلى منح الامتيازات ثلاث مرات.</p></li>
-<li><p>أما إذا استخدمت مجموعة امتيازات، فما عليك سوى إنشاء مجموعة امتيازات وإضافة الامتيازات الثلاثة إلى هذه المجموعة ومنح مجموعة الامتيازات هذه للدور "أ".</p></li>
+<li><p>If you do not use a privilege group, you need to grant the privileges three times.</p></li>
+<li><p>If you use a privilege group, you only need to create a privilege group and add the three privileges to this privilege group and grant the privilege group to Role A.</p></li>
 </ul>
-<p>باستخدام مجموعة الامتيازات، يمكنك منح امتيازات متعددة دفعة واحدة لدور ما.</p>
-<h2 id="Built-in-privilege-groups" class="common-anchor-header">مجموعات الامتيازات المدمجة<button data-href="#Built-in-privilege-groups" class="anchor-icon" translate="no">
+<p>By using a privilege group, you can grant multiple privileges in bulk to a role.</p>
+<h2 id="Built-in-privilege-groups" class="common-anchor-header">Built-in privilege groups<button data-href="#Built-in-privilege-groups" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -62,12 +64,12 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>لتسهيل الاستخدام، يوفر Milvus ما مجموعه 9 مجموعات امتيازات مدمجة على مستوى المجموعة وقاعدة البيانات والمثيل: CollectionReadOnly و CollectionReadWrite و CollectionAdmin و DatabaseReadOnly و DatabaseReadWrite و DatabaseAdmin و ClusterReadOnly و ClusterReadWrite و ClusterAdmin.</p>
+    </button></h2><p>For ease-of-use, Milvus provides a total of 9 built-in privilege groups on the collection, database, and instance level: CollectionReadOnly, CollectionReadWrite, CollectionAdmin, DatabaseReadOnly, DatabaseReadWrite, DatabaseAdmin, ClusterReadOnly, ClusterReadWrite and ClusterAdmin.</p>
 <div class="alert note">
-<p>لا توجد علاقة تسلسلية بين المستويات الثلاثة لمجموعات الامتيازات المدمجة. لا يؤدي تعيين مجموعة امتيازات على مستوى المثيل إلى تعيين الأذونات تلقائيًا لجميع قواعد البيانات والمجموعات التابعة لهذا المثيل. يجب تعيين الامتيازات على مستويي قاعدة البيانات والمجموعة يدويًّا.</p>
+<p>The three levels of built-in privilege groups do not have a cascading relationship. Setting a privilege group at the instance level does not automatically set permissions for all databases and collections under that instance. Privileges at the database and collection levels need to be set manually.</p>
 </div>
-<p>توضح الجداول التالية الامتيازات المضمنة في كل مجموعة امتيازات مدمجة.</p>
-<h3 id="Collection-level" class="common-anchor-header">مستوى المجموعة<button data-href="#Collection-level" class="anchor-icon" translate="no">
+<p>The following tables explains the privileges includes in each of the built-in privilege group.</p>
+<h3 id="Collection-level" class="common-anchor-header">Collection level<button data-href="#Collection-level" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -83,38 +85,38 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
         ></path>
       </svg>
     </button></h3><ul>
-<li><p><strong>CollectionReadOnly (COLL_RO)</strong>: تتضمن امتيازات قراءة بيانات المجموعة</p></li>
-<li><p><strong>CollectionReadWrite (COLL_RW)</strong>: تتضمن امتيازات قراءة وكتابة بيانات المجموعات</p></li>
-<li><p><strong>CollectionAdmin (COLL_ADMIN)</strong>: تتضمن امتيازات قراءة وكتابة بيانات المجموعات وإدارة المجموعات.</p></li>
+<li><p><strong>CollectionReadOnly (COLL_RO)</strong>: includes privileges to read collection data</p></li>
+<li><p><strong>CollectionReadWrite (COLL_RW)</strong>: includes privileges to read and write collection data</p></li>
+<li><p><strong>CollectionAdmin (COLL_ADMIN)</strong>: includes privileges to read and write collection data and manage collections.</p></li>
 </ul>
-<p>يسرد الجدول أدناه الامتيازات المحددة المضمنة في مجموعات الامتيازات المدمجة الثلاث على مستوى المجموعة:</p>
+<p>The table below lists the specific privileges included in the three built-in privilege groups at the collection level:</p>
 <table>
    <tr>
-     <th><p><strong>الامتياز</strong></p></th>
+     <th><p><strong>Privilege</strong></p></th>
      <th><p><strong>CollectionReadOnly</strong></p></th>
-     <th><p><strong>قراءة وكتابة المجموعة</strong></p></th>
+     <th><p><strong>CollectionReadWrite</strong></p></th>
      <th><p><strong>CollectionAdmin</strong></p></th>
    </tr>
    <tr>
-     <td><p>الاستعلام</p></td>
+     <td><p>Query</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>بحث</p></td>
+     <td><p>Search</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>الفهرس التفاصيل</p></td>
+     <td><p>IndexDetail</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>الحصول على حالة التصفية</p></td>
+     <td><p>GetFlushState</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
@@ -138,7 +140,7 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إظهار الأقسام</p></td>
+     <td><p>ShowPartitions</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
@@ -150,109 +152,109 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>وصف المجموعة</p></td>
+     <td><p>DescribeCollection</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>وصف الاسم المستعار</p></td>
+     <td><p>DescribeAlias</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>الحصول على الإحصائيات</p></td>
+     <td><p>GetStatistics</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إنشاء فهرس</p></td>
+     <td><p>CreateIndex</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إزالة الفهرس</p></td>
+     <td><p>DropIndex</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إنشاء قسم</p></td>
+     <td><p>CreatePartition</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إزالة القسم</p></td>
+     <td><p>DropPartition</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>تحميل</p></td>
+     <td><p>Load</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إصدار</p></td>
+     <td><p>Release</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إدراج</p></td>
+     <td><p>Insert</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>حذف</p></td>
+     <td><p>Delete</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إدراج أو تحديث</p></td>
+     <td><p>Upsert</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>استيراد</p></td>
+     <td><p>Import</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>التنظيف</p></td>
+     <td><p>Flush</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>التكثيف</p></td>
+     <td><p>Compaction</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>توزيع الحمل</p></td>
+     <td><p>LoadBalance</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إنشاء اسم مستعار</p></td>
+     <td><p>CreateAlias</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إزالة الاسم المستعار</p></td>
+     <td><p>DropAlias</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
@@ -264,61 +266,61 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>استيراد القائمة</p></td>
+     <td><p>ListImport</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>وصف اللقطة</p></td>
+     <td><p>DescribeSnapshot</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>قائمة اللقطات</p></td>
+     <td><p>ListSnapshots</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إضافة حقل مجموعة</p></td>
+     <td><p>AddCollectionField</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>تعديل مخطط المجموعة</p></td>
+     <td><p>AlterCollectionSchema</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>تحديث المجموعة الخارجية</p></td>
+     <td><p>RefreshExternalCollection</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إنشاء لقطة</p></td>
+     <td><p>CreateSnapshot</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إسقاط لقطة</p></td>
+     <td><p>DropSnapshot</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>استعادة اللقطة</p></td>
+     <td><p>RestoreSnapshot</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
 </table>
-<h3 id="Database-level" class="common-anchor-header">مستوى قاعدة البيانات<button data-href="#Database-level" class="anchor-icon" translate="no">
+<h3 id="Database-level" class="common-anchor-header">Database level<button data-href="#Database-level" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -334,38 +336,38 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
         ></path>
       </svg>
     </button></h3><ul>
-<li><p><strong>DatabaseReadOnly (DB_RO)</strong>: يتضمن امتيازات قراءة بيانات قاعدة البيانات</p></li>
-<li><p><strong>DatabaseReadWrite (DB_RW)</strong>: تتضمن امتيازات قراءة وكتابة بيانات قاعدة البيانات</p></li>
-<li><p><strong>DatabaseAdmin (DB_Admin)</strong>: تتضمن امتيازات قراءة وكتابة بيانات قاعدة البيانات وإدارة قواعد البيانات.</p></li>
+<li><p><strong>DatabaseReadOnly (DB_RO)</strong>: includes privileges to read database data</p></li>
+<li><p><strong>DatabaseReadWrite (DB_RW)</strong>: includes privileges to read and write database data</p></li>
+<li><p><strong>DatabaseAdmin (DB_Admin)</strong>: includes privileges to read and write database data and manage databases.</p></li>
 </ul>
-<p>يسرد الجدول أدناه الامتيازات المحددة المضمنة في مجموعات الامتيازات المدمجة الثلاث على مستوى قاعدة البيانات:</p>
+<p>The table below lists the specific privileges included in the three built-in privilege groups at the database level:</p>
 <table>
    <tr>
-     <th><p><strong>الامتياز</strong></p></th>
+     <th><p><strong>Privilege</strong></p></th>
      <th><p><strong>DatabaseReadOnly</strong></p></th>
      <th><p><strong>DatabaseReadWrite</strong></p></th>
      <th><p><strong>DatabaseAdmin</strong></p></th>
    </tr>
    <tr>
-     <td><p>إظهار المجموعات</p></td>
+     <td><p>ShowCollections</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>وصف قاعدة البيانات</p></td>
+     <td><p>DescribeDatabase</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إنشاء مجموعة</p></td>
+     <td><p>CreateCollection</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إسقاط المجموعة</p></td>
+     <td><p>DropCollection</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
@@ -377,13 +379,13 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إعادة تسمية المجموعة</p></td>
+     <td><p>RenameCollection</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
 </table>
-<h3 id="Cluster-level" class="common-anchor-header">مستوى المجموعة<button data-href="#Cluster-level" class="anchor-icon" translate="no">
+<h3 id="Cluster-level" class="common-anchor-header">Cluster level<button data-href="#Cluster-level" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -399,14 +401,14 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
         ></path>
       </svg>
     </button></h3><ul>
-<li><p><strong>ClusterReadOnly (Cluster_RO)</strong>: يتضمن امتيازات قراءة بيانات المثيل</p></li>
-<li><p><strong>ClusterReadWrite (Cluster_RW)</strong>: يتضمن امتيازات قراءة وكتابة بيانات المثيلات</p></li>
-<li><p><strong>ClusterAdmin (Cluster_Admin)</strong>: يتضمن امتيازات قراءة وكتابة بيانات المثيلات وإدارة المثيلات.</p></li>
+<li><p><strong>ClusterReadOnly (Cluster_RO)</strong>: includes privileges to read instance data</p></li>
+<li><p><strong>ClusterReadWrite (Cluster_RW)</strong>: includes privileges to read and write instance data</p></li>
+<li><p><strong>ClusterAdmin (Cluster_Admin)</strong>: includes privileges to read and write instance data and manage instances.</p></li>
 </ul>
-<p>يسرد الجدول أدناه الامتيازات المحددة المضمنة في مجموعات الامتيازات المدمجة الثلاث على مستوى المثيل:</p>
+<p>The table below lists the specific privileges included in the three built-in privilege groups at the instance level:</p>
 <table>
    <tr>
-     <th><p><strong>الامتياز</strong></p></th>
+     <th><p><strong>Privilege</strong></p></th>
      <th><p><strong>ClusterReadOnly</strong></p></th>
      <th><p><strong>ClusterReadWrite</strong></p></th>
      <th><p><strong>ClusterAdmin</strong></p></th>
@@ -418,73 +420,73 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إنشاء الملكية</p></td>
+     <td><p>CreateOwnership</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>تحديث المستخدم</p></td>
+     <td><p>UpdateUser</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إلغاء الملكية</p></td>
+     <td><p>DropOwnership</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>تحديد الملكية</p></td>
+     <td><p>SelectOwnership</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إدارة الملكية</p></td>
+     <td><p>ManageOwnership</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>تحديد المستخدم</p></td>
+     <td><p>SelectUser</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>النسخ الاحتياطي لـ RBAC</p></td>
+     <td><p>BackupRBAC</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>استعادة RBAC</p></td>
+     <td><p>RestoreRBAC</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إنشاء مجموعة موارد</p></td>
+     <td><p>CreateResourceGroup</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إزالة مجموعة الموارد</p></td>
+     <td><p>DropResourceGroup</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>تحديث مجموعات الموارد</p></td>
+     <td><p>UpdateResourceGroups</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>وصف مجموعة الموارد</p></td>
+     <td><p>DescribeResourceGroup</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
@@ -496,25 +498,25 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>نقل العقدة</p></td>
+     <td><p>TransferNode</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>نسخة متماثلة للنقل</p></td>
+     <td><p>TransferReplica</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إنشاء قاعدة البيانات</p></td>
+     <td><p>CreateDatabase</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>حذف قاعدة البيانات</p></td>
+     <td><p>DropDatabase</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
@@ -526,13 +528,13 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إنشاء مجموعة امتيازات</p></td>
+     <td><p>CreatePrivilegeGroup</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إزالة مجموعة الامتيازات</p></td>
+     <td><p>DropPrivilegeGroup</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
@@ -544,7 +546,7 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>تشغيل مجموعة الامتيازات</p></td>
+     <td><p>OperatePrivilegeGroup</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
@@ -562,55 +564,55 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إضافة مورد ملف</p></td>
+     <td><p>AddFileResource</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إزالة مورد الملف</p></td>
+     <td><p>RemoveFileResource</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>بيانات اللقطة المثبتة</p></td>
+     <td><p>PinSnapshotData</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>إلغاء تثبيت بيانات اللقطة</p></td>
+     <td><p>UnpinSnapshotData</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>تحديث تكوين النسخ المتماثل</p></td>
+     <td><p>UpdateReplicateConfiguration</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>استعادة لقطة خارجية</p></td>
+     <td><p>RestoreExternalSnapshot</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>تصدير لقطة</p></td>
+     <td><p>ExportSnapshot</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
    <tr>
-     <td><p>استيراد سجلات البين</p></td>
+     <td><p>ImportBinlog</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✔️</p></td>
    </tr>
 </table>
-<h2 id="Procedures" class="common-anchor-header">الإجراءات<button data-href="#Procedures" class="anchor-icon" translate="no">
+<h2 id="Procedures" class="common-anchor-header">Procedures<button data-href="#Procedures" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -625,8 +627,8 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يمكنك إنشاء مجموعة امتيازات ثم إضافة امتيازات إلى هذه المجموعة.</p>
-<h3 id="Create-a-privilege-group" class="common-anchor-header">إنشاء مجموعة امتيازات<button data-href="#Create-a-privilege-group" class="anchor-icon" translate="no">
+    </button></h2><p>You can create a privilege group and then add privileges to the privilege group.</p>
+<h3 id="Create-a-privilege-group" class="common-anchor-header">Create a privilege group<button data-href="#Create-a-privilege-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -641,13 +643,13 @@ summary: لتبسيط عملية منح الامتيازات، يُوصى بدم
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يوضح المثال التالي كيفية إنشاء مجموعة امتيازات باسم <code translate="no">privilege_group_1</code>.</p>
+    </button></h3><p>The following example demonstrates how to create a privilege group named <code translate="no">privilege_group_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#go">   Go</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#go">Go</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 client.create_privilege_group(group_name=<span class="hljs-string">&#x27;privilege_group_1&#x27;</span>)
@@ -679,7 +681,7 @@ client.createPrivilegeGroup(CreatePrivilegeGroupReq.builder()
     &quot;privilegeGroupName&quot;:&quot;privilege_group_1&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Add-privileges-to-a-privilege-group" class="common-anchor-header">إضافة امتيازات إلى مجموعة امتيازات<button data-href="#Add-privileges-to-a-privilege-group" class="anchor-icon" translate="no">
+<h3 id="Add-privileges-to-a-privilege-group" class="common-anchor-header">Add privileges to a privilege group<button data-href="#Add-privileges-to-a-privilege-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -694,13 +696,13 @@ client.createPrivilegeGroup(CreatePrivilegeGroupReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يوضح المثال التالي كيفية إضافة الامتيازات <code translate="no">Query</code> و <code translate="no">Search</code> إلى مجموعة الامتيازات <code translate="no">privilege_group_1</code> التي تم إنشاؤها للتو.</p>
+    </button></h3><p>The following example demonstrates how to add privileges <code translate="no">Query</code> and <code translate="no">Search</code> to the privilege group <code translate="no">privilege_group_1</code> that is just created.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#go">   Go</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#go">Go</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 client.add_privileges_to_group(group_name=<span class="hljs-string">&#x27;privilege_group_1&#x27;</span>, privileges=[<span class="hljs-string">&#x27;Query&#x27;</span>, <span class="hljs-string">&#x27;Search&#x27;</span>])
@@ -737,7 +739,7 @@ client.addPrivilegesToGroup(AddPrivilegesToGroupReq.builder()
     &quot;privileges&quot;:[&quot;Query&quot;, &quot;Search&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Remove-privileges-from-a-privilege-group" class="common-anchor-header">إزالة امتيازات من مجموعة امتيازات<button data-href="#Remove-privileges-from-a-privilege-group" class="anchor-icon" translate="no">
+<h3 id="Remove-privileges-from-a-privilege-group" class="common-anchor-header">Remove privileges from a privilege group<button data-href="#Remove-privileges-from-a-privilege-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -752,13 +754,13 @@ client.addPrivilegesToGroup(AddPrivilegesToGroupReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يوضح المثال التالي كيفية إزالة الامتياز <code translate="no">Search</code> من مجموعة الامتيازات <code translate="no">privilege_group_1</code>.</p>
+    </button></h3><p>The following example demonstrates how to remove the privilege <code translate="no">Search</code> from the privilege group <code translate="no">privilege_group_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#go">   Go</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#go">Go</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 client.remove_privileges_from_group(group_name=<span class="hljs-string">&#x27;privilege_group_1&#x27;</span>, privileges=[<span class="hljs-string">&#x27;Search&#x27;</span>])
@@ -793,7 +795,7 @@ client.removePrivilegesFromGroup(RemovePrivilegesFromGroupReq.builder()
     &quot;privileges&quot;:[&quot;Search&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="List-privilege-groups" class="common-anchor-header">سرد مجموعات الامتيازات<button data-href="#List-privilege-groups" class="anchor-icon" translate="no">
+<h3 id="List-privilege-groups" class="common-anchor-header">List privilege groups<button data-href="#List-privilege-groups" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -808,13 +810,13 @@ client.removePrivilegesFromGroup(RemovePrivilegesFromGroupReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يوضح المثال التالي كيفية سرد جميع مجموعات الامتيازات الموجودة.</p>
+    </button></h3><p>The following example demonstrates how to list all existing privilege groups.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#go">   Go</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#go">Go</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 client.list_privilege_groups()
@@ -844,10 +846,10 @@ List&lt;PrivilegeGroup&gt; groups = resp.getPrivilegeGroups();
 --header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
 -d <span class="hljs-string">&#x27;{}&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>فيما يلي مثال على الناتج.</p>
+<p>Below is an example output.</p>
 <pre><code translate="no" class="language-bash">PrivilegeGroupItem: &lt;privilege_group:privilege_group_1&gt;, &lt;privileges:(<span class="hljs-string">&#x27;Search&#x27;</span>, <span class="hljs-string">&#x27;Query&#x27;</span>)&gt;
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Drop-a-privilege-group" class="common-anchor-header">إزالة مجموعة امتيازات<button data-href="#Drop-a-privilege-group" class="anchor-icon" translate="no">
+<h3 id="Drop-a-privilege-group" class="common-anchor-header">Drop a privilege group<button data-href="#Drop-a-privilege-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -862,13 +864,13 @@ List&lt;PrivilegeGroup&gt; groups = resp.getPrivilegeGroups();
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يوضح المثال التالي كيفية حذف مجموعة الامتيازات <code translate="no">privilege_group_1</code>.</p>
+    </button></h3><p>The following example demonstrates how to drop the privilege group <code translate="no">privilege_group_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#go">   Go</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#go">Go</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 client.drop_privilege_group(group_name=<span class="hljs-string">&#x27;privilege_group_1&#x27;</span>)

@@ -1,11 +1,11 @@
 ---
 id: index_selection_nodejs.md
-title: 'プロンプト: Milvus インデックスの選択 (Node.js)'
+title: 'Prompt: Milvus Index Selection (Node.js)'
 summary: >-
-  AIコーディングアシスタントが、Node.js SDK を使用して JavaScript または TypeScript で Milvus
-  インデックスを選択および設定するためのルール。
+  Rules for AI coding assistants to choose and configure Milvus indexes in
+  JavaScript or TypeScript using the Node.js SDK.
 ---
-<h1 id="Index-Selection-Nodejs" class="common-anchor-header">インデックスの選択 (Node.js)<button data-href="#Index-Selection-Nodejs" class="anchor-icon" translate="no">
+<h1 id="Index-Selection-Nodejs" class="common-anchor-header">Index Selection (Node.js)<button data-href="#Index-Selection-Nodejs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,8 +20,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">@zilliz/milvus2-sdk-node</code> の「<code translate="no">MilvusClient</code> 」を使用して、JavaScript または TypeScript で Milvus インデックス（AUTOINDEX、HNSW、DISKANN、IVF、スパースインデックスなど）を選択・調整するための決定ガイドおよび設定ルールです。以下のプロンプト全文を AI ツールにコピーして、これらのルールを自動的に適用してください。すべてのプロンプトの概要については、<a href="/docs/ja/milvus_for_agents.md">「AI プロンプト」</a>を参照してください。</p>
-<h2 id="How-to-use-this-prompt" class="common-anchor-header">このプロンプトの使用方法<button data-href="#How-to-use-this-prompt" class="anchor-icon" translate="no">
+    </button></h1><p>Decision guides and configuration rules for choosing and tuning Milvus indexes in JavaScript or TypeScript using <code translate="no">MilvusClient</code> from <code translate="no">@zilliz/milvus2-sdk-node</code>, including AUTOINDEX, HNSW, DISKANN, IVF, and sparse indexes. Copy the full prompt below into your AI tool to apply these rules automatically. For an overview of all prompts, see <a href="/docs/ja/milvus_for_agents.md">AI Prompts</a>.</p>
+<h2 id="How-to-use-this-prompt" class="common-anchor-header">How to use this prompt<button data-href="#How-to-use-this-prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -37,12 +37,12 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ol>
-<li>以下の「プロンプト<a href="#full-prompt">全文</a>」セクションから<a href="#full-prompt">プロンプト全文</a>を<strong>コピーしてください</strong>。</li>
-<li>AIツールが指定する場所に<strong>保存してください</strong>。配置の詳細については、<a href="/docs/ja/milvus_for_agents.md">環境表</a>を参照してください。</li>
-<li>AIアシスタントは、Milvusコードを生成またはレビューする際に、これらのルールを自動的に適用します。</li>
+<li><strong>Copy</strong> the full prompt from the <a href="#full-prompt">Full prompt</a> section below.</li>
+<li><strong>Save</strong> it to the location your AI tool expects — see the <a href="/docs/ja/milvus_for_agents.md">environment table</a> for placement details.</li>
+<li>Your AI assistant will automatically apply these rules when generating or reviewing Milvus code.</li>
 </ol>
-<p><strong>Cursor</strong>ユーザーの場合：「<a href="#full-prompt">完全なプロンプト</a>」セクションからプロンプトをコピーし、プロジェクト内の `<code translate="no">.cursor/rules/</code> ` に保存してください。</p>
-<h2 id="Full-prompt" class="common-anchor-header">プロンプト全文<button data-href="#Full-prompt" class="anchor-icon" translate="no">
+<p>For <strong>Cursor</strong> users: copy the prompt from the <a href="#full-prompt">Full prompt</a> section and save it under <code translate="no">.cursor/rules/</code> in your project.</p>
+<h2 id="Full-prompt" class="common-anchor-header">Full prompt<button data-href="#Full-prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -273,4 +273,4 @@ Before finishing, verify:
 - [ ] Index parameters are reasonable (for example, HNSW stock defaults are M=30 and efConstruction=360; tune explicit overrides for the workload)
 - [ ] No hardcoded SDK version numbers; advise checking npm
 <button class="copy-code-btn"></button></code></pre>
-<p>HNSWのデフォルト設定、許容範囲、および検索制約については、「<a href="/docs/ja/hnsw.md#Index-params">HNSWインデックスパラメータ</a>」を参照してください。</p>
+<p>For HNSW defaults, accepted ranges, and search constraints, see <a href="/docs/ja/hnsw.md#Index-params">HNSW index params</a>.</p>

@@ -1,10 +1,12 @@
 ---
 id: force-merge.md
-title: 강제 병합 압축Compatible with Milvus 3.0.x
-summary: 강제 병합 압축을 사용하여 작은 세그먼트를 통합함으로써 쿼리 성능과 저장 효율성을 향상시킵니다.
+title: Force Merge CompactionCompatible with Milvus 3.0.x
+summary: >-
+  Use force merge compaction to consolidate small segments and improve query
+  performance and storage efficiency.
 beta: Milvus 3.0.x
 ---
-<h1 id="Force-Merge-Compaction" class="common-anchor-header">강제 병합 압축<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Force-Merge-Compaction" class="anchor-icon" translate="no">
+<h1 id="Force-Merge-Compaction" class="common-anchor-header">Force Merge Compaction<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Force-Merge-Compaction" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,11 +21,11 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>강제 병합은 작고 파편화된 세그먼트를 더 적고 큰 세그먼트로 통합하여 쿼리 성능과 저장 효율성을 향상시키도록 설계되었습니다. 이 가이드에서는 강제 병합 압축을 사용하는 방법을 설명합니다.</p>
+    </button></h1><p>Force Merge is designed to consolidate small and fragmented segments into fewer and larger ones to improve query performance and storage efficiency. This guide explains how to use force merge compaction.</p>
 <div class="alert note">
-<p>이 기능은 공개 미리 보기 단계에 있습니다. 운영 환경에서는 사용하지 마십시오.</p>
+<p>This feature is in public preview. Do not use it in production environments.</p>
 </div>
-<h2 id="Overview" class="common-anchor-header">개요<button data-href="#Overview" class="anchor-icon" translate="no">
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -38,18 +40,18 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">maxSize</code> 표준 <a href="https://milvus.io/api-reference/pymilvus/v2.6.x/MilvusClient/Management/compact.md">압축은</a> 다대일(many-to-one) 병합을 통해 세그먼트 크기를 구성된 최대 세그먼트 크기( <code translate="no">maxSize</code> ) 수준으로 유지하지만, 제한을 초과하지 않고는 더 이상 병합할 수 없는 중간 크기의 파편이 남을 수 있습니다. 예를 들어, 아래 그림과 같이 컬렉션에 2MB 세그먼트가 5개 있고 ‘최대 세그먼트 크기( )’가 3MB인 경우, 두 세그먼트를 병합하면 한도를 초과하게 되므로 표준 압축으로는 세그먼트 수를 더 줄일 수 없고, 조각난 레이아웃이 그대로 유지됩니다.</p>
-<p>강제 병합(Force merge)은 ‘ <code translate="no">target_size</code> ’ 매개변수를 추가하며, 가능한 경우 엄격한 허용 오차 범위 내에서 세그먼트를 원하는 크기로 재구성할 수 있도록 지원합니다. 아래 그림에서 볼 수 있듯이, 지정된 <code translate="no">target_size</code> 가 4MB인 경우, 2MB 크기의 작은 세그먼트 5개를 더 큰 세그먼트로 병합할 수 있습니다. 이를 통해 과도한 세그먼트 수를 줄이고, 기본 <code translate="no">maxSize</code> 설정보다 큰 목표 크기를 지원하며, 목표 크기가 매우 큰 경우 시스템이 현재 하드웨어 및 QueryNode 토폴로지에 적합한 출력 크기와 세그먼트 수를 선택할 수 있게 합니다.</p>
-<p>어떤 압축 방법을 사용해야 하는지 이해하려면 <a href="#faq">FAQ를</a> 참조하십시오.</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v3.0.x/assets/compaction.png" alt="R8eow3kaqhktokblcmocnvxmnee" class="doc-image" id="r8eow3kaqhktokblcmocnvxmnee" /> 
-   <span>R8eow3kaqhktokblcmocnvxmnee</span>
-  
- </span></p>
-<p>강제 병합 압축은 기존 <a href="https://milvus.io/api-reference/pymilvus/v2.6.x/MilvusClient/Management/compact.md"><code translate="no">Compaction</code></a> API에 ` <code translate="no">target_size</code> ` 매개변수를 추가합니다. 이 기능은 완벽한 하위 호환성을 보장합니다. 즉, ` <code translate="no">target_size</code> ` 매개변수가 없는 기존 압축 호출은 이전과 동일하게 작동합니다.</p>
-<p>강제 병합은 비동기적으로 작동합니다. 실행 중에 I/O 및 메모리 리소스를 소모하지만, 검색이나 쿼리 작업을 차단하지는 않습니다.</p>
-<h2 id="Use-Force-Merge-Compaction" class="common-anchor-header">강제 병합 압축 사용<button data-href="#Use-Force-Merge-Compaction" class="anchor-icon" translate="no">
+    </button></h2><p>Standard <a href="https://milvus.io/api-reference/pymilvus/v2.6.x/MilvusClient/Management/compact.md">compaction</a> keeps segment sizes near the configured <code translate="no">maxSize</code> through many-to-one merges, but it can still leave mid-sized fragments that cannot be merged further without exceeding limits. For example, as illustrated below, if a collection has five 2 MB segments and <code translate="no">maxSize</code> is 3 MB, merging any two segments would exceed the limit, so standard compaction cannot further reduce the segment count and the fragmented layout remains.</p>
+<p>Force merge adds a <code translate="no">target_size</code> parameter and supports reorganizing segments toward the desired size within a tight tolerance when possible. As illustrated below, if the specified <code translate="no">target_size</code> is 4 MB, the five 2 MB small segments can be further merged into fewer larger segments. This reduces excess segment counts, supports targets larger than the default <code translate="no">maxSize</code> settings, and, when the target is very large, lets the system choose a practical output size and segment count for the current hardware and QueryNode topology.</p>
+<p>To understand which compaction method to use, see <a href="#faq">FAQ</a>.</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v3.0.x/assets/compaction.png" alt="R8eow3kaqhktokblcmocnvxmnee" class="doc-image" id="r8eow3kaqhktokblcmocnvxmnee" />
+    <span>R8eow3kaqhktokblcmocnvxmnee</span>
+  </span>
+</p>
+<p>Force merge compaction extends the existing <a href="https://milvus.io/api-reference/pymilvus/v2.6.x/MilvusClient/Management/compact.md"><code translate="no">Compaction</code></a> API with a <code translate="no">target_size</code> parameter. It is fully backward-compatible: existing compaction calls without <code translate="no">target_size</code> continue to work as before.</p>
+<p>Force merge operates asynchronously. It does not block search or query operations, though it consumes I/O and memory resources during execution.</p>
+<h2 id="Use-Force-Merge-Compaction" class="common-anchor-header">Use Force Merge Compaction<button data-href="#Use-Force-Merge-Compaction" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -64,7 +66,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Prerequisites" class="common-anchor-header">필수 조건<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Prerequisites" class="common-anchor-header">Prerequisites<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -80,10 +82,10 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h3><ul>
-<li><p>Milvus 버전 3.0 이상</p></li>
-<li><p>PyMilvus 3.0 이상</p></li>
+<li><p>Milvus version 3.0 or later</p></li>
+<li><p>PyMilvus 3.0 or later</p></li>
 </ul>
-<h3 id="Global-Configuration" class="common-anchor-header">전역 구성<button data-href="#Global-Configuration" class="anchor-icon" translate="no">
+<h3 id="Global-Configuration" class="common-anchor-header">Global Configuration<button data-href="#Global-Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -98,7 +100,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>다음 구성 매개변수는 강제 병합 동작을 제어합니다. Milvus 구성 파일이나 환경 변수를 통해 설정하십시오.</p>
+    </button></h3><p>The following configuration parameters control Force Merge behavior. Set them in the Milvus configuration file or via environment variables.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">dataCoord:</span>
   <span class="hljs-attr">segment:</span>
     <span class="hljs-attr">maxSize:</span> <span class="hljs-number">512</span>         <span class="hljs-comment"># Default segment max size (MB).</span>
@@ -120,33 +122,33 @@ beta: Milvus 3.0.x
 <button class="copy-code-btn"></button></code></pre>
 <table>
    <tr>
-     <th><p>매개변수</p></th>
-     <th><p>기본값</p></th>
-     <th><p>설명</p></th>
+     <th><p>Parameter</p></th>
+     <th><p>Default Value</p></th>
+     <th><p>Description</p></th>
    </tr>
    <tr>
      <td><p><code translate="no">dataCoord.segment.maxSize</code></p></td>
      <td><p>1024</p></td>
-     <td><p>MB 단위의 기본 세그먼트 최대 크기입니다. ` <code translate="no">target_size</code> `가 0이거나 생략된 경우 목표값으로 사용됩니다. 또한 명시적인 ` <code translate="no">target_size</code>`에 허용되는 최소값으로도 사용됩니다.</p></td>
+     <td><p>Default segment max size in MB. Used as the target when <code translate="no">target_size</code> is 0 or omitted. Also serves as the minimum allowed value for explicit <code translate="no">target_size</code>.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">dataCoord.compaction.maxFullSegmentThreshold</code></p></td>
      <td><p>100</p></td>
-     <td><p>알고리즘 선택을 위한 세그먼트 수 임계값. 세그먼트 수가 이 값을 초과하면 Milvus는 병합 계획 수립을 위해 더 빠른 탐욕적 알고리즘을 사용합니다.</p><ul><li><p><strong>표준 알고리즘</strong> (세그먼트 수가 <code translate="no">dataCoord.compaction.maxFullSegmentThreshold</code> 이하일 때 사용): 더 최적화된 병합 결과를 산출하지만 계산 시간이 더 오래 걸립니다.</p></li><li><p><strong>탐욕적 알고리즘</strong> (세그먼트 수가 <code translate="no">dataCoord.compaction.maxFullSegmentThreshold</code> 보다 클 때 사용): 세그먼트 그룹화가 약간 덜 최적화되는 대신 계획 수립을 훨씬 빠르게 완료합니다.</p></li></ul></td>
+     <td><p>Segment count threshold for algorithm selection. When the number of segments exceeds this value, Milvus uses a faster greedy algorithm for merge planning.</p><ul><li><p><strong>Standard algorithm</strong> (used when segment count &lt;= <code translate="no">dataCoord.compaction.maxFullSegmentThreshold</code>): produces more optimal merge results but takes longer to compute.</p></li><li><p><strong>Greedy algorithm</strong> (used when segment count &gt; <code translate="no">dataCoord.compaction.maxFullSegmentThreshold</code>): completes planning much faster at the cost of slightly less optimal segment grouping.</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code translate="no">dataCoord.compaction.forceMerge.datanodeMemoryFactor</code></p></td>
      <td><p>4.0</p></td>
-     <td><p>DataNode 메모리는 이 계수로 나뉘어 시스템이 허용할 수 있는 최대 세그먼트 크기가 계산됩니다.</p><ul><li><p>값이 클수록 병합에 할당되는 메모리는 줄어들지만 다른 DataNode 작업에 더 많은 메모리를 할당할 수 있어 노드 안정성이 향상됩니다.</p></li><li><p>값이 작을수록 더 큰 병합이 가능하지만 메모리 부하가 증가합니다.</p></li><li><p>예를 들어, 기본 계수 4.0과 16GB 메모리를 가진 DataNode의 경우, 병합 예산은 4GB입니다. 즉, 단일 작업에서 병합되는 세그먼트의 총 크기는 4GB를 초과할 수 없습니다.</p></li></ul></td>
+     <td><p>DataNode memory is divided by this factor to calculate the largest segment size the system can allow.</p><ul><li><p>A larger value allocates less memory to merging but leaves more for other DataNode operations, improving  node stability.</p></li><li><p>A smaller value allows larger merges but increases memory pressure.</p></li><li><p>For example, with the default factor of 4.0 and a DataNode with 16 GB memory, the merge budget is 4 GB. This means the total size of segments being merged in a single operation cannot exceed 4 GB.</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code translate="no">dataCoord.compaction.forceMerge.querynodeMemoryFactor</code></p></td>
      <td><p>4.0</p></td>
-     <td><p>최소 QueryNode 메모리는 이 계수로 나뉩니다. 자동 크기 계산(<code translate="no">target_size=max_int64</code>) 중에 사용되어 병합된 세그먼트가 QueryNode에 로드될 수 있도록 보장합니다.</p><ul><li><p>값이 클수록 세그먼트 크기가 작아져 쿼리 노드에서 로드하기가 더 쉬워집니다.</p></li><li><p>값이 작을수록 더 큰 세그먼트가 생성되지만, 메모리 제약이 있는 쿼리 노드에서는 로드 실패가 발생할 수 있습니다.</p></li><li><p>예를 들어, 기본 계수 4.0이고 가장 작은 QueryNode의 메모리가 16 GB인 경우, 자동 계산된 목표 크기는 4 GB를 초과하지 않습니다. 이를 통해 Force Merge가 QueryNode가 로드할 수 없을 정도로 큰 세그먼트를 생성하는 것을 방지합니다.</p></li></ul></td>
+     <td><p>The minimum QueryNode memory is divided by this factor. Used during automatic size calculation (<code translate="no">target_size=max_int64</code>) to ensure that merged segments can be loaded by QueryNodes.</p><ul><li><p>A larger value produces smaller segments that are easier for QueryNodes to load.</p></li><li><p>A smaller value allows larger segments but may cause load failures on memory-constrained QueryNodes.</p></li><li><p>For example, with the default factor of 4.0 and the smallest QueryNode having 16 GB memory, the auto-calculated target size will not exceed 4 GB. This prevents Force Merge from producing segments so large that QueryNodes cannot load them.</p></li></ul></td>
    </tr>
 </table>
-<p>Milvus 클러스터에 위의 변경 사항을 적용하려면 <a href="/docs/ko/configure-helm.md#Configure-Milvus-via-configuration-file">Helm을 사용하여 Milvus 구성</a> 및 <a href="/docs/ko/configure_operator.md">Milvus Operator를 사용하여 Milvus 구성의</a> 단계를 따르십시오.</p>
-<h3 id="Trigger-Force-Merge-Compaction" class="common-anchor-header">Force Merge 압축 트리거<button data-href="#Trigger-Force-Merge-Compaction" class="anchor-icon" translate="no">
+<p>To apply the above changes to your Milvus cluster, please follow the steps in <a href="/docs/ko/configure-helm.md#Configure-Milvus-via-configuration-file">Configure Milvus with Helm</a> and <a href="/docs/ko/configure_operator.md">Configure Milvus with Milvus Operators</a>.</p>
+<h3 id="Trigger-Force-Merge-Compaction" class="common-anchor-header">Trigger Force Merge Compaction<button data-href="#Trigger-Force-Merge-Compaction" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -161,8 +163,8 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">target_size</code> 매개변수를 사용하여 <code translate="no">compact()</code> 를 호출하면 강제 병합 압축을 트리거할 수 있습니다. 매개변수에 대한 자세한 내용은 아래의 <a href="#parameter-reference">‘매개변수 참조’를</a> 참조하십시오.</p>
-<p>사용 가능한 강제 병합 압축 모드는 세 가지입니다:</p>
+    </button></h3><p>You trigger Force Merge compaction by calling <code translate="no">compact()</code> with the <code translate="no">target_size</code> parameter. For parameter details, see <a href="#parameter-reference">Parameter reference</a> below.</p>
+<p>Three force merge compaction modes are available:</p>
 <pre><code translate="no" class="language-plaintext">compact(&quot;my_collection&quot;, target_size=?)
 │
 ├─ Mode 1: target_size = 0 (or omitted)
@@ -177,8 +179,8 @@ beta: Milvus 3.0.x
    Auto-calculates optimal size based on
    segment distribution and node memory
 <button class="copy-code-btn"></button></code></pre>
-<p>다음은 각 강제 병합 압축 모드의 사용 방법을 보여주는 예시입니다.</p>
-<h4 id="Default-standard-compaction" class="common-anchor-header">기본값(표준 압축)</h4><pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
+<p>The following are examples to show how to use each force merge compaction mode.</p>
+<h4 id="Default-standard-compaction" class="common-anchor-header">Default (standard compaction)</h4><pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
     uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
@@ -188,13 +190,13 @@ client = MilvusClient(
 <span class="hljs-comment"># Standard compaction — uses config maxSize (default 1024 MB)</span>
 job_id = client.compact(<span class="hljs-string">&quot;target_collection&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="Explicit-target-size" class="common-anchor-header">명시적 대상 크기</h4><pre><code translate="no" class="language-python"><span class="hljs-comment"># Merge segments to approximately 2 GB each</span>
+<h4 id="Explicit-target-size" class="common-anchor-header">Explicit target size</h4><pre><code translate="no" class="language-python"><span class="hljs-comment"># Merge segments to approximately 2 GB each</span>
 job_id = client.compact(
     <span class="hljs-string">&quot;target_collection&quot;</span>,
     target_size=<span class="hljs-string">&quot;2048&quot;</span>  <span class="hljs-comment"># The unit is MB</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="Automatic-size-calculation" class="common-anchor-header">자동 크기 계산</h4><pre><code translate="no" class="language-python"><span class="hljs-comment"># Let Milvus determine the optimal segment size</span>
+<h4 id="Automatic-size-calculation" class="common-anchor-header">Automatic size calculation</h4><pre><code translate="no" class="language-python"><span class="hljs-comment"># Let Milvus determine the optimal segment size</span>
 max_int64 = (<span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">63</span>) - <span class="hljs-number">1</span>
 job_id = client.compact(
     <span class="hljs-string">&quot;target_collection&quot;</span>,
@@ -202,28 +204,28 @@ job_id = client.compact(
 )
 <button class="copy-code-btn"></button></code></pre>
 <p><a id="parameter-reference"></a></p>
-<h4 id="Parameter-reference" class="common-anchor-header">매개변수 참조</h4><p>다음 표에서는 매개변수에 대해 설명합니다.</p>
+<h4 id="Parameter-reference" class="common-anchor-header">Parameter reference</h4><p>The following table explains the parameters.</p>
 <table>
    <tr>
-     <th><p><strong>매개변수</strong></p></th>
-     <th><p><strong>유형</strong></p></th>
-     <th><p><strong>설명</strong></p></th>
+     <th><p><strong>Parameter</strong></p></th>
+     <th><p><strong>Type</strong></p></th>
+     <th><p><strong>Description</strong></p></th>
    </tr>
    <tr>
      <td><p><code translate="no">collection_name</code></p></td>
      <td><p>str</p></td>
-     <td><p>필수. 압축할 컬렉션의 이름입니다.</p></td>
+     <td><p>Required. The name of the collection to compact.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">target_size</code></p></td>
      <td><p>int</p></td>
-     <td><p>선택 사항. 대상 세그먼트 크기(MB 단위). 이 매개변수의 값에는 다음 3가지 옵션이 있습니다:</p><ul><li><p><strong>0 또는 생략</strong>: 구성된 세그먼트 크기( <code translate="no">dataCoord.segment.maxSize</code> )를 사용합니다(기본값: 1024 MB). 표준 압축과 동일합니다.</p></li><li><p><strong>명시적 값</strong>: 세그먼트를 지정된 크기(예: 2048)에 근사하게 병합합니다. 이 값은 구성된 <code translate="no">dataCoord.segment.maxSize</code> 보다 크거나 같아야 합니다.</p></li><li><p><strong>max_int64 ((1 &lt;&lt; 63) - 1)</strong>: 현재 세그먼트 분포와 사용 가능한 노드 리소스를 기반으로 최적의 크기를 자동으로 계산합니다.</p></li></ul></td>
+     <td><p>Optional. The target segment size in MB. There are 3 options of the parameter value:</p><ul><li><p><strong>0 or omitted</strong>: Uses the configured <code translate="no">dataCoord.segment.maxSize</code> (default: 1024 MB). Equivalent to standard compaction.</p></li><li><p><strong>Explicit value</strong> : Merges segments to approximately the specified size in MB (eg. 2048). Must be greater than or equal to the configured <code translate="no">dataCoord.segment.maxSize</code>.</p></li><li><p><strong>max_int64 ((1 << 63) - 1)</strong>: Automatically calculates the optimal size based on current segment distribution and available node resources.</p></li></ul></td>
    </tr>
 </table>
 <div class="alert note">
-<p>지정된 <code translate="no">target_size</code> 가 구성된 <code translate="no">dataCoord.segment.maxSize</code> 보다 작으면, 요청은 오류와 함께 거부됩니다.</p>
+<p>If the specified <code translate="no">target_size</code> is less than the configured <code translate="no">dataCoord.segment.maxSize</code>, the request is rejected with an error.</p>
 </div>
-<h3 id="Check-Compaction-Progress" class="common-anchor-header">압축 진행 상황 확인<button data-href="#Check-Compaction-Progress" class="anchor-icon" translate="no">
+<h3 id="Check-Compaction-Progress" class="common-anchor-header">Check Compaction Progress<button data-href="#Check-Compaction-Progress" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -238,12 +240,12 @@ job_id = client.compact(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>강제 병합(Force Merge) 압축은 비동기 방식으로 실행됩니다. 반환된 작업 ID를 사용하여 진행 상황을 확인하십시오:</p>
+    </button></h3><p>Force Merge compaction runs asynchronously. Use the returned job ID to check progress:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Check compaction state</span>
 state = client.get_compaction_state(job_id)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;State: <span class="hljs-subst">{state}</span>&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Best-practices" class="common-anchor-header">모범 사례<button data-href="#Best-practices" class="anchor-icon" translate="no">
+<h2 id="Best-practices" class="common-anchor-header">Best practices<button data-href="#Best-practices" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -259,13 +261,13 @@ state = client.get_compaction_state(job_id)
         ></path>
       </svg>
     </button></h2><ul>
-<li><p><strong>프로덕션 환경에서는 강제 병합 압축을 사용하지 마십시오.</strong></p></li>
-<li><p><strong>대부분의 경우 자동 크기 계산 모드를 사용하십시오.</strong> ` <code translate="no">target_size</code> `를 ` <code translate="no">max_int64</code> `로 설정하면 Milvus가 세그먼트 분포와 노드 리소스를 분석하여 최적의 크기를 결정합니다. 특정 크기 요구 사항이 없는 한 이 방법을 권장합니다.</p></li>
-<li><p><strong>성능상의 장단점을 고려하십시오.</strong> 강제 병합 압축은 리소스를 많이 소모하는 작업입니다. 이 작업은 세그먼트 데이터를 읽은 후 병합하고 다시 기록합니다. 쿼리 지연 시간에 미치는 영향을 최소화하려면 트래픽이 적은 시간대에 일정을 잡으십시오.</p></li>
-<li><p>압축<strong>전후의 세그먼트 수를 모니터링하십시오.</strong> <code translate="no">get_compaction_state()</code> 및 <code translate="no">list_persistent_segments</code> 를 사용하여 압축 결과 예상대로 세그먼트 수가 줄어들고 크기가 커졌는지 확인하십시오.</p></li>
+<li><p><strong>Do not use force merge compaction in production environments.</strong></p></li>
+<li><p><strong>Use automatic size calculation mode for most cases.</strong> Setting <code translate="no">target_size</code> to <code translate="no">max_int64</code> lets Milvus analyze your segment distribution and node resources to determine the best size. This is the recommended approach unless you have specific sizing requirements.</p></li>
+<li><p><strong>Consider the performance trade-off.</strong> Force Merge compaction is a resource-intensive operation. It reads, merges, and rewrites segment data. Schedule it during low-traffic periods to minimize impact on query latency.</p></li>
+<li><p><strong>Monitor segment count before and after.</strong> Use <code translate="no">get_compaction_state()</code> and <code translate="no">list_persistent_segments</code> to verify that the compaction produced fewer, larger segments as expected.</p></li>
 </ul>
 <p><a id="faq"></a></p>
-<h2 id="FAQ" class="common-anchor-header">자주 묻는 질문<button data-href="#FAQ" class="anchor-icon" translate="no">
+<h2 id="FAQ" class="common-anchor-header">FAQ<button data-href="#FAQ" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -280,88 +282,88 @@ state = client.get_compaction_state(job_id)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><strong>강제 병합(Force Merge)은 표준 압축과 어떻게 다른가요?</strong></p>
-<p>이 두 가지 유형의 압축 작업은 서로 다른 목적을 가집니다.</p>
+    </button></h2><p><strong>How is Force Merge different from standard compaction?</strong></p>
+<p>These two types of compaction operations serve different purposes.</p>
 <ul>
-<li><p>표준 압축(targetSize=0 또는 생략)은 최선의 노력을 다하는 증분 정리 경로입니다.</p></li>
-<li><p>강제 병합(targetSize&gt;0)은 컬렉션 수준의 재포장 경로로, 더 적고 더 크며 목표 크기에 가까운 세그먼트를 생성합니다.</p></li>
+<li><p>Standard compaction (targetSize=0 or omitted) is a best-effort, incremental cleanup path.</p></li>
+<li><p>Force merge (targetSize>0) is a collection-level repacking path to produce fewer, larger, near-target segments.</p></li>
 </ul>
-<p>주요 차이점은 병합 형태입니다. 표준 압축은 태스크당 효과적으로 m → 1인 반면, 강제 병합은 그룹화된 입력에 걸쳐 m → n입니다. 이것이 바로 강제 병합이 표준 압축으로는 해결할 수 없는 세그먼트 레이아웃을 해결할 수 있는 이유입니다. 다음 표는 두 가지 유형의 작업을 비교한 것입니다.</p>
+<p>The key difference is merge shape: standard compaction is effectively m → 1 per task, while force merge is m → n across grouped inputs. This is why force merge can solve segment layouts that standard compaction cannot. The following table compares the 2 types of operations.</p>
 <table>
    <tr>
-     <th><p><strong>차원</strong></p></th>
-     <th><p><strong>표준 압축(기본값)</strong></p></th>
-     <th><p><strong>강제 병합</strong></p></th>
+     <th><p><strong>Dimension</strong></p></th>
+     <th><p><strong>Standard compaction (default)</strong></p></th>
+     <th><p><strong>Force merge</strong></p></th>
    </tr>
    <tr>
-     <td><p>API 트리거</p></td>
-     <td><p>targetSize=0 (또는 설정되지 않음), Major/L0 플래그 없음</p></td>
+     <td><p>API trigger</p></td>
+     <td><p>targetSize=0 (or not set), no Major/L0 flag</p></td>
      <td><p>targetSize&gt;0 (MB)</p></td>
    </tr>
    <tr>
-     <td><p>주요 목표</p></td>
-     <td><p>명백한 파편에 대한 점진적 정리; 정기적인 유지 관리</p></td>
-     <td><p>검색 및 균형 조정을 위한 컬렉션 전체 통합</p></td>
+     <td><p>Primary goal</p></td>
+     <td><p>Incremental cleanup of obvious fragments; routine maintenance</p></td>
+     <td><p>Collection-wide consolidation for search and balance</p></td>
    </tr>
    <tr>
-     <td><p>세그먼트 크기 출처</p></td>
-     <td><p>dataCoord.segment.maxSize 고정값 (서버 구성)</p></td>
-     <td><p>사용자가 지정한 targetSize를 기반으로 하며, 이후 maxSafeSize에 의해 안전하게 제한됨</p></td>
+     <td><p>Segment size source</p></td>
+     <td><p>Fixed dataCoord.segment.maxSize (server config)</p></td>
+     <td><p>User targetSize, then safety-clamped by maxSafeSize</p></td>
    </tr>
    <tr>
-     <td><p>매개변수 유효성</p></td>
-     <td><p>사용자 크기 조정 불가</p></td>
-     <td><p>사용자 targetSize는 dataCoord.segment.maxSize 이상이어야 하며, 그렇지 않으면 거부됨</p></td>
+     <td><p>Parameter validity</p></td>
+     <td><p>No user size tuning</p></td>
+     <td><p>User targetSize must be &gt;= dataCoord.segment.maxSize; otherwise rejected</p></td>
    </tr>
    <tr>
-     <td><p>안전 상한</p></td>
-     <td><p>구성 상한만 적용</p></td>
-     <td><p>maxSafeSize = min(QueryNode mem, DataNode mem) / memory_factor (독립형 비풀링: 추가로 절반으로 나뉨)</p></td>
+     <td><p>Safety upper bound</p></td>
+     <td><p>Config cap only</p></td>
+     <td><p>maxSafeSize = min(QueryNode mem, DataNode mem) / memory_factor (standalone non-pooling: further halved)</p></td>
    </tr>
    <tr>
-     <td><p>병합 형태</p></td>
-     <td><p>m → 작업당 1개, 출력 &lt;= configMaxSize</p></td>
-     <td><p>m → n, 출력은 targetSize에 근접</p></td>
+     <td><p>Merge shape</p></td>
+     <td><p>m → 1 per task, output &lt;= configMaxSize</p></td>
+     <td><p>m → n, outputs near targetSize</p></td>
    </tr>
    <tr>
-     <td><p>중간 세그먼트 동작</p></td>
-     <td><p>영구적으로 멈출 수 있음(예를 들어, 두 개의 60% 세그먼트는 규칙상 하나의 120% 세그먼트가 될 수 없음)</p></td>
-     <td><p>재포장 + 분할이 작동하며, “60%에서 멈춤” 패턴이 발생하지 않음</p></td>
+     <td><p>Medium-segment behavior</p></td>
+     <td><p>Can get stuck permanently (for example, two 60% segments cannot legally become one 120% segment)</p></td>
+     <td><p>Repack + split works; no “stuck at 60%” pattern</p></td>
    </tr>
    <tr>
-     <td><p>컬렉션 평탄화 능력</p></td>
-     <td><p>제한적임; 반복 실행 시에도 여전히 많은 중간 크기의 세그먼트가 남을 수 있음</p></td>
-     <td><p>강함; 세그먼트 수를 줄이고 채움률을 높이기 위해 설계됨</p></td>
+     <td><p>Collection flattening ability</p></td>
+     <td><p>Limited; repeated runs may still leave many medium segments</p></td>
+     <td><p>Strong; designed to reduce segment count and push fullness higher</p></td>
    </tr>
    <tr>
-     <td><p>토폴로지 인식</p></td>
-     <td><p>없음</p></td>
-     <td><p>있음; QueryNode/복제본/샤드 레이아웃을 활용</p></td>
+     <td><p>Topology awareness</p></td>
+     <td><p>None</p></td>
+     <td><p>Yes; uses QueryNode/replica/shard layout</p></td>
    </tr>
    <tr>
-     <td><p>읽기 경로 병렬 처리 튜닝</p></td>
-     <td><p>없음</p></td>
-     <td><p>유효한 경우 queryNodeCount / (복제본 수 × 샤드 수)를 사용하여 출력 개수를 조정합니다</p></td>
+     <td><p>Read-path parallelism tuning</p></td>
+     <td><p>None</p></td>
+     <td><p>Adjusts output count using queryNodeCount / (replicas × shards) when valid</p></td>
    </tr>
    <tr>
-     <td><p>일반적인 사용 사례</p></td>
-     <td><p>쓰기/삭제 후 이탈률이 높은 일일 정리 작업</p></td>
-     <td><p>벤치마크 준비, 검색 최적화, 로드 병렬성 조정</p></td>
+     <td><p>Typical use case</p></td>
+     <td><p>High-churn daily cleanup after writes/deletes</p></td>
+     <td><p>Benchmark prep, search optimization, load-parallelism alignment</p></td>
    </tr>
    <tr>
-     <td><p>범위 예상</p></td>
-     <td><p>전체 컬렉션 재포장은 예상하지 마십시오</p></td>
-     <td><p>컬렉션 수준 재패킹 결과를 목표로 함</p></td>
+     <td><p>Scope expectation</p></td>
+     <td><p>Do not expect full-collection repack</p></td>
+     <td><p>Intended for collection-level repack outcome</p></td>
    </tr>
 </table>
-<p><strong>선택 지침:</strong></p>
+<p><strong>Selection guidance:</strong></p>
 <ul>
-<li><p>저위험의 점진적 정리에는 표준 압축을 선택하십시오.</p></li>
-<li><p>검색 및 로딩 동작에 맞춰 컬렉션을 더 적은 수의 더 큰 세그먼트로 명시적으로 재구성하려는 경우 강제 병합을 선택하십시오.</p></li>
+<li><p>Choose standard compaction for low-risk, incremental cleanup.</p></li>
+<li><p>Choose force merge when you explicitly want to reshape the collection into fewer, larger segments aligned with search and loading behavior.</p></li>
 </ul>
-<p><strong>강제 병합은 클러스터링 압축과 어떻게 다른가요?</strong></p>
-<p>클러스터링 압축(<code translate="no">is_clustering=True</code>)은 검색 프루닝을 개선하기 위해 클러스터링 키를 기반으로 세그먼트 내 데이터를 재구성합니다. 강제 병합(<code translate="no">target_size=N</code>)은 데이터 분포를 변경하지 않고 세그먼트 크기를 최적화합니다. 두 기능은 서로 다른 목적을 가지며 함께 사용할 수 있습니다. 먼저 클러스터링 압축을 실행하여 데이터를 정리한 다음, 강제 병합을 실행하여 결과 세그먼트를 통합하십시오.</p>
-<p><strong>쿼리가 진행 중인 컬렉션에서 강제 병합을 실행할 수 있습니까?</strong></p>
-<p>네. 강제 병합은 비동기적으로 실행되며 쿼리를 차단하지 않습니다. 하지만 DataNode 및 디스크 I/O 리소스를 소모하므로, 압축 작업 중에는 쿼리 지연 시간이 증가할 수 있습니다. 최상의 결과를 얻으려면 트래픽이 적은 시간대에 강제 병합을 예약하십시오.</p>
-<p><strong>target_size를 maxSize보다 작게 설정하면 어떻게 되나요?</strong></p>
-<p>요청이 오류와 함께 거부됩니다. 목표 크기는 구성된 ` <code translate="no">dataCoord.segment.maxSize</code>`보다 크거나 같아야 합니다.</p>
+<p><strong>How is Force Merge different from clustering compaction?</strong></p>
+<p>Clustering compaction (<code translate="no">is_clustering=True</code>) reorganizes data within segments based on a clustering key to improve search pruning. Force Merge (<code translate="no">target_size=N</code>) optimizes segment sizes without changing data distribution. They serve different purposes and can be used together — run clustering compaction first to organize data, then Force Merge to consolidate the resulting segments.</p>
+<p><strong>Can I run Force Merge on a collection that is being queried?</strong></p>
+<p>Yes. Force Merge runs asynchronously and does not block queries. However, it consumes DataNode and disk I/O resources, so query latency may increase during compaction. Schedule Force Merge during low-traffic periods for best results.</p>
+<p><strong>What happens if I set a target_size smaller than maxSize?</strong></p>
+<p>The request is rejected with an error. The target size must be greater than or equal to the configured <code translate="no">dataCoord.segment.maxSize</code>.</p>

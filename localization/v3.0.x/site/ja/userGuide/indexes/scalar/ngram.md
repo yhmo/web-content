@@ -1,7 +1,9 @@
 ---
 id: ngram.md
 title: NGRAM
-summary: VARCHAR フィールドおよび JSON 文字列パスに対しては、LIKE および適用可能な正規表現フィルターに NGRAM を使用してください。
+summary: >-
+  Use NGRAM for LIKE and eligible regex filters on VARCHAR fields and JSON
+  string paths.
 ---
 <h1 id="NGRAM" class="common-anchor-header">NGRAM<button data-href="#NGRAM" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -18,9 +20,9 @@ summary: VARCHAR フィールドおよび JSON 文字列パスに対しては、
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">NGRAM</code> <code translate="no">VARCHAR</code> フィールドおよびJSON文字列パスにおけるLIKEおよび対応する正規表現フィルターの処理を高速化します。文字列シーケンスを使用して一致するエンティティを絞り込みますが、一部のパターンでは元の値の確認が必要となります。</p>
-<p><code translate="no">title LIKE &quot;%vector%&quot;</code> や<code translate="no">message =~ &quot;error.*timeout&quot;</code> など、リテラルテキストとして使用可能な接頭辞、接尾辞、部分文字列、ワイルドカード、または正規表現によるフィルタリングに利用します。構文については、<a href="/docs/ja/pattern-matching.md">「パターンマッチング</a>」を参照してください。</p>
-<h2 id="Overview" class="common-anchor-header">概要<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">NGRAM</code> accelerates LIKE and eligible regex filters on <code translate="no">VARCHAR</code> fields and JSON string paths. It uses character sequences to narrow matching entities; some patterns require checking the original values.</p>
+<p>Use it for prefix, suffix, substring, wildcard, or regex filters with usable literal text, such as <code translate="no">title LIKE &quot;%vector%&quot;</code> or <code translate="no">message =~ &quot;error.*timeout&quot;</code>. For syntax, see <a href="/docs/ja/pattern-matching.md">Pattern Matching</a>.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -35,7 +37,7 @@ summary: VARCHAR フィールドおよび JSON 文字列パスに対しては、
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">サポートされるデータ型<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">Supported data types<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -50,11 +52,11 @@ summary: VARCHAR フィールドおよび JSON 文字列パスに対しては、
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">VARCHAR</code> <code translate="no">VARCHAR</code> に変換されたフィールドおよび JSON パス。JSON パスには および が必要です。「<code translate="no">json_path</code> <code translate="no">json_cast_type</code><a href="/docs/ja/json-indexing.md">JSON インデックス作成</a>」を参照してください。</p>
+    </button></h3><p><code translate="no">VARCHAR</code> fields and JSON paths cast to <code translate="no">VARCHAR</code>. JSON paths require <code translate="no">json_path</code> and <code translate="no">json_cast_type</code>; see <a href="/docs/ja/json-indexing.md">JSON Indexing</a>.</p>
 <p><a id="Queries-accelerated-by-NGRAM"></a></p>
 <p><a id="Supported-filters"></a></p>
 <p><a id="Filter-expression-examples"></a></p>
-<h3 id="Filter-acceleration" class="common-anchor-header">フィルタ処理の高速化<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
+<h3 id="Filter-acceleration" class="common-anchor-header">Filter acceleration<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -69,26 +71,26 @@ summary: VARCHAR フィールドおよび JSON 文字列パスに対しては、
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>クエリは、インデックスが設定されたフィールドまたはJSONパスを対象とする必要があります。以下の例は各パターンを示しています。高速化の適用可否は、最後の列に記載された条件によって決まります：</p>
+    </button></h3><p>The query must target the indexed field or JSON path. The examples illustrate each pattern; acceleration depends on the conditions in the last column:</p>
 <table>
 <thead>
-<tr><th>パターン</th><th>式例</th><th>高速化の条件と動作</th></tr>
+<tr><th>Pattern</th><th>Example expression</th><th>Acceleration conditions and behavior</th></tr>
 </thead>
 <tbody>
-<tr><td>接頭辞または接尾辞のリテラル</td><td><code translate="no">text LIKE &quot;database%&quot;</code> または<code translate="no">text LIKE &quot;%database&quot;</code></td><td>少なくとも<code translate="no">min_gram</code> 文字が必要です。候補を検索し、その後、元の値をチェックします。</td></tr>
-<tr><td>部分文字列リテラル</td><td><code translate="no">text LIKE &quot;%database%&quot;</code></td><td>少なくとも<code translate="no">min_gram</code> 文字が必要です。<code translate="no">[min_gram, max_gram]</code> の範囲内で完全一致を返します。リテラルがこれより長い場合、再チェックの対象となる候補が生成されます。</td></tr>
-<tr><td>一般的なLIKE</td><td><code translate="no">text LIKE &quot;%st%um%&quot;</code></td><td>空でない各リテラル断片が<code translate="no">min_gram</code> を満たす候補を検索し、その後、元の値を検証します。</td></tr>
-<tr><td>正規表現</td><td><code translate="no">text =~ &quot;error.*timeout&quot;</code></td><td>適切なリテラルを抽出できる場合に候補を検索し、その後、正規表現全体を検証します。</td></tr>
+<tr><td>Prefix or suffix literal</td><td><code translate="no">text LIKE &quot;database%&quot;</code> or <code translate="no">text LIKE &quot;%database&quot;</code></td><td>Requires at least <code translate="no">min_gram</code> characters; finds candidates, then checks original values.</td></tr>
+<tr><td>Substring literal</td><td><code translate="no">text LIKE &quot;%database%&quot;</code></td><td>Requires at least <code translate="no">min_gram</code> characters. Returns exact matches within <code translate="no">[min_gram, max_gram]</code>; longer literals produce candidates for rechecking.</td></tr>
+<tr><td>General LIKE</td><td><code translate="no">text LIKE &quot;%st%um%&quot;</code></td><td>Finds candidates when each non-empty literal fragment meets <code translate="no">min_gram</code>, then checks original values.</td></tr>
+<tr><td>Regex</td><td><code translate="no">text =~ &quot;error.*timeout&quot;</code></td><td>Finds candidates when suitable literals can be extracted, then checks the full regex.</td></tr>
 </tbody>
 </table>
-<p>インデックス付き JSON 文字列パスの場合は、式内でそのパスを使用します（例：<code translate="no">json_field[&quot;body&quot;] LIKE &quot;%database%&quot;</code> ）。LIKE の例や<a href="/docs/ja/pattern-matching.md#Common-regex-patterns">正規表現の例</a>については、「<a href="/docs/ja/pattern-matching.md#Common-LIKE-patterns">パターンマッチング</a>」を参照してください。</p>
-<p>適切なリテラルがない場合、Milvusはデータをスキャンします。<code translate="no">NGRAM</code> は、直接的な等価性、メンバーシップ、または範囲検索ではなく、パターン検索を提供します。これらのルールは、<a href="/docs/ja/pattern-matching.md#Accelerate-pattern-matching-with-indexes">クエリ計画の簡略化</a>後に適用されます。</p>
+<p>For an indexed JSON string path, use the path in the expression, such as <code translate="no">json_field[&quot;body&quot;] LIKE &quot;%database%&quot;</code>. See <a href="/docs/ja/pattern-matching.md#Common-LIKE-patterns">Pattern Matching</a> for LIKE examples and <a href="/docs/ja/pattern-matching.md#Common-regex-patterns">regex examples</a>.</p>
+<p>Without suitable literals, Milvus scans the data. <code translate="no">NGRAM</code> provides pattern lookup, not direct equality, membership, or range lookup. These rules apply after <a href="/docs/ja/pattern-matching.md#Accelerate-pattern-matching-with-indexes">query-planning simplifications</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>これらはインデックスの機能であり、有効なフィルタ式に対する制限ではありません。共有検索の制約については、「<a href="/docs/ja/scalar_index.md#Filter-execution">スカラーインデックス」を</a>参照してください。<code translate="no">AND</code> 、<code translate="no">OR</code> 、<code translate="no">NOT</code> 、およびNULLテスト（<code translate="no">IS NULL</code> 、<code translate="no">IS NOT NULL</code> ）については、<a href="/docs/ja/basic-operators.md">「基本演算子</a>」を参照してください。</p>
+<p>These are index capabilities, not limits on valid filter expressions. See <a href="/docs/ja/scalar_index.md#Filter-execution">Scalar Index</a> for shared lookup constraints. For <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, and NULL tests (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), see <a href="/docs/ja/basic-operators.md">Basic Operators</a>.</p>
 </blockquote>
 </div>
-<h3 id="Usage-notes" class="common-anchor-header">使用上の注意<button data-href="#Usage-notes" class="anchor-icon" translate="no">
+<h3 id="Usage-notes" class="common-anchor-header">Usage notes<button data-href="#Usage-notes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -103,11 +105,11 @@ summary: VARCHAR フィールドおよび JSON 文字列パスに対しては、
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>N-gramの分解は文字単位で行われ、言語に依存せず、空白や句読点も含まれます。大文字と小文字の区別は保持されます。 グラムの範囲を広くすると、生成されるグラムの数が増え、インデックスも大きくなります。メモリが逼迫している場合は、大規模なポスティングリストに対して<a href="/docs/ja/mmap.md">mmap の使用</a>を検討してください。候補の再チェックを行わない、アンカー付き<code translate="no">LIKE</code> の厳密なマッチングが重要な、<code translate="no">VARCHAR</code> のみのワークロード（Milvus 3.0.7 以降）については、<a href="/docs/ja/fmindex.md">FMINDEX</a> と比較してください。</p>
+    </button></h3><p>N-gram decomposition is character-based, language-agnostic, and includes whitespace and punctuation. It preserves case. Wider gram ranges produce more grams and larger indexes; consider <a href="/docs/ja/mmap.md">mmap</a> for large posting lists when memory is tight. For <code translate="no">VARCHAR</code>-only workloads (Milvus 3.0.7 or later) where exact anchored <code translate="no">LIKE</code> matching without candidate rechecking matters, compare <a href="/docs/ja/fmindex.md">FMINDEX</a>.</p>
 <div class="alert note">
-<p><code translate="no">[a-z]+</code> のように固定リテラルを含まない正規表現パターンは、スキャン処理に切り替わる場合があります。<code translate="no">(?i)</code> を含む大文字小文字を区別しないパターンも、<code translate="no">NGRAM</code> による最適化をスキップする可能性があります。候補の検証では、RE2 パターン全体が使用され、正規表現のマッチ結果が保持されます。</p>
+<p>Regex patterns without fixed literals, such as <code translate="no">[a-z]+</code>, can fall back to scanning. Case-insensitive patterns with <code translate="no">(?i)</code> may also skip <code translate="no">NGRAM</code> optimization. Candidate verification uses the full RE2 pattern, preserving the regex’s match results.</p>
 </div>
-<h3 id="Memory-considerations" class="common-anchor-header">メモリに関する考慮事項<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
+<h3 id="Memory-considerations" class="common-anchor-header">Memory considerations<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -122,15 +124,15 @@ summary: VARCHAR フィールドおよび JSON 文字列パスに対しては、
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>メモリ使用量の概算を求めるには、<code translate="no">S</code> バイトを使用します。ここで、<code translate="no">S</code> は、ストレージ圧縮前の構築済みインデックスのサイズです。<code translate="no">S</code> は、代表的なデータに基づいて構築することで算出してください。生のテキストサイズは代用できません。グラムの範囲やデータの分布は、構築後のサイズに影響を与えます。</p>
-<p>これらの概算値は、メモリマッピングを無効にした状態でのロード済みインデックスのメモリ使用量を対象としています。セグメントごとに計算し、ロードされたセグメントとレプリカ全体で合計してください。</p>
+    </button></h3><p>For a rough loaded-memory estimate, use <code translate="no">S</code> bytes, where <code translate="no">S</code> is the built index size before storage compression. Obtain <code translate="no">S</code> by building on representative data; raw text size is not a substitute. Gram ranges and data distribution affect the built size.</p>
+<p>These rough estimates cover loaded index memory with memory mapping disabled. Calculate them per segment, then sum across loaded segments and replicas.</p>
 <div class="alert note">
 <blockquote>
-<p>読み込まれたフィールドデータ、ベクトルインデックス、コレクションおよびインデックスのオーバーヘッド、一時的な割り当て用に余分なメモリを確保してください。代表的なデータとクエリで検証してください。配列、JSON、古いインデックス形式、およびメモリマッピングについては、別途測定が必要です。</p>
+<p>Allow extra memory for loaded field data, vector indexes, collection and index overhead, and temporary allocations. Validate with representative data and queries; arrays, JSON, older index formats, and memory mapping require separate measurement.</p>
 </blockquote>
 </div>
 <p><a id="How-it-works"></a></p>
-<h3 id="How-NGRAM-works" class="common-anchor-header">NGRAMの仕組み<button data-href="#How-NGRAM-works" class="anchor-icon" translate="no">
+<h3 id="How-NGRAM-works" class="common-anchor-header">How NGRAM works<button data-href="#How-NGRAM-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -148,39 +150,39 @@ summary: VARCHAR フィールドおよび JSON 文字列パスに対しては、
     </button></h3><p><a id="Phase-1-Build-the-index"></a>
 <a id="Phase-2-Accelerate-queries"></a></p>
 <p><details>
-<summary><strong>構築およびクエリ処理のプロセスを見る</strong></summary></p>
-<p>n-gramとは、重複する文字のシーケンスのことです。<code translate="no">n=3</code> を使用すると、<code translate="no">&quot;Milvus&quot;</code> は<code translate="no">&quot;Mil&quot;</code> 、<code translate="no">&quot;ilv&quot;</code> 、<code translate="no">&quot;lvu&quot;</code> 、および<code translate="no">&quot;vus&quot;</code> を生成します。</p>
-<p><strong>フェーズ1：インデックスの構築</strong></p>
-<p>各文字列について、<code translate="no">min_gram</code> から<code translate="no">max_gram</code> までのすべての長さのグラムを生成します（端数を含む）。<code translate="no">min_gram=2</code> および<code translate="no">max_gram=3</code> に対して、<code translate="no">&quot;AI database&quot;</code> は、<code translate="no">AI</code> 、<code translate="no">I_</code> 、<code translate="no">_d</code> 、<code translate="no">da</code> といった 2-グラムや、<code translate="no">AI_</code> 、<code translate="no">I_d</code> 、<code translate="no">_da</code> 、<code translate="no">dat</code> といった 3-グラムを生成します。ここで、<code translate="no">_</code> はスペースを表します：</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/build-ngram-index.png" alt="Build Ngram Index" class="doc-image" id="build-ngram-index" /> 
-   <span>N-gramインデックスの構築</span>
-  
- </span></p>
-<p>各グラムを、それを含むエンティティIDにマッピングします。たとえば、<code translate="no">&quot;AI&quot;</code> がエンティティ1、5、6、8、9に含まれる場合、<code translate="no">{&quot;AI&quot;: [1, 5, 6, 8, 9]}</code> を保存します：</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/build-ngram-index-2.png" alt="Build Ngram Index 2" class="doc-image" id="build-ngram-index-2" /> 
-   <span>Ngramインデックスの構築 2</span>
-  
- </span></p>
-<p><strong>フェーズ 2: クエリの高速化</strong></p>
-<p>LIKE または条件を満たす正規表現パターンからリテラルテキストを抽出します。たとえば、<code translate="no">&quot;%database%&quot;</code> からは<code translate="no">database</code> が得られ、<code translate="no">&quot;error.*timeout&quot;</code> には<code translate="no">error</code> および<code translate="no">timeout</code> が含まれます。長さが<code translate="no">L</code> のリテラルの場合：</p>
+<summary><strong>View the build and query process</strong></summary></p>
+<p>An n-gram is an overlapping sequence of characters. With <code translate="no">n=3</code>, <code translate="no">&quot;Milvus&quot;</code> produces <code translate="no">&quot;Mil&quot;</code>, <code translate="no">&quot;ilv&quot;</code>, <code translate="no">&quot;lvu&quot;</code>, and <code translate="no">&quot;vus&quot;</code>.</p>
+<p><strong>Phase 1: Build the index</strong></p>
+<p>For each string, generate grams of every length from <code translate="no">min_gram</code> through <code translate="no">max_gram</code>, inclusive. With <code translate="no">min_gram=2</code> and <code translate="no">max_gram=3</code>, <code translate="no">&quot;AI database&quot;</code> produces 2-grams such as <code translate="no">AI</code>, <code translate="no">I_</code>, <code translate="no">_d</code>, and <code translate="no">da</code>, and 3-grams such as <code translate="no">AI_</code>, <code translate="no">I_d</code>, <code translate="no">_da</code>, and <code translate="no">dat</code>. Here, <code translate="no">_</code> represents a space:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/build-ngram-index.png" alt="Build Ngram Index" class="doc-image" id="build-ngram-index" />
+    <span>Build Ngram Index</span>
+  </span>
+</p>
+<p>Map each gram to the entity IDs containing it. For example, if <code translate="no">&quot;AI&quot;</code> occurs in entities 1, 5, 6, 8, and 9, store <code translate="no">{&quot;AI&quot;: [1, 5, 6, 8, 9]}</code>:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/build-ngram-index-2.png" alt="Build Ngram Index 2" class="doc-image" id="build-ngram-index-2" />
+    <span>Build Ngram Index 2</span>
+  </span>
+</p>
+<p><strong>Phase 2: Accelerate queries</strong></p>
+<p>Extract literal text from the LIKE or eligible regex pattern. For example, <code translate="no">&quot;%database%&quot;</code> yields <code translate="no">database</code>, and <code translate="no">&quot;error.*timeout&quot;</code> contains <code translate="no">error</code> and <code translate="no">timeout</code>. For a literal of length <code translate="no">L</code>:</p>
 <ul>
-<li><code translate="no">L &lt; min_gram</code> の場合、そのリテラルはインデックスを使用できません。</li>
-<li><code translate="no">min_gram ≤ L ≤ max_gram</code> の場合、そのリテラルを 1 グラムの単位として検索します。</li>
-<li><code translate="no">L &gt; max_gram</code> の場合、リテラルを<code translate="no">max_gram</code> の長さのグラムに、重複するように分割する。</li>
+<li>If <code translate="no">L &lt; min_gram</code>, the literal cannot use the index.</li>
+<li>If <code translate="no">min_gram ≤ L ≤ max_gram</code>, look up the literal as one gram.</li>
+<li>If <code translate="no">L &gt; max_gram</code>, split it into overlapping <code translate="no">max_gram</code>-length grams.</li>
 </ul>
-<p>グラムのエンティティリストを交差させて候補を特定し、再確認が必要な場合は元のフィルタを適用する。<code translate="no">[min_gram, max_gram]</code> 内の単純な部分文字列リテラルは、再確認なしで完全一致を返す：</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/accelerate-queries.png" alt="Accelerate Queries" class="doc-image" id="accelerate-queries" /> 
-   <span>クエリの高速化</span>
-  
- </span></p>
+<p>Intersect the grams’ entity lists to find candidates, then apply the original filter when rechecking is required. A simple substring literal within <code translate="no">[min_gram, max_gram]</code> returns exact matches without rechecking:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/accelerate-queries.png" alt="Accelerate Queries" class="doc-image" id="accelerate-queries" />
+    <span>Accelerate Queries</span>
+  </span>
+</p>
 <p></details></p>
-<h2 id="Create-an-NGRAM-index" class="common-anchor-header">NGRAMインデックスの作成<button data-href="#Create-an-NGRAM-index" class="anchor-icon" translate="no">
+<h2 id="Create-an-NGRAM-index" class="common-anchor-header">Create an NGRAM index<button data-href="#Create-an-NGRAM-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -195,18 +197,18 @@ summary: VARCHAR フィールドおよび JSON 文字列パスに対しては、
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">VARCHAR</code> フィールド、または<code translate="no">JSON</code> フィールド内の特定のパスに対してNGRAMインデックスを作成できます。<code translate="no">min_gram</code> と<code translate="no">max_gram</code> の両方を正の整数で指定し、<code translate="no">min_gram &lt;= max_gram</code> を指定します。</p>
-<p>これらのパラメータは、インデックス付けされた文字列を制御します。これらを変更するには、インデックスを再構築してください:</p>
+    </button></h2><p>You can create an NGRAM index on a <code translate="no">VARCHAR</code> field or on a specific path inside a <code translate="no">JSON</code> field. Specify both <code translate="no">min_gram</code> and <code translate="no">max_gram</code> as positive integers, with <code translate="no">min_gram &lt;= max_gram</code>.</p>
+<p>The parameters control the indexed character sequences. Rebuild the index to change them:</p>
 <table>
 <thead>
-<tr><th>パラメータ</th><th>意味</th></tr>
+<tr><th>Parameter</th><th>Meaning</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">min_gram</code></td><td>文字単位でのシーケンスの最小長さ。また、このインデックスを使用できるリテラル文字列の最小長さも設定します。</td></tr>
-<tr><td><code translate="no">max_gram</code></td><td>シーケンスの最大長（文字数）。これより長いクエリリテラルは、この長さの重複するシーケンスに分割されます。</td></tr>
+<tr><td><code translate="no">min_gram</code></td><td>Minimum sequence length in characters. It also sets the minimum literal length that can use the index.</td></tr>
+<tr><td><code translate="no">max_gram</code></td><td>Maximum sequence length in characters. Longer query literals are split into overlapping sequences of this length.</td></tr>
 </tbody>
 </table>
-<h3 id="Example-1-Create-on-a-VARCHAR-field" class="common-anchor-header">例 1: VARCHAR フィールドでの作成<button data-href="#Example-1-Create-on-a-VARCHAR-field" class="anchor-icon" translate="no">
+<h3 id="Example-1-Create-on-a-VARCHAR-field" class="common-anchor-header">Example 1: Create on a VARCHAR field<button data-href="#Example-1-Create-on-a-VARCHAR-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -221,15 +223,15 @@ summary: VARCHAR フィールドおよび JSON 文字列パスに対しては、
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">VARCHAR</code> フィールドの場合、<code translate="no">field_name</code> を指定し、<code translate="no">min_gram</code> および<code translate="no">max_gram</code> を設定するだけで済みます。</p>
+    </button></h3><p>For a <code translate="no">VARCHAR</code> field, you simply specify the <code translate="no">field_name</code> and configure <code translate="no">min_gram</code> and <code translate="no">max_gram</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -381,8 +383,8 @@ curl --request POST \
     ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>この設定により、<code translate="no">text</code> 内の各文字列に対して2-gramおよび3-gramが生成され、それらを逆引きインデックスに格納します。</p>
-<h3 id="Example-2-Create-on-a-JSON-path" class="common-anchor-header">例 2: JSON パスでの作成<button data-href="#Example-2-Create-on-a-JSON-path" class="anchor-icon" translate="no">
+<p>This configuration generates 2-grams and 3-grams for each string in <code translate="no">text</code> and stores them in the inverted index.</p>
+<h3 id="Example-2-Create-on-a-JSON-path" class="common-anchor-header">Example 2: Create on a JSON path<button data-href="#Example-2-Create-on-a-JSON-path" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -397,15 +399,15 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>JSONパスの場合は、<code translate="no">VARCHAR</code> キャスト（大文字小文字を区別しない）と以下のグラム設定を使用します。パスおよびキャストの要件については、「<a href="/docs/ja/json-indexing.md#Index-requirements">JSONインデックス作成</a>」を参照してください。</p>
+    </button></h3><p>For a JSON path, use a <code translate="no">VARCHAR</code> cast (case-insensitive) and the gram settings below. See <a href="/docs/ja/json-indexing.md#Index-requirements">JSON Indexing</a> for path and cast requirements.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Assume you have defined a JSON field named &quot;json_field&quot; in your collection schema, with a JSON path named &quot;body&quot;</span>
 
@@ -533,8 +535,8 @@ status = client-&gt;<span class="hljs-built_in">CreateIndex</span>(create_reques
     ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>これにより、<code translate="no">json_field[&quot;body&quot;]</code> が、長さ 2 ～ 4 の部分文字列を使用して、<code translate="no">VARCHAR</code> 値としてインデックス化されます。その他のパスオプションについては、「<a href="/docs/ja/json-indexing.md">JSON インデックス作成</a>」を参照してください。</p>
-<h2 id="Drop-an-index" class="common-anchor-header">インデックスの削除<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
+<p>This indexes <code translate="no">json_field[&quot;body&quot;]</code> as a <code translate="no">VARCHAR</code> value using substrings of length 2 to 4. For other path options, see <a href="/docs/ja/json-indexing.md">JSON Indexing</a>.</p>
+<h2 id="Drop-an-index" class="common-anchor-header">Drop an index<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -549,20 +551,20 @@ status = client-&gt;<span class="hljs-built_in">CreateIndex</span>(create_reques
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">drop_index()</code> メソッドを使用して、コレクションから既存のインデックスを削除します。</p>
+    </button></h2><p>Use the <code translate="no">drop_index()</code> method to remove an existing index from a collection.</p>
 <div class="alert note">
 <blockquote>
-<p>スカラーインデックスの削除に関するリリース要件については、「<a href="/docs/ja/scalar_index.md#Drop-index-compatibility">スカラーインデックス</a>」を参照してください。</p>
+<p>For release requirements when dropping a scalar index, see <a href="/docs/ja/scalar_index.md#Drop-index-compatibility">Scalar Index</a>.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_index(
     collection_name=<span class="hljs-string">&quot;Documents&quot;</span>,   <span class="hljs-comment"># Name of the collection</span>
@@ -613,7 +615,7 @@ err = cli.DropIndex(ctx, milvusclient.NewDropIndexOption(<span class="hljs-strin
     &quot;indexName&quot;: &quot;ngram_index&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Best-practices" class="common-anchor-header">ベストプラクティス<button data-href="#Best-practices" class="anchor-icon" translate="no">
+<h2 id="Best-practices" class="common-anchor-header">Best practices<button data-href="#Best-practices" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -629,14 +631,14 @@ err = cli.DropIndex(ctx, milvusclient.NewDropIndexOption(<span class="hljs-strin
         ></path>
       </svg>
     </button></h2><ul>
-<li><p><strong>検索の挙動に合わせて `<code translate="no">min_gram</code> ` および `<code translate="no">max_gram</code> ` を選択してください</strong></p>
+<li><p><strong>Choose <code translate="no">min_gram</code> and <code translate="no">max_gram</code> to match search behavior</strong></p>
 <ul>
-<li><p><code translate="no">min_gram=2</code> および<code translate="no">max_gram=3</code> から設定を開始してください。</p></li>
-<li><p><code translate="no">min_gram</code> には、ユーザーが入力すると予想される最も短いリテラルを設定します。</p></li>
-<li><p><code translate="no">max_gram</code> は、意味のある部分文字列の典型的な長さに近い値に設定します。<code translate="no">max_gram</code> を大きくするとフィルタリング効果は向上しますが、必要なスペースも増えます。</p></li>
+<li><p>Start with <code translate="no">min_gram=2</code>, <code translate="no">max_gram=3</code>.</p></li>
+<li><p>Set <code translate="no">min_gram</code> to the shortest literal you expect users to type.</p></li>
+<li><p>Set <code translate="no">max_gram</code> near the typical length of meaningful substrings; larger <code translate="no">max_gram</code> improves filtering but increases space.</p></li>
 </ul></li>
-<li><p><strong>選択性の低いグラムは避ける</strong></p>
-<p>繰り返し率の高いパターン（例：<code translate="no">&quot;aaaaaa&quot;</code> ）はフィルタリング効果が弱く、得られるメリットも限定的になる可能性があります。</p></li>
-<li><p><strong>一貫して正規化を行う</strong></p>
-<p>ユースケースで必要であれば、取り込まれたテキストとクエリリテラルに同じ正規化（例：小文字化、先頭・末尾のトリミング）を適用してください。</p></li>
+<li><p><strong>Avoid low-selectivity grams</strong></p>
+<p>Highly repetitive patterns (e.g., <code translate="no">&quot;aaaaaa&quot;</code>) provide weak filtering and may yield limited gains.</p></li>
+<li><p><strong>Normalize consistently</strong></p>
+<p>Apply the same normalization to ingested text and query literals (e.g., lowercasing, trimming) if your use case needs it.</p></li>
 </ul>

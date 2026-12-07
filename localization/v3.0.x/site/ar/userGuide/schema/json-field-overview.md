@@ -2,12 +2,12 @@
 id: json-field-overview.md
 title: JSON Field Overview
 summary: >-
-  عند تطوير تطبيقات مثل كتالوجات المنتجات أو أنظمة إدارة المحتوى أو محركات
-  تفضيلات المستخدمين، غالبًا ما تحتاج إلى تخزين بيانات وصفية مرنة جنبًا إلى جنب
-  مع التضمينات المتجهة. فخصائص المنتجات تختلف حسب الفئة، وتفضيلات المستخدمين
-  تتطور بمرور الوقت، كما أن خصائص المستندات تتميز بهياكل متداخلة معقدة. وتحل
-  حقول JSON في Milvus هذه المشكلة من خلال السماح لك بتخزين البيانات المنظمة
-  المرنة والاستعلام عنها دون المساس بالأداء.
+  When building applications like product catalogs, content management systems,
+  or user preference engines, you often need to store flexible metadata
+  alongside your vector embeddings. Product attributes vary by category, user
+  preferences evolve over time, and document properties have complex nested
+  structures. JSON fields in Milvus solve this challenge by allowing you to
+  store and query flexible structured data without sacrificing performance.
 ---
 <h1 id="JSON-Field-Overview" class="common-anchor-header">JSON Field Overview<button data-href="#JSON-Field-Overview" class="anchor-icon" translate="no">
       <svg translate="no"

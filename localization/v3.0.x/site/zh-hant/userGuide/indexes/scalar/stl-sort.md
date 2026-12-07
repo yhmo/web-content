@@ -1,7 +1,9 @@
 ---
 id: stl-sort.md
 title: STL_SORT
-summary: 請在相容的欄位上使用 STL_SORT 進行值查詢、範圍篩選及字串前綴比對。
+summary: >-
+  Use STL_SORT for value lookups, range filtering, and string prefix matching on
+  compatible fields.
 ---
 <h1 id="STLSORT" class="common-anchor-header">STL_SORT<button data-href="#STLSORT" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -18,8 +20,8 @@ summary: 請在相容的欄位上使用 STL_SORT 進行值查詢、範圍篩選�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">STL_SORT</code> 將值以排序順序儲存，以加速值的查詢、範圍篩選及字串前綴比對。</p>
-<h2 id="Overview" class="common-anchor-header">概述<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">STL_SORT</code> stores values in sorted order to accelerate value lookups, range filters, and string prefix matching.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -34,7 +36,7 @@ summary: 請在相容的欄位上使用 STL_SORT 進行值查詢、範圍篩選�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">支援的資料類型<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">Supported data types<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -50,15 +52,15 @@ summary: 請在相容的欄位上使用 STL_SORT 進行值查詢、範圍篩選�
         ></path>
       </svg>
     </button></h3><ul>
-<li><p>數值欄位（例如：<code translate="no">INT8</code> 、<code translate="no">INT16</code> 、<code translate="no">INT32</code> 、<code translate="no">INT64</code> 、<code translate="no">FLOAT</code> 、<code translate="no">DOUBLE</code> ）。詳細資訊請參閱「<a href="/docs/zh-hant/number.md">布林值與數值</a>」。</p></li>
-<li><p><code translate="no">VARCHAR</code> 欄位。詳情請參閱「<a href="/docs/zh-hant/string.md">字串欄位</a>」。</p></li>
-<li><p><code translate="no">TIMESTAMPTZ</code> 欄位。詳情請參閱「<a href="/docs/zh-hant/timestamptz-field.md">TIMESTAMPTZ 欄位</a>」。</p></li>
+<li><p>Numeric fields (e.g., <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>). For details, refer to <a href="/docs/zh-hant/number.md">Boolean & Number</a>.</p></li>
+<li><p><code translate="no">VARCHAR</code> fields. For details, refer to <a href="/docs/zh-hant/string.md">String Field</a>.</p></li>
+<li><p><code translate="no">TIMESTAMPTZ</code> fields. For details, refer to <a href="/docs/zh-hant/timestamptz-field.md">TIMESTAMPTZ Field</a>.</p></li>
 </ul>
-<p>關於 StructArray 中的數值、VARCHAR 或 TIMESTAMPTZ 子欄位，請參閱「<a href="/docs/zh-hant/index-structarray-fields.md#Create-scalar-indexes">索引 StructArray 欄位</a>」。一般 ARRAY 欄位不支援<code translate="no">STL_SORT</code> ；其索引選項請參閱「<a href="/docs/zh-hant/array_data_type.md#Array-index-support">陣列索引支援</a>」。</p>
-<p>經轉換為<code translate="no">DOUBLE</code> 或<code translate="no">VARCHAR</code> 的JSON路徑，在<a href="/docs/zh-hant/json-indexing.md#Index-requirements">完成3.0版JSON索引啟用設定</a>後，將支援<code translate="no">STL_SORT</code> 。</p>
+<p>For numeric, VARCHAR, or TIMESTAMPTZ subfields in a StructArray, see <a href="/docs/zh-hant/index-structarray-fields.md#Create-scalar-indexes">Index StructArray Fields</a>. Ordinary ARRAY fields do not support <code translate="no">STL_SORT</code>; see <a href="/docs/zh-hant/array_data_type.md#Array-index-support">Array index support</a> for their index choices.</p>
+<p>JSON paths cast to <code translate="no">DOUBLE</code> or <code translate="no">VARCHAR</code> support <code translate="no">STL_SORT</code> after the <a href="/docs/zh-hant/json-indexing.md#Index-requirements">3.0 JSON index opt-in setup</a>.</p>
 <p><a id="Queries-accelerated-by-STLSORT"></a></p>
 <p><a id="Supported-filters"></a></p>
-<h3 id="Filter-acceleration" class="common-anchor-header">篩選加速<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
+<h3 id="Filter-acceleration" class="common-anchor-header">Filter acceleration<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -73,21 +75,21 @@ summary: 請在相容的欄位上使用 STL_SORT 進行值查詢、範圍篩選�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">STL_SORT</code> 索引可協助評估以下條件，但須符合欄位與轉換的相容性：</p>
+    </button></h3><p>An <code translate="no">STL_SORT</code> index can help evaluate the following conditions, subject to field and cast compatibility:</p>
 <ul>
-<li>相等性（<code translate="no">==</code> 、<code translate="no">!=</code> ）與成員關係（<code translate="no">in</code> 、<code translate="no">not in</code> ）。</li>
-<li>範圍：<code translate="no">&lt;</code> 、<code translate="no">&lt;=</code> 、<code translate="no">&gt;</code> 、<code translate="no">&gt;=</code> ，包括<code translate="no">10 &lt;= price &lt; 50</code> 等區間。</li>
-<li>VARCHAR 前綴匹配，例如<code translate="no">name LIKE &quot;abc%&quot;</code> 。</li>
-<li>針對符合資格的 JSON 標量路徑進行比對。請參閱<a href="/docs/zh-hant/json-indexing.md#Supported-filters">JSON 篩選器</a>。</li>
+<li>Equality (<code translate="no">==</code>, <code translate="no">!=</code>) and membership (<code translate="no">in</code>, <code translate="no">not in</code>).</li>
+<li>Ranges: <code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>, including intervals such as <code translate="no">10 &lt;= price &lt; 50</code>.</li>
+<li>VARCHAR prefix matching, such as <code translate="no">name LIKE &quot;abc%&quot;</code>.</li>
+<li>Comparisons on eligible JSON scalar paths. See <a href="/docs/zh-hant/json-indexing.md#Supported-filters">JSON filters</a>.</li>
 </ul>
-<p>對於後綴、子字串、一般 LIKE 以及正規表達式篩選器，Milvus 可將模式與索引中儲存的字串進行比對。這可能需要遍歷許多不同的字串。有關語法和規劃簡化，請參閱「<a href="/docs/zh-hant/pattern-matching.md">模式比對</a>」。</p>
+<p>For suffix, substring, general LIKE, and regex filters, Milvus can evaluate the pattern against strings stored in the index. This can require visiting many distinct strings. See <a href="/docs/zh-hant/pattern-matching.md">Pattern Matching</a> for syntax and planning simplifications.</p>
 <div class="alert note">
 <blockquote>
-<p>這些是索引功能，並非對有效篩選表達式的限制。有關共用查詢限制，請參閱「<a href="/docs/zh-hant/scalar_index.md#Filter-execution">標量索引」</a>。關於<code translate="no">AND</code> 、<code translate="no">OR</code> 、<code translate="no">NOT</code> 以及 NULL 測試（<code translate="no">IS NULL</code> 、<code translate="no">IS NOT NULL</code> ），請參閱「<a href="/docs/zh-hant/basic-operators.md">基本運算子</a>」。</p>
+<p>These are index capabilities, not limits on valid filter expressions. See <a href="/docs/zh-hant/scalar_index.md#Filter-execution">Scalar Index</a> for shared lookup constraints. For <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, and NULL tests (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), see <a href="/docs/zh-hant/basic-operators.md">Basic Operators</a>.</p>
 </blockquote>
 </div>
 <p><a id="Usage-notes"></a></p>
-<h3 id="Memory-considerations" class="common-anchor-header">記憶體考量<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
+<h3 id="Memory-considerations" class="common-anchor-header">Memory considerations<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -102,27 +104,27 @@ summary: 請在相容的欄位上使用 STL_SORT 進行值查詢、範圍篩選�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">STL_SORT</code> 的顯式索引不支援記憶體映射模式。</p>
-<p>對於沒有 NULL 值的數值和時間戳記欄位，請使用以下以位元組為單位的粗略估算值。<code translate="no">N</code> 代表實體的數量：</p>
+    </button></h3><p>Explicit <code translate="no">STL_SORT</code> indexes do not support memory-mapped mode.</p>
+<p>For numeric and timestamp fields with no NULL values, use these rough estimates in bytes. <code translate="no">N</code> is the number of entities:</p>
 <table>
 <thead>
-<tr><th>欄位類型</th><th>估算值</th></tr>
+<tr><th>Field type</th><th>Estimate</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">INT8</code>,<code translate="no">INT16</code>,<code translate="no">INT32</code>,<code translate="no">FLOAT</code></td><td><code translate="no">12 * N</code></td></tr>
-<tr><td><code translate="no">INT64</code>,<code translate="no">DOUBLE</code>,<code translate="no">TIMESTAMPTZ</code></td><td><code translate="no">20 * N</code></td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td>請使用具代表性的資料進行測量；載入的記憶體量取決於字串儲存、唯一值以及發佈清單的容量。</td></tr>
+<tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">FLOAT</code></td><td><code translate="no">12 * N</code></td></tr>
+<tr><td><code translate="no">INT64</code>, <code translate="no">DOUBLE</code>, <code translate="no">TIMESTAMPTZ</code></td><td><code translate="no">20 * N</code></td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td>Measure with representative data; loaded memory depends on string storage, distinct values, and posting-list capacity.</td></tr>
 </tbody>
 </table>
-<p>除以<code translate="no">1024 * 1024</code> 可將位元組轉換為 MiB。一百萬個非 NULL 的 INT64 值，其主索引結構約需 19 MiB。請在載入後測量 VARCHAR 索引：序列化索引大小不包含所有記憶體中的字串及分組清單分配。</p>
-<p>這些粗略估算涵蓋了在停用記憶體映射情況下已載入索引的記憶體用量。請針對每個區段分別計算，然後將已載入區段與複本的數值相加。</p>
+<p>Divide by <code translate="no">1024 * 1024</code> to convert bytes to MiB. One million non-NULL INT64 values require roughly 19 MiB for the main index structures. Measure VARCHAR indexes after loading: serialized index size does not include all in-memory string and posting-list allocations.</p>
+<p>These rough estimates cover loaded index memory with memory mapping disabled. Calculate them per segment, then sum across loaded segments and replicas.</p>
 <div class="alert note">
 <blockquote>
-<p>請預留額外記憶體以因應已載入的欄位資料、向量索引、集合與索引的開銷，以及臨時分配。請使用具代表性的資料和查詢進行驗證；陣列、JSON、舊版索引格式以及記憶體映射均需分別進行測量。</p>
+<p>Allow extra memory for loaded field data, vector indexes, collection and index overhead, and temporary allocations. Validate with representative data and queries; arrays, JSON, older index formats, and memory mapping require separate measurement.</p>
 </blockquote>
 </div>
 <p><a id="How-it-works"></a></p>
-<h3 id="How-STLSORT-works" class="common-anchor-header">STL_SORT 的運作原理<button data-href="#How-STLSORT-works" class="anchor-icon" translate="no">
+<h3 id="How-STLSORT-works" class="common-anchor-header">How STL_SORT works<button data-href="#How-STLSORT-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -138,12 +140,12 @@ summary: 請在相容的欄位上使用 STL_SORT 進行值查詢、範圍篩選�
         ></path>
       </svg>
     </button></h3><p><details>
-<summary><strong>檢視排序與查詢流程</strong></summary></p>
-<p>在建立索引期間，Milvus 會將欄位值與實體 ID 配對，使用<a href="https://en.cppreference.com/w/cpp/algorithm/sort.html">std::sort</a> 將其依升序排序，並將排序後的陣列儲存至資料庫。</p>
-<p>對於相等性與範圍查詢，會透過二分搜尋（<a href="https://en.cppreference.com/w/cpp/algorithm/lower_bound.html">std::lower_bound</a>和<a href="https://en.cppreference.com/w/cpp/algorithm/upper_bound.html">std::upper_bound</a>）定位匹配的區間。查詢執行器會接收該區間內的實體 ID。</p>
-<p>這將查詢複雜度從<strong>O(n)</strong>（全掃描）降低至<strong>O(log n + m)</strong>，其中<em>m</em>為匹配項的數量。</p>
+<summary><strong>View the sorting and lookup process</strong></summary></p>
+<p>During index building, Milvus pairs field values with entity IDs, sorts them in ascending order using <a href="https://en.cppreference.com/w/cpp/algorithm/sort.html">std::sort</a>, and persists the sorted array.</p>
+<p>For equality and range queries, binary search (<a href="https://en.cppreference.com/w/cpp/algorithm/lower_bound.html">std::lower_bound</a> and <a href="https://en.cppreference.com/w/cpp/algorithm/upper_bound.html">std::upper_bound</a>) locates the matching interval. The query executor receives the entity IDs in that interval.</p>
+<p>This reduces query complexity from <strong>O(n)</strong> (full scan) to <strong>O(log n + m)</strong>, where <em>m</em> is the number of matches.</p>
 <p></details></p>
-<h2 id="Create-an-STLSORT-index" class="common-anchor-header">建立 STL_SORT 索引<button data-href="#Create-an-STLSORT-index" class="anchor-icon" translate="no">
+<h2 id="Create-an-STLSORT-index" class="common-anchor-header">Create an STL_SORT index<button data-href="#Create-an-STLSORT-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -158,15 +160,15 @@ summary: 請在相容的欄位上使用 STL_SORT 進行值查詢、範圍篩選�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>將 `<code translate="no">index_type</code> ` 設定為 `<code translate="no">STL_SORT</code>`；無需額外的索引參數。此範例針對 `<code translate="no">TIMESTAMPTZ</code> ` 欄位建立索引：</p>
+    </button></h2><p>Set <code translate="no">index_type</code> to <code translate="no">STL_SORT</code>; no extra index parameters are required. This example indexes a <code translate="no">TIMESTAMPTZ</code> field:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -307,7 +309,7 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Drop-an-index" class="common-anchor-header">刪除索引<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
+<h2 id="Drop-an-index" class="common-anchor-header">Drop an index<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -322,20 +324,20 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>使用<code translate="no">drop_index()</code> 方法從集合中移除現有索引。</p>
+    </button></h2><p>Use the <code translate="no">drop_index()</code> method to remove an existing index from a collection.</p>
 <div class="alert note">
 <blockquote>
-<p>有關刪除標量索引的發佈要求，請參閱《<a href="/docs/zh-hant/scalar_index.md#Drop-index-compatibility">標量索引》</a>。</p>
+<p>For release requirements when dropping a scalar index, see <a href="/docs/zh-hant/scalar_index.md#Drop-index-compatibility">Scalar Index</a>.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_index(
     collection_name=<span class="hljs-string">&quot;tsz_demo&quot;</span>,   <span class="hljs-comment"># Name of the collection</span>

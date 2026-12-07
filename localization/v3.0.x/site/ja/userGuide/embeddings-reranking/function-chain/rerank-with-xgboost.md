@@ -1,12 +1,12 @@
 ---
 id: rerank-with-xgboost.md
-title: XGBoost による再ランク付けCompatible with Milvus 3.0.0+
+title: Rerank with XGBoostCompatible with Milvus 3.0.0+
 summary: >-
-  トレーニング済みのUBJ
-  XGBoostモデルをファイルリソースとして登録し、ファンクションチェーン内で使用して、QueryNode上の検索候補を再ランク付けします。
+  Register a trained UBJ XGBoost model as a file resource and use it in a
+  Function Chain to rerank search candidates on QueryNode.
 beta: Milvus 3.0.0+
 ---
-<h1 id="Rerank-with-XGBoost" class="common-anchor-header">XGBoost による再ランク付け<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Rerank-with-XGBoost" class="anchor-icon" translate="no">
+<h1 id="Rerank-with-XGBoost" class="common-anchor-header">Rerank with XGBoost<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Rerank-with-XGBoost" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -21,9 +21,9 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>レコメンデーションや学習型ランキングのパイプラインでは、多くの場合、ベクトル類似度に基づいて候補を抽出した後、価格、クリック率、人気度などのスカラー型のビジネス特徴量を用いて、表形式の勾配ブースティング決定木モデルでスコア付けを行います。 Function Chain を使用すると、Milvus は検索中に QueryNode 内で直接、学習済みの XGBoost モデルを評価できるため、外部への再クエリや再ランク付けに伴う往復処理を回避できます。</p>
-<p>このガイドでは、XGBoostモデルをUBJ形式でエクスポートし、<a href="/docs/ja/manage-file-resources.md">ファイルリソース</a>として登録して、検索候補の再ランク付けに活用する方法について説明します。</p>
-<h2 id="Limits" class="common-anchor-header">制限事項<button data-href="#Limits" class="anchor-icon" translate="no">
+    </button></h1><p>Recommendation and learning-to-rank pipelines often recall candidates by vector similarity and then score them with a tabular gradient-boosted decision tree model over scalar business features such as price, click-through rate, or popularity. With Function Chain, Milvus evaluates your trained XGBoost model directly inside QueryNode during search, avoiding an external re-query and rerank round trip.</p>
+<p>This guide shows how to export an XGBoost model in UBJ format, register it as a <a href="/docs/ja/manage-file-resources.md">file resource</a>, and use it to rerank search candidates.</p>
+<h2 id="Limits" class="common-anchor-header">Limits<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -38,15 +38,15 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Function Chain の再ランク付けに XGBoost モデルをデプロイする前に、モデルとスキーマが以下の制約を満たしていることを確認してください。</p>
+    </button></h2><p>Before deploying an XGBoost model for Function Chain reranking, verify that your model and schema satisfy the following constraints:</p>
 <ul>
-<li><strong>モデル形式</strong>：Universal Binary JSON（<strong>UBJ</strong>、<code translate="no">.ubj</code> ）のみ。JSONおよびレガシーバイナリ形式のXGBoostはサポートされていません。</li>
-<li><strong>ブースターとツリー</strong>：<code translate="no">gbtree</code> のみをサポートし、<code translate="no">num_parallel_tree=1</code> および数値型特徴量の分割のみが許可されます。カテゴリ型分割、<code translate="no">gblinear</code> 、および<code translate="no">dart</code> は拒否されます。</li>
-<li><strong>サポートされる目的関数</strong>：<code translate="no">reg:squarederror</code> および<code translate="no">binary:logistic</code> のみをサポートします。</li>
-<li><strong>特徴量フィールド</strong>：位置指定可能な数値スカラーフィールドのみ（<code translate="no">INT8</code> 、<code translate="no">INT16</code> 、<code translate="no">INT32</code> 、<code translate="no">INT64</code> 、<code translate="no">FLOAT</code> 、<code translate="no">DOUBLE</code> ）。引数の数と順序は、学習済みモデルと一致している必要があります。リテラル引数はサポートされていません。<code translate="no">NULL</code> の特徴量値は欠損値（<code translate="no">NaN</code> ）として評価され、各ノードの学習済みデフォルトの分割方向に従います。</li>
-<li><strong>ステージの利用可能性</strong>：<code translate="no">fn.xgboost(...)</code> は<code translate="no">L0_RERANK</code> （QueryNode でのセグメントごとのスコアリング）で実行されますが、<code translate="no">L2_RERANK</code> では利用できません。これは、Proxy がファイルリソースを同期しないためです。L0、L1、および L2 ステージについて初めてご利用になる場合は、「<a href="/docs/ja/function-chain-overview.md">関数チェーンの概要」を</a>参照してください。</li>
+<li><strong>Model format</strong>: Universal Binary JSON (<strong>UBJ</strong>, <code translate="no">.ubj</code>) only. JSON and legacy binary XGBoost formats are not supported.</li>
+<li><strong>Booster and trees</strong>: Supports <code translate="no">gbtree</code> with <code translate="no">num_parallel_tree=1</code> and numeric feature splits only. Categorical splits, <code translate="no">gblinear</code>, and <code translate="no">dart</code> are rejected.</li>
+<li><strong>Supported objectives</strong>: Supports <code translate="no">reg:squarederror</code> and <code translate="no">binary:logistic</code> only.</li>
+<li><strong>Feature fields</strong>: Positional numeric scalar fields only (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>). Argument count and order must match the trained model. Literal arguments are not supported. <code translate="no">NULL</code> feature values are evaluated as missing (<code translate="no">NaN</code>) and follow each node’s trained default split direction.</li>
+<li><strong>Stage availability</strong>: <code translate="no">fn.xgboost(...)</code> runs at <code translate="no">L0_RERANK</code> (per-segment scoring on QueryNode) and is unavailable at <code translate="no">L2_RERANK</code> because Proxy does not synchronize file resources. If you are new to L0, L1, and L2 stages, see <a href="/docs/ja/function-chain-overview.md">Function Chain Overview</a>.</li>
 </ul>
-<h2 id="Prerequisites" class="common-anchor-header">前提条件<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+<h2 id="Prerequisites" class="common-anchor-header">Prerequisites<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -61,14 +61,14 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>モデルファイルのエクスポートおよび登録を行うには、以下の設定を準備してください：</p>
+    </button></h2><p>Prepare the following setup for exporting and registering the model file:</p>
 <ul>
-<li><a href="/docs/ja/manage-file-resources.md">ファイルリソース</a>用に構成されたリモートオブジェクトストレージ、およびバケット名と<code translate="no">rootPath</code> プレフィックス（例：<code translate="no">minio.bucketName</code> および<code translate="no">minio.rootPath</code> ）。</li>
-<li>サンプルUBJモデルのトレーニング、S3/MinIOへのアップロード、およびクライアントSDKの呼び出しを行うためのPythonパッケージ：</li>
+<li>Remote object storage configured for <a href="/docs/ja/manage-file-resources.md">file resources</a>, along with your bucket name and <code translate="no">rootPath</code> prefix (for example, <code translate="no">minio.bucketName</code> and <code translate="no">minio.rootPath</code>).</li>
+<li>Python packages for training a sample UBJ model, uploading it to S3/MinIO, and calling the client SDK:</li>
 </ul>
 <pre><code translate="no" class="language-bash">python -m pip install -U pymilvus xgboost minio numpy
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Train-and-export-a-UBJ-model" class="common-anchor-header">UBJモデルのトレーニングとエクスポート<button data-href="#Train-and-export-a-UBJ-model" class="anchor-icon" translate="no">
+<h2 id="Train-and-export-a-UBJ-model" class="common-anchor-header">Train and export a UBJ model<button data-href="#Train-and-export-a-UBJ-model" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -83,7 +83,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>2つの数値特徴量（<code translate="no">price_score</code> および<code translate="no">popularity</code> ）を用いて、<code translate="no">binary:logistic</code> の小型XGBoostモデルを学習させ、<code translate="no">.ubj</code> 形式で保存します。学習時に使用された特徴量の順序（<code translate="no">[price_score, popularity]</code> ）は、検索時に<code translate="no">fn.xgboost(...)</code> に渡す正確な位置順序を定義します：</p>
+    </button></h2><p>Train a small <code translate="no">binary:logistic</code> XGBoost model over two numeric features (<code translate="no">price_score</code> and <code translate="no">popularity</code>) and save it in <code translate="no">.ubj</code> format. The feature order used during training (<code translate="no">[price_score, popularity]</code>) defines the exact positional order you pass to <code translate="no">fn.xgboost(...)</code> at search time:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 <span class="hljs-keyword">import</span> xgboost <span class="hljs-keyword">as</span> xgb
 
@@ -118,7 +118,7 @@ booster = xgb.train(
 
 <span class="highlighted-wrapper-line">booster.save_model(<span class="hljs-string">&quot;product_ranker.ubj&quot;</span>)</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Upload-and-register-the-model-as-a-file-resource" class="common-anchor-header">モデルをファイルリソースとしてアップロードおよび登録する<button data-href="#Upload-and-register-the-model-as-a-file-resource" class="anchor-icon" translate="no">
+<h2 id="Upload-and-register-the-model-as-a-file-resource" class="common-anchor-header">Upload and register the model as a file resource<button data-href="#Upload-and-register-the-model-as-a-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -133,8 +133,8 @@ booster = xgb.train(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">product_ranker.ubj</code> を Milvus が使用するオブジェクトストアのバケットにアップロードし、<code translate="no">add_file_resource()</code> を使用してオブジェクトキーを登録します。</p>
-<p>MinIOのエンドポイント、認証情報、バケット名、および<code translate="no">remote_path</code> のプレフィックス（<code translate="no">file/...</code> ）を、ご自身のデプロイメントのオブジェクトストレージ設定に合わせて置き換えてください（オブジェクトキーのプレフィックスに関するルールについては、「<a href="/docs/ja/manage-file-resources.md">ファイルリソースの管理</a>」を参照してください）。</p>
+    </button></h2><p>Upload <code translate="no">product_ranker.ubj</code> to the object store bucket used by Milvus, then register the object key with <code translate="no">add_file_resource()</code>.</p>
+<p>Replace the MinIO endpoint, credentials, bucket name, and <code translate="no">remote_path</code> prefix (<code translate="no">file/...</code>) to match your deployment’s object-storage configuration (see <a href="/docs/ja/manage-file-resources.md">Manage File Resources</a> for object-key prefix rules):</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 <span class="hljs-keyword">from</span> minio <span class="hljs-keyword">import</span> Minio
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
@@ -163,8 +163,8 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
 <span class="highlighted-comment-line">    path=remote_path,</span>
 <span class="highlighted-comment-line">)</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">add_file_resource()</code> 設定されたバケット内の<code translate="no">remote_path</code> にオブジェクトが存在するかどうかを同期的に検証します。QueryNodes は、<code translate="no">product_xgb_ranker</code> を参照する最初の検索リクエスト時に、UBJ モデルをメモリ内キャッシュに遅延読み込みします。</p>
-<h2 id="Run-L0-reranking-with-fnxgboost" class="common-anchor-header">L0再ランク付けを以下のように実行します：<code translate="no">fn.xgboost</code><button data-href="#Run-L0-reranking-with-fnxgboost" class="anchor-icon" translate="no">
+<p><code translate="no">add_file_resource()</code> validates synchronously that the object exists at <code translate="no">remote_path</code> in the configured bucket. QueryNodes lazily load the UBJ model into an in-memory cache on the first search request that references <code translate="no">product_xgb_ranker</code>.</p>
+<h2 id="Run-L0-reranking-with-fnxgboost" class="common-anchor-header">Run L0 reranking with <code translate="no">fn.xgboost</code><button data-href="#Run-L0-reranking-with-fnxgboost" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -179,8 +179,8 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>4つの商品からなるカタログを想定します。商品<code translate="no">1</code> (<code translate="no">Budget cable</code>) は、クエリベクトル<code translate="no">[1.0, 0.0]</code> と完全に一致しますが、<code translate="no">price_score</code> (<code translate="no">0.15</code>) と<code translate="no">popularity</code> (<code translate="no">0.20</code>) が低い一方、商品<code translate="no">2</code> (<code translate="no">Flagship headphones</code>) と<code translate="no">4</code> (<code translate="no">Studio microphone</code>) ははるかに高い特徴スコアを持ち、商品<code translate="no">3</code> (<code translate="no">Travel adapter</code>) はその中間に位置しています。</p>
-<p>コレクションを作成し、4つの商品を追加して、<code translate="no">L0_RERANK</code> でリコールされた候補を再ランク付けします：</p>
+    </button></h2><p>Consider a four-product catalog where product <code translate="no">1</code> (<code translate="no">Budget cable</code>) matches the query vector <code translate="no">[1.0, 0.0]</code> exactly but has low <code translate="no">price_score</code> (<code translate="no">0.15</code>) and <code translate="no">popularity</code> (<code translate="no">0.20</code>), whereas products <code translate="no">2</code> (<code translate="no">Flagship headphones</code>) and <code translate="no">4</code> (<code translate="no">Studio microphone</code>) have much higher feature scores and product <code translate="no">3</code> (<code translate="no">Travel adapter</code>) sits in the middle.</p>
+<p>Create the collection, insert the four products, and rerank the recalled candidates at <code translate="no">L0_RERANK</code>:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -238,20 +238,20 @@ results = client.search(
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>期待される出力（<code translate="no">binary:logistic</code> の確率と一致）：</p>
+<p>Expected output (matching the local <code translate="no">binary:logistic</code> probabilities):</p>
 <pre><code translate="no" class="language-plaintext">2 0.7982 Flagship headphones
 4 0.7754 Studio microphone
 3 0.4066 Travel adapter
 1 0.1912 Budget cable
 <button class="copy-code-btn"></button></code></pre>
-<p>商品<code translate="no">1</code> は（純粋なベクトル類似度に基づく）1位から4位に順位を下げ、一方、商品<code translate="no">2</code> および<code translate="no">4</code> は、予測された<code translate="no">binary:logistic</code> の確率に基づいて上位2位に浮上します。</p>
-<p><code translate="no">xgb_chain</code> は<code translate="no">L0_RERANK</code> で実行されるため、Milvusはセグメントの削減を行う前に、各セグメントの候補をXGBoostが予測した<code translate="no">$score</code> の降順（同順位の場合は<code translate="no">$id</code> の昇順）で自動的に並べ替えます。L0に<code translate="no">sort</code> 演算子を追加する必要はありません。</p>
+<p>Product <code translate="no">1</code> drops from first place (on pure vector similarity) to fourth, while products <code translate="no">2</code> and <code translate="no">4</code> move to the top two based on their predicted <code translate="no">binary:logistic</code> probabilities.</p>
+<p>Because <code translate="no">xgb_chain</code> runs at <code translate="no">L0_RERANK</code>, Milvus automatically sorts each segment’s candidates by the XGBoost-predicted <code translate="no">$score</code> descending (with <code translate="no">$id</code> ascending as tie-breaker) before segment reduction. You do not add a <code translate="no">sort</code> operator at L0.</p>
 <div class="alert note">
 <blockquote>
-<p>また、モデルがベクトル類似度スコアを入力特徴量として学習されている場合は、<code translate="no">col(&quot;$score&quot;)</code> を<code translate="no">fn.xgboost(...)</code> への位置特徴量の一つとして渡すこともできます。学習時に使用した特徴量の位置を正確に維持してください。</p>
+<p>You can also pass <code translate="no">col(&quot;$score&quot;)</code> as one of the positional features to <code translate="no">fn.xgboost(...)</code> if your model was trained with the vector similarity score as an input feature. Keep the exact feature position used during training.</p>
 </blockquote>
 </div>
-<h2 id="Choose-between-default-and-raw-output" class="common-anchor-header"><code translate="no">default</code> と<code translate="no">raw</code> の出力のいずれかを選択してください<button data-href="#Choose-between-default-and-raw-output" class="anchor-icon" translate="no">
+<h2 id="Choose-between-default-and-raw-output" class="common-anchor-header">Choose between <code translate="no">default</code> and <code translate="no">raw</code> output<button data-href="#Choose-between-default-and-raw-output" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -266,17 +266,17 @@ results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>下流のスコアリングで変換済み確率を期待するか、生のツリーマージンを期待するかによって、<code translate="no">output</code> パラメータを設定してください：</p>
+    </button></h2><p>Set the <code translate="no">output</code> parameter based on whether downstream scoring expects transformed probabilities or raw tree margins:</p>
 <table>
 <thead>
 <tr><th style="text-align:left"><code translate="no">output</code></th><th style="text-align:left"><code translate="no">binary:logistic</code></th><th style="text-align:left"><code translate="no">reg:squarederror</code></th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">&quot;default&quot;</code> (デフォルト)</td><td style="text-align:left">シグモイド変換を適用し、<code translate="no">(0, 1)</code> 形式の確率を返します。</td><td style="text-align:left">生の回帰予測値を返します。</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;raw&quot;</code></td><td style="text-align:left">シグモイド変換前の生の対数オッズマージンを返します。</td><td style="text-align:left">生の回帰予測値を返します。</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;default&quot;</code> (default)</td><td style="text-align:left">Applies the sigmoid transform and returns a probability in <code translate="no">(0, 1)</code>.</td><td style="text-align:left">Returns the raw regression prediction.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;raw&quot;</code></td><td style="text-align:left">Returns the raw log-odds margin before sigmoid.</td><td style="text-align:left">Returns the raw regression prediction.</td></tr>
 </tbody>
 </table>
-<p>シグモイド確率の代わりに生のツリーマージンを確認するには、<code translate="no">output=&quot;raw&quot;</code> を設定します：</p>
+<p>To inspect raw tree margins instead of sigmoid probabilities, set <code translate="no">output=&quot;raw&quot;</code>:</p>
 <pre><code translate="no" class="language-python">xgb_raw_chain = FunctionChain(FunctionChainStage.L0_RERANK, name=<span class="hljs-string">&quot;xgb_raw_margin&quot;</span>).<span class="hljs-built_in">map</span>(
     <span class="hljs-string">&quot;$score&quot;</span>,
     fn.xgboost(
@@ -300,14 +300,14 @@ raw_results = client.search(
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> raw_results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>期待される出力（シグモイド変換前の生の対数オッズマージン）：</p>
+<p>Expected output (raw log-odds margins before sigmoid):</p>
 <pre><code translate="no" class="language-plaintext">2 1.3752 Flagship headphones
 4 1.2390 Studio microphone
 3 -0.3780 Travel adapter
 1 -1.4422 Budget cable
 <button class="copy-code-btn"></button></code></pre>
-<p>シグモイド関数は単調であるため、順位は変わりませんが、返されるスコアは生の対数オッズマージンを反映しています（順位が高い製品ほど正の値、順位が低い製品ほど負の値となります）。</p>
-<h2 id="Update-or-remove-a-model-resource" class="common-anchor-header">モデルリソースの更新または削除<button data-href="#Update-or-remove-a-model-resource" class="anchor-icon" translate="no">
+<p>The ranking order stays identical because sigmoid is monotonic, while the returned scores reflect raw log-odds margins (positive for higher-ranked products, negative for lower-ranked ones).</p>
+<h2 id="Update-or-remove-a-model-resource" class="common-anchor-header">Update or remove a model resource<button data-href="#Update-or-remove-a-model-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -322,11 +322,11 @@ raw_results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>QueryNodesを再起動せずに再学習済みのUBJモデルを展開するには、新しい<code translate="no">.ubj</code> オブジェクトを新しいオブジェクトキーにアップロードし、新しい<code translate="no">model_resource</code> 名で登録します（または、リソース名を削除して再追加します）。QueryNodesは、ファイルリソースが同期されると、古いキャッシュされたモデルハンドルを自動的に削除します。</p>
-<p>アクティブな検索で参照されなくなったモデルリソースを削除するには：</p>
+    </button></h2><p>To roll out a retrained UBJ model without restarting QueryNodes, upload the new <code translate="no">.ubj</code> object to a new object key and register it under a new <code translate="no">model_resource</code> name (or remove and re-add the resource name). QueryNodes evict stale cached model handles automatically when file resources synchronize.</p>
+<p>Remove a model resource after no active searches reference it:</p>
 <pre><code translate="no" class="language-python">client.remove_file_resource(name=resource_name)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Clean-up" class="common-anchor-header">クリーンアップ<button data-href="#Clean-up" class="anchor-icon" translate="no">
+<h2 id="Clean-up" class="common-anchor-header">Clean up<button data-href="#Clean-up" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -341,11 +341,11 @@ raw_results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>完了したら、サンプルコレクションを削除し、サンプルファイルリソースを削除します:</p>
+    </button></h2><p>Drop the sample collection and remove the sample file resource when finished:</p>
 <pre><code translate="no" class="language-python">client.drop_collection(collection_name)
 client.remove_file_resource(name=resource_name)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Next-steps" class="common-anchor-header">次の手順<button data-href="#Next-steps" class="anchor-icon" translate="no">
+<h2 id="Next-steps" class="common-anchor-header">Next steps<button data-href="#Next-steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -361,7 +361,7 @@ client.remove_file_resource(name=resource_name)
         ></path>
       </svg>
     </button></h2><ul>
-<li>『<a href="/docs/ja/function-chain-reference.md">Function Chain Reference</a>』に記載されているすべての<code translate="no">fn.xgboost</code> パラメータとステージルールを確認してください。</li>
-<li>「<a href="/docs/ja/rerank-hybrid-search-with-function-chain.md">Function Chain を使用したハイブリッド検索の再ランク付け</a>」で、L0 XGBoost スコアリングとトップレベルの融合を組み合わせてください。</li>
-<li>「<a href="/docs/ja/manage-file-resources.md">ファイルリソースの管理</a>」で、デプロイメントをまたいだリモートファイルリソースを管理してください。</li>
+<li>Review all <code translate="no">fn.xgboost</code> parameters and stage rules in <a href="/docs/ja/function-chain-reference.md">Function Chain Reference</a>.</li>
+<li>Combine L0 XGBoost scoring with top-level fusion in <a href="/docs/ja/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search with Function Chain</a>.</li>
+<li>Manage remote file resources across deployments in <a href="/docs/ja/manage-file-resources.md">Manage File Resources</a>.</li>
 </ul>

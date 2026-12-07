@@ -1,11 +1,11 @@
 ---
 id: search_patterns_go.md
-title: 'Aufgabe: Milvus-Suchmuster (Go)'
+title: 'Prompt: Milvus Search Patterns (Go)'
 summary: >-
-  Anweisungen für KI-Programmierassistenten zur Implementierung der Suche, der
-  hybriden Suche und der Volltextsuche in Milvus mithilfe des Go-SDK.
+  Rules for AI coding assistants to implement search, hybrid search, and
+  full-text search in Milvus using the Go SDK.
 ---
-<h1 id="Search-Patterns-Go" class="common-anchor-header">Suchmuster (Go)<button data-href="#Search-Patterns-Go" class="anchor-icon" translate="no">
+<h1 id="Search-Patterns-Go" class="common-anchor-header">Search Patterns (Go)<button data-href="#Search-Patterns-Go" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,8 +20,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Regeln zur Implementierung von Ähnlichkeitssuche, hybrider Suche, gefilterter Suche und Volltextsuche in Milvus in Go mit dem Paket „ <code translate="no">milvusclient</code> “ des Moduls „ <code translate="no">github.com/milvus-io/milvus/client/v3</code> “, einschließlich Einschränkungen für hybride Suchanfragen und der Verwendung von Rerankern. Kopieren Sie den vollständigen Befehl unten in Ihr KI-Tool, um diese Regeln automatisch anzuwenden. Eine Übersicht über alle Befehle finden Sie unter <a href="/docs/de/milvus_for_agents.md">„KI-Befehle</a>“.</p>
-<h2 id="How-to-use-this-prompt" class="common-anchor-header">So verwenden Sie diesen Befehl<button data-href="#How-to-use-this-prompt" class="anchor-icon" translate="no">
+    </button></h1><p>Rules for implementing similarity search, hybrid search, filtered search, and full-text search in Milvus in Go with the <code translate="no">milvusclient</code> package of the <code translate="no">github.com/milvus-io/milvus/client/v3</code> module, including hybrid search request constraints and reranker usage. Copy the full prompt below into your AI tool to apply these rules automatically. For an overview of all prompts, see <a href="/docs/de/milvus_for_agents.md">AI Prompts</a>.</p>
+<h2 id="How-to-use-this-prompt" class="common-anchor-header">How to use this prompt<button data-href="#How-to-use-this-prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -37,12 +37,12 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ol>
-<li><strong>Kopieren Sie</strong> den vollständigen Befehl aus dem Abschnitt <a href="#full-prompt">„Vollständiger Befehl</a> “ weiter unten.</li>
-<li><strong>Speichern Sie</strong> ihn an dem Ort, den Ihr KI-Tool erwartet – Details zur Platzierung finden Sie in der <a href="/docs/de/milvus_for_agents.md">Umgebungstabelle</a>.</li>
-<li>Ihr KI-Assistent wendet diese Regeln automatisch an, wenn er Milvus-Code generiert oder überprüft.</li>
+<li><strong>Copy</strong> the full prompt from the <a href="#full-prompt">Full prompt</a> section below.</li>
+<li><strong>Save</strong> it to the location your AI tool expects — see the <a href="/docs/de/milvus_for_agents.md">environment table</a> for placement details.</li>
+<li>Your AI assistant will automatically apply these rules when generating or reviewing Milvus code.</li>
 </ol>
-<p>Für <strong>Cursor</strong> -Nutzer: Kopieren Sie den Befehl aus dem Abschnitt <a href="#full-prompt">„Vollständiger Befehl</a> “ und speichern Sie ihn in Ihrem Projekt unter „ <code translate="no">.cursor/rules/</code> “.</p>
-<h2 id="Full-prompt" class="common-anchor-header">Vollständige Eingabeaufforderung<button data-href="#Full-prompt" class="anchor-icon" translate="no">
+<p>For <strong>Cursor</strong> users: copy the prompt from the <a href="#full-prompt">Full prompt</a> section and save it under <code translate="no">.cursor/rules/</code> in your project.</p>
+<h2 id="Full-prompt" class="common-anchor-header">Full prompt<button data-href="#Full-prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

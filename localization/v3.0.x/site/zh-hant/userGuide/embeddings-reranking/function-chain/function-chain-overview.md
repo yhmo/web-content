@@ -1,10 +1,12 @@
 ---
 id: function-chain-overview.md
-title: 函式鏈概述Compatible with Milvus 3.0.0+
-summary: 了解 Function Chain 如何針對搜尋與混合搜尋，在 L0、L1 和 L2 層級之間定義具有順序性且能辨識階段的重新排序管線。
+title: Function Chain OverviewCompatible with Milvus 3.0.0+
+summary: >-
+  Learn how Function Chain defines ordered, stage-aware rerank pipelines across
+  L0, L1, and L2 for search and hybrid search.
 beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Overview" class="common-anchor-header">函式鏈概述<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Overview" class="common-anchor-header">Function Chain Overview<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,8 +21,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>函式鏈定義了一種針對 Milvus 搜尋與<a href="/docs/zh-hant/multi-vector-search.md">混合搜尋</a>所產生的候選結果，按請求進行重新排序的有序管線。由於每項操作皆可使用同一鏈中較早產生的值，因此您可以明確地表達多步驟的融合、評分、排序及候選結果篩選策略。</p>
-<h2 id="Why-function-chains-exist" class="common-anchor-header">為何需要函數鏈<button data-href="#Why-function-chains-exist" class="anchor-icon" translate="no">
+    </button></h1><p>Function Chain defines an ordered, per-request rerank pipeline over candidates produced by Milvus search and <a href="/docs/zh-hant/multi-vector-search.md">hybrid search</a>. Because each operation can consume values produced earlier in the same chain, you can express multi-step fusion, scoring, ordering, and candidate trimming policies explicitly.</p>
+<h2 id="Why-function-chains-exist" class="common-anchor-header">Why function chains exist<button data-href="#Why-function-chains-exist" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -35,15 +37,15 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>以內容搜尋應用程式為例。向量搜尋會根據語義相似度對文章進行排序，但僅憑相似度往往難以完整反映排序策略。該應用程式可能還需要優先顯示近期文章，以及讀者認為熱門的內容。</p>
-<p>該排序策略並非單一計算：每個步驟都取決於先前步驟產生的值。函數鏈將此依賴關係建模為一個有序的處理管線：</p>
+    </button></h2><p>Consider a content search application. Vector search ranks articles by semantic similarity, but similarity alone rarely reflects the full ranking policy. The application may also need to favor recent articles and content that readers have found popular.</p>
+<p>That ranking policy is not a single calculation: each step depends on values produced by earlier steps. Function Chain models this dependency as an ordered pipeline:</p>
 <ol>
-<li>將每篇文章的發布時間轉換為新鮮度分數。</li>
-<li>將向量相似度、新穎度及歸一化熱門度整合為單一排序分數。</li>
-<li>根據綜合分數對候選項目進行排序。</li>
-<li>保留排名最高的候選文章。</li>
+<li>Convert each article’s publication time into a recency score.</li>
+<li>Combine vector similarity, recency, and normalized popularity into one ranking score.</li>
+<li>Sort the candidates by the combined score.</li>
+<li>Retain the top candidates.</li>
 </ol>
-<h2 id="How-a-function-chain-works" class="common-anchor-header">函數鏈的運作方式<button data-href="#How-a-function-chain-works" class="anchor-icon" translate="no">
+<h2 id="How-a-function-chain-works" class="common-anchor-header">How a function chain works<button data-href="#How-a-function-chain-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -58,8 +60,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>函數鏈透過一組有序<strong>的操作子</strong>序列來處理搜尋候選項目——這些操作子是對候選項目集進行轉換的個別步驟，例如計算值（<code translate="no">map</code> ）、重新排序搜尋結果（<code translate="no">sort</code> ）、修剪結果（<code translate="no">limit</code> ）或融合混合子搜尋（<code translate="no">merge</code> ）。 下方的文章搜尋範例，將從輸入開始，依序經過每個運算子，直至最終的搜尋結果，完整展示單一搜尋鏈的運作過程。</p>
-<h3 id="Inputs" class="common-anchor-header">輸入<button data-href="#Inputs" class="anchor-icon" translate="no">
+    </button></h2><p>A Function Chain processes search candidates through an ordered sequence of <strong>operators</strong>—individual steps that transform the candidate set, such as computing values (<code translate="no">map</code>), reordering hits (<code translate="no">sort</code>), trimming results (<code translate="no">limit</code>), or fusing hybrid sub-searches (<code translate="no">merge</code>). The article-search example below follows a single chain from its inputs, through each operator, to the final search response.</p>
+<h3 id="Inputs" class="common-anchor-header">Inputs<button data-href="#Inputs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -74,20 +76,20 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>在任何運算子執行之前，向量搜尋會將查詢向量與儲存的<code translate="no">embedding</code> 欄位進行比對，並產生一個初始候選集。下圖顯示了集合中的欄位與向量搜尋的結果如何進入鏈：</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v3.0.x/assets/function-chain-inputs.png" alt="Candidate inputs entering a Function Chain" class="doc-image" id="candidate-inputs-entering-a-function-chain" /> 
-   <span>進入函式鏈的候選輸入</span>
-  
- </span></p>
-<p>每個候選項進入函數鏈時，會攜帶三類值：</p>
+    </button></h3><p>Before any operator runs, vector search compares the query vector against the stored <code translate="no">embedding</code> field and produces an initial candidate set. The diagram shows how fields from the collection and values from vector search enter the chain:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v3.0.x/assets/function-chain-inputs.png" alt="Candidate inputs entering a Function Chain" class="doc-image" id="candidate-inputs-entering-a-function-chain" />
+    <span>Candidate inputs entering a Function Chain</span>
+  </span>
+</p>
+<p>Each candidate enters the chain with three categories of values:</p>
 <ul>
-<li><strong>系統欄位</strong>：Milvus 提供<code translate="no">$id</code> 中的主鍵（唯讀），以及<code translate="no">$score</code> 中的初始向量搜尋結果（可讀寫）。</li>
-<li><strong>集合輸入欄位</strong>：Milvus 會自動擷取函數鏈表達式所引用的任何集合欄位——此處為<code translate="no">published_at</code> 和<code translate="no">popularity</code> 。</li>
-<li><strong>衍生訊號</strong>：<code translate="no">published_at</code> 是一個<code translate="no">TIMESTAMPTZ</code> 值，代表絕對時間而非可比較的排名訊號，因此鏈會將其轉換為數值分數。相較之下，<code translate="no">popularity</code> 已儲存預先計算好的、以<code translate="no">[0, 1]</code> 歸一化且「數值越高越好」的分數，因此鏈會直接使用該值。</li>
+<li><strong>System fields</strong>: Milvus supplies the primary key in <code translate="no">$id</code> (read-only) and the initial vector-search result in <code translate="no">$score</code> (readable and writable).</li>
+<li><strong>Collection input fields</strong>: Milvus automatically fetches any collection fields referenced by the chain’s expressions—here, <code translate="no">published_at</code> and <code translate="no">popularity</code>.</li>
+<li><strong>Derived signals</strong>: <code translate="no">published_at</code> is a <code translate="no">TIMESTAMPTZ</code> value representing an absolute time rather than a comparable ranking signal, so the chain transforms it into a numeric score. By contrast, <code translate="no">popularity</code> already stores a precomputed, higher-is-better score normalized to <code translate="no">[0, 1]</code>, so the chain uses it directly.</li>
 </ul>
-<h3 id="Step-by-step-execution" class="common-anchor-header">逐步執行流程<button data-href="#Step-by-step-execution" class="anchor-icon" translate="no">
+<h3 id="Step-by-step-execution" class="common-anchor-header">Step-by-step execution<button data-href="#Step-by-step-execution" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -102,27 +104,27 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>每個運算子會轉換候選集合，並將更新後的候選項傳遞給下一個運算子。此圖追蹤了同五個候選項穿過四個運算子的過程：</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v3.0.x/assets/function-chain-flow.png" alt="Step-by-step candidate flow through map, sort, and limit" class="doc-image" id="step-by-step-candidate-flow-through-map,-sort,-and-limit" /> 
-   <span>候選項透過 map、sort 和 limit 的逐步流轉</span>
-  
- </span></p>
-<p>該鏈依序處理候選集：</p>
+    </button></h3><p>Each operator transforms the candidate set and passes the updated candidates to the next operator. The diagram traces the same five candidates through four operators:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v3.0.x/assets/function-chain-flow.png" alt="Step-by-step candidate flow through map, sort, and limit" class="doc-image" id="step-by-step-candidate-flow-through-map,-sort,-and-limit" />
+    <span>Step-by-step candidate flow through map, sort, and limit</span>
+  </span>
+</p>
+<p>The chain processes the candidates in order:</p>
 <ol>
-<li><strong>推導<code translate="no">freshness</code></strong> ：第一個<code translate="no">map</code> 運算子針對<code translate="no">published_at</code> 評估衰減表達式，並將新近度分數寫入名為<code translate="no">freshness</code> 的中間變數。中間變數僅在請求執行期間存在。</li>
-<li><strong>重寫<code translate="no">$score</code></strong> ：第二個<code translate="no">map</code> 運算子計算加權組合 (<code translate="no">0.7 × $score + 0.2 × freshness + 0.1 × popularity</code>)，並將結果寫回<code translate="no">$score</code> 。更新<code translate="no">$score</code> 會變更候選項分數，但不會改變候選項的順序或數量。</li>
-<li><strong>對候選項進行排序</strong>：<code translate="no">sort</code> 運算子會根據重新撰寫的<code translate="no">$score</code> 以降序重新排列候選項，並使用<code translate="no">$id</code> 以升序作為確定性的平手決策依據。</li>
-<li><strong>保留前幾名候選項</strong>：<code translate="no">limit(3)</code> 運算子會保留前三個候選項並維持其順序，同時移除其餘候選項。</li>
+<li><strong>Derive <code translate="no">freshness</code></strong>: The first <code translate="no">map</code> operator evaluates a decay expression over <code translate="no">published_at</code> and writes the recency score to an intermediate variable named <code translate="no">freshness</code>. Intermediate variables exist only during request execution.</li>
+<li><strong>Rewrite <code translate="no">$score</code></strong>: The second <code translate="no">map</code> operator computes a weighted combination (<code translate="no">0.7 × $score + 0.2 × freshness + 0.1 × popularity</code>) and writes the result back to <code translate="no">$score</code>. Updating <code translate="no">$score</code> changes candidate scores without changing candidate order or count.</li>
+<li><strong>Sort the candidates</strong>: The <code translate="no">sort</code> operator reorders candidates by the rewritten <code translate="no">$score</code> descending and uses <code translate="no">$id</code> ascending as a deterministic tie-breaker.</li>
+<li><strong>Retain the top candidates</strong>: The <code translate="no">limit(3)</code> operator keeps the first three candidates in that order and removes the rest.</li>
 </ol>
 <div class="alert note">
 <blockquote>
-<p><strong>在合併輸入前，請先檢查訊號的方向與範圍。</strong>加權合併會將您的權重直接套用至原始輸入值，而不會進行正規化<strong>。</strong>在將<code translate="no">$score</code> 與業務訊號合併之前，請確認每個訊號的方向一致且範圍可比——例如，並非所有資料集的<code translate="no">COSINE</code> 分數都保證落在<code translate="no">[0, 1]</code> 範圍內。有關距離與相似度分數的語義，請參閱「<a href="/docs/zh-hant/metric.md">指標類型」</a>。</p>
+<p><strong>Check signal direction and scale before combining inputs.</strong> Weighted combination applies your weights directly to raw input values without normalizing them. Before combining <code translate="no">$score</code> with business signals, verify that every signal points in the same direction and spans a comparable range—for example, <code translate="no">COSINE</code> scores are not guaranteed to fall within <code translate="no">[0, 1]</code> for every dataset. See <a href="/docs/zh-hant/metric.md">Metric Types</a> for distance and similarity score semantics.</p>
 </blockquote>
 </div>
-<p>當搜尋請求包含多個查詢向量時，Milvus 會針對每個查詢向量的候選項獨立套用鏈式演算。</p>
-<h3 id="What-the-search-returns" class="common-anchor-header">搜尋結果的內容<button data-href="#What-the-search-returns" class="anchor-icon" translate="no">
+<p>When a search request contains multiple query vectors, Milvus applies the chain independently to each query vector’s candidates.</p>
+<h3 id="What-the-search-returns" class="common-anchor-header">What the search returns<button data-href="#What-the-search-returns" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -137,19 +139,19 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>函式鏈不會改變搜尋回應中出現的集合欄位，也不會修改儲存的實體。下圖以<code translate="no">output_fields=[&quot;title&quot;]</code> 中的文章範例說明此分離機制：</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v3.0.x/assets/function-chain-output.png" alt="Function Chain inputs versus search response output projection" class="doc-image" id="function-chain-inputs-versus-search-response-output-projection" /> 
-   <span>函式鏈輸入與搜尋回應輸出投影</span> </span>的對比<span class="img-wrapper">
-  
- </span></p>
+    </button></h3><p>A Function Chain does not change which collection fields appear in the search response, and it never modifies stored entities. The diagram illustrates this separation using the article example with <code translate="no">output_fields=[&quot;title&quot;]</code>:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v3.0.x/assets/function-chain-output.png" alt="Function Chain inputs versus search response output projection" class="doc-image" id="function-chain-inputs-versus-search-response-output-projection" />
+    <span>Function Chain inputs versus search response output projection</span>
+  </span>
+</p>
 <ul>
-<li><strong>排序輸入由系統內部擷取</strong>：由於鏈式表達式引用了 `<code translate="no">published_at</code> ` 和 `<code translate="no">popularity</code> `，Milvus 會讀取這些資料，但不會將其加入回應中。</li>
-<li><strong>中間變數僅限於內部使用</strong>：例如<code translate="no">freshness</code> 這樣的值僅在鏈執行期間存在，絕不會出現在<code translate="no">output_fields</code> 中。</li>
-<li><strong>回應欄位仍由<code translate="no">output_fields</code> 控制</strong>：每個回傳的搜尋結果皆包含其 ID、最終分數，以及僅限於<code translate="no">output_fields</code> 中所請求的集合欄位（此處為<code translate="no">title</code> ）。僅當您的應用程式需要回傳<code translate="no">published_at</code> 或<code translate="no">popularity</code> 時，才將其包含在<code translate="no">output_fields</code> 中。</li>
+<li><strong>Ranking inputs are fetched internally</strong>: Milvus reads <code translate="no">published_at</code> and <code translate="no">popularity</code> because the chain expressions reference them, without adding them to the response.</li>
+<li><strong>Intermediate variables stay internal</strong>: Values such as <code translate="no">freshness</code> exist only during chain execution and never appear in <code translate="no">output_fields</code>.</li>
+<li><strong>Response fields stay controlled by <code translate="no">output_fields</code></strong>: Each returned hit includes its ID, final score, and only the collection fields requested in <code translate="no">output_fields</code> (here, <code translate="no">title</code>). Include <code translate="no">published_at</code> or <code translate="no">popularity</code> in <code translate="no">output_fields</code> only if your application needs them returned.</li>
 </ul>
-<h2 id="Choosing-a-stage-L0-L1-and-L2" class="common-anchor-header">選擇階段：L0、L1 和 L2<button data-href="#Choosing-a-stage-L0-L1-and-L2" class="anchor-icon" translate="no">
+<h2 id="Choosing-a-stage-L0-L1-and-L2" class="common-anchor-header">Choosing a stage: L0, L1, and L2<button data-href="#Choosing-a-stage-L0-L1-and-L2" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -164,33 +166,33 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>每個<code translate="no">FunctionChain</code> 都會宣告一個執行階段（<code translate="no">L0_RERANK</code> 、<code translate="no">L1_RERANK</code> 或<code translate="no">L2_RERANK</code> ）。在 Milvus 中，搜尋會分階段在 QueryNodes 和 Proxy 之間執行：每個 QueryNode 會搜尋其已載入的分段並合併結果，而 Proxy 則會在回傳回應前，將所有參與的 QueryNodes 的結果進行合併。</p>
-<p>下圖顯示了這三個階段在該流程中的位置。QueryNode × N 代表參與的 QueryNodes，而 Proxy 則是一個獨立的元件：</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v3.0.x/assets/function-chain-stages.png" alt="Function Chain execution stages across QueryNodes and Proxy" class="doc-image" id="function-chain-execution-stages-across-querynodes-and-proxy" /> 
-   <span>橫跨 QueryNodes 與 Proxy 的函式鏈執行階段</span>
-  
- </span></p>
-<p>請選擇符合您排序政策所需候選範圍與功能的階段：</p>
+    </button></h2><p>Every <code translate="no">FunctionChain</code> declares an execution stage (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, or <code translate="no">L2_RERANK</code>). In Milvus, search executes in stages across QueryNodes and Proxy: each QueryNode searches its loaded segments and combines their results, and Proxy combines results from all participating QueryNodes before returning the response.</p>
+<p>The diagram shows where the three stages sit in that flow. QueryNode × N represents the participating QueryNodes, and Proxy is a separate component:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v3.0.x/assets/function-chain-stages.png" alt="Function Chain execution stages across QueryNodes and Proxy" class="doc-image" id="function-chain-execution-stages-across-querynodes-and-proxy" />
+    <span>Function Chain execution stages across QueryNodes and Proxy</span>
+  </span>
+</p>
+<p>Choose the stage that matches the candidate scope and capabilities your ranking policy needs:</p>
 <table>
 <thead>
-<tr><th style="text-align:left">階段</th><th style="text-align:left">執行位置</th><th style="text-align:left">何時應選擇該階段</th></tr>
+<tr><th style="text-align:left">Stage</th><th style="text-align:left">Where it runs</th><th style="text-align:left">When to choose it</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><strong><code translate="no">L0_RERANK</code></strong></td><td style="text-align:left">在查詢節點（QueryNode）上針對每個區段，於區段結果合併之前</td><td style="text-align:left">及早重新評分候選項，使其能通過分段縮減階段；或執行 QueryNode 本地評分（例如<code translate="no">fn.xgboost(...)</code> ）。</td></tr>
-<tr><td style="text-align:left"><strong><code translate="no">L1_RERANK</code></strong></td><td style="text-align:left">在每個 QueryNode 上，於本地區段縮減完成後、將候選結果回傳上游之前</td><td style="text-align:left">在每個 QueryNode 上本地重新排序或修剪候選結果，以減少傳送至上游的資料量。</td></tr>
-<tr><td style="text-align:left"><strong><code translate="no">L2_RERANK</code></strong></td><td style="text-align:left">在所有 QueryNode 的結果合併後，於 Proxy 中進行全局處理</td><td style="text-align:left">這是最終多訊號排序、外部模型重新排序（<code translate="no">fn.rerank_model(...)</code> ）或融合混合搜尋子搜尋（<code translate="no">merge</code> ）<strong>的預設選擇</strong>。</td></tr>
+<tr><td style="text-align:left"><strong><code translate="no">L0_RERANK</code></strong></td><td style="text-align:left">Per segment on a QueryNode, before segment results are combined</td><td style="text-align:left">Rescore candidates early so they survive segment reduction, or run QueryNode-local scoring such as <code translate="no">fn.xgboost(...)</code>.</td></tr>
+<tr><td style="text-align:left"><strong><code translate="no">L1_RERANK</code></strong></td><td style="text-align:left">Per QueryNode after local segment reduction, before returning candidates upstream</td><td style="text-align:left">Reorder or trim candidates locally on each QueryNode to reduce what gets sent upstream.</td></tr>
+<tr><td style="text-align:left"><strong><code translate="no">L2_RERANK</code></strong></td><td style="text-align:left">Globally in Proxy after results from all QueryNodes are combined</td><td style="text-align:left"><strong>Default choice</strong> for final multi-signal ranking, external model reranking (<code translate="no">fn.rerank_model(...)</code>), or fusing hybrid search sub-searches (<code translate="no">merge</code>).</td></tr>
 </tbody>
 </table>
-<p>在程式碼中分配階段時，請牢記以下三項實用規則：</p>
+<p>Keep three practical rules in mind when assigning stages in code:</p>
 <ul>
-<li><strong>僅配置您所需的階段</strong>：大多數工作流程僅需單一<code translate="no">L2_RERANK</code> 鏈。當請求包含多個階段時，無論請求順序如何，Milvus 總是按<strong>L0 → L1 → L2</strong>的順序執行；中間變數不會在階段間傳遞，且後續階段無法恢復先前被捨棄的候選項。</li>
-<li><strong>L0 和 L1 會自動排序；L2 則不會</strong>：當 L0 或 L1 鏈完成後，Milvus 會自動將存活的候選項依<code translate="no">$score</code> 降序排列（若出現平手則以<code translate="no">$id</code> 升序作為打破平手的依據），以便進行上游縮減。在 L2 階段，重寫<code translate="no">$score</code> 並不會重新排序結果，除非您明確添加<code translate="no">sort</code> 。</li>
-<li><strong>普通搜尋與混合搜尋</strong>：在普通搜尋中，L0、L1 和 L2 皆附屬於單一搜尋請求。 在<a href="/docs/zh-hant/multi-vector-search.md">混合搜尋中</a>，每個子搜尋可在融合前選擇性地執行其自身的 L0 或 L1 鏈，而一個頂層的 L2 鏈則以<code translate="no">merge</code> 開始，用以融合各子搜尋並進行最終重新排序。</li>
+<li><strong>Configure only the stages you need</strong>: Most workflows need only a single <code translate="no">L2_RERANK</code> chain. When a request includes multiple stages, Milvus always executes them in <strong>L0 → L1 → L2</strong> order regardless of request order; intermediate variables do not carry across stages, and a later stage cannot recover candidates discarded earlier.</li>
+<li><strong>L0 and L1 sort automatically; L2 does not</strong>: After an L0 or L1 chain finishes, Milvus automatically orders the surviving candidates by <code translate="no">$score</code> descending (with <code translate="no">$id</code> ascending as tie-breaker) for upstream reduction. At L2, rewriting <code translate="no">$score</code> does not reorder results unless you add an explicit <code translate="no">sort</code>.</li>
+<li><strong>Ordinary search versus hybrid search</strong>: In ordinary search, L0, L1, and L2 all attach to the single search request. In <a href="/docs/zh-hant/multi-vector-search.md">hybrid search</a>, each sub-search can optionally run its own L0 or L1 chain before fusion, while one top-level L2 chain starts with <code translate="no">merge</code> to fuse the sub-searches and apply final reranking.</li>
 </ul>
-<p>函式鏈無法在同一請求中與傳統重新排序器（<code translate="no">ranker</code> /<code translate="no">function_score</code> ）、<a href="/docs/zh-hant/with-iterators.md">搜尋迭代器或</a> <code translate="no">order_by</code> 結合使用。有關確切的運算子允許清單、版本要求及相容性限制，請參閱《<a href="/docs/zh-hant/function-chain-reference.md">函式鏈參考》</a>。</p>
-<h2 id="Next-steps" class="common-anchor-header">下一步<button data-href="#Next-steps" class="anchor-icon" translate="no">
+<p>Function Chain cannot be combined in the same request with legacy rerankers (<code translate="no">ranker</code> / <code translate="no">function_score</code>), <a href="/docs/zh-hant/with-iterators.md">search iterators</a>, or <code translate="no">order_by</code>. For exact operator allowlists, version requirements, and compatibility limits, see <a href="/docs/zh-hant/function-chain-reference.md">Function Chain Reference</a>.</p>
+<h2 id="Next-steps" class="common-anchor-header">Next steps<button data-href="#Next-steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -206,9 +208,9 @@ beta: Milvus 3.0.0+
         ></path>
       </svg>
     </button></h2><ul>
-<li>請參閱<a href="/docs/zh-hant/get-started-with-function-chain.md">《函式鏈入門指南》</a>，以端到端的方式建置並執行文章排名範例。</li>
-<li>在「<a href="/docs/zh-hant/rerank-hybrid-search-with-function-chain.md">使用函式鏈的 Rerank 混合搜尋</a>」中，將多向量查詢進行融合與重新排序。</li>
-<li>在<a href="/docs/zh-hant/rerank-with-xgboost.md">Rerank 中使用 XGBoost 對</a> QueryNode 上的表格型特徵進行評分。</li>
-<li>請參閱《<a href="/docs/zh-hant/choose-between-function-chain-and-rerank-functions.md">在函數鏈與 Rerank 函數之間進行選擇</a>》，比較各種方法並轉換現有的排序器。</li>
-<li>請參閱《<a href="/docs/zh-hant/function-chain-reference.md">Function Chain 參考手冊</a>》，了解所有受支援的階段、運算子（<code translate="no">merge</code> 、<code translate="no">map</code> 、<code translate="no">sort</code> 、<code translate="no">limit</code> ）、內建表達式（<code translate="no">decay</code> 、<code translate="no">num_combine</code> 、<code translate="no">round_decimal</code> 、<code translate="no">rerank_model</code> 、<code translate="no">xgboost</code> ）、最低版本要求及相容性規則。</li>
+<li>Follow <a href="/docs/zh-hant/get-started-with-function-chain.md">Get Started with Function Chain</a> to build and run the article-ranking example end to end.</li>
+<li>Fuse and rerank multi-vector queries in <a href="/docs/zh-hant/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search with Function Chain</a>.</li>
+<li>Score tabular features on QueryNode in <a href="/docs/zh-hant/rerank-with-xgboost.md">Rerank with XGBoost</a>.</li>
+<li>Compare approaches and convert existing rankers in <a href="/docs/zh-hant/choose-between-function-chain-and-rerank-functions.md">Choose Between Function Chain and Rerank Functions</a>.</li>
+<li>Consult <a href="/docs/zh-hant/function-chain-reference.md">Function Chain Reference</a> for all supported stages, operators (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), built-in expressions (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), minimum versions, and compatibility rules.</li>
 </ul>

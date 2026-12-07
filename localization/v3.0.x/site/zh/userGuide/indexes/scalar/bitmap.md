@@ -1,7 +1,9 @@
 ---
 id: bitmap.md
 title: BITMAP
-summary: 对于低Cardinal标量过滤，请使用 BITMAP。请检查支持的过滤器、字段限制以及索引创建。
+summary: >-
+  Use BITMAP for low-cardinality scalar filtering. Check supported filters,
+  field restrictions, and index creation.
 ---
 <h1 id="BITMAP" class="common-anchor-header">BITMAP<button data-href="#BITMAP" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -18,8 +20,8 @@ summary: 对于低Cardinal标量过滤，请使用 BITMAP。请检查支持的�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">BITMAP</code> 可加速对具有少量不同值的字段（如状态码和类别）进行的标量过滤。Cardinal是指字段中不同值的数量。本页介绍了支持的过滤器、字段限制以及索引创建。</p>
-<h2 id="Overview" class="common-anchor-header">概述<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">BITMAP</code> accelerates scalar filtering on fields with few distinct values, such as status codes and categories. Cardinality is the number of distinct values in a field. This page describes supported filters, field restrictions, and index creation.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -37,7 +39,7 @@ summary: 对于低Cardinal标量过滤，请使用 BITMAP。请检查支持的�
     </button></h2><!-- Preserve the published #Limits link and the filter link used by related pages. These anchors are not headings. -->
 <a id="Limits"></a>
 <a id="Queries-accelerated-by-BITMAP"></a>
-<h3 id="Index-targets-and-filters" class="common-anchor-header">索引目标和过滤条件<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
+<h3 id="Index-targets-and-filters" class="common-anchor-header">Index targets and filters<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -52,32 +54,32 @@ summary: 对于低Cardinal标量过滤，请使用 BITMAP。请检查支持的�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>要显式创建<code translate="no">BITMAP</code> 索引，请从下表中选择一个非主键目标。每行都列出了一个受支持的目标及其对应的、该索引可协助评估的过滤器：</p>
+    </button></h3><p>To create a <code translate="no">BITMAP</code> index explicitly, choose a non-primary-key target from the table below. Each row pairs a supported target with the filters the index can help evaluate:</p>
 <table>
 <thead>
-<tr><th>索引目标</th><th>可使用该索引的筛选条件</th></tr>
+<tr><th>Index target</th><th>Filters that can use the index</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">BOOL</code> 字段</td><td>相等（<code translate="no">==</code> 、<code translate="no">!=</code> ）和成员关系（<code translate="no">in</code> 、<code translate="no">not in</code> ）。</td></tr>
-<tr><td>整数字段（<code translate="no">INT8</code> 、<code translate="no">INT16</code> 、<code translate="no">INT32</code> 、<code translate="no">INT64</code> ）</td><td>相等性、成员关系和范围（<code translate="no">&lt;</code> 、<code translate="no">&lt;=</code> 、<code translate="no">&gt;</code> 、<code translate="no">&gt;=</code> ）。</td></tr>
-<tr><td><code translate="no">VARCHAR</code> 字段</td><td>相等、成员关系、范围以及<a href="/docs/zh/pattern-matching.md">LIKE 或正则表达式模式</a>。模式评估可遍历许多不同的索引字符串。</td></tr>
-<tr><td>带有<code translate="no">BOOL</code> 、<code translate="no">INT8</code> 、<code translate="no">INT16</code> 、<code translate="no">INT32</code> 、<code translate="no">INT64</code> 或<code translate="no">VARCHAR</code> 元素的普通<code translate="no">ARRAY</code> 字段</td><td><code translate="no">ARRAY_CONTAINS</code>、<code translate="no">ARRAY_CONTAINS_ANY</code> 、<code translate="no">ARRAY_CONTAINS_ALL</code> 。参见<a href="/docs/zh/array_data_type.md#Array-index-support">数组索引支持</a>。</td></tr>
-<tr><td>将 JSON 路径转换为<code translate="no">BOOL</code> 或<code translate="no">VARCHAR</code></td><td>过滤器，以匹配上述相应的布尔值或字符串值，但须符合<a href="/docs/zh/json-indexing.md#Index-requirements">JSON 索引要求</a>。</td></tr>
+<tr><td><code translate="no">BOOL</code> field</td><td>Equality (<code translate="no">==</code>, <code translate="no">!=</code>) and membership (<code translate="no">in</code>, <code translate="no">not in</code>).</td></tr>
+<tr><td>Integer field (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>)</td><td>Equality, membership, and ranges (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>).</td></tr>
+<tr><td><code translate="no">VARCHAR</code> field</td><td>Equality, membership, ranges, and <a href="/docs/zh/pattern-matching.md">LIKE or regex patterns</a>. Pattern evaluation can visit many distinct indexed strings.</td></tr>
+<tr><td>Ordinary <code translate="no">ARRAY</code> field with <code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, or <code translate="no">VARCHAR</code> elements</td><td><code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ANY</code>, <code translate="no">ARRAY_CONTAINS_ALL</code>. See <a href="/docs/zh/array_data_type.md#Array-index-support">Array index support</a>.</td></tr>
+<tr><td>JSON path cast to <code translate="no">BOOL</code> or <code translate="no">VARCHAR</code></td><td>Filters for the corresponding Boolean or string values above, subject to the <a href="/docs/zh/json-indexing.md#Index-requirements">JSON index requirements</a>.</td></tr>
 </tbody>
 </table>
 <div class="alert note">
 <blockquote>
-<p>标量索引（包括<code translate="no">AUTOINDEX</code> ）不支持递归的 ARRAY 字段或包含可为空元素的数组。有关普通数组过滤器的<a href="/docs/zh/array_data_type.md#Array-index-support">信息</a>，请参阅<a href="/docs/zh/array_data_type.md#Array-index-support">“数组索引支持”</a>；有关子字段规则的信息，<a href="/docs/zh/index-structarray-fields.md#Create-scalar-indexes">请参阅“索引 StructArray 字段”</a>。</p>
+<p>Scalar indexes, including <code translate="no">AUTOINDEX</code>, do not support recursive ARRAY fields or arrays with nullable elements. See <a href="/docs/zh/array_data_type.md#Array-index-support">Array index support</a> for ordinary-array filters and <a href="/docs/zh/index-structarray-fields.md#Create-scalar-indexes">Index StructArray Fields</a> for subfield rules.</p>
 </blockquote>
 </div>
-<p>对于 ARRAY 目标，<code translate="no">BITMAP</code> 用于元素包含过滤器，而不支持整个数组的相等性、按位置访问元素或数组长度。请参阅<a href="/docs/zh/array_data_type.md#Array-index-support">“数组索引支持”</a>。</p>
-<p>关于超出这些显式目标范围的自动选择，请参阅<a href="/docs/zh/scalar_index.md#AUTOINDEX-behavior">“AUTOINDEX 行为</a>”。</p>
+<p>For ARRAY targets, <code translate="no">BITMAP</code> serves element-containment filters, not whole-array equality, element access by position, or array length. See <a href="/docs/zh/array_data_type.md#Array-index-support">Array index support</a>.</p>
+<p>For automatic selection beyond these explicit targets, see <a href="/docs/zh/scalar_index.md#AUTOINDEX-behavior">AUTOINDEX behavior</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>这些是索引功能，而非对有效过滤表达式的限制。有关共享查找约束，请参阅<a href="/docs/zh/scalar_index.md#Filter-execution">“标量索引”</a>。关于<code translate="no">AND</code> 、<code translate="no">OR</code> 、<code translate="no">NOT</code> 以及NULL测试（<code translate="no">IS NULL</code> 、<code translate="no">IS NOT NULL</code> ），请参阅<a href="/docs/zh/basic-operators.md">“基本操作符”</a>。</p>
+<p>These are index capabilities, not limits on valid filter expressions. See <a href="/docs/zh/scalar_index.md#Filter-execution">Scalar Index</a> for shared lookup constraints. For <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, and NULL tests (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), see <a href="/docs/zh/basic-operators.md">Basic Operators</a>.</p>
 </blockquote>
 </div>
-<h3 id="Memory-considerations" class="common-anchor-header">内存注意事项<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
+<h3 id="Memory-considerations" class="common-anchor-header">Memory considerations<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -92,15 +94,15 @@ summary: 对于低Cardinal标量过滤，请使用 BITMAP。请检查支持的�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>内存和查询开销取决于不同值の数及其分布情况。应使用具有代表性的过滤条件来比较索引，而不是将固定的基数视为通用的性能阈值。</p>
-<p>对于密集位图，以字节为单位的粗略估算公式为：<code translate="no">(D + 1) * N / 8</code> ，其中<code translate="no">N</code> 表示实体数量，<code translate="no">D</code> 表示不同值数量。这包括每个不同值对应的一张位图以及一张有效性位图。 值存储和其他开销会增加该估计值；在 64 位系统上，可选的偏移量缓存会增加约<code translate="no">8 * N</code> 字节。压缩的位图表示形式的内存占用可能有显著差异。</p>
-<p>这些粗略估计涵盖了禁用内存映射时已加载索引的内存占用。应按每个分段分别计算，然后将已加载分段和副本的计算结果相加。</p>
+    </button></h3><p>Memory and query costs depend on the number of distinct values and their distribution. Compare indexes with representative filters rather than treating a fixed cardinality as a universal performance cutoff.</p>
+<p>For dense bitmaps, a rough estimate in bytes is <code translate="no">(D + 1) * N / 8</code>, where <code translate="no">N</code> is the number of entities and <code translate="no">D</code> the number of distinct values. This includes one bitmap per distinct value and one for validity. Value storage and other overhead add to the estimate; an optional offset cache adds approximately <code translate="no">8 * N</code> bytes on a 64-bit system. Compressed bitmap representations can have substantially different memory use.</p>
+<p>These rough estimates cover loaded index memory with memory mapping disabled. Calculate them per segment, then sum across loaded segments and replicas.</p>
 <div class="alert note">
 <blockquote>
-<p>请为加载的字段数据、向量索引、Collection和索引开销以及临时分配预留额外内存。请使用具有代表性的数据和查询进行验证；数组、JSON、旧版索引格式以及内存映射需要单独测量。</p>
+<p>Allow extra memory for loaded field data, vector indexes, collection and index overhead, and temporary allocations. Validate with representative data and queries; arrays, JSON, older index formats, and memory mapping require separate measurement.</p>
 </blockquote>
 </div>
-<h3 id="How-BITMAP-works" class="common-anchor-header">BITMAP 的工作原理<button data-href="#How-BITMAP-works" class="anchor-icon" translate="no">
+<h3 id="How-BITMAP-works" class="common-anchor-header">How BITMAP works<button data-href="#How-BITMAP-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -116,27 +118,27 @@ summary: 对于低Cardinal标量过滤，请使用 BITMAP。请检查支持的�
         ></path>
       </svg>
     </button></h3><p><details>
-<summary><strong>查看位图过滤示例</strong></summary></p>
-<p>位图索引将每个不同的字段值与一个位图相关联。每个位对应一个实体：<strong>1</strong>表示该实体具有该值，<strong>0</strong>表示不具有该值。</p>
-<p>例如，要查找<strong>“科技”</strong>类别下的公开文档，需组合<strong>“类别 = 科技</strong>”和<strong>“公开 = true</strong>”的位图：</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/bitmap.png" alt="Bitmap" class="doc-image" id="bitmap" /> 
-   <span>位图</span>
-  
- </span></p>
-<p>如图所示<strong>，“类别</strong>”和<strong>“公开</strong>”的位图索引如下：</p>
+<summary><strong>View a bitmap filtering example</strong></summary></p>
+<p>A bitmap index associates each distinct field value with a bitmap. Each bit corresponds to an entity: <strong>1</strong> means the entity has that value, and <strong>0</strong> means it does not.</p>
+<p>For example, to find public documents in the <strong>Tech</strong> category, combine the bitmaps for <strong>Category = Tech</strong> and <strong>Public = true</strong>:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/bitmap.png" alt="Bitmap" class="doc-image" id="bitmap" />
+    <span>Bitmap</span>
+  </span>
+</p>
+<p>As shown in the figure, the bitmap indexes for <strong>Category</strong> and <strong>Public</strong> are:</p>
 <ul>
-<li><p><strong>Tech</strong>：[1, 0, 1, 0, 0]，这表明只有第 1 个和第 3 个文档属于<strong>Tech</strong>类别。</p></li>
-<li><p><strong>Public</strong>：[1, 0, 0, 1, 0]，这表明只有第 1 和第 4 个文档对<strong>Public</strong> 开放。</p></li>
+<li><p><strong>Tech</strong>: [1, 0, 1, 0, 0], which shows that only the 1st and 3rd documents fall into the <strong>Tech</strong> category.</p></li>
+<li><p><strong>Public</strong>: [1, 0, 0, 1, 0], which shows that only the 1st and 4th documents are open to the <strong>Public</strong>.</p></li>
 </ul>
-<p>要查找同时满足这两个条件的文档，我们需要对这两个位图执行位与（AND）运算：</p>
+<p>To find the documents that match both criteria, we perform a bitwise AND operation on these two bitmaps:</p>
 <ul>
-<li><strong>技术</strong>且<strong>公开</strong>：[1, 0, 0, 0, 0]</li>
+<li><strong>Tech</strong> AND <strong>Public</strong>: [1, 0, 0, 0, 0]</li>
 </ul>
-<p>只有第一份文档（<strong>ID 1</strong>）同时满足这两个条件。</p>
+<p>Only the first document (<strong>ID 1</strong>) satisfies both criteria.</p>
 <p></details></p>
-<h2 id="Create-a-bitmap-index" class="common-anchor-header">创建位图索引<button data-href="#Create-a-bitmap-index" class="anchor-icon" translate="no">
+<h2 id="Create-a-bitmap-index" class="common-anchor-header">Create a bitmap index<button data-href="#Create-a-bitmap-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -151,16 +153,16 @@ summary: 对于低Cardinal标量过滤，请使用 BITMAP。请检查支持的�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>要在 Milvus 中创建位图索引，请使用 `<code translate="no">create_index()</code> ` 方法，并将 `<code translate="no">index_type</code> ` 参数设置为 `<code translate="no">&quot;BITMAP&quot;</code>`。</p>
+    </button></h2><p>To create a bitmap index in Milvus, use the <code translate="no">create_index()</code> method and set the <code translate="no">index_type</code> parameter to <code translate="no">&quot;BITMAP&quot;</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -319,8 +321,8 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>这将在<code translate="no">my_collection.category</code> 上创建一个索引。可在查询中使用该字段，或访问<code translate="no">filter</code> 进行搜索；请参阅《<a href="/docs/zh/boolean.md">过滤原理说明》</a>。</p>
-<h2 id="Drop-an-index" class="common-anchor-header">删除索引<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
+<p>This creates an index on <code translate="no">my_collection.category</code>. Use the field in a query or search <code translate="no">filter</code>; see <a href="/docs/zh/boolean.md">Filtering Explained</a>.</p>
+<h2 id="Drop-an-index" class="common-anchor-header">Drop an index<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -335,21 +337,21 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>使用<code translate="no">drop_index()</code> 方法从 Collection 中删除现有索引。</p>
+    </button></h2><p>Use the <code translate="no">drop_index()</code> method to remove an existing index from a collection.</p>
 <div class="alert note">
 <blockquote>
-<p>有关删除标量索引时的版本要求，请参阅《<a href="/docs/zh/scalar_index.md#Drop-index-compatibility">标量索引</a>》。</p>
+<p>For release requirements when dropping a scalar index, see <a href="/docs/zh/scalar_index.md#Drop-index-compatibility">Scalar Index</a>.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_index(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,   <span class="hljs-comment"># Name of the collection</span>

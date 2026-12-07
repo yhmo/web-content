@@ -2,8 +2,8 @@
 id: bitmap.md
 title: BITMAP
 summary: >-
-  Utilisez BITMAP pour le filtrage scalaire à faible cardinalité. Vérifiez les
-  filtres pris en charge, les restrictions de champ et la création d'index.
+  Use BITMAP for low-cardinality scalar filtering. Check supported filters,
+  field restrictions, and index creation.
 ---
 <h1 id="BITMAP" class="common-anchor-header">BITMAP<button data-href="#BITMAP" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,8 +20,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">BITMAP</code> accélère le filtrage scalaire sur les champs comportant peu de valeurs distinctes, tels que les codes d'état et les catégories. La cardinalité correspond au nombre de valeurs distinctes dans un champ. Cette page décrit les filtres pris en charge, les restrictions de champ et la création d'index.</p>
-<h2 id="Overview" class="common-anchor-header">Présentation<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">BITMAP</code> accelerates scalar filtering on fields with few distinct values, such as status codes and categories. Cardinality is the number of distinct values in a field. This page describes supported filters, field restrictions, and index creation.</p>
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -39,7 +39,7 @@ summary: >-
     </button></h2><!-- Preserve the published #Limits link and the filter link used by related pages. These anchors are not headings. -->
 <a id="Limits"></a>
 <a id="Queries-accelerated-by-BITMAP"></a>
-<h3 id="Index-targets-and-filters" class="common-anchor-header">Cibles d’index et filtres<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
+<h3 id="Index-targets-and-filters" class="common-anchor-header">Index targets and filters<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -54,32 +54,32 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Pour créer explicitement un index « <code translate="no">BITMAP</code> », choisissez une cible autre qu’une clé primaire dans le tableau ci-dessous. Chaque ligne associe une cible prise en charge aux filtres que l’index peut aider à évaluer :</p>
+    </button></h3><p>To create a <code translate="no">BITMAP</code> index explicitly, choose a non-primary-key target from the table below. Each row pairs a supported target with the filters the index can help evaluate:</p>
 <table>
 <thead>
-<tr><th>Cible d'index</th><th>Filtres pouvant utiliser l'index</th></tr>
+<tr><th>Index target</th><th>Filters that can use the index</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">BOOL</code> champ</td><td>Égalité (<code translate="no">==</code>, <code translate="no">!=</code>) et appartenance (<code translate="no">in</code>, <code translate="no">not in</code>).</td></tr>
-<tr><td>Champ entier (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>)</td><td>Égalité, appartenance et intervalles (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>).</td></tr>
-<tr><td><code translate="no">VARCHAR</code> champ</td><td>Égalité, appartenance, plages et <a href="/docs/fr/pattern-matching.md">motifs LIKE ou d'expressions régulières</a>. L'évaluation d'un motif peut porter sur plusieurs chaînes indexées distinctes.</td></tr>
-<tr><td>Champ <code translate="no">ARRAY</code> standard avec des éléments <code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code> ou <code translate="no">VARCHAR</code> </td><td><code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ANY</code>, <code translate="no">ARRAY_CONTAINS_ALL</code>. Voir <a href="/docs/fr/array_data_type.md#Array-index-support">Prise en charge des indices de tableau</a>.</td></tr>
-<tr><td>Chemin JSON converti en <code translate="no">BOOL</code> ou <code translate="no">VARCHAR</code></td><td>filtres pour les valeurs booléennes ou de chaîne de caractères correspondantes ci-dessus, sous réserve des <a href="/docs/fr/json-indexing.md#Index-requirements">exigences relatives aux index JSON</a>.</td></tr>
+<tr><td><code translate="no">BOOL</code> field</td><td>Equality (<code translate="no">==</code>, <code translate="no">!=</code>) and membership (<code translate="no">in</code>, <code translate="no">not in</code>).</td></tr>
+<tr><td>Integer field (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>)</td><td>Equality, membership, and ranges (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>).</td></tr>
+<tr><td><code translate="no">VARCHAR</code> field</td><td>Equality, membership, ranges, and <a href="/docs/fr/pattern-matching.md">LIKE or regex patterns</a>. Pattern evaluation can visit many distinct indexed strings.</td></tr>
+<tr><td>Ordinary <code translate="no">ARRAY</code> field with <code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, or <code translate="no">VARCHAR</code> elements</td><td><code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ANY</code>, <code translate="no">ARRAY_CONTAINS_ALL</code>. See <a href="/docs/fr/array_data_type.md#Array-index-support">Array index support</a>.</td></tr>
+<tr><td>JSON path cast to <code translate="no">BOOL</code> or <code translate="no">VARCHAR</code></td><td>Filters for the corresponding Boolean or string values above, subject to the <a href="/docs/fr/json-indexing.md#Index-requirements">JSON index requirements</a>.</td></tr>
 </tbody>
 </table>
 <div class="alert note">
 <blockquote>
-<p>Les index scalaires, y compris <code translate="no">AUTOINDEX</code>, ne prennent pas en charge les champs ARRAY récursifs ni les tableaux comportant des éléments pouvant être nuls. Voir <a href="/docs/fr/array_data_type.md#Array-index-support">Prise en charge des index de tableaux</a> pour les filtres de tableaux ordinaires et <a href="/docs/fr/index-structarray-fields.md#Create-scalar-indexes">Index des champs StructArray</a> pour les règles relatives aux sous-champs.</p>
+<p>Scalar indexes, including <code translate="no">AUTOINDEX</code>, do not support recursive ARRAY fields or arrays with nullable elements. See <a href="/docs/fr/array_data_type.md#Array-index-support">Array index support</a> for ordinary-array filters and <a href="/docs/fr/index-structarray-fields.md#Create-scalar-indexes">Index StructArray Fields</a> for subfield rules.</p>
 </blockquote>
 </div>
-<p>Pour les cibles de type ARRAY, « <code translate="no">BITMAP</code> » sert de filtre de présence d’élément, et non d’égalité sur l’ensemble du tableau, d’accès à un élément par position ou de longueur du tableau. Voir <a href="/docs/fr/array_data_type.md#Array-index-support">Prise en charge des index de tableaux</a>.</p>
-<p>Pour la sélection automatique au-delà de ces cibles explicites, voir <a href="/docs/fr/scalar_index.md#AUTOINDEX-behavior">Comportement d’AUTOINDEX</a>.</p>
+<p>For ARRAY targets, <code translate="no">BITMAP</code> serves element-containment filters, not whole-array equality, element access by position, or array length. See <a href="/docs/fr/array_data_type.md#Array-index-support">Array index support</a>.</p>
+<p>For automatic selection beyond these explicit targets, see <a href="/docs/fr/scalar_index.md#AUTOINDEX-behavior">AUTOINDEX behavior</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>Il s’agit de capacités d’indexation, et non de limites imposées aux expressions de filtre valides. Voir « <a href="/docs/fr/scalar_index.md#Filter-execution">Index scalaire</a> » pour les contraintes de recherche partagées. Pour les tests <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code> et NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), voir « <a href="/docs/fr/basic-operators.md">Opérateurs de base</a> ».</p>
+<p>These are index capabilities, not limits on valid filter expressions. See <a href="/docs/fr/scalar_index.md#Filter-execution">Scalar Index</a> for shared lookup constraints. For <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, and NULL tests (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), see <a href="/docs/fr/basic-operators.md">Basic Operators</a>.</p>
 </blockquote>
 </div>
-<h3 id="Memory-considerations" class="common-anchor-header">Considérations relatives à la mémoire<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
+<h3 id="Memory-considerations" class="common-anchor-header">Memory considerations<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -94,15 +94,15 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Les coûts en mémoire et d’exécution des requêtes dépendent du nombre de valeurs distinctes et de leur répartition. Comparez les index à l’aide de filtres représentatifs plutôt que de considérer une cardinalité fixe comme un seuil de performance universel.</p>
-<p>Pour les bitmaps denses, une estimation approximative en octets est donnée par la formule suivante : <code translate="no">(D + 1) * N / 8</code>, où <code translate="no">N</code> correspond au nombre d’entités et <code translate="no">D</code> au nombre de valeurs distinctes. Cela inclut un bitmap par valeur distincte et un autre pour la validité. Le stockage des valeurs et d’autres surcoûts s’ajoutent à cette estimation ; un cache de décalage optionnel ajoute environ <code translate="no">8 * N</code> octets sur un système 64 bits. Les représentations compressées des bitmaps peuvent présenter une utilisation de la mémoire sensiblement différente.</p>
-<p>Ces estimations approximatives concernent la mémoire des index chargés avec le mappage mémoire désactivé. Calculez-les par segment, puis additionnez-les pour l'ensemble des segments chargés et des répliques.</p>
+    </button></h3><p>Memory and query costs depend on the number of distinct values and their distribution. Compare indexes with representative filters rather than treating a fixed cardinality as a universal performance cutoff.</p>
+<p>For dense bitmaps, a rough estimate in bytes is <code translate="no">(D + 1) * N / 8</code>, where <code translate="no">N</code> is the number of entities and <code translate="no">D</code> the number of distinct values. This includes one bitmap per distinct value and one for validity. Value storage and other overhead add to the estimate; an optional offset cache adds approximately <code translate="no">8 * N</code> bytes on a 64-bit system. Compressed bitmap representations can have substantially different memory use.</p>
+<p>These rough estimates cover loaded index memory with memory mapping disabled. Calculate them per segment, then sum across loaded segments and replicas.</p>
 <div class="alert note">
 <blockquote>
-<p>Prévoyez de la mémoire supplémentaire pour les données de champ chargées, les index vectoriels, la surcharge liée aux collections et aux index, ainsi que les allocations temporaires. Vérifiez ces estimations à l’aide de données et de requêtes représentatives ; les tableaux, le format JSON, les anciens formats d’index et le mappage mémoire nécessitent des mesures distinctes.</p>
+<p>Allow extra memory for loaded field data, vector indexes, collection and index overhead, and temporary allocations. Validate with representative data and queries; arrays, JSON, older index formats, and memory mapping require separate measurement.</p>
 </blockquote>
 </div>
-<h3 id="How-BITMAP-works" class="common-anchor-header">Fonctionnement de BITMAP<button data-href="#How-BITMAP-works" class="anchor-icon" translate="no">
+<h3 id="How-BITMAP-works" class="common-anchor-header">How BITMAP works<button data-href="#How-BITMAP-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -118,27 +118,27 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p><details>
-<summary><strong>Voir un exemple de filtrage par bitmap</strong></summary></p>
-<p>Un index bitmap associe chaque valeur de champ distincte à un bitmap. Chaque bit correspond à une entité : <strong>1</strong> signifie que l'entité possède cette valeur, et <strong>0</strong> signifie qu'elle ne la possède pas.</p>
-<p>Par exemple, pour trouver les documents publics de la catégorie « <strong>Tech</strong> », combinez les bitmaps pour <strong>Catégorie = Tech</strong> et <strong>Public = vrai</strong>:</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/bitmap.png" alt="Bitmap" class="doc-image" id="bitmap" /> 
-   <span>Bitmap</span>
-  
- </span></p>
-<p>Comme le montre la figure, les index bitmap pour « <strong>Catégorie</strong> » et « <strong>Public</strong> » sont les suivants :</p>
+<summary><strong>View a bitmap filtering example</strong></summary></p>
+<p>A bitmap index associates each distinct field value with a bitmap. Each bit corresponds to an entity: <strong>1</strong> means the entity has that value, and <strong>0</strong> means it does not.</p>
+<p>For example, to find public documents in the <strong>Tech</strong> category, combine the bitmaps for <strong>Category = Tech</strong> and <strong>Public = true</strong>:</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/bitmap.png" alt="Bitmap" class="doc-image" id="bitmap" />
+    <span>Bitmap</span>
+  </span>
+</p>
+<p>As shown in the figure, the bitmap indexes for <strong>Category</strong> and <strong>Public</strong> are:</p>
 <ul>
-<li><p><strong>Tech</strong>: [1, 0, 1, 0, 0], ce qui indique que seuls les 1er et 3e documents appartiennent à la catégorie « <strong>Tech</strong> ».</p></li>
-<li><p><strong>Public</strong>: [1, 0, 0, 1, 0], ce qui indique que seuls les 1er et 4e documents sont accessibles au <strong>public</strong>.</p></li>
+<li><p><strong>Tech</strong>: [1, 0, 1, 0, 0], which shows that only the 1st and 3rd documents fall into the <strong>Tech</strong> category.</p></li>
+<li><p><strong>Public</strong>: [1, 0, 0, 1, 0], which shows that only the 1st and 4th documents are open to the <strong>Public</strong>.</p></li>
 </ul>
-<p>Pour trouver les documents qui répondent aux deux critères, nous effectuons une opération de ET binaire sur ces deux bitmaps :</p>
+<p>To find the documents that match both criteria, we perform a bitwise AND operation on these two bitmaps:</p>
 <ul>
-<li><strong>Tech</strong> ET <strong>Public</strong>: [1, 0, 0, 0, 0]</li>
+<li><strong>Tech</strong> AND <strong>Public</strong>: [1, 0, 0, 0, 0]</li>
 </ul>
-<p>Seul le premier document (<strong>ID 1</strong>) répond aux deux critères.</p>
+<p>Only the first document (<strong>ID 1</strong>) satisfies both criteria.</p>
 <p></details></p>
-<h2 id="Create-a-bitmap-index" class="common-anchor-header">Créer un index bitmap<button data-href="#Create-a-bitmap-index" class="anchor-icon" translate="no">
+<h2 id="Create-a-bitmap-index" class="common-anchor-header">Create a bitmap index<button data-href="#Create-a-bitmap-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -153,16 +153,16 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Pour créer un index bitmap dans Milvus, utilisez la méthode ` <code translate="no">create_index()</code> ` et définissez le paramètre ` <code translate="no">index_type</code> ` sur ` <code translate="no">&quot;BITMAP&quot;</code>`.</p>
+    </button></h2><p>To create a bitmap index in Milvus, use the <code translate="no">create_index()</code> method and set the <code translate="no">index_type</code> parameter to <code translate="no">&quot;BITMAP&quot;</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -321,8 +321,8 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Cela crée un index sur <code translate="no">my_collection.category</code>. Utilisez ce champ dans une requête ou effectuez une recherche sur <code translate="no">filter</code>; voir la section « <a href="/docs/fr/boolean.md">Explication du filtrage</a> ».</p>
-<h2 id="Drop-an-index" class="common-anchor-header">Supprimer un index<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
+<p>This creates an index on <code translate="no">my_collection.category</code>. Use the field in a query or search <code translate="no">filter</code>; see <a href="/docs/fr/boolean.md">Filtering Explained</a>.</p>
+<h2 id="Drop-an-index" class="common-anchor-header">Drop an index<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -337,21 +337,21 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Utilisez la méthode ` <code translate="no">drop_index()</code> ` pour supprimer un index existant d'une collection.</p>
+    </button></h2><p>Use the <code translate="no">drop_index()</code> method to remove an existing index from a collection.</p>
 <div class="alert note">
 <blockquote>
-<p>Pour connaître les exigences de version lors de la suppression d’un index scalaire, consultez la section « <a href="/docs/fr/scalar_index.md#Drop-index-compatibility">Index scalaire</a> ».</p>
+<p>For release requirements when dropping a scalar index, see <a href="/docs/fr/scalar_index.md#Drop-index-compatibility">Scalar Index</a>.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_index(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,   <span class="hljs-comment"># Name of the collection</span>

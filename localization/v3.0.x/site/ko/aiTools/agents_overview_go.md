@@ -1,7 +1,9 @@
 ---
 id: agents_overview_go.md
-title: Milvus용 AGENTS.md (Go)
-summary: 'Go SDK를 사용하여 Milvus 벡터 데이터베이스 코드를 생성, 검토 또는 디버깅하는 AI 코딩 에이전트를 위한 규칙 및 패턴.'
+title: AGENTS.md for Milvus (Go)
+summary: >-
+  Rules and patterns for AI coding agents that generate, review, or debug Milvus
+  vector database code using the Go SDK.
 ---
 <h1 id="AGENTSmd-Go" class="common-anchor-header">AGENTS.md (Go)<button data-href="#AGENTSmd-Go" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -18,8 +20,8 @@ summary: 'Go SDK를 사용하여 Milvus 벡터 데이터베이스 코드를 생�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus는 유사도 검색, 하이브리드 검색 및 RAG를 위한 오픈소스 벡터 데이터베이스입니다. Go에서는 <code translate="no">github.com/milvus-io/milvus/client/v3</code> 모듈의 <code translate="no">milvusclient</code> 패키지를 통해 Milvus와 연동할 수 있습니다. 아래의 전체 프롬프트를 AI 도구에 복사하여 이 규칙들을 자동으로 적용하세요. 작업별 자세한 프롬프트는 <a href="/docs/ko/milvus_for_agents.md">AI 프롬프트를</a> 참조하세요.</p>
-<h2 id="How-to-use-this-prompt" class="common-anchor-header">이 프롬프트 사용 방법<button data-href="#How-to-use-this-prompt" class="anchor-icon" translate="no">
+    </button></h1><p>Milvus is an open-source vector database for similarity search, hybrid search, and RAG. In Go, you interact with it through the <code translate="no">milvusclient</code> package of the <code translate="no">github.com/milvus-io/milvus/client/v3</code> module. Copy the full prompt below into your AI tool to apply these rules automatically. For detailed task-specific prompts, see <a href="/docs/ko/milvus_for_agents.md">AI Prompts</a>.</p>
+<h2 id="How-to-use-this-prompt" class="common-anchor-header">How to use this prompt<button data-href="#How-to-use-this-prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -35,12 +37,12 @@ summary: 'Go SDK를 사용하여 Milvus 벡터 데이터베이스 코드를 생�
         ></path>
       </svg>
     </button></h2><ol>
-<li>아래 <a href="#full-prompt">‘전체 프롬프트</a> ’ 섹션에 있는 프롬프트 전체를<strong>복사하세요</strong>.</li>
-<li>AI 도구가 지정하는 위치에<strong>저장하세요</strong>. 저장 위치에 대한 자세한 내용은 <a href="/docs/ko/milvus_for_agents.md">환경 표를</a> 참조하십시오.</li>
-<li>AI 어시스턴트는 Milvus 코드를 생성하거나 검토할 때 이러한 규칙을 자동으로 적용합니다.</li>
+<li><strong>Copy</strong> the full prompt from the <a href="#full-prompt">Full prompt</a> section below.</li>
+<li><strong>Save</strong> it to the location your AI tool expects — see the <a href="/docs/ko/milvus_for_agents.md">environment table</a> for placement details.</li>
+<li>Your AI assistant will automatically apply these rules when generating or reviewing Milvus code.</li>
 </ol>
-<p><strong>Cursor</strong> 사용자분들께: <a href="#full-prompt">‘전체 프롬프트’</a> 섹션에서 프롬프트를 복사하여 프로젝트 내 ` <code translate="no">.cursor/rules/</code> ` 경로에 저장하세요.</p>
-<h2 id="Full-prompt" class="common-anchor-header">전체 프롬프트<button data-href="#Full-prompt" class="anchor-icon" translate="no">
+<p>For <strong>Cursor</strong> users: copy the prompt from the <a href="#full-prompt">Full prompt</a> section and save it under <code translate="no">.cursor/rules/</code> in your project.</p>
+<h2 id="Full-prompt" class="common-anchor-header">Full prompt<button data-href="#Full-prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

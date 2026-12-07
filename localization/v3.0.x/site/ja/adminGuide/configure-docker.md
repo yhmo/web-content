@@ -2,10 +2,10 @@
 id: configure-docker.md
 label: Docker Compose
 related_key: configure
-summary: Docker Compose を使用して Milvus を設定します。
-title: Docker Compose を使用した Milvus の設定
+summary: Configure Milvus with Docker Compose.
+title: Configure Milvus with Docker Compose
 ---
-<h1 id="Configure-Milvus-with-Docker-Compose" class="common-anchor-header">Docker Compose を使用した Milvus の設定<button data-href="#Configure-Milvus-with-Docker-Compose" class="anchor-icon" translate="no">
+<h1 id="Configure-Milvus-with-Docker-Compose" class="common-anchor-header">Configure Milvus with Docker Compose<button data-href="#Configure-Milvus-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,11 +20,11 @@ title: Docker Compose を使用した Milvus の設定
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>このトピックでは、Docker Compose を使用して Milvus のコンポーネントおよびサードパーティ製依存関係を設定する方法について説明します。</p>
+    </button></h1><p>This topic describes how to configure Milvus components and its third-party dependencies with Docker Compose.</p>
 <div class="alert note">
-一部のパラメータは、Milvus の実行中に変更可能です。詳細については、「<a href="/docs/ja/dynamic_config.md">実行中の Milvus の設定変更</a>」を参照してください。その他のパラメータの変更を反映させるには、Milvus を再起動してください。
+Some parameters can be changed while Milvus is running. For details, see <a href="/docs/ja/dynamic_config.md">Configure Milvus on the Fly</a>. To apply changes to other parameters, restart Milvus.
 </div>
-<h2 id="Download-a-configuration-file" class="common-anchor-header">設定ファイルのダウンロード<button data-href="#Download-a-configuration-file" class="anchor-icon" translate="no">
+<h2 id="Download-a-configuration-file" class="common-anchor-header">Download a configuration file<button data-href="#Download-a-configuration-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -39,10 +39,10 @@ title: Docker Compose を使用した Milvus の設定
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">milvus.yaml</code> を直接<a href="https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml">ダウンロード</a>するか、以下のコマンドを使用して<a href="https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml">ダウンロードしてください</a>。</p>
+    </button></h2><p><a href="https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml">Download</a> <code translate="no">milvus.yaml</code> directly or with the following command.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Modify-the-configuration-file" class="common-anchor-header">設定ファイルの変更<button data-href="#Modify-the-configuration-file" class="anchor-icon" translate="no">
+<h2 id="Modify-the-configuration-file" class="common-anchor-header">Modify the configuration file<button data-href="#Modify-the-configuration-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -57,21 +57,21 @@ title: Docker Compose を使用した Milvus の設定
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">user.yaml</code> ファイル内で、アプリケーションのシナリオに合わせてMilvusインスタンスを設定してください。変更したいパラメータのみを追加し、パラメータ名やデフォルト値については、ダウンロードした<code translate="no">milvus.yaml</code> ファイルを参考にしてください。Milvusは、<code translate="no">milvus.yaml</code> の後に<code translate="no">user.yaml</code> を読み込むため、<code translate="no">user.yaml</code> 内の値がデフォルト値よりも優先されます。次の例では、ログレベルを変更しています：</p>
+    </button></h2><p>Configure your Milvus instance to suit your application scenarios in a <code translate="no">user.yaml</code> file. Add only the parameters that you want to change, and use the downloaded <code translate="no">milvus.yaml</code> file as a reference for their names and default values. Milvus reads <code translate="no">user.yaml</code> after <code translate="no">milvus.yaml</code>, so the values in <code translate="no">user.yaml</code> override the defaults. The following example changes the log level:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">log:</span>
   <span class="hljs-attr">level:</span> <span class="hljs-string">warn</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>各パラメータの詳細については、以下のリンクを参照してください。</p>
-<p>並べ替え基準：</p>
+<p>Check the following links for more information about each parameter.</p>
+<p>Sorted by:</p>
 <div class="filter">
-<a href="#component">コンポーネントまたは依存関係</a> <a href="#purpose">設定の目的</a>
+<a href="#component">Components or dependencies</a> <a href="#purpose">Configuration purposes</a> 
 </div>
 <div class="filter-component table-wrapper">
 <table id="component">
 <thead>
   <tr>
-    <th>依存関係</th>
-    <th>コンポーネント</th>
+    <th>Dependencies</th>
+    <th>Components</th>
   </tr>
 </thead>
 <tbody>
@@ -79,32 +79,32 @@ title: Docker Compose を使用した Milvus の設定
     <td>
         <ul>
             <li><a href="/docs/ja/configure_etcd.md">etcd</a></li>
-            <li><a href="/docs/ja/configure_minio.md">MinIO または S3</a></li>
+            <li><a href="/docs/ja/configure_minio.md">MinIO or S3</a></li>
             <li><a href="/docs/ja/configure_pulsar.md">Pulsar</a></li>
             <li><a href="/docs/ja/configure_rocksmq.md">RocksMQ</a></li>
         </ul>
     </td>
     <td>
         <ul>
-            <li><a href="/docs/ja/configure_rootcoord.md">ルート座標</a></li>
-            <li><a href="/docs/ja/configure_proxy.md">プロキシ</a></li>
-            <li><a href="/docs/ja/configure_querycoord.md">クエリ座標</a></li>
-            <li><a href="/docs/ja/configure_querynode.md">クエリノード</a></li>
-            <li><a href="/docs/ja/configure_indexnode.md">インデックスノード（レガシー）</a></li>
-            <li><a href="/docs/ja/configure_datacoord.md">データ座標</a></li>
-            <li><a href="/docs/ja/configure_datanode.md">データノード</a></li>
-            <li><a href="/docs/ja/configure_localstorage.md">ローカルストレージ</a></li>
-            <li><a href="/docs/ja/configure_log.md">ログ</a></li>
-            <li><a href="/docs/ja/configure_msgchannel.md">メッセージチャネル</a></li>
-            <li><a href="/docs/ja/configure_common.md">共通</a></li>
+            <li><a href="/docs/ja/configure_rootcoord.md">Root coord</a></li>
+            <li><a href="/docs/ja/configure_proxy.md">Proxy</a></li>
+            <li><a href="/docs/ja/configure_querycoord.md">Query coord</a></li>
+            <li><a href="/docs/ja/configure_querynode.md">Query node</a></li>
+            <li><a href="/docs/ja/configure_indexnode.md">Index node (legacy)</a></li>
+            <li><a href="/docs/ja/configure_datacoord.md">Data coord</a></li>
+            <li><a href="/docs/ja/configure_datanode.md">Data node</a></li>
+            <li><a href="/docs/ja/configure_localstorage.md">Local storage</a></li>
+            <li><a href="/docs/ja/configure_log.md">Log</a></li>
+            <li><a href="/docs/ja/configure_msgchannel.md">Message channel</a></li>
+            <li><a href="/docs/ja/configure_common.md">Common</a></li>
             <li><a href="/docs/ja/configure_gpu.md">GPU</a></li>
             <li><a href="/docs/ja/configure_grpc.md">GRPC</a></li>
-            <li><a href="/docs/ja/configure_indexcoord.md">インデックス座標 (レガシー)</a></li>
-            <li><a href="/docs/ja/configure_metastore.md">メタストア</a></li>
-            <li><a href="/docs/ja/configure_mq.md">メッセージキュー</a></li>
+            <li><a href="/docs/ja/configure_indexcoord.md">Index coord (legacy)</a></li>
+            <li><a href="/docs/ja/configure_metastore.md">Metastore</a></li>
+            <li><a href="/docs/ja/configure_mq.md">Message Queue</a></li>
             <li><a href="/docs/ja/configure_tikv.md">Tikv</a></li>
             <li><a href="/docs/ja/configure_trace.md">Trace</a></li>
-            <li><a href="/docs/ja/configure_quotaandlimits.md">クォータと制限</a></li>
+            <li><a href="/docs/ja/configure_quotaandlimits.md">Quota and Limits</a></li>
         </ul>
     </td>
   </tr>
@@ -115,13 +115,13 @@ title: Docker Compose を使用した Milvus の設定
 <table id="purpose">
 <thead>
   <tr>
-    <th>目的</th>
-    <th>パラメータ</th>
+    <th>Purpose</th>
+    <th>Parameters</th>
   </tr>
 </thead>
 <tbody>
   <tr>
-    <td>パフォーマンスのチューニング</td>
+    <td>Performance tuning</td>
     <td>
         <ul>
             <li><a href="/docs/ja/configure_common.md#commongracefulTime"><code translate="no">common.gracefulTime</code></a></li>
@@ -135,7 +135,7 @@ title: Docker Compose を使用した Milvus の設定
     </td>
   </tr>
   <tr>
-    <td>データとメタデータ</td>
+    <td>Data and meta</td>
     <td>
         <ul>
             <li><a href="/docs/ja/configure_rocksmq.md#rocksmqretentionTimeInMinutes"><code translate="no">rocksmq.retentionTimeInMinutes</code></a></li>
@@ -146,7 +146,7 @@ title: Docker Compose を使用した Milvus の設定
     </td>
   </tr>
   <tr>
-    <td>管理</td>
+    <td>Administration</td>
     <td>
         <ul>
             <li><a href="/docs/ja/configure_log.md#loglevel"><code translate="no">log.level</code></a></li>
@@ -158,7 +158,7 @@ title: Docker Compose を使用した Milvus の設定
     </td>
   </tr>
   <tr>
-    <td>クォータと制限</td>
+    <td>Quota and Limits</td>
     <td>
         <ul>
             <li><a href="/docs/ja/configure_quotaandlimits.md#quotaAndLimitsddlenabled"><code translate="no">quotaAndLimits.ddl.enabled</code></a></li>
@@ -193,7 +193,7 @@ title: Docker Compose を使用した Milvus の設定
 </tbody>
 </table>
 </div>
-<h2 id="Download-an-installation-file" class="common-anchor-header">インストールファイルのダウンロード<button data-href="#Download-an-installation-file" class="anchor-icon" translate="no">
+<h2 id="Download-an-installation-file" class="common-anchor-header">Download an installation file<button data-href="#Download-an-installation-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -208,12 +208,12 @@ title: Docker Compose を使用した Milvus の設定
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus<a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml">スタンドアロンの</a>インストールファイルをダウンロードし、<code translate="no">docker-compose.yml</code> として保存してください。</p>
-<p>以下のコマンドを実行するだけでも構いません。</p>
+    </button></h2><p>Download the installation file for Milvus <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml">standalone</a>, and save it as <code translate="no">docker-compose.yml</code>.</p>
+<p>You can also simply run the following command.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_"># </span><span class="language-bash">For Milvus standalone</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Modify-the-installation-file" class="common-anchor-header">インストールファイルの変更<button data-href="#Modify-the-installation-file" class="anchor-icon" translate="no">
+<h2 id="Modify-the-installation-file" class="common-anchor-header">Modify the installation file<button data-href="#Modify-the-installation-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -228,7 +228,7 @@ title: Docker Compose を使用した Milvus の設定
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">docker-compose.yml</code> 内で、<code translate="no">user.yaml</code> ファイルへのローカルパスを、<code translate="no">standalone</code> サービスの<code translate="no">volumes</code> セクションにある<code translate="no">/milvus/configs/user.yaml</code> にマッピングします。既存のボリュームエントリや、イメージ、環境変数、ヘルスチェック、依存関係など、サービスのその他の設定はそのまま維持してください:</p>
+    </button></h2><p>In <code translate="no">docker-compose.yml</code>, map the local path to your <code translate="no">user.yaml</code> file onto <code translate="no">/milvus/configs/user.yaml</code> in the <code translate="no">volumes</code> section of the <code translate="no">standalone</code> service. Keep the existing volume entries and the other settings of the service, such as the image, environment variables, health check, and dependencies:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">services:</span>
   <span class="hljs-attr">standalone:</span>
     <span class="hljs-attr">volumes:</span>
@@ -236,9 +236,9 @@ title: Docker Compose を使用した Milvus の設定
       <span class="hljs-bullet">-</span> <span class="hljs-string">/local/path/to/your/user.yaml:/milvus/configs/user.yaml</span>   <span class="hljs-comment"># Map the local path to the container path</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-データは、<code translate="no">docker-compose.yml</code> 内のデフォルト設定に従って、<code translate="no">./volumes</code> フォルダに保存されます。データを保存するフォルダを変更するには、<code translate="no">docker-compose.yml</code> を編集するか、<code translate="no">$ export DOCKER_VOLUME_DIRECTORY=</code> を実行してください。
+Data are stored in the <code translate="no">./volumes</code> folder according to the default configuration in <code translate="no">docker-compose.yml</code>. To change the folder to store data, edit <code translate="no">docker-compose.yml</code> or run <code translate="no">$ export DOCKER_VOLUME_DIRECTORY=</code>.
 </div>
-<h2 id="Start-Milvus" class="common-anchor-header">Milvusの起動<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
+<h2 id="Start-Milvus" class="common-anchor-header">Start Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -253,10 +253,10 @@ title: Docker Compose を使用した Milvus の設定
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>設定ファイルとインストールファイルの変更が完了したら、Milvusを起動できます。</p>
+    </button></h2><p>Having finished modifying the configuration file and installation file, you can then start Milvus.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Whats-next" class="common-anchor-header">次の手順<button data-href="#Whats-next" class="anchor-icon" translate="no">
+<h2 id="Whats-next" class="common-anchor-header">What’s next<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -272,10 +272,10 @@ title: Docker Compose を使用した Milvus の設定
         ></path>
       </svg>
     </button></h2><ul>
-<li>Docker Compose または Helm を使用して、以下の Milvus の依存関係を管理する方法について学びましょう:
+<li>Learn how to manage the following Milvus dependencies with Docker Compose or Helm:
 <ul>
-<li><a href="/docs/ja/deploy_s3.md">Docker Compose または Helm を使用したオブジェクトストレージの設定</a></li>
-<li><a href="/docs/ja/deploy_etcd.md">Docker Compose または Helm を使用したメタストレージの設定</a></li>
-<li><a href="/docs/ja/deploy_pulsar.md">Docker Compose または Helm を使用したメッセージストレージの設定</a></li>
+<li><a href="/docs/ja/deploy_s3.md">Configure Object Storage with Docker Compose or Helm</a></li>
+<li><a href="/docs/ja/deploy_etcd.md">Configure Meta Storage with Docker Compose or Helm</a></li>
+<li><a href="/docs/ja/deploy_pulsar.md">Configure Message Storage with Docker Compose or Helm</a></li>
 </ul></li>
 </ul>

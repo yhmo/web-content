@@ -1,13 +1,12 @@
 ---
 id: integrate_with_spark.md
 summary: >-
-  Apache Spark et Databricks s'intègrent à Milvus et Zilliz Cloud pour associer
-  le traitement du Big Data à la recherche vectorielle. Découvrez comment créer
-  des fonctionnalités de recherche et d'analyse basées sur l'IA grâce au
-  connecteur Spark-Milvus.
-title: Utilisez Apache Spark™ avec Milvus/Zilliz Cloud pour vos pipelines d’IA
+  Apache Spark and Databricks integrates with Milvus and Zilliz Cloud to combine
+  big data processing with vector search. Learn how to build AI-powered search
+  and analytics with Spark-Milvus connector.
+title: Use Apache Spark™ with Milvus/Zilliz Cloud for AI Pipelines
 ---
-<h1 id="Use-Apache-Spark™-with-MilvusZilliz-Cloud-for-AI-Pipelines" class="common-anchor-header">Utilisez Apache Spark™ avec Milvus/Zilliz Cloud pour vos pipelines d’IA<button data-href="#Use-Apache-Spark™-with-MilvusZilliz-Cloud-for-AI-Pipelines" class="anchor-icon" translate="no">
+<h1 id="Use-Apache-Spark™-with-MilvusZilliz-Cloud-for-AI-Pipelines" class="common-anchor-header">Use Apache Spark™ with Milvus/Zilliz Cloud for AI Pipelines<button data-href="#Use-Apache-Spark™-with-MilvusZilliz-Cloud-for-AI-Pipelines" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -22,16 +21,16 @@ title: Utilisez Apache Spark™ avec Milvus/Zilliz Cloud pour vos pipelines d’
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><a href="https://github.com/zilliztech/spark-milvus">Le connecteur Spark-Milvus</a> permet d’intégrer Apache Spark et Databricks à Milvus et Zilliz Cloud. Il fait le lien entre les puissantes fonctionnalités de traitement du big data et d’apprentissage automatique (ML) d’Apache Spark et les capacités de recherche vectorielle de pointe de Milvus. Cette intégration permet de rationaliser les workflows pour la recherche basée sur l’IA, l’analyse avancée, l’entraînement en ML et la gestion efficace de données vectorielles à grande échelle.</p>
-<p>Apache Spark est une plateforme de traitement de données distribuée conçue pour gérer des ensembles de données massifs grâce à des calculs à haute vitesse. Associée à Milvus ou à Zilliz Cloud, elle ouvre de nouvelles perspectives pour des cas d’utilisation tels que la recherche sémantique, les systèmes de recommandation et l’analyse de données pilotée par l’IA.</p>
-<p>Par exemple, Spark peut traiter par lots de grands ensembles de données pour générer des représentations vectorielles via des modèles d’apprentissage automatique, puis utiliser le connecteur Spark-Milvus pour stocker ces représentations directement dans Milvus ou Zilliz Cloud. Une fois indexées, ces données peuvent être rapidement recherchées ou analysées, créant ainsi un pipeline puissant pour les workflows d’IA et de big data.</p>
-<p>Le connecteur Spark-Milvus prend en charge des tâches telles que l’ingestion itérative et en masse de données dans Milvus, la synchronisation des données entre les systèmes et l’analyse avancée des données vectorielles stockées dans Milvus. Ce guide vous expliquera étape par étape comment configurer et utiliser efficacement le connecteur pour des cas d’utilisation tels que :</p>
+    </button></h1><p>The <a href="https://github.com/zilliztech/spark-milvus">Spark-Milvus Connector</a> provides integration of Apache Spark and Databricks with Milvus and Zilliz Cloud. It bridges Apache Spark’s powerful big data processing and machine learning (ML) features with Milvus’s state-of-the-art vector search capabilities. This integration enables streamlined workflow for AI-powered search, advanced analytics, ML training, and efficient management of large-scale vector data.</p>
+<p>Apache Spark is a distributed data processing platform designed for handling massive datasets with high-speed computation. When paired with Milvus or Zilliz Cloud, it unlocks new possibilities for use cases such as semantic search, recommendation systems, and AI-driven data analytics.</p>
+<p>For example, Spark can batch-process large datasets to generate embeddings via ML models, then use the Spark-Milvus connector to store these embeddings directly in Milvus or Zilliz Cloud. Once indexed, this data can be quickly searched or analyzed, creating a powerful pipeline for AI and big data workflows.</p>
+<p>The Spark-Milvus connector supports tasks like iterative and bulk data ingestion into Milvus, synchronization of data between systems, and advanced analytics on vector data stored in Milvus. This guide will walk you through the steps to configure and use the connector effectively for use cases such as:</p>
 <ul>
-<li>Charger efficacement des données vectorielles dans Milvus par lots importants,</li>
-<li>Transférer des données entre Milvus et d’autres systèmes de stockage ou bases de données,</li>
-<li>Analyser les données dans Milvus en tirant parti de Spark MLlib et d’autres outils d’IA.</li>
+<li>Efficiently load vector data into Milvus in large batches,</li>
+<li>Move data between Milvus and other storage systems or databases,</li>
+<li>Analyzing the data in Milvus by leveraging Spark MLlib and other AI tools.</li>
 </ul>
-<h2 id="Quick-start" class="common-anchor-header">Démarrage rapide<button data-href="#Quick-start" class="anchor-icon" translate="no">
+<h2 id="Quick-start" class="common-anchor-header">Quick start<button data-href="#Quick-start" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -46,7 +45,7 @@ title: Utilisez Apache Spark™ avec Milvus/Zilliz Cloud pour vos pipelines d’
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Preparation" class="common-anchor-header">Préparation<button data-href="#Preparation" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Preparation" class="common-anchor-header">Preparation<button data-href="#Preparation" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -61,15 +60,15 @@ title: Utilisez Apache Spark™ avec Milvus/Zilliz Cloud pour vos pipelines d’
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Le connecteur Spark-Milvus prend en charge les langages de programmation Scala et Python. Les utilisateurs peuvent l'utiliser avec <strong>Pyspark</strong> ou <strong>Spark-shell</strong>. Pour exécuter cette démo, configurez un environnement Spark contenant la dépendance du connecteur Spark-Milvus en suivant les étapes suivantes :</p>
+    </button></h3><p>The Spark-Milvus Connector supports Scala and Python programming languages. Users can use it with <strong>Pyspark</strong> or <strong>Spark-shell</strong>. To run this demo, set up a Spark environment containing Spark-Milvus Connector dependency in the following steps:</p>
 <ol>
-<li><p>Installez Apache Spark (version &gt;= 3.3.0)</p>
-<p>Vous pouvez installer Apache Spark en vous référant à la <a href="https://spark.apache.org/docs/latest/">documentation officielle</a>.</p></li>
-<li><p>Téléchargez le fichier JAR <strong>spark-milvus</strong>.</p>
+<li><p>Install Apache Spark (version >= 3.3.0)</p>
+<p>You can install Apache Spark by referring to the <a href="https://spark.apache.org/docs/latest/">official documentation</a>.</p></li>
+<li><p>Download the <strong>spark-milvus</strong> jar file.</p>
 <pre><code translate="no">wget https://github.com/zilliztech/spark-milvus/raw/1.0.0-SNAPSHOT/output/spark-milvus-1.0.0-SNAPSHOT.jar
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Lancez le runtime Spark en incluant le fichier JAR <strong>spark-milvus</strong> parmi les dépendances.</p>
-<p>Pour démarrer le runtime Spark avec le connecteur Spark-Milvus, ajoutez le fichier <strong>spark-milvus</strong> téléchargé en tant que dépendance à la commande.</p>
+<li><p>Start the Spark runtime with <strong>spark-milvus</strong> jar as one of the dependencies.</p>
+<p>To start the Spark runtime with the Spark-Milvus Connector, add the downloaded <strong>spark-milvus</strong> as the dependency to the command.</p>
 <ul>
 <li><p><strong>pyspark</strong></p>
 <pre><code translate="no">./bin/pyspark --jars spark-milvus-1.0.0-SNAPSHOT.jar
@@ -79,7 +78,7 @@ title: Utilisez Apache Spark™ avec Milvus/Zilliz Cloud pour vos pipelines d’
 <button class="copy-code-btn"></button></code></pre></li>
 </ul></li>
 </ol>
-<h3 id="Demo" class="common-anchor-header">Démonstration<button data-href="#Demo" class="anchor-icon" translate="no">
+<h3 id="Demo" class="common-anchor-header">Demo<button data-href="#Demo" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -94,10 +93,10 @@ title: Utilisez Apache Spark™ avec Milvus/Zilliz Cloud pour vos pipelines d’
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Dans cette démo, nous créons un exemple de DataFrame Spark contenant des données vectorielles et nous l'écrivons dans Milvus via le connecteur Spark-Milvus. Une collection sera automatiquement créée dans Milvus en fonction du schéma et des options spécifiées.</p>
+    </button></h3><p>In this demo, we create a sample Spark DataFrame with vector data and write it to Milvus through the Spark-Milvus Connector. A collection will be created in Milvus automatically based on the schema and specified options.</p>
 <div class="multipleCode">
- <a href="#python">Python</a>
- <a href="#scala"> Scala</a>
+  <a href="#python">Python</a>
+  <a href="#scala">Scala</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pyspark.sql <span class="hljs-keyword">import</span> SparkSession
 
@@ -152,8 +151,8 @@ object Hello extends App {
     .save()
 }
 </code></pre>
-<p>Après avoir exécuté le code ci-dessus, vous pouvez visualiser les données insérées dans Milvus à l’aide du SDK ou d’Attu (le tableau de bord Milvus). Vous trouverez une collection nommée « <code translate="no">hello_spark_milvus</code> » contenant déjà 4 entités.</p>
-<h2 id="Features--concepts" class="common-anchor-header">Fonctionnalités et concepts<button data-href="#Features--concepts" class="anchor-icon" translate="no">
+<p>After executing the above code, you can view the inserted data in Milvus using SDK or Attu (A Milvus Dashboard). You can find a collection named <code translate="no">hello_spark_milvus</code> created with 4 entities already inserted into it.</p>
+<h2 id="Features--concepts" class="common-anchor-header">Features & concepts<button data-href="#Features--concepts" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -168,7 +167,7 @@ object Hello extends App {
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Milvus-options" class="common-anchor-header">Options Milvus<button data-href="#Milvus-options" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Milvus-options" class="common-anchor-header">Milvus options<button data-href="#Milvus-options" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -183,34 +182,34 @@ object Hello extends App {
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Dans la section <a href="#Quick-start">« Démarrage rapide</a> », nous avons présenté les options de configuration à utiliser lors des opérations avec Milvus. Ces options sont regroupées sous le nom d’« options Milvus ». Elles servent à établir des connexions avec Milvus et à contrôler d’autres comportements de Milvus. Toutes les options ne sont pas obligatoires.</p>
+    </button></h3><p>In the <a href="#Quick-start">Quick Start</a> section, we have shown setting options during operations with Milvus. These options are abstracted as Milvus Options. They are used to create connections to Milvus and control other Milvus behaviors. Not all of the options are mandatory.</p>
 <table>
 <thead>
-<tr><th>Clé d’option</th><th>Valeur par défaut</th><th>Description</th></tr>
+<tr><th>Option Key</th><th>Default Value</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">milvus.host</code></td><td><code translate="no">localhost</code></td><td>Hôte du serveur Milvus. Voir « <a href="https://milvus.io/docs/manage_connection.md">Gérer les connexions Milvus</a> » pour plus de détails.</td></tr>
-<tr><td><code translate="no">milvus.port</code></td><td><code translate="no">19530</code></td><td>Port du serveur Milvus. Voir « <a href="https://milvus.io/docs/manage_connection.md">Gérer les connexions Milvus</a> » pour plus de détails.</td></tr>
-<tr><td><code translate="no">milvus.username</code></td><td><code translate="no">root</code></td><td>Nom d'utilisateur pour le serveur Milvus. Pour plus de détails, consultez la section « <a href="https://milvus.io/docs/manage_connection.md">Gérer les connexions Milvus</a> ».</td></tr>
-<tr><td><code translate="no">milvus.password</code></td><td><code translate="no">Milvus</code></td><td>Mot de passe du serveur Milvus. Pour plus de détails, consultez la section « <a href="https://milvus.io/docs/manage_connection.md">Gérer les connexions Milvus</a> ».</td></tr>
-<tr><td><code translate="no">milvus.uri</code></td><td><code translate="no">--</code></td><td>URI du serveur Milvus. Voir « <a href="https://milvus.io/docs/manage_connection.md">Gérer les connexions Milvus</a> » pour plus de détails.</td></tr>
-<tr><td><code translate="no">milvus.token</code></td><td><code translate="no">--</code></td><td>Jeton du serveur Milvus. Voir « <a href="https://milvus.io/docs/manage_connection.md">Gérer les connexions Milvus</a> » pour plus de détails.</td></tr>
-<tr><td><code translate="no">milvus.database.name</code></td><td><code translate="no">default</code></td><td>Nom de la base de données Milvus à lire ou à écrire.</td></tr>
-<tr><td><code translate="no">milvus.collection.name</code></td><td><code translate="no">hello_milvus</code></td><td>Nom de la collection Milvus à lire ou à écrire.</td></tr>
-<tr><td><code translate="no">milvus.collection.primaryKeyField</code></td><td><code translate="no">None</code></td><td>Nom du champ de clé primaire dans la collection. Obligatoire si la collection n'existe pas.</td></tr>
-<tr><td><code translate="no">milvus.collection.vectorField</code></td><td><code translate="no">None</code></td><td>Nom du champ vectoriel dans la collection. Obligatoire si la collection n'existe pas.</td></tr>
-<tr><td><code translate="no">milvus.collection.vectorDim</code></td><td><code translate="no">None</code></td><td>Dimension du champ vectoriel de la collection. Obligatoire si la collection n'existe pas.</td></tr>
-<tr><td><code translate="no">milvus.collection.autoID</code></td><td><code translate="no">false</code></td><td>Si la collection n'existe pas, cette option permet de spécifier s'il faut générer automatiquement des identifiants pour les entités. Pour plus d'informations, voir <a href="https://milvus.io/docs/create_collection.md">create_collection</a></td></tr>
-<tr><td><code translate="no">milvus.bucket</code></td><td><code translate="no">a-bucket</code></td><td>Nom du compartiment dans le stockage Milvus. Il doit correspondre à la valeur « <code translate="no">minio.bucketName</code> » dans le fichier <a href="https://github.com/milvus-io/milvus/blob/master/configs/milvus.yaml">milvus.yaml</a>.</td></tr>
-<tr><td><code translate="no">milvus.rootpath</code></td><td><code translate="no">files</code></td><td>Chemin d’accès racine du stockage Milvus. Il doit correspondre à la valeur « <code translate="no">minio.rootpath</code> » définie dans le fichier <a href="https://github.com/milvus-io/milvus/blob/master/configs/milvus.yaml">milvus.yaml</a>.</td></tr>
-<tr><td><code translate="no">milvus.fs</code></td><td><code translate="no">s3a://</code></td><td>Système de fichiers du stockage Milvus. La valeur <code translate="no">s3a://</code> s’applique à Spark open source. Utilisez <code translate="no">s3://</code> pour Databricks.</td></tr>
-<tr><td><code translate="no">milvus.storage.endpoint</code></td><td><code translate="no">localhost:9000</code></td><td>Point de terminaison du stockage Milvus. Il doit correspondre à <code translate="no">minio.address</code>:<code translate="no">minio.port</code> dans le fichier <a href="https://github.com/milvus-io/milvus/blob/master/configs/milvus.yaml">milvus.yaml</a>.</td></tr>
-<tr><td><code translate="no">milvus.storage.user</code></td><td><code translate="no">minioadmin</code></td><td>Utilisateur du stockage Milvus. Il doit être identique à celui indiqué dans <code translate="no">minio.accessKeyID</code> dans le fichier <a href="https://github.com/milvus-io/milvus/blob/master/configs/milvus.yaml">milvus.yaml</a>.</td></tr>
-<tr><td><code translate="no">milvus.storage.password</code></td><td><code translate="no">minioadmin</code></td><td>Mot de passe du stockage Milvus. Il doit correspondre à celui indiqué dans <code translate="no">minio.secretAccessKey</code> dans le fichier <a href="https://github.com/milvus-io/milvus/blob/master/configs/milvus.yaml">milvus.yaml</a>.</td></tr>
-<tr><td><code translate="no">milvus.storage.useSSL</code></td><td><code translate="no">false</code></td><td>Indique s'il faut utiliser SSL pour le stockage Milvus. Cette valeur doit correspondre à celle de « <code translate="no">minio.useSSL</code> » dans <a href="https://github.com/milvus-io/milvus/blob/master/configs/milvus.yaml">le</a> fichier <a href="https://github.com/milvus-io/milvus/blob/master/configs/milvus.yaml">milvus.yaml</a>.</td></tr>
+<tr><td><code translate="no">milvus.host</code></td><td><code translate="no">localhost</code></td><td>Milvus server host. See <a href="https://milvus.io/docs/manage_connection.md">Manage Milvus Connections</a> for detail.</td></tr>
+<tr><td><code translate="no">milvus.port</code></td><td><code translate="no">19530</code></td><td>Milvus server port. See <a href="https://milvus.io/docs/manage_connection.md">Manage Milvus Connections</a> for detail.</td></tr>
+<tr><td><code translate="no">milvus.username</code></td><td><code translate="no">root</code></td><td>Username for Milvus server. See <a href="https://milvus.io/docs/manage_connection.md">Manage Milvus Connections</a> for detail.</td></tr>
+<tr><td><code translate="no">milvus.password</code></td><td><code translate="no">Milvus</code></td><td>Password for Milvus server. See <a href="https://milvus.io/docs/manage_connection.md">Manage Milvus Connections</a> for detail.</td></tr>
+<tr><td><code translate="no">milvus.uri</code></td><td><code translate="no">--</code></td><td>Milvus server URI. See <a href="https://milvus.io/docs/manage_connection.md">Manage Milvus Connections</a> for detail.</td></tr>
+<tr><td><code translate="no">milvus.token</code></td><td><code translate="no">--</code></td><td>Milvus server token. See <a href="https://milvus.io/docs/manage_connection.md">Manage Milvus Connections</a> for detail.</td></tr>
+<tr><td><code translate="no">milvus.database.name</code></td><td><code translate="no">default</code></td><td>Name of the Milvus database to read or write.</td></tr>
+<tr><td><code translate="no">milvus.collection.name</code></td><td><code translate="no">hello_milvus</code></td><td>Name of the Milvus collection to read or write.</td></tr>
+<tr><td><code translate="no">milvus.collection.primaryKeyField</code></td><td><code translate="no">None</code></td><td>Name of the primary key field in the collection. Required if the collection does not exist.</td></tr>
+<tr><td><code translate="no">milvus.collection.vectorField</code></td><td><code translate="no">None</code></td><td>Name of the vector field in the collection. Required if the collection does not exist.</td></tr>
+<tr><td><code translate="no">milvus.collection.vectorDim</code></td><td><code translate="no">None</code></td><td>Dimension of the vector field in the collection. Required if the collection does not exist.</td></tr>
+<tr><td><code translate="no">milvus.collection.autoID</code></td><td><code translate="no">false</code></td><td>If the collection does not exist, this option specifies whether to automatically generate IDs for the entities. For more information, see <a href="https://milvus.io/docs/create_collection.md">create_collection</a></td></tr>
+<tr><td><code translate="no">milvus.bucket</code></td><td><code translate="no">a-bucket</code></td><td>Bucket name in the Milvus storage. This should be the same as <code translate="no">minio.bucketName</code> in <a href="https://github.com/milvus-io/milvus/blob/master/configs/milvus.yaml">milvus.yaml</a>.</td></tr>
+<tr><td><code translate="no">milvus.rootpath</code></td><td><code translate="no">files</code></td><td>Root path of the Milvus storage. This should be the same as <code translate="no">minio.rootpath</code> in <a href="https://github.com/milvus-io/milvus/blob/master/configs/milvus.yaml">milvus.yaml</a>.</td></tr>
+<tr><td><code translate="no">milvus.fs</code></td><td><code translate="no">s3a://</code></td><td>File system of the Milvus storage. The value <code translate="no">s3a://</code> applies to open-source Spark. Use <code translate="no">s3://</code> for Databricks.</td></tr>
+<tr><td><code translate="no">milvus.storage.endpoint</code></td><td><code translate="no">localhost:9000</code></td><td>Endpoint of the Milvus storage. This should be the same as <code translate="no">minio.address</code>:<code translate="no">minio.port</code> in <a href="https://github.com/milvus-io/milvus/blob/master/configs/milvus.yaml">milvus.yaml</a>.</td></tr>
+<tr><td><code translate="no">milvus.storage.user</code></td><td><code translate="no">minioadmin</code></td><td>User of the Milvus storage. This should be the same as <code translate="no">minio.accessKeyID</code> in <a href="https://github.com/milvus-io/milvus/blob/master/configs/milvus.yaml">milvus.yaml</a>.</td></tr>
+<tr><td><code translate="no">milvus.storage.password</code></td><td><code translate="no">minioadmin</code></td><td>Password of the Milvus storage. This should be the same as <code translate="no">minio.secretAccessKey</code> in <a href="https://github.com/milvus-io/milvus/blob/master/configs/milvus.yaml">milvus.yaml</a>.</td></tr>
+<tr><td><code translate="no">milvus.storage.useSSL</code></td><td><code translate="no">false</code></td><td>Whether to use SSL for the Milvus storage. This should be the same as <code translate="no">minio.useSSL</code> in <a href="https://github.com/milvus-io/milvus/blob/master/configs/milvus.yaml">milvus.yaml</a>.</td></tr>
 </tbody>
 </table>
-<h2 id="Milvus-data-format" class="common-anchor-header">Format des données Milvus<button data-href="#Milvus-data-format" class="anchor-icon" translate="no">
+<h2 id="Milvus-data-format" class="common-anchor-header">Milvus data format<button data-href="#Milvus-data-format" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -225,11 +224,11 @@ object Hello extends App {
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Le connecteur Spark-Milvus prend en charge la lecture et l'écriture de données dans les formats de données Milvus suivants :</p>
+    </button></h2><p>The Spark-Milvus Connector supports reading and writing data in the following Milvus data formats:</p>
 <ul>
-<li><code translate="no">milvus</code>: Format de données Milvus permettant une conversion transparente des DataFrame Spark en entités Milvus.</li>
-<li><code translate="no">milvusbinlog</code>: format de données Milvus permettant de lire les données du journal binaire intégré à Milvus.</li>
-<li><code translate="no">mjson</code>: Format JSON de Milvus pour l'insertion en masse de données dans Milvus.</li>
+<li><code translate="no">milvus</code>: Milvus data format for seamless conversion from Spark DataFrame to Milvus entities.</li>
+<li><code translate="no">milvusbinlog</code>: Milvus data format for reading Milvus build-in binlog data.</li>
+<li><code translate="no">mjson</code>: Milvus JSON format for bulk-inserting data into Milvus.</li>
 </ul>
 <h3 id="milvus" class="common-anchor-header">milvus<button data-href="#milvus" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -246,7 +245,7 @@ object Hello extends App {
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Dans <a href="#Quick-start">le guide de démarrage rapide</a>, nous utilisons le format <strong>milvus</strong> pour écrire des données d'exemple dans un cluster Milvus. Le format <strong>milvus</strong> est un nouveau format de données qui permet d'écrire de manière transparente les données d'un DataFrame Spark dans des collections Milvus. Cela s'effectue via des appels par lots à l'API Insert du SDK Milvus. Si une collection n’existe pas dans Milvus, une nouvelle collection sera créée en fonction du schéma du DataFrame. Cependant, la collection créée automatiquement peut ne pas prendre en charge toutes les fonctionnalités du schéma de la collection. Il est donc recommandé de créer d’abord une collection via le SDK, puis d’utiliser spark-milvus pour l’écriture. Pour plus d’informations, veuillez vous reporter à <a href="https://github.com/zilliztech/spark-milvus/blob/main/examples/src/main/scala/InsertDemo.scala">la démo</a>.</p>
+    </button></h3><p>In <a href="#Quick-start">Quick start</a>, we use the <strong>milvus</strong> format to write sample data into a Milvus cluster. The <strong>milvus</strong> format is a new data format that supports seamlessly writing Spark DataFrame data into Milvus Collections. This is achieved by batch calls to the Insert API of Milvus SDK. If a collection doesn’t exist in Milvus, a new collection will be created based on the schema of the Dataframe. However, the automatically created collection may not support all features of the collection schema. Therefore, it is recommended to create a collection via SDK first and then use spark-milvus for writing. For further information, please refer to <a href="https://github.com/zilliztech/spark-milvus/blob/main/examples/src/main/scala/InsertDemo.scala">the demo</a>.</p>
 <h3 id="milvusbinlog" class="common-anchor-header">milvusbinlog<button data-href="#milvusbinlog" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -262,8 +261,8 @@ object Hello extends App {
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Le nouveau format de données <strong>milvusbinlog</strong> est destiné à la lecture des données binlog intégrées à Milvus. Le binlog est le format de stockage interne de Milvus, basé sur Parquet. Malheureusement, il ne peut pas être lu par une bibliothèque Parquet standard ; nous avons donc implémenté ce nouveau format de données pour permettre aux tâches Spark de le lire.
-Il n’est pas recommandé d’utiliser <strong>milvusbinlog</strong> directement, sauf si vous maîtrisez les détails du stockage interne de Milvus. Nous vous suggérons d’utiliser la fonction <a href="#MilvusUtils">MilvusUtils</a> qui sera présentée dans la section suivante.</p>
+    </button></h3><p>The new data format <strong>milvusbinlog</strong> is for reading Milvus built-in binlog data. Binlog is Milvus’s internal data storage format based on parquet. Unfortunately, it can’t be read by a regular parquet library, so we implemented this new data format to help Spark job read it.
+It is not recommended to use <strong>milvusbinlog</strong> directly unless you are familiar with the milvus internal storage details. We suggest using the <a href="#MilvusUtils">MilvusUtils</a> function that will be introduced in the next section.</p>
 <pre><code translate="no" class="language-scalar">val df = spark.read
   .format(&quot;milvusbinlog&quot;)
   .load(path)
@@ -284,17 +283,17 @@ Il n’est pas recommandé d’utiliser <strong>milvusbinlog</strong> directemen
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus propose la fonctionnalité <a href="https://milvus.io/docs/bulk_insert.md">Bulkinsert</a> pour améliorer les performances d’écriture lors du traitement de grands ensembles de données. Cependant, le format JSON utilisé par Milvus diffère légèrement du format de sortie JSON par défaut de Spark.
-Pour résoudre ce problème, nous introduisons le format de données <strong>mjson</strong> afin de générer des données conformes aux exigences de Milvus. Voici un exemple illustrant la différence entre JSON-lines et <strong>mjson</strong>:</p>
+    </button></h3><p>Milvus provides <a href="https://milvus.io/docs/bulk_insert.md">Bulkinsert</a> functionality for better writing performance when operating with large datasets. However, the JSON format used by Milvus is slightly different than Spark’s default JSON output format.
+To resolve this, we introduce <strong>mjson</strong> data format to generate data that meets Milvus requirements. Here is an example that shows the difference between JSON-lines and <strong>mjson</strong>:</p>
 <ul>
-<li><p>JSON-lines :</p>
+<li><p>JSON-lines:</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;book_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">101</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;word_count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">13</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;book_intro&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">1.1</span><span class="hljs-punctuation">,</span> <span class="hljs-number">1.2</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;book_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">102</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;word_count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">25</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;book_intro&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">2.1</span><span class="hljs-punctuation">,</span> <span class="hljs-number">2.2</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;book_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">103</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;word_count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">7</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;book_intro&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">3.1</span><span class="hljs-punctuation">,</span> <span class="hljs-number">3.2</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;book_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">104</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;word_count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">12</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;book_intro&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">4.1</span><span class="hljs-punctuation">,</span> <span class="hljs-number">4.2</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;book_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">105</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;word_count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">34</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;book_intro&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">5.1</span><span class="hljs-punctuation">,</span> <span class="hljs-number">5.2</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>mjson (requis pour le Bulkinsert de Milvus) :</p>
+<li><p>mjson (Required for Milvus Bulkinsert):</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;rows&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-punctuation">[</span>
         <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;book_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">101</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;word_count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">13</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;book_intro&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">1.1</span><span class="hljs-punctuation">,</span> <span class="hljs-number">1.2</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
@@ -306,7 +305,7 @@ Pour résoudre ce problème, nous introduisons le format de données <strong>mjs
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre></li>
 </ul>
-<p>Ceci sera amélioré à l’avenir. Nous vous recommandons d’utiliser le format Parquet dans l’intégration spark-milvus si votre version de Milvus est v2.3.7 ou supérieure, qui prend en charge Bulkinsert avec le format Parquet. Voir <a href="https://github.com/zilliztech/spark-milvus/blob/main/examples/src/main/scala/BulkInsertDemo.scala">la démo</a> sur GitHub.</p>
+<p>This will be improved in the future. We recommend using parquet format in spark-milvus intergration if your Milvus version is v2.3.7+ which supports bulkinsert with Parquet format. See <a href="https://github.com/zilliztech/spark-milvus/blob/main/examples/src/main/scala/BulkInsertDemo.scala">Demo</a> on Github.</p>
 <h2 id="MilvusUtils" class="common-anchor-header">MilvusUtils<button data-href="#MilvusUtils" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -322,7 +321,7 @@ Pour résoudre ce problème, nous introduisons le format de données <strong>mjs
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>MilvusUtils contient plusieurs fonctions utilitaires pratiques. Actuellement, il n’est pris en charge que dans Scala. Vous trouverez d’autres exemples d’utilisation dans la section « <a href="#Advanced-Usage">Utilisation avancée</a> ».</p>
+    </button></h2><p>MilvusUtils contains several useful util functions. Currently it is only supported in Scala. More usage examples are in <a href="#Advanced-Usage">Advanced Usage</a> section.</p>
 <h3 id="MilvusUtilsreadMilvusCollection" class="common-anchor-header">MilvusUtils.readMilvusCollection<button data-href="#MilvusUtilsreadMilvusCollection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -338,7 +337,7 @@ Pour résoudre ce problème, nous introduisons le format de données <strong>mjs
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><strong>MilvusUtils.readMilvusCollection</strong> est une interface simple permettant de charger l’intégralité d’une collection Milvus dans un DataFrame Spark. Elle regroupe diverses opérations, notamment l’appel du SDK Milvus, la lecture <strong>du fichier milvusbinlog</strong> et les opérations courantes d’union et de jointure.</p>
+    </button></h3><p><strong>MilvusUtils.readMilvusCollection</strong> is a simple interface for loading a whole Milvus collection into a Spark Dataframe. It wraps various operations, including calling Milvus SDK, reading <strong>milvusbinlog</strong> and common union/join operations.</p>
 <pre><code translate="no" class="language-scala">val collectionDF = MilvusUtils.readMilvusCollection(spark, milvusOptions)
 </code></pre>
 <h3 id="MilvusUtilsbulkInsertFromSpark" class="common-anchor-header">MilvusUtils.bulkInsertFromSpark<button data-href="#MilvusUtilsbulkInsertFromSpark" class="anchor-icon" translate="no">
@@ -356,11 +355,11 @@ Pour résoudre ce problème, nous introduisons le format de données <strong>mjs
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><strong>MilvusUtils.bulkInsertFromSpark</strong> offre un moyen pratique d’importer des fichiers de sortie Spark dans Milvus par lots volumineux. Elle encapsule l’API <strong>Bullkinsert</strong> du SDK Milvus.</p>
+    </button></h3><p><strong>MilvusUtils.bulkInsertFromSpark</strong> provides a convenient way to import Spark output files into Milvus in a large batch. It wraps the <strong>Bullkinsert</strong> API of the Milvus SDK.</p>
 <pre><code translate="no" class="language-scala">df.write.format(&quot;parquet&quot;).save(outputPath)
 MilvusUtils.bulkInsertFromSpark(spark, milvusOptions, outputPath, &quot;parquet&quot;)
 </code></pre>
-<h2 id="Advanced-Usage" class="common-anchor-header">Utilisation avancée<button data-href="#Advanced-Usage" class="anchor-icon" translate="no">
+<h2 id="Advanced-Usage" class="common-anchor-header">Advanced Usage<button data-href="#Advanced-Usage" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -375,8 +374,8 @@ MilvusUtils.bulkInsertFromSpark(spark, milvusOptions, outputPath, &quot;parquet&
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Dans cette section, vous trouverez des exemples d’utilisation avancée du connecteur Spark-Milvus pour l’analyse et la migration de données. Pour plus de démonstrations, consultez la section « <a href="https://github.com/zilliztech/spark-milvus/tree/main/examples/src/main/scala">Exemples</a> ».</p>
-<h3 id="MySQL---embedding---Milvus" class="common-anchor-header">MySQL -&gt; intégration -&gt; Milvus<button data-href="#MySQL---embedding---Milvus" class="anchor-icon" translate="no">
+    </button></h2><p>In this section, you will find advanced usage examples of the Spark-Milvus Connector for data analysis and migration. For more demos, see <a href="https://github.com/zilliztech/spark-milvus/tree/main/examples/src/main/scala">examples</a>.</p>
+<h3 id="MySQL---embedding---Milvus" class="common-anchor-header">MySQL -> embedding -> Milvus<button data-href="#MySQL---embedding---Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -391,13 +390,13 @@ MilvusUtils.bulkInsertFromSpark(spark, milvusOptions, outputPath, &quot;parquet&
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Dans cette démonstration, nous allons</p>
+    </button></h3><p>In this demo, we will</p>
 <ol>
-<li>lire des données depuis MySQL via le connecteur Spark-MySQL,</li>
-<li>générer des représentations (en utilisant Word2Vec à titre d’exemple), et</li>
-<li>écrire les données d'embedding dans Milvus.</li>
+<li>Read data from MySQL through the Spark-MySQL Connector,</li>
+<li>Generate embedding (using Word2Vec as an example), and</li>
+<li>Write embedded data into Milvus.</li>
 </ol>
-<p>Pour activer le connecteur Spark-MySQL, vous devez ajouter la dépendance suivante à votre environnement Spark :</p>
+<p>To enable the Spark-MySQL Connector, you need to add the following dependency to your Spark environment:</p>
 <pre><code translate="no">spark-shell <span class="hljs-attr">--jars</span> spark-milvus-<span class="hljs-number">1.0</span>.<span class="hljs-number">0</span>-SNAPSHOT<span class="hljs-selector-class">.jar</span>,mysql-connector-j-<span class="hljs-attribute">x</span><span class="hljs-selector-class">.x</span><span class="hljs-selector-class">.x</span><span class="hljs-selector-class">.jar</span>
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-scala">import org.apache.spark.ml.feature.{Tokenizer, Word2Vec}
@@ -473,7 +472,7 @@ object Mysql2MilvusDemo  extends App {
     .save()
 }
 </code></pre>
-<h3 id="Milvus---Transform---Milvus" class="common-anchor-header">Milvus -&gt; Transform -&gt; Milvus<button data-href="#Milvus---Transform---Milvus" class="anchor-icon" translate="no">
+<h3 id="Milvus---Transform---Milvus" class="common-anchor-header">Milvus -> Transform -> Milvus<button data-href="#Milvus---Transform---Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -488,15 +487,15 @@ object Mysql2MilvusDemo  extends App {
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Dans cette démonstration, nous allons</p>
+    </button></h3><p>In this demo, we will</p>
 <ol>
-<li>lire des données à partir d’une collection Milvus,</li>
-<li>appliquer une transformation (en utilisant l'ACP comme exemple), et</li>
-<li>enregistrer les données transformées dans une autre collection Milvus via l’API Bulkinsert.</li>
+<li>Read data from a Milvus collection,</li>
+<li>Apply a transformation (using PCA as an example), and</li>
+<li>Write the transformed data into another Milvus via the Bulkinsert API.</li>
 </ol>
 <div class="alert notes">
-<p>Le modèle PCA est un modèle de transformation qui réduit la dimensionnalité des vecteurs d'intégration, une opération courante en apprentissage automatique.
-Vous pouvez ajouter d'autres opérations de traitement, telles que le filtrage, la jointure ou la normalisation, à l'étape de transformation.</p>
+<p>The PCA model is a tranformation model that reduces the dimensionality of embedding vectors, which is a common operation in machine learning.
+You can add any other processing operations, such as filtering, joining, or normalizing, to the transformation step.</p>
 </div>
 <pre><code translate="no" class="language-scala">import org.apache.spark.ml.feature.PCA
 import org.apache.spark.ml.linalg.{Vector, Vectors}
@@ -607,7 +606,7 @@ object TransformDemo extends App {
   MilvusUtils.bulkInsertFromSpark(spark, targetMilvusOptions, outputPath, &quot;parquet&quot;)
 }
 </code></pre>
-<h3 id="Databricks---Zilliz-Cloud" class="common-anchor-header">Databricks -&gt; Zilliz Cloud<button data-href="#Databricks---Zilliz-Cloud" class="anchor-icon" translate="no">
+<h3 id="Databricks---Zilliz-Cloud" class="common-anchor-header">Databricks -> Zilliz Cloud<button data-href="#Databricks---Zilliz-Cloud" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -622,24 +621,24 @@ object TransformDemo extends App {
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Si vous utilisez Zilliz Cloud (le service Milvus géré), vous pouvez tirer parti de son API d’importation de données très pratique. Zilliz Cloud fournit des outils et une documentation complets pour vous aider à transférer efficacement vos données depuis diverses sources, notamment Spark et Databricks. Il vous suffit de configurer un compartiment S3 comme intermédiaire et d’en autoriser l’accès à votre compte Zilliz Cloud. L’API d’importation de données de Zilliz Cloud chargera automatiquement l’intégralité du lot de données depuis le compartiment S3 vers votre cluster Zilliz Cloud.</p>
-<p><strong>Préparatifs</strong></p>
+    </button></h3><p>If you are using Zilliz Cloud (the managed Milvus service), you can leverage its convenient Data Import API. Zilliz Cloud provides comprehensive tools and documentation to help you efficiently move your data from various data sources, including Spark and Databricks. Simply set up an S3 bucket as an intermediary and open its access to your Zilliz Cloud account. The Zilliz Cloud’s Data Import API will automatically load the full batch of data from the S3 bucket to your Zilliz Cloud cluster.</p>
+<p><strong>Preparations</strong></p>
 <ol>
-<li><p>Chargez le runtime Spark en ajoutant un fichier JAR à votre cluster Databricks.</p>
-<p>Vous pouvez installer une bibliothèque de différentes manières. Cette capture d’écran montre le téléchargement d’un fichier JAR depuis votre ordinateur vers le cluster. Pour plus d’informations, consultez la section « <a href="https://docs.databricks.com/en/libraries/cluster-libraries.html">Bibliothèques de cluster</a> » dans la documentation Databricks.</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/install-databricks-library.png" alt="Install Databricks Library" class="doc-image" id="install-databricks-library" /> 
-   <span>Installer la bibliothèque Databricks</span>
-  
- </span></p></li>
-<li><p>Créez un compartiment S3 et configurez-le comme emplacement de stockage externe pour votre cluster Databricks.</p>
-<p>Bulkinsert nécessite que les données soient stockées dans un compartiment temporaire afin que Zilliz Cloud puisse les importer par lots. Vous pouvez créer un compartiment S3 et le configurer comme emplacement externe pour Databricks. Veuillez vous reporter à <a href="https://docs.databricks.com/en/sql/language-manual/sql-ref-external-locations.html">la section</a> « <a href="https://docs.databricks.com/en/sql/language-manual/sql-ref-external-locations.html">Emplacements externes »</a> pour plus de détails.</p></li>
-<li><p>Sécurisez vos identifiants Databricks.</p>
-<p>Pour plus de détails, consultez les instructions sur le blog « <a href="https://www.databricks.com/blog/2018/06/04/securely-managing-credentials-in-databricks.html">Gestion sécurisée des identifiants dans Databricks</a> ».</p></li>
+<li><p>Load the Spark runtime by adding a jar file to your Databricks Cluster.</p>
+<p>You can install a library in different ways. This screenshot shows uploading a jar from local to the cluster. For more information, see <a href="https://docs.databricks.com/en/libraries/cluster-libraries.html">Cluster Libraries</a> in the Databricks documentation.</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/install-databricks-library.png" alt="Install Databricks Library" class="doc-image" id="install-databricks-library" />
+    <span>Install Databricks Library</span>
+  </span>
+</p></li>
+<li><p>Create an S3 bucket and configure it as an external storage location for you Databricks cluster.</p>
+<p>Bulkinsert required data to be stored in a temporary bucket so that Zilliz Cloud can import the data in a batch. You can create an S3 bucket and configure it as an external location of databricks. Please refer to <a href="https://docs.databricks.com/en/sql/language-manual/sql-ref-external-locations.html">External locations</a> for details.</p></li>
+<li><p>Secure you Databricks credentials.</p>
+<p>For more details, refer to the instructions on the blog <a href="https://www.databricks.com/blog/2018/06/04/securely-managing-credentials-in-databricks.html">Securely Managing Credentials in Databricks</a>.</p></li>
 </ol>
-<p><strong>Démonstration</strong></p>
-<p>Voici un extrait de code illustrant le processus de migration de données par lots. Comme dans l’exemple Milvus ci-dessus, il vous suffit de remplacer les identifiants et l’adresse du compartiment S3.</p>
+<p><strong>Demo</strong></p>
+<p>Here’s a code snippet showcasing the batch data migration process. Similar to the above Milvus example, you just need to replace the credential and S3 bucket address.</p>
 <pre><code translate="no" class="language-scala">// Write the data in batch into the Milvus bucket storage.
 val outputPath = &quot;s3://my-temp-bucket/result&quot;
 df.write
@@ -663,7 +662,7 @@ val targetMilvusOptions = new MilvusOptions(new CaseInsensitiveStringMap(targetP
 // Bulk insert Spark output files into Milvus
 MilvusUtils.bulkInsertFromSpark(spark, targetMilvusOptions, outputPath, &quot;mjson&quot;)
 </code></pre>
-<h2 id="Hands-on-Notebook" class="common-anchor-header">Cahier pratique<button data-href="#Hands-on-Notebook" class="anchor-icon" translate="no">
+<h2 id="Hands-on-Notebook" class="common-anchor-header">Hands-on Notebook<button data-href="#Hands-on-Notebook" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -678,7 +677,7 @@ MilvusUtils.bulkInsertFromSpark(spark, targetMilvusOptions, outputPath, &quot;mj
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Pour vous aider à vous lancer rapidement avec le connecteur Spark-Milvus, vous pouvez consulter le notebook qui vous guide à travers les exemples d’ingestion de données en streaming et par lots vers Milvus et Zilliz Cloud depuis Spark.</p>
+    </button></h2><p>To help you quickly get started with the Spark-Milvus Connector, you can checkout the notebook that walks you through both the streaming and batch data ingestion examples for Spark to Milvus and Zilliz Cloud.</p>
 <ul>
-<li><a href="https://zilliz.com/databricks_zilliz_demos">Pratique avec le connecteur Spark-Milvus</a></li>
+<li><a href="https://zilliz.com/databricks_zilliz_demos">Spark-Milvus Connector Hands-on</a></li>
 </ul>

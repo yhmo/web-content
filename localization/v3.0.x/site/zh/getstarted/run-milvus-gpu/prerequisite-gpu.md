@@ -2,10 +2,10 @@
 id: prerequisite-gpu.md
 label: GPU requirements
 related_key: GPU
-summary: 了解在安装带 GPU 的 Milvus 之前需要做的准备工作。
-title: 安装支持 GPU 的 Milvus 的要求
+summary: Learn the necessary preparations before installing Milvus with GPU.
+title: Requirements for Installing Milvus with GPU
 ---
-<h1 id="Requirements-for-Installing-Milvus-with-GPU" class="common-anchor-header">安装支持 GPU 的 Milvus 的要求<button data-href="#Requirements-for-Installing-Milvus-with-GPU" class="anchor-icon" translate="no">
+<h1 id="Requirements-for-Installing-Milvus-with-GPU" class="common-anchor-header">Requirements for Installing Milvus with GPU<button data-href="#Requirements-for-Installing-Milvus-with-GPU" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,8 +20,8 @@ title: 安装支持 GPU 的 Milvus 的要求
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>本页面列出了配置支持 GPU 的 Milvus 所需的硬件和软件要求。</p>
-<h2 id="Compute-capability" class="common-anchor-header">计算能力<button data-href="#Compute-capability" class="anchor-icon" translate="no">
+    </button></h1><p>This page lists the hardware and software requirements to set up Milvus with GPU support.</p>
+<h2 id="Compute-capability" class="common-anchor-header">Compute capability<button data-href="#Compute-capability" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,9 +36,9 @@ title: 安装支持 GPU 的 Milvus 的要求
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus GPU 镜像<code translate="no">milvusdb/milvus:v3.0.7-gpu</code> 专为计算能力为 7.0、7.5、8.0、8.6、9.0、10.0 或 12.0 的 GPU 设备构建。 您的 GPU 设备必须具备上述任一计算能力，或具备更高版本的计算能力（例如 8.9 或 12.1），且能够运行针对上述任一计算能力构建的代码。有关详细信息，请参阅《<a href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html#binary-compatibility">二进制兼容性与</a> <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html#family-specific-features">系列特定功能》</a>。</p>
-<p>要检查您的 GPU 设备是否满足此要求，请访问 NVIDIA 开发者网站查看《<a href="https://developer.nvidia.com/cuda-gpus">您的 GPU 计算能力》</a>。</p>
-<h2 id="NVIDIA-driver" class="common-anchor-header">NVIDIA 驱动程序<button data-href="#NVIDIA-driver" class="anchor-icon" translate="no">
+    </button></h2><p>The Milvus GPU image <code translate="no">milvusdb/milvus:v3.0.7-gpu</code> is built for GPU devices with compute capability 7.0, 7.5, 8.0, 8.6, 9.0, 10.0, or 12.0. Your GPU device must have one of these compute capabilities, or a later compute capability that can run code built for one of them, such as 8.9 or 12.1. For details, see <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html#binary-compatibility">Binary Compatibility</a> and <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html#family-specific-features">Family-Specific Features</a>.</p>
+<p>To check whether your GPU device suffices the requirement, check <a href="https://developer.nvidia.com/cuda-gpus">Your GPU Compute Capability</a> on the NVIDIA developer website.</p>
+<h2 id="NVIDIA-driver" class="common-anchor-header">NVIDIA driver<button data-href="#NVIDIA-driver" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -53,18 +53,18 @@ title: 安装支持 GPU 的 Milvus 的要求
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>您的主机必须运行<a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/supported-platforms.html">NVIDIA Container Toolkit 支持的 Linux 发行版</a>之一，并已安装适用于您 GPU 设备的 NVIDIA 驱动程序。</p>
-<p>Milvus GPU镜像<code translate="no">milvusdb/milvus:v3.0.7-gpu</code> 基于CUDA 12.9 Update 1。其<code translate="no">NVIDIA_REQUIRE_CUDA</code> 设置要求<code translate="no">cuda&gt;=12.9</code> ，因此NVIDIA驱动程序必须支持CUDA 12.9或更高版本。 对于 CUDA 12.9 Update 1，NVIDIA 列出的 Linux x86_64 平台驱动程序版本为 575.57.08 或更高。有关各 CUDA 版本对应的驱动程序版本，请参阅<a href="https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#cuda-driver">CUDA 工具包发布说明</a>。</p>
-<p>该设置在某些 GPU 品牌上也支持来自 535、550、560、565 和 570 分支的驱动程序，但不适用于 GeForce 或 Titan GPU。 使用这些驱动程序时，该镜像依赖于<a href="https://docs.nvidia.com/deploy/cuda-compatibility/forward-compatibility.html">CUDA 前向兼容性</a>，而 NVIDIA 仅在 NVIDIA 数据中心 GPU、部分 RTX 显卡的 NGC Server Ready 型号以及 Jetson 开发板上支持此功能。如果驱动程序不符合这些要求，NVIDIA 容器工具包将报告“<code translate="no">unsatisfied condition</code> ”错误，并且不会为容器配置 GPU。</p>
-<p>对于 Ubuntu 22.04 用户，可通过以下命令安装驱动程序：</p>
+    </button></h2><p>Your host must run one of the <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/supported-platforms.html">Linux distributions supported by the NVIDIA Container Toolkit</a> and have the NVIDIA driver for your GPU device installed.</p>
+<p>The Milvus GPU image <code translate="no">milvusdb/milvus:v3.0.7-gpu</code> is based on CUDA 12.9 Update 1. Its <code translate="no">NVIDIA_REQUIRE_CUDA</code> setting requires <code translate="no">cuda&gt;=12.9</code>, so the NVIDIA driver must support CUDA 12.9 or later. For CUDA 12.9 Update 1, NVIDIA lists driver version 575.57.08 or later on Linux x86_64. For the driver versions of each CUDA release, see the <a href="https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#cuda-driver">CUDA Toolkit release notes</a>.</p>
+<p>The same setting also accepts drivers from the 535, 550, 560, 565, and 570 branches on some GPU brands, but not on GeForce or Titan GPUs. With these drivers, the image relies on <a href="https://docs.nvidia.com/deploy/cuda-compatibility/forward-compatibility.html">CUDA forward compatibility</a>, which NVIDIA supports only on NVIDIA Data Center GPUs, select NGC Server Ready SKUs of RTX cards, and Jetson boards. If the driver does not meet these requirements, the NVIDIA Container Toolkit reports an <code translate="no">unsatisfied condition</code> error and does not set up the GPU for the container.</p>
+<p>For Ubuntu 22.04 users, you can install the driver with the following command:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> apt install --no-install-recommends nvidia-headless-580 nvidia-utils-580</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>计算能力为 10.0 或 12.0（Blackwell）的 GPU 仅受 NVIDIA 驱动程序的开源内核模块支持。 对于此类 GPU，请安装<code translate="no">nvidia-headless-580-open</code> 而不是<code translate="no">nvidia-headless-580</code> 。开源内核模块不支持 Turing（计算能力 7.5）之前的 GPU（例如 Volta（7.0）），因此请为这些 GPU 保留<code translate="no">nvidia-headless-580</code> 。</p>
-<p>对于其他 Linux 发行版，请参阅《<a href="https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/index.html">NVIDIA 驱动程序安装指南</a>》。</p>
-<p>您可以通过运行以下命令来检查驱动程序是否已正确安装。输出结果将显示已安装驱动程序的版本。</p>
+<p>GPUs with compute capability 10.0 or 12.0 (Blackwell) are supported only by the open kernel modules of the NVIDIA driver. For these GPUs, install <code translate="no">nvidia-headless-580-open</code> instead of <code translate="no">nvidia-headless-580</code>. The open kernel modules do not support GPUs older than Turing (compute capability 7.5), such as Volta (7.0), so keep <code translate="no">nvidia-headless-580</code> for those.</p>
+<p>For other Linux distributions, refer to the <a href="https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/index.html">NVIDIA Driver Installation Guide</a>.</p>
+<p>You can check whether the driver has been installed correctly by running the following command. The output shows the version of the installed driver.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">modinfo nvidia | grep <span class="hljs-string">&quot;^version&quot;</span></span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="NVIDIA-Container-Toolkit" class="common-anchor-header">NVIDIA 容器工具包<button data-href="#NVIDIA-Container-Toolkit" class="anchor-icon" translate="no">
+<h2 id="NVIDIA-Container-Toolkit" class="common-anchor-header">NVIDIA Container Toolkit<button data-href="#NVIDIA-Container-Toolkit" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -79,14 +79,14 @@ title: 安装支持 GPU 的 Milvus 的要求
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>请按照《<a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html">NVIDIA 容器工具包安装指南》</a>中针对您所用 Linux 发行版的步骤安装<a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html">NVIDIA 容器工具包</a>。</p>
-<p>如果您使用 Docker Compose 安装 Milvus，请配置 Docker 以使用 NVIDIA 容器运行时，重启 Docker 守护进程，然后运行一个示例工作负载以验证容器能否访问 GPU：</p>
+    </button></h2><p>Install the NVIDIA Container Toolkit by following the steps for your Linux distribution in the <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html">NVIDIA Container Toolkit installation guide</a>.</p>
+<p>If you install Milvus with Docker Compose, configure Docker to use the NVIDIA Container Runtime, restart the Docker daemon, and then run a sample workload to check that containers can access the GPU:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> nvidia-ctk runtime configure --runtime=docker</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> systemctl restart docker</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker run --<span class="hljs-built_in">rm</span> --runtime=nvidia --gpus all ubuntu nvidia-smi</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>最后一条命令将在容器中运行 `<code translate="no">nvidia-smi</code> `，并打印主机上 GPU 设备的相关信息。如果您在 Kubernetes 上安装 Milvus，请按照本页末尾常见问题解答中的说明准备 GPU 工作节点。</p>
-<h2 id="Software-requirements" class="common-anchor-header">软件要求<button data-href="#Software-requirements" class="anchor-icon" translate="no">
+<p>The last command runs <code translate="no">nvidia-smi</code> in a container and prints information about the GPU devices on the host. If you install Milvus on Kubernetes, prepare your GPU worker nodes as described in the FAQs at the end of this page instead.</p>
+<h2 id="Software-requirements" class="common-anchor-header">Software requirements<button data-href="#Software-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -101,21 +101,21 @@ title: 安装支持 GPU 的 Milvus 的要求
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>本节中的要求以及下方的常见问题解答适用于使用 Helm 在 Kubernetes 上安装支持 GPU 的 Milvus 的情况。</p>
-<p>建议在 Linux 平台上运行 Kubernetes 集群。</p>
+    </button></h2><p>The requirements in this section and the FAQs below apply when you install Milvus with GPU support on Kubernetes using Helm.</p>
+<p>It is recommended that you run the Kubernetes cluster on Linux platforms.</p>
 <ul>
-<li>kubectl 是 Kubernetes 的命令行工具。请使用与您的集群次版本差异不超过一个的 kubectl 版本。使用最新版本的 kubectl 有助于避免出现意料之外的问题。</li>
-<li>在本地运行 Kubernetes 集群时，需要使用 minikube。minikube 依赖于 Docker。请确保在使用 Helm 安装 Milvus 之前已安装 Docker。有关更多信息，请参阅《<a href="https://docs.docker.com/get-docker">获取 Docker</a>》。</li>
+<li>kubectl is the command-line tool for Kubernetes. Use a kubectl version that is within one minor version difference of your cluster. Using the latest version of kubectl helps avoid unforeseen issues.</li>
+<li>minikube is required when running Kubernetes cluster locally. minikube requires Docker as a dependency. Ensure that you install Docker before installing Milvus using Helm. See <a href="https://docs.docker.com/get-docker">Get Docker</a> for more information.</li>
 </ul>
 <table>
 <thead>
-<tr><th>操作系统</th><th>软件</th><th>注意</th></tr>
+<tr><th>Operating system</th><th>Software</th><th>Note</th></tr>
 </thead>
 <tbody>
-<tr><td>Linux 平台</td><td><ul><li>Kubernetes 1.16 或更高版本</li><li>kubectl</li><li>Helm 3.0.0 或更高版本</li><li>minikube（适用于 Milvus Standalone 部署）</li><li>Docker 19.03 或更高版本（适用于 Milvus Standalone）</li></ul></td><td>更多信息请参阅<a href="https://helm.sh/docs/">Helm 文档</a>。</td></tr>
+<tr><td>Linux platforms</td><td><ul><li>Kubernetes 1.16 or later</li><li>kubectl</li><li>Helm 3.0.0 or later</li><li>minikube (for Milvus standalone)</li><li>Docker 19.03 or later (for Milvus standalone)</li></ul></td><td>See <a href="https://helm.sh/docs/">Helm Docs</a> for more information.</td></tr>
 </tbody>
 </table>
-<h2 id="FAQs" class="common-anchor-header">常见问题<button data-href="#FAQs" class="anchor-icon" translate="no">
+<h2 id="FAQs" class="common-anchor-header">FAQs<button data-href="#FAQs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -130,7 +130,7 @@ title: 安装支持 GPU 的 Milvus 的要求
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="common-anchor-header">如何在本地启动 K8s 集群以进行测试？<button data-href="#How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="anchor-icon" translate="no">
+    </button></h2><h3 id="How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="common-anchor-header">How can I start a K8s cluster locally for test purposes?<button data-href="#How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -145,26 +145,26 @@ title: 安装支持 GPU 的 Milvus 的要求
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>您可以使用<a href="https://minikube.sigs.k8s.io/docs/">minikube</a>、<a href="https://kind.sigs.k8s.io/">kind</a> 和<a href="https://kubernetes.io/docs/reference/setup-tools/kubeadm/">Kubeadm</a> 等工具，快速在本地搭建一个 Kubernetes 集群。以下步骤以 minikube 为例进行说明。</p>
+    </button></h3><p>You can use tools like <a href="https://minikube.sigs.k8s.io/docs/">minikube</a>, <a href="https://kind.sigs.k8s.io/">kind</a>, and <a href="https://kubernetes.io/docs/reference/setup-tools/kubeadm/">Kubeadm</a>, to quickly set up a Kubernetes cluster locally. The following procedure uses minikube as an example.</p>
 <ol>
-<li>下载 minikube</li>
+<li>Download minikube</li>
 </ol>
-<p>访问<a href="https://minikube.sigs.k8s.io/docs/start/">“入门”</a>页面，确认您是否满足<strong>“所需条件”</strong>部分列出的要求，点击对应您目标平台的按钮，并复制相关命令以下载并安装二进制文件。</p>
+<p>Go to the <a href="https://minikube.sigs.k8s.io/docs/start/">Get Started</a> page, check whether you have met the conditions listed in the <strong>What you’ll need</strong> section, click on the buttons that describe your target platform, and copy the commands to download and install the binary.</p>
 <ol start="2">
-<li>使用 minikube 启动 K8s 集群</li>
+<li>Start a K8s cluster using minikube</li>
 </ol>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">minikube start</span>
 <button class="copy-code-btn"></button></code></pre>
 <ol start="3">
-<li>检查 K8s 集群的状态</li>
+<li>Check the status of the K8s cluster</li>
 </ol>
-<p>您可以通过以下命令检查已安装的 K8s 集群状态。</p>
+<p>You can check the status of the K8s cluster installed using the following command.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl cluster-info</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>请确保您可以通过<code translate="no">kubectl</code> 访问 K8s 集群。如果您尚未在本地安装<code translate="no">kubectl</code> ，请参阅《<a href="https://minikube.sigs.k8s.io/docs/handbook/kubectl/">在 minikube 中使用 kubectl</a>》。</p>
+<p>Ensure that you can access the K8s cluster via <code translate="no">kubectl</code>. If you have not installed <code translate="no">kubectl</code> locally, see <a href="https://minikube.sigs.k8s.io/docs/handbook/kubectl/">Use kubectl inside minikube</a>.</p>
 </div>
-<h3 id="How-can-I-start-a-K8s-cluster-with-GPU-worker-nodes" class="common-anchor-header">如何启动带有 GPU 工作节点的 K8s 集群？<button data-href="#How-can-I-start-a-K8s-cluster-with-GPU-worker-nodes" class="anchor-icon" translate="no">
+<h3 id="How-can-I-start-a-K8s-cluster-with-GPU-worker-nodes" class="common-anchor-header">How can I start a K8s cluster with GPU worker nodes?<button data-href="#How-can-I-start-a-K8s-cluster-with-GPU-worker-nodes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -179,16 +179,16 @@ title: 安装支持 GPU 的 Milvus 的要求
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>如果您希望使用支持 GPU 的工作节点，可以按照以下步骤创建一个带有 GPU 工作节点的 K8s 集群。我们建议在带有 GPU 工作节点的 K8s 集群上安装 Milvus，并使用已配置的默认存储类。</p>
+    </button></h3><p>If you prefer to use GPU-enabled worker nodes, you can follow the steps below to create a K8s cluster with GPU worker nodes. We recommend installing Milvus on a K8s cluster with GPU worker nodes and using the default storage class provisioned.</p>
 <ol>
-<li>准备 GPU 工作节点</li>
+<li>Prepare GPU worker nodes</li>
 </ol>
-<p>要使用支持 GPU 的工作节点，请按照《<a href="https://github.com/NVIDIA/k8s-device-plugin#preparing-your-gpu-nodes">准备您的 GPU 节点</a>》中的步骤操作。</p>
+<p>To use GPU-enabled worker nodes, follow steps in <a href="https://github.com/NVIDIA/k8s-device-plugin#preparing-your-gpu-nodes">Prepare your GPU nodes</a>.</p>
 <ol start="2">
-<li>在 K8s 上启用 GPU 支持</li>
+<li>Enable GPU support on K8s</li>
 </ol>
-<p>请按照<a href="https://github.com/NVIDIA/k8s-device-plugin#deployment-via-helm">以下步骤</a>使用 Helm 部署<strong>nvidia-device-plugin</strong>。</p>
-<p>配置完成后，使用以下命令查看 GPU 资源。请将<code translate="no">&lt;gpu-worker-node&gt;</code> 替换为实际的节点名称。</p>
+<p>Deploy the <strong>nvidia-device-plugin</strong> with Helm by following <a href="https://github.com/NVIDIA/k8s-device-plugin#deployment-via-helm">these steps</a>.</p>
+<p>After setting up, view the GPU resources with the following command. Replace <code translate="no">&lt;gpu-worker-node&gt;</code> with the actual node name.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">  $ </span><span class="language-bash">kubectl describe node &lt;gpu-worker-node&gt;</span>
 
   Capacity:

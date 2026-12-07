@@ -1,16 +1,15 @@
 ---
 id: single-vector-search.md
-title: Базовый векторный поиск
+title: Basic Vector Search
 summary: >-
-  На основе индексного файла, в котором зафиксирован отсортированный порядок
-  векторных вложений, поиск по методу «приближенного ближайшего соседа» (ANN)
-  выделяет подмножество векторных вложений на основе вектора запроса,
-  содержащегося в полученном запросе на поиск, сравнивает вектор запроса с
-  векторами из этого подмножества и возвращает наиболее похожие результаты.
-  Благодаря поиску ANN Milvus обеспечивает эффективный поиск. Эта страница
-  поможет вам узнать, как выполнять базовые поиски ANN.
+  Based on an index file recording the sorted order of vector embeddings, the
+  Approximate Nearest Neighbor (ANN) search locates a subset of vector
+  embeddings based on the query vector carried in a received search request,
+  compares the query vector with those in the subgroup, and returns the most
+  similar results. With ANN search, Milvus provides an efficient search
+  experience. This page helps you to learn how to conduct basic ANN searches.
 ---
-<h1 id="Basic-Vector-Search" class="common-anchor-header">Базовый векторный поиск<button data-href="#Basic-Vector-Search" class="anchor-icon" translate="no">
+<h1 id="Basic-Vector-Search" class="common-anchor-header">Basic Vector Search<button data-href="#Basic-Vector-Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -25,11 +24,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>На основе индексного файла, в котором зафиксирован отсортированный порядок векторных вложений, поиск по методу приближенного ближайшего соседа (ANN) находит подмножество векторных вложений на основе вектора запроса, содержащегося в полученном запросе на поиск, сравнивает вектор запроса с векторами из этого подмножества и возвращает наиболее похожие результаты. Благодаря поиску ANN Milvus обеспечивает эффективный поиск. На этой странице вы узнаете, как выполнять базовый поиск ANN.</p>
+    </button></h1><p>Based on an index file recording the sorted order of vector embeddings, the Approximate Nearest Neighbor (ANN) search locates a subset of vector embeddings based on the query vector carried in a received search request, compares the query vector with those in the subgroup, and returns the most similar results. With ANN search, Milvus provides an efficient search experience. This page helps you to learn how to conduct basic ANN searches.</p>
 <div class="alert note">
-<p>Если вы динамически добавляете новые поля после создания коллекции, при поиске с использованием этих полей для сущностей, значения которых явно не заданы, будут возвращаться значения по умолчанию или NULL. Подробности см. в разделе <a href="/docs/ru/v2.6.x/add-fields-to-an-existing-collection.md">«Добавление полей в существующую коллекцию</a>».</p>
+<p>If you dynamically add new fields after the collection has been created, searches that include these fields will return the defined default values or NULL for entities that have not explicitly set values. For details, refer to <a href="/docs/ru/v2.6.x/add-fields-to-an-existing-collection.md">Add Fields to an Existing Collection</a>.</p>
 </div>
-<h2 id="Overview" class="common-anchor-header">Обзор<button data-href="#Overview" class="anchor-icon" translate="no">
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -44,22 +43,22 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Поиск с использованием ANN и алгоритма k-ближайших соседей (kNN) являются стандартными методами векторного поиска по схожести. При поиске по kNN необходимо сравнить все векторы в векторном пространстве с вектором запроса, переданным в поисковом запросе, прежде чем определить наиболее похожие из них, что требует значительного времени и ресурсов.</p>
-<p>В отличие от поиска kNN, алгоритм поиска ANN использует <strong>индексный</strong> файл, в котором зафиксирован отсортированный порядок векторных вложений. При поступлении запроса на поиск можно использовать индексный файл в качестве справочного материала, чтобы быстро найти подгруппу, которая, вероятно, содержит векторные вложения, наиболее схожие с вектором запроса. Затем можно использовать указанный <strong>тип метрики</strong> для измерения сходства между вектором запроса и векторами из этой подгруппы, отсортировать элементы группы по степени сходства с вектором запроса и определить <strong>K лучших</strong> элементов группы.</p>
-<p>Поиск с помощью ANN зависит от заранее построенных индексов, а пропускная способность поиска, использование памяти и точность результатов могут варьироваться в зависимости от выбранных типов индексов. Необходимо найти баланс между производительностью и точностью поиска.</p>
-<p>Чтобы сократить время освоения, Milvus предоставляет <strong>функцию AUTOINDEX</strong>. С помощью <strong>AUTOINDEX</strong> Milvus может анализировать распределение данных в вашей коллекции во время построения индекса и настраивать наиболее оптимизированные параметры индекса на основе этого анализа, чтобы обеспечить баланс между производительностью и корректностью поиска.</p>
-<p>В этом разделе вы найдете подробную информацию по следующим темам:</p>
+    </button></h2><p>The ANN and the k-Nearest Neighbors (kNN) search are the usual methods in vector similarity searches. In a kNN search, you must compare all vectors in a vector space with the query vector carried in the search request before figuring out the most similar ones, which is time-consuming and resource-intensive.</p>
+<p>Unlike kNN searches, an ANN search algorithm asks for an <strong>index</strong> file that records the sorted order of vector embeddings. When a search request comes in, you can use the index file as a reference to quickly locate a subgroup probably containing vector embeddings most similar to the query vector. Then, you can use the specified <strong>metric type</strong> to measure the similarity between the query vector and those in the subgroup, sort the group members based on similarity to the query vector, and figure out the <strong>top-K</strong> group members.</p>
+<p>ANN searches depend on pre-built indexes, and the search throughput, memory usage, and search correctness may vary with the index types you choose. You need to balance search performance and correctness.</p>
+<p>To reduce the learning curve, Milvus provides <strong>AUTOINDEX</strong>. With <strong>AUTOINDEX</strong>, Milvus can analyze the data distribution within your collection while building the index and sets the most optimized index parameters based on the analysis to strike a balance between search performance and correctness.</p>
+<p>In this section, you will find detailed information about the following topics:</p>
 <ul>
-<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#Single-Vector-Search">Поиск по одному вектору</a></p></li>
-<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#Bulk-Vector-Search">Массовый векторный поиск</a></p></li>
-<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#ANN-Search-in-Partition">Поиск с использованием нейронной сети в разделах</a></p></li>
-<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#Use-Output-Fields">Использование полей вывода</a></p></li>
-<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#Use-Limit-and-Offset">Использование параметров limit и offset</a></p></li>
-<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#Use-Level">Использование уровня</a></p></li>
-<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#Get-Recall-Rate">Получить коэффициент полноты</a></p></li>
-<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#Enhancing-ANN-Search">Улучшение поиска с помощью ANN</a></p></li>
+<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#Single-Vector-Search">Single-vector search</a></p></li>
+<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#Bulk-Vector-Search">Bulk-vector search</a></p></li>
+<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#ANN-Search-in-Partition">ANN search in partition</a></p></li>
+<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#Use-Output-Fields">Use output fields</a></p></li>
+<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#Use-Limit-and-Offset">Use limit and offset</a></p></li>
+<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#Use-Level">Use level</a></p></li>
+<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#Get-Recall-Rate">Get Recall Rate</a></p></li>
+<li><p><a href="/docs/ru/v2.6.x/single-vector-search.md#Enhancing-ANN-Search">Enhancing ANN search</a></p></li>
 </ul>
-<h2 id="Single-Vector-Search" class="common-anchor-header">Поиск по одному вектору<button data-href="#Single-Vector-Search" class="anchor-icon" translate="no">
+<h2 id="Single-Vector-Search" class="common-anchor-header">Single-Vector Search<button data-href="#Single-Vector-Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -74,14 +73,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>В контексте поиска с использованием нейронных сетей поиск по одному вектору означает поиск, в котором задействован только один вектор запроса. На основе предварительно построенного индекса и типа метрики, указанной в поисковом запросе, Milvus найдет K векторов, наиболее схожих с вектором запроса.</p>
-<p>В этом разделе вы узнаете, как выполнить поиск с одним вектором. Поисковый запрос содержит один вектор-запрос и просит Milvus использовать внутреннее произведение (IP) для расчёта схожести между вектором-запросом и векторами в коллекции, после чего возвращает три наиболее схожих вектора.</p>
+    </button></h2><p>In ANN searches, a single-vector search refers to a search that involves only one query vector. Based on the pre-built index and the metric type carried in the search request, Milvus will find the top-K vectors most similar to the query vector.</p>
+<p>In this section, you will learn how to conduct a single-vector search. The search request carries a single query vector and asks Milvus to use Inner Product (IP) to calculate the similarity between query vectors and vectors in the collection and returns the three most similar ones.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -261,41 +260,41 @@ curl --request POST \
 <span class="hljs-comment">#     ]</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Milvus ранжирует результаты поиска по показателям схожести с вектором запроса в порядке убывания. Показатель схожести также называется расстоянием до вектора запроса, и диапазоны его значений зависят от используемых типов метрик.</p>
-<p>В приведённой ниже таблице перечислены применимые типы метрик и соответствующие диапазоны расстояний.</p>
+<p>Milvus ranks the search results by their similarity scores to the query vector in descending order. The similarity score is also termed the distance to the query vector, and its value ranges vary with the metric types in use.</p>
+<p>The following table lists the applicable metric types and the corresponding distance ranges.</p>
 <table>
    <tr>
-     <th><p>Тип метрики</p></th>
-     <th><p>Характеристики</p></th>
-     <th><p>Диапазон расстояний</p></th>
+     <th><p>Metric Type</p></th>
+     <th><p>Characteristics</p></th>
+     <th><p>Distance Range</p></th>
    </tr>
    <tr>
      <td><p><code translate="no">L2</code></p></td>
-     <td><p>Чем меньше значение, тем выше степень сходства.</p></td>
+     <td><p>A smaller value indicates a higher similarity.</p></td>
      <td><p>[0, ∞)</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">IP</code></p></td>
-     <td><p>Более высокое значение указывает на более высокую степень сходства.</p></td>
+     <td><p>A greater value indicates a higher similarity.</p></td>
      <td><p>[-1, 1]</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">COSINE</code></p></td>
-     <td><p>Более высокое значение указывает на более высокую степень сходства.</p></td>
+     <td><p>A greater value indicates a higher similarity.</p></td>
      <td><p>[-1, 1]</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">JACCARD</code></p></td>
-     <td><p>Чем меньше значение, тем выше степень сходства.</p></td>
+     <td><p>A smaller value indicates a higher similarity.</p></td>
      <td><p>[0, 1]</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">HAMMING</code></p></td>
-     <td><p>Меньшее значение указывает на более высокую степень сходства.</p></td>
+     <td><p>A smaller value indicates a higher similarity.</p></td>
      <td><p>[0, dim(vector)]</p></td>
    </tr>
 </table>
-<h2 id="Bulk-Vector-Search" class="common-anchor-header">Массовый векторный поиск<button data-href="#Bulk-Vector-Search" class="anchor-icon" translate="no">
+<h2 id="Bulk-Vector-Search" class="common-anchor-header">Bulk-Vector Search<button data-href="#Bulk-Vector-Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -310,13 +309,13 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Аналогичным образом вы можете включить несколько векторов запроса в поисковый запрос. Milvus будет параллельно выполнять поиск с помощью нейронных сетей (ANN) по векторам запроса и возвращать два набора результатов.</p>
+    </button></h2><p>Similarly, you can include multiple query vectors in a search request. Milvus will conduct ANN searches for the query vectors in parallel and return two sets of results.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 7. Search with multiple vectors</span>
 <span class="hljs-comment"># 7.1. Prepare query vectors</span>
@@ -515,7 +514,7 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;topks&quot;:[3]</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Primary-Key-Search" class="common-anchor-header">Поиск по первичному ключу<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.9+</span><button data-href="#Primary-Key-Search" class="anchor-icon" translate="no">
+<h2 id="Primary-Key-Search" class="common-anchor-header">Primary-Key Search<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.9+</span><button data-href="#Primary-Key-Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -530,13 +529,13 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Вместо задания векторов запроса можно использовать первичные ключи, если векторы запроса уже существуют в целевой коллекции.</p>
+    </button></h2><p>Instead of setting query vectors, you can use primary keys if the query vectors already exist in the target collection.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">res = client.search(
     collection_name=<span class="hljs-string">&quot;quick_setup&quot;</span>,
@@ -558,7 +557,7 @@ curl --request POST \
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="ANN-Search-in-Partition" class="common-anchor-header">Поиск ANN в разделах<button data-href="#ANN-Search-in-Partition" class="anchor-icon" translate="no">
+<h2 id="ANN-Search-in-Partition" class="common-anchor-header">ANN Search in Partition<button data-href="#ANN-Search-in-Partition" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -573,14 +572,14 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Предположим, что в коллекции создано несколько раздела, и вы можете сузить область поиска до определенного числа разделов. В этом случае вы можете включить имена целевых разделов в запрос на поиск, чтобы ограничить область поиска указанными разделами. Уменьшение числа разделов, участвующих в поиске, повышает производительность поиска.</p>
-<p>В приведённом ниже фрагменте кода предполагается, что в вашей коллекции имеется раздел с именем <strong>PartitionA</strong>.</p>
+    </button></h2><p>Suppose you have created multiple partitions in a collection, and you can narrow the search scope to a specific number of partitions. In that case, you can include the target partition names in the search request to restrict the search scope within the specified partitions. Reducing the number of partitions involved in the search improves search performance.</p>
+<p>The following code snippet assumes a partition named <strong>PartitionA</strong> in your collection.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 4. Single vector search</span>
 query_vector = [<span class="hljs-number">0.3580376395471989</span>, -<span class="hljs-number">0.6023495712049978</span>, <span class="hljs-number">0.18414012509913835</span>, -<span class="hljs-number">0.26286205330961354</span>, <span class="hljs-number">0.9029438446296592</span>]
@@ -718,7 +717,7 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;topks&quot;:[3]</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Use-Output-Fields" class="common-anchor-header">Использование полей вывода<button data-href="#Use-Output-Fields" class="anchor-icon" translate="no">
+<h2 id="Use-Output-Fields" class="common-anchor-header">Use Output Fields<button data-href="#Use-Output-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -733,13 +732,13 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>В результатах поиска Milvus по умолчанию включает значения основных полей и расстояния/оценки сходства сущностей, содержащих векторные вложения из топ-K. Вы можете включить имена целевых полей, включая как векторные, так и скалярные поля, в поисковый запрос в качестве полей вывода, чтобы результаты поиска содержали значения из других полей этих сущностей.</p>
+    </button></h2><p>In a search result, Milvus includes the primary field values and similarity distances/scores of the entities that contain the top-K vector embeddings by default. You can include the names of the target fields, including both the vector and scalar fields, in a search request as the output fields to make the search results carry the values from other fields in these entities.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 4. Single vector search</span>
 query_vector = [<span class="hljs-number">0.3580376395471989</span>, -<span class="hljs-number">0.6023495712049978</span>, <span class="hljs-number">0.18414012509913835</span>, -<span class="hljs-number">0.26286205330961354</span>, <span class="hljs-number">0.9029438446296592</span>],
@@ -886,7 +885,7 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;topks&quot;:[3]</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Use-Limit-and-Offset" class="common-anchor-header">Ограничение количества результатов и смещение<button data-href="#Use-Limit-and-Offset" class="anchor-icon" translate="no">
+<h2 id="Use-Limit-and-Offset" class="common-anchor-header">Use Limit and Offset<button data-href="#Use-Limit-and-Offset" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -901,43 +900,43 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Вы можете заметить, что параметр « <code translate="no">limit</code> », передаваемый в запросах на поиск, определяет количество сущностей, которые будут включены в результаты поиска. Этот параметр указывает максимальное количество сущностей, возвращаемых в результате одного запроса, и обычно называется <strong>«top-K</strong>».</p>
-<p>Если вы хотите выполнять запросы с пагинацией, можно использовать цикл для отправки нескольких запросов Search, в каждом из которых будут указаны параметры <strong>Limit</strong> и <strong>Offset</strong>. В частности, можно установить для параметра <strong>Limit</strong> количество сущностей, которые необходимо включить в результаты текущего запроса, а для параметра <strong>Offset</strong> — общее количество сущностей, которые уже были возвращены.</p>
-<p>В таблице ниже приведено описание того, как настроить параметры <strong>Limit</strong> и <strong>Offset</strong> для запросов с разбиением на страницы при возврате 100 объектов за раз.</p>
+    </button></h2><p>You may notice that the parameter <code translate="no">limit</code> carried in the search requests determines the number of entities to include in the search results. This parameter specifies the maximum number of entities to return in a single search, and it is usually termed <strong>top-K</strong>.</p>
+<p>If you wish to perform paginated queries, you can use a loop to send multiple Search requests, with the <strong>Limit</strong> and <strong>Offset</strong> parameters carried in each query request. Specifically, you can set the <strong>Limit</strong> parameter to the number of Entities you want to include in the current query results, and set the <strong>Offset</strong> to the total number of Entities that have already been returned.</p>
+<p>The table below outlines how to set the <strong>Limit</strong> and <strong>Offset</strong> parameters for paginated queries when returning 100 Entities at a time.</p>
 <table>
    <tr>
-     <th><p>Запросы</p></th>
-     <th><p>Количество сущностей, возвращаемых за один запрос</p></th>
-     <th><p>Общее количество уже возвращенных сущностей</p></th>
+     <th><p>Queries</p></th>
+     <th><p>Entities to return per query</p></th>
+     <th><p>Entities already been returned in total</p></th>
    </tr>
    <tr>
-     <td><p><strong>Первый</strong> запрос</p></td>
+     <td><p>The <strong>1st</strong> query</p></td>
      <td><p>100</p></td>
      <td><p>0</p></td>
    </tr>
    <tr>
-     <td><p><strong>Второй</strong> запрос</p></td>
+     <td><p>The <strong>2nd</strong> query</p></td>
      <td><p>100</p></td>
      <td><p>100</p></td>
    </tr>
    <tr>
-     <td><p><strong>Третий</strong> запрос</p></td>
+     <td><p>The <strong>3rd</strong> query</p></td>
      <td><p>100</p></td>
      <td><p>200</p></td>
    </tr>
    <tr>
-     <td><p><strong>n-й</strong> запрос</p></td>
+     <td><p>The <strong>nth</strong> query</p></td>
      <td><p>100</p></td>
-     <td><p>100 × (n-1)</p></td>
+     <td><p>100 x (n-1)</p></td>
    </tr>
 </table>
-<p>Обратите внимание, что сумма значений <code translate="no">limit</code> и <code translate="no">offset</code> в одном поиске ANN должна быть меньше 16 384.</p>
+<p>Note that, the sum of <code translate="no">limit</code> and <code translate="no">offset</code> in a single ANN search should be less than 16,384.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 4. Single vector search</span>
 query_vector = [<span class="hljs-number">0.3580376395471989</span>, -<span class="hljs-number">0.6023495712049978</span>, <span class="hljs-number">0.18414012509913835</span>, -<span class="hljs-number">0.26286205330961354</span>, <span class="hljs-number">0.9029438446296592</span>],
@@ -1027,7 +1026,7 @@ curl --request POST \
     &quot;offset&quot;: 10
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Temporarily-set-a-timezone-for-a-search" class="common-anchor-header">Временная настройка часового пояса для поиска<button data-href="#Temporarily-set-a-timezone-for-a-search" class="anchor-icon" translate="no">
+<h2 id="Temporarily-set-a-timezone-for-a-search" class="common-anchor-header">Temporarily set a timezone for a search<button data-href="#Temporarily-set-a-timezone-for-a-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1042,15 +1041,15 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Если в вашей коллекции есть поле « <code translate="no">TIMESTAMPTZ</code> », вы можете временно переопределить часовой пояс по умолчанию базы данных или коллекции для одной операции, установив параметр « <code translate="no">timezone</code> » в вызове поиска. Это определяет, как значения « <code translate="no">TIMESTAMPTZ</code> » будут отображаться и сравниваться во время операции.</p>
-<p>Значение <code translate="no">timezone</code> должно быть допустимым <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">идентификатором часового пояса IANA</a> (например, <strong>Asia/Shanghai</strong>, <strong>America/Chicago</strong> или <strong>UTC</strong>). Подробные сведения об использовании поля <code translate="no">TIMESTAMPTZ</code> см. в <a href="/docs/ru/v2.6.x/timestamptz-field.md">разделе «Поле TIMESTAMPTZ</a>».</p>
-<p>В примере ниже показано, как временно установить часовой пояс для операции поиска:</p>
+    </button></h2><p>If your collection has a <code translate="no">TIMESTAMPTZ</code> field, you can temporarily override the database or collection default timezone for a single operation by setting the <code translate="no">timezone</code> parameter in the search call. This controls how <code translate="no">TIMESTAMPTZ</code> values are displayed and compared during the operation.</p>
+<p>The value of <code translate="no">timezone</code> must be a valid <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">IANA time zone identifier</a> (for example, <strong>Asia/Shanghai</strong>, <strong>America/Chicago</strong>, or <strong>UTC</strong>). For details on how to use a <code translate="no">TIMESTAMPTZ</code> field, refer to <a href="/docs/ru/v2.6.x/timestamptz-field.md">TIMESTAMPTZ Field</a>.</p>
+<p>The example below shows how to temporarily set a timezone for a search operation:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">res = client.search(
     collection_name=<span class="hljs-string">&quot;quick_setup&quot;</span>,
@@ -1069,7 +1068,7 @@ curl --request POST \
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Enhancing-ANN-Search" class="common-anchor-header">Улучшение поиска с использованием нейронных сетей<button data-href="#Enhancing-ANN-Search" class="anchor-icon" translate="no">
+<h2 id="Enhancing-ANN-Search" class="common-anchor-header">Enhancing ANN Search<button data-href="#Enhancing-ANN-Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1084,34 +1083,34 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>AUTOINDEX значительно упрощает освоение поиска с использованием нейронных сетей. Однако по мере увеличения значения top-K результаты поиска не всегда могут быть корректными. За счет сужения области поиска, повышения релевантности результатов и их диверсификации Milvus реализует следующие усовершенствования поиска.</p>
+    </button></h2><p>AUTOINDEX considerably flattens the learning curve of ANN searches. However, the search results may not always be correct as the top-K increases. By reducing the search scope, improving search result relevancy, and diversifying the search results, Milvus works out the following search enhancements.</p>
 <ul>
-<li><p>Фильтрованный поиск</p>
-<p>Вы можете включить условия фильтрации в поисковый запрос, чтобы Milvus проводил фильтрацию метаданных перед выполнением поиска с использованием нейронной сети, сужая область поиска со всей коллекции до тех объектов, которые соответствуют указанным условиям фильтрации.</p>
-<p>Подробнее о фильтрации метаданных и условиях фильтрации см. в <a href="/docs/ru/v2.6.x/filtered-search.md">разделах «Фильтрованный поиск»</a>, <a href="/docs/ru/v2.6.x/boolean.md">«Объяснение фильтрации</a>» и в связанных темах.</p></li>
-<li><p>Поиск по диапазону</p>
-<p>Вы можете повысить релевантность результатов поиска, ограничив расстояние или оценку возвращаемых объектов в пределах определенного диапазона. В Milvus поиск по диапазону заключается в построении двух концентрических окружностей с векторным вложением, наиболее схожим с вектором запроса, в качестве центра. В поисковом запросе указывается радиус обеих окружностей, и Milvus возвращает все векторные вложения, которые попадают в пределы внешней окружности, но не внутренней.</p>
-<p>Подробнее о поиске по диапазону см. в разделе <a href="/docs/ru/v2.6.x/range-search.md">«Поиск по диапазону</a>».</p></li>
-<li><p>Поиск по группам</p>
-<p>Если найденные объекты имеют одинаковое значение в определенном поле, результаты поиска могут не отражать распределение всех векторных вложений в векторном пространстве. Чтобы разнообразить результаты поиска, рекомендуется использовать поиск по группам.</p>
-<p>Подробнее о групповом поиске см. в разделе <a href="/docs/ru/v2.6.x/grouping-search.md">«Групповой поиск</a>»,</p></li>
-<li><p>Гибридный поиск</p>
-<p>Коллекция может включать несколько векторных полей для сохранения векторных вложений, сгенерированных с использованием различных моделей вложения. Таким образом, вы можете использовать гибридный поиск для переранжирования результатов поиска из этих векторных полей, повышая коэффициент полноты.</p>
-<p>Подробнее о гибридном поиске см. в разделе <a href="/docs/ru/v2.6.x/multi-vector-search.md">«Гибридный поиск</a>».</p></li>
-<li><p>Итератор поиска</p>
-<p>Один поиск с использованием нейронной сети возвращает не более 16 384 объектов. Рассмотрите возможность использования итераторов поиска, если вам необходимо, чтобы один поиск возвращал больше объектов.</p>
-<p>Подробнее об итераторах поиска см. в разделе <a href="/docs/ru/v2.6.x/with-iterators.md">«Итератор поиска</a>».</p></li>
-<li><p>Полнотекстовый поиск</p>
-<p>Полнотекстовый поиск — это функция, которая извлекает документы, содержащие определенные термины или фразы в текстовых наборах данных, а затем ранжирует результаты по релевантности. Эта функция преодолевает ограничения семантического поиска, который может упускать точные термины, гарантируя получение наиболее точных и контекстуально релевантных результатов. Кроме того, она упрощает векторный поиск, принимая входные данные в виде необработанного текста и автоматически преобразуя ваши текстовые данные в разреженные вложения без необходимости вручную генерировать векторные вложения.</p>
-<p>Подробнее о полнотекстовом поиске см. в разделе <a href="/docs/ru/v2.6.x/full-text-search.md">«Полнотекстовый поиск</a>».</p></li>
-<li><p>Совпадение текста</p>
-<p>Сопоставление по ключевым словам в Milvus позволяет точно находить документы на основе конкретных терминов. Эта функция в основном используется для фильтрованного поиска, отвечающего конкретным условиям, и может включать скалярную фильтрацию для уточнения результатов запроса, что позволяет выполнять поиск по схожести среди векторов, отвечающих скалярным критериям.</p>
-<p>Подробнее о сопоставлении по ключевым словам см. в разделе <a href="/docs/ru/v2.6.x/keyword-match.md">«Сопоставление по ключевым словам</a>».</p></li>
-<li><p>Использование ключа разбиения</p>
-<p>Использование нескольких скалярных полей при фильтрации метаданных и применение достаточно сложных условий фильтрации может снизить эффективность поиска. Если вы установите скалярное поле в качестве ключа разбиения и будете использовать в поисковом запросе условие фильтрации, включающее этот ключ, это поможет ограничить область поиска разделами, соответствующими указанным значениям ключа разбиения.</p>
-<p>Подробнее о ключе разбиения см. в разделе <a href="/docs/ru/v2.6.x/use-partition-key.md">«Использование ключа разбиения</a>».</p></li>
-<li><p>Использование mmap</p>
-<p>Подробнее о настройках mmap см. в разделе <a href="/docs/ru/v2.6.x/mmap.md">«Использование mmap</a>».</p></li>
-<li><p>Использование переранжирования</p>
-<p>Подробнее об использовании рангеров для повышения релевантности результатов поиска см. в разделах <a href="/docs/ru/v2.6.x/decay-ranker-overview.md">«Обзор рангера Decay</a> » и <a href="/docs/ru/v2.6.x/model-ranker-overview.md">«Обзор рангера Model</a>».</p></li>
+<li><p>Filtered Search</p>
+<p>You can include filtering conditions in a search request so that Milvus conducts metadata filtering before conducting ANN searches, reducing the search scope from the whole collection to only the entities matching the specified filtering conditions.</p>
+<p>For more about metadata filtering and filtering conditions, refer to <a href="/docs/ru/v2.6.x/filtered-search.md">Filtered Search</a>, <a href="/docs/ru/v2.6.x/boolean.md">Filtering Explained</a>, and related topics.</p></li>
+<li><p>Range Search</p>
+<p>You can improve search result relevancy by restricting the distance or score of the returned entities within a specific range. In Milvus, a range search involves drawing two concentric circles with the vector embedding most similar to the query vector as the center. The search request specifies the radius of both circles, and Milvus returns all vector embeddings that fall within the outer circle but not the inner circle.</p>
+<p>For more about range search, refer to <a href="/docs/ru/v2.6.x/range-search.md">Range Search</a>.</p></li>
+<li><p>Grouping Search</p>
+<p>If the returned entities hold the same value in a specific field, the search results may not represent the distribution of all vector embeddings in the vector space. To diversify the search results, consider using the grouping search.</p>
+<p>For more about grouping search, refer to <a href="/docs/ru/v2.6.x/grouping-search.md">Grouping Search</a>,</p></li>
+<li><p>Hybrid Search</p>
+<p>A collection can include multiple vector fields to save the vector embeddings generated using different embedding models. By doing so, you can use a hybrid search to rerank the search results from these vector fields, improving the recall rate.</p>
+<p>For more about hybrid search, refer to <a href="/docs/ru/v2.6.x/multi-vector-search.md">Hybrid Search</a>.</p></li>
+<li><p>Search Iterator</p>
+<p>A single ANN search returns a maximum of 16,384 entities. Consider using search iterators if you need more entities to return in a single search.</p>
+<p>For details on search iterators, refer to <a href="/docs/ru/v2.6.x/with-iterators.md">Search Iterator</a>.</p></li>
+<li><p>Full-Text Search</p>
+<p>Full text search is a feature that retrieves documents containing specific terms or phrases in text datasets, then ranking the results based on relevance. This feature overcomes semantic search limitations, which might overlook precise terms, ensuring you receive the most accurate and contextually relevant results. Additionally, it simplifies vector searches by accepting raw text input, automatically converting your text data into sparse embeddings without the need to manually generate vector embeddings.</p>
+<p>For details on full-text search, refer to <a href="/docs/ru/v2.6.x/full-text-search.md">Full Text Search</a>.</p></li>
+<li><p>Text Match</p>
+<p>Keyword match in Milvus enables precise document retrieval based on specific terms. This feature is primarily used for filtered search to satisfy specific conditions and can incorporate scalar filtering to refine query results, allowing similarity searches within vectors that meet scalar criteria.</p>
+<p>For details on keyword match, refer to <a href="/docs/ru/v2.6.x/keyword-match.md">Keyword Match</a>.</p></li>
+<li><p>Use Partition Key</p>
+<p>Involving multiple scalar fields in metadata filtering and using a rather complicated filtering condition may affect search efficiency. Once you set a scalar field as the partition key and use a filtering condition involving the partition key in the search request, it can help restrict the search scope within the partitions corresponding to the specified partition key values.</p>
+<p>For details on the partition key, refer to <a href="/docs/ru/v2.6.x/use-partition-key.md">Use Partition Key</a>.</p></li>
+<li><p>Use mmap</p>
+<p>For details on mmap-settings, refer to <a href="/docs/ru/v2.6.x/mmap.md">Use mmap</a>.</p></li>
+<li><p>Use reranking</p>
+<p>For details on using rankers to enhance search result relevance, refer to <a href="/docs/ru/v2.6.x/decay-ranker-overview.md">Decay Ranker Overview</a> and <a href="/docs/ru/v2.6.x/model-ranker-overview.md">Model Ranker Overview</a>.</p></li>
 </ul>

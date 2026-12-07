@@ -2,8 +2,12 @@
 id: json-field-overview.md
 title: JSON Field Overview
 summary: >-
-  在建置產品目錄、內容管理系統或使用者偏好引擎等應用程式時，您通常需要將靈活的元資料與向量嵌入向量一併儲存。產品屬性會因類別而異，使用者偏好會隨時間演變，而文件屬性則具有複雜的嵌套結構。Milvus
-  中的 JSON 欄位能解決此項挑戰，讓您在不犧牲效能的前提下，儲存並查詢靈活的結構化資料。
+  When building applications like product catalogs, content management systems,
+  or user preference engines, you often need to store flexible metadata
+  alongside your vector embeddings. Product attributes vary by category, user
+  preferences evolve over time, and document properties have complex nested
+  structures. JSON fields in Milvus solve this challenge by allowing you to
+  store and query flexible structured data without sacrificing performance.
 ---
 <h1 id="JSON-Field-Overview" class="common-anchor-header">JSON Field Overview<button data-href="#JSON-Field-Overview" class="anchor-icon" translate="no">
       <svg translate="no"

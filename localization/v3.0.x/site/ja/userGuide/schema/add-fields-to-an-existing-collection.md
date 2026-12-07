@@ -1,7 +1,9 @@
 ---
 id: add-fields-to-an-existing-collection.md
 title: Alter Collection Schema
-summary: 既存のコレクションスキーマを、ユーザー定義フィールドや関数、およびそれらによって生成されるベクトルフィールドを追加または削除して変更します。
+summary: >-
+  Alter an existing collection schema by adding or dropping user-defined fields
+  or Functions with their generated vector fields.
 ---
 <h1 id="Alter-Collection-Schema" class="common-anchor-header">Alter Collection Schema<button data-href="#Alter-Collection-Schema" class="anchor-icon" translate="no">
       <svg translate="no"

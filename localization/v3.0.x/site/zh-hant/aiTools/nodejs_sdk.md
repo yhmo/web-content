@@ -1,9 +1,9 @@
 ---
 id: nodejs_sdk.md
-title: 提示：Milvus Node.js SDK
+title: 'Prompt: Milvus Node.js SDK'
 summary: >-
-  針對 AI 程式設計助理的規則，用以透過 @zilliz/milvus2-sdk-node 中的 MilvusClient 撰寫正確的 Milvus
-  Node.js 程式碼。
+  Rules for AI coding assistants to write correct Milvus Node.js code using
+  MilvusClient from @zilliz/milvus2-sdk-node.
 ---
 <h1 id="Nodejs-SDK" class="common-anchor-header">Node.js SDK<button data-href="#Nodejs-SDK" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,8 +20,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>根據<code translate="no">@zilliz/milvus2-sdk-node</code> 中的《<code translate="no">MilvusClient</code> 》，撰寫正確 Milvus Node.js 程式碼的規則，內容包含連線模式、欄位定義、回應檢查及搜尋結果處理。請將下方完整的提示語複製到您的 AI 工具中，以自動套用這些規則。如需所有提示語的概覽，請參閱<a href="/docs/zh-hant/milvus_for_agents.md">《AI 提示語》</a>。</p>
-<h2 id="How-to-use-this-prompt" class="common-anchor-header">如何使用此提示<button data-href="#How-to-use-this-prompt" class="anchor-icon" translate="no">
+    </button></h1><p>Rules for writing correct Milvus Node.js code using <code translate="no">MilvusClient</code> from <code translate="no">@zilliz/milvus2-sdk-node</code>, including connection patterns, field definitions, response checks, and search result handling. Copy the full prompt below into your AI tool to apply these rules automatically. For an overview of all prompts, see <a href="/docs/zh-hant/milvus_for_agents.md">AI Prompts</a>.</p>
+<h2 id="How-to-use-this-prompt" class="common-anchor-header">How to use this prompt<button data-href="#How-to-use-this-prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -37,12 +37,12 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ol>
-<li>請從下方的「完整<a href="#full-prompt">提示</a>」區段<strong>複製</strong> <a href="#full-prompt">完整的提示</a>。</li>
-<li><strong>將</strong>其<strong>儲存</strong>至您的 AI 工具所指定的位置 — 請參閱<a href="/docs/zh-hant/milvus_for_agents.md">環境表格</a>以了解放置細節。</li>
-<li>您的 AI 助理在生成或審查 Milvus 程式碼時，將自動套用這些規則。</li>
+<li><strong>Copy</strong> the full prompt from the <a href="#full-prompt">Full prompt</a> section below.</li>
+<li><strong>Save</strong> it to the location your AI tool expects — see the <a href="/docs/zh-hant/milvus_for_agents.md">environment table</a> for placement details.</li>
+<li>Your AI assistant will automatically apply these rules when generating or reviewing Milvus code.</li>
 </ol>
-<p>針對<strong>Cursor</strong>使用者：請從「<a href="#full-prompt">完整提示</a>」區段複製提示，並將其儲存至專案中的 `<code translate="no">.cursor/rules/</code> ` 目錄下。</p>
-<h2 id="Full-prompt" class="common-anchor-header">完整提示語<button data-href="#Full-prompt" class="anchor-icon" translate="no">
+<p>For <strong>Cursor</strong> users: copy the prompt from the <a href="#full-prompt">Full prompt</a> section and save it under <code translate="no">.cursor/rules/</code> in your project.</p>
+<h2 id="Full-prompt" class="common-anchor-header">Full prompt<button data-href="#Full-prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

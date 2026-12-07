@@ -2,9 +2,8 @@
 id: add-fields-to-an-existing-collection.md
 title: Alter Collection Schema
 summary: >-
-  Modifier un schéma de collection existant en ajoutant ou en supprimant des
-  champs définis par l'utilisateur ou des fonctions, ainsi que les champs
-  vectoriels générés par celles-ci.
+  Alter an existing collection schema by adding or dropping user-defined fields
+  or Functions with their generated vector fields.
 ---
 <h1 id="Alter-Collection-Schema" class="common-anchor-header">Alter Collection Schema<button data-href="#Alter-Collection-Schema" class="anchor-icon" translate="no">
       <svg translate="no"

@@ -1,13 +1,12 @@
 ---
 id: force-merge.md
-title: Compattazione con unione forzataCompatible with Milvus 3.0.x
+title: Force Merge CompactionCompatible with Milvus 3.0.x
 summary: >-
-  Utilizzare la compattazione con unione forzata per consolidare i segmenti di
-  piccole dimensioni e migliorare le prestazioni delle query e l'efficienza
-  dello spazio di archiviazione.
+  Use force merge compaction to consolidate small segments and improve query
+  performance and storage efficiency.
 beta: Milvus 3.0.x
 ---
-<h1 id="Force-Merge-Compaction" class="common-anchor-header">Compattazione con unione forzata<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Force-Merge-Compaction" class="anchor-icon" translate="no">
+<h1 id="Force-Merge-Compaction" class="common-anchor-header">Force Merge Compaction<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Force-Merge-Compaction" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -22,11 +21,11 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Force Merge è progettato per consolidare segmenti piccoli e frammentati in segmenti meno numerosi e più grandi, al fine di migliorare le prestazioni delle query e l'efficienza dello spazio di archiviazione. Questa guida spiega come utilizzare la compattazione con fusione forzata.</p>
+    </button></h1><p>Force Merge is designed to consolidate small and fragmented segments into fewer and larger ones to improve query performance and storage efficiency. This guide explains how to use force merge compaction.</p>
 <div class="alert note">
-<p>Questa funzionalità è in anteprima pubblica. Non utilizzarla in ambienti di produzione.</p>
+<p>This feature is in public preview. Do not use it in production environments.</p>
 </div>
-<h2 id="Overview" class="common-anchor-header">Panoramica<button data-href="#Overview" class="anchor-icon" translate="no">
+<h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -41,18 +40,18 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">maxSize</code> L <a href="https://milvus.io/api-reference/pymilvus/v2.6.x/MilvusClient/Management/compact.md">a compattazione</a> standard mantiene le dimensioni dei segmenti vicine all'<code translate="no">maxSize</code> e configurato tramite unioni molti-a-uno, ma può comunque lasciare frammenti di medie dimensioni che non possono essere ulteriormente uniti senza superare i limiti. Ad esempio, come illustrato di seguito, se una raccolta ha cinque segmenti da 2 MB e l’ e è di 3 MB, l’unione di due segmenti qualsiasi supererebbe il limite, quindi la compattazione standard non può ridurre ulteriormente il numero di segmenti e il layout frammentato rimane invariato.</p>
-<p>La fusione forzata aggiunge un parametro " <code translate="no">target_size</code> " e supporta la riorganizzazione dei segmenti verso la dimensione desiderata entro una tolleranza ristretta, quando possibile. Come illustrato di seguito, se l’ <code translate="no">target_size</code> e specificata è di 4 MB, i cinque segmenti piccoli da 2 MB possono essere ulteriormente uniti in un numero minore di segmenti più grandi. Ciò riduce il numero di segmenti in eccesso, supporta obiettivi più grandi rispetto alle impostazioni predefinite di <code translate="no">maxSize</code> e, quando l’obiettivo è molto grande, consente al sistema di scegliere una dimensione di output e un numero di segmenti pratici per l’hardware corrente e la topologia di QueryNode.</p>
-<p>Per capire quale metodo di compattazione utilizzare, consultare <a href="#faq">le Domande frequenti (FAQ)</a>.</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="/docs/v3.0.x/assets/compaction.png" alt="R8eow3kaqhktokblcmocnvxmnee" class="doc-image" id="r8eow3kaqhktokblcmocnvxmnee" /> 
-   <span>R8eow3kaqhktokblcmocnvxmnee</span>
-  
- </span></p>
-<p>La compattazione con unione forzata estende l’attuale <a href="https://milvus.io/api-reference/pymilvus/v2.6.x/MilvusClient/Management/compact.md"><code translate="no">Compaction</code></a> API esistente con il parametro ` <code translate="no">target_size</code> `. È completamente retrocompatibile: le chiamate di compattazione esistenti senza ` <code translate="no">target_size</code> ` continuano a funzionare come prima.</p>
-<p>La compattazione con unione forzata opera in modo asincrono. Non blocca le operazioni di ricerca o di query, sebbene consumi risorse di I/O e di memoria durante l’esecuzione.</p>
-<h2 id="Use-Force-Merge-Compaction" class="common-anchor-header">Utilizzo della compattazione con fusione forzata<button data-href="#Use-Force-Merge-Compaction" class="anchor-icon" translate="no">
+    </button></h2><p>Standard <a href="https://milvus.io/api-reference/pymilvus/v2.6.x/MilvusClient/Management/compact.md">compaction</a> keeps segment sizes near the configured <code translate="no">maxSize</code> through many-to-one merges, but it can still leave mid-sized fragments that cannot be merged further without exceeding limits. For example, as illustrated below, if a collection has five 2 MB segments and <code translate="no">maxSize</code> is 3 MB, merging any two segments would exceed the limit, so standard compaction cannot further reduce the segment count and the fragmented layout remains.</p>
+<p>Force merge adds a <code translate="no">target_size</code> parameter and supports reorganizing segments toward the desired size within a tight tolerance when possible. As illustrated below, if the specified <code translate="no">target_size</code> is 4 MB, the five 2 MB small segments can be further merged into fewer larger segments. This reduces excess segment counts, supports targets larger than the default <code translate="no">maxSize</code> settings, and, when the target is very large, lets the system choose a practical output size and segment count for the current hardware and QueryNode topology.</p>
+<p>To understand which compaction method to use, see <a href="#faq">FAQ</a>.</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="/docs/v3.0.x/assets/compaction.png" alt="R8eow3kaqhktokblcmocnvxmnee" class="doc-image" id="r8eow3kaqhktokblcmocnvxmnee" />
+    <span>R8eow3kaqhktokblcmocnvxmnee</span>
+  </span>
+</p>
+<p>Force merge compaction extends the existing <a href="https://milvus.io/api-reference/pymilvus/v2.6.x/MilvusClient/Management/compact.md"><code translate="no">Compaction</code></a> API with a <code translate="no">target_size</code> parameter. It is fully backward-compatible: existing compaction calls without <code translate="no">target_size</code> continue to work as before.</p>
+<p>Force merge operates asynchronously. It does not block search or query operations, though it consumes I/O and memory resources during execution.</p>
+<h2 id="Use-Force-Merge-Compaction" class="common-anchor-header">Use Force Merge Compaction<button data-href="#Use-Force-Merge-Compaction" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -67,7 +66,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Prerequisites" class="common-anchor-header">Prerequisiti<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Prerequisites" class="common-anchor-header">Prerequisites<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -83,10 +82,10 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h3><ul>
-<li><p>Milvus versione 3.0 o successive</p></li>
-<li><p>PyMilvus 3.0 o successivo</p></li>
+<li><p>Milvus version 3.0 or later</p></li>
+<li><p>PyMilvus 3.0 or later</p></li>
 </ul>
-<h3 id="Global-Configuration" class="common-anchor-header">Configurazione globale<button data-href="#Global-Configuration" class="anchor-icon" translate="no">
+<h3 id="Global-Configuration" class="common-anchor-header">Global Configuration<button data-href="#Global-Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -101,7 +100,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>I seguenti parametri di configurazione controllano il comportamento della "Force Merge". Impostarli nel file di configurazione di Milvus o tramite variabili d'ambiente.</p>
+    </button></h3><p>The following configuration parameters control Force Merge behavior. Set them in the Milvus configuration file or via environment variables.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">dataCoord:</span>
   <span class="hljs-attr">segment:</span>
     <span class="hljs-attr">maxSize:</span> <span class="hljs-number">512</span>         <span class="hljs-comment"># Default segment max size (MB).</span>
@@ -123,33 +122,33 @@ beta: Milvus 3.0.x
 <button class="copy-code-btn"></button></code></pre>
 <table>
    <tr>
-     <th><p>Parametro</p></th>
-     <th><p>Valore predefinito</p></th>
-     <th><p>Descrizione</p></th>
+     <th><p>Parameter</p></th>
+     <th><p>Default Value</p></th>
+     <th><p>Description</p></th>
    </tr>
    <tr>
      <td><p><code translate="no">dataCoord.segment.maxSize</code></p></td>
      <td><p>1024</p></td>
-     <td><p>Dimensione massima predefinita del segmento in MB. Viene utilizzata come valore di destinazione quando ` <code translate="no">target_size</code> ` è pari a 0 o viene omesso. Funge anche da valore minimo consentito per l'opzione esplicita ` <code translate="no">target_size</code>`.</p></td>
+     <td><p>Default segment max size in MB. Used as the target when <code translate="no">target_size</code> is 0 or omitted. Also serves as the minimum allowed value for explicit <code translate="no">target_size</code>.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">dataCoord.compaction.maxFullSegmentThreshold</code></p></td>
      <td><p>100</p></td>
-     <td><p>Soglia del numero di segmenti per la selezione dell’algoritmo. Quando il numero di segmenti supera questo valore, Milvus utilizza un algoritmo avido più veloce per la pianificazione dell’unione.</p><ul><li><p><strong>Algoritmo standard</strong> (utilizzato quando il numero di segmenti è ≤ a ` <code translate="no">dataCoord.compaction.maxFullSegmentThreshold</code>`): produce risultati di unione più ottimali, ma richiede più tempo per il calcolo.</p></li><li><p><strong>Algoritmo avido</strong> (utilizzato quando il numero di segmenti è &gt; <code translate="no">dataCoord.compaction.maxFullSegmentThreshold</code>): completa la pianificazione molto più rapidamente, a costo di un raggruppamento dei segmenti leggermente meno ottimale.</p></li></ul></td>
+     <td><p>Segment count threshold for algorithm selection. When the number of segments exceeds this value, Milvus uses a faster greedy algorithm for merge planning.</p><ul><li><p><strong>Standard algorithm</strong> (used when segment count &lt;= <code translate="no">dataCoord.compaction.maxFullSegmentThreshold</code>): produces more optimal merge results but takes longer to compute.</p></li><li><p><strong>Greedy algorithm</strong> (used when segment count &gt; <code translate="no">dataCoord.compaction.maxFullSegmentThreshold</code>): completes planning much faster at the cost of slightly less optimal segment grouping.</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code translate="no">dataCoord.compaction.forceMerge.datanodeMemoryFactor</code></p></td>
      <td><p>4.0</p></td>
-     <td><p>La memoria del DataNode viene divisa per questo fattore per calcolare la dimensione massima dei segmenti consentita dal sistema.</p><ul><li><p>Un valore più alto alloca meno memoria alla fusione, ma ne lascia di più per altre operazioni del DataNode, migliorando la  stabilità del nodo.</p></li><li><p>Un valore più basso consente unioni più grandi ma aumenta la pressione sulla memoria.</p></li><li><p>Ad esempio, con il fattore predefinito di 4,0 e un DataNode con 16 GB di memoria, il budget di unione è di 4 GB. Ciò significa che la dimensione totale dei segmenti uniti in una singola operazione non può superare i 4 GB.</p></li></ul></td>
+     <td><p>DataNode memory is divided by this factor to calculate the largest segment size the system can allow.</p><ul><li><p>A larger value allocates less memory to merging but leaves more for other DataNode operations, improving  node stability.</p></li><li><p>A smaller value allows larger merges but increases memory pressure.</p></li><li><p>For example, with the default factor of 4.0 and a DataNode with 16 GB memory, the merge budget is 4 GB. This means the total size of segments being merged in a single operation cannot exceed 4 GB.</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code translate="no">dataCoord.compaction.forceMerge.querynodeMemoryFactor</code></p></td>
-     <td><p>4,0</p></td>
-     <td><p>La memoria minima del QueryNode viene divisa per questo fattore. Viene utilizzato durante il calcolo automatico delle dimensioni (<code translate="no">target_size=max_int64</code>) per garantire che i segmenti uniti possano essere caricati dai QueryNode.</p><ul><li><p>Un valore più alto produce segmenti più piccoli, più facili da caricare per i QueryNode.</p></li><li><p>Un valore più basso consente di ottenere segmenti più grandi, ma può causare errori di caricamento sui QueryNode con memoria limitata.</p></li><li><p>Ad esempio, con il fattore predefinito di 4,0 e il QueryNode più piccolo dotato di 16 GB di memoria, la dimensione target calcolata automaticamente non supererà i 4 GB. Ciò impedisce a Force Merge di produrre segmenti così grandi da non poter essere caricati dai QueryNode.</p></li></ul></td>
+     <td><p>4.0</p></td>
+     <td><p>The minimum QueryNode memory is divided by this factor. Used during automatic size calculation (<code translate="no">target_size=max_int64</code>) to ensure that merged segments can be loaded by QueryNodes.</p><ul><li><p>A larger value produces smaller segments that are easier for QueryNodes to load.</p></li><li><p>A smaller value allows larger segments but may cause load failures on memory-constrained QueryNodes.</p></li><li><p>For example, with the default factor of 4.0 and the smallest QueryNode having 16 GB memory, the auto-calculated target size will not exceed 4 GB. This prevents Force Merge from producing segments so large that QueryNodes cannot load them.</p></li></ul></td>
    </tr>
 </table>
-<p>Per applicare le modifiche di cui sopra al proprio cluster Milvus, si prega di seguire i passaggi descritti in <a href="/docs/it/configure-helm.md#Configure-Milvus-via-configuration-file">Configurare Milvus con Helm</a> e <a href="/docs/it/configure_operator.md">Configurare Milvus con gli operatori Milvus</a>.</p>
-<h3 id="Trigger-Force-Merge-Compaction" class="common-anchor-header">Attivazione della compattazione con Force Merge<button data-href="#Trigger-Force-Merge-Compaction" class="anchor-icon" translate="no">
+<p>To apply the above changes to your Milvus cluster, please follow the steps in <a href="/docs/it/configure-helm.md#Configure-Milvus-via-configuration-file">Configure Milvus with Helm</a> and <a href="/docs/it/configure_operator.md">Configure Milvus with Milvus Operators</a>.</p>
+<h3 id="Trigger-Force-Merge-Compaction" class="common-anchor-header">Trigger Force Merge Compaction<button data-href="#Trigger-Force-Merge-Compaction" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -164,8 +163,8 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>È possibile avviare la compattazione Force Merge chiamando ` <code translate="no">compact()</code> ` con il parametro ` <code translate="no">target_size</code> `. Per i dettagli sui parametri, consultare la sezione " <a href="#parameter-reference">Riferimento ai parametri</a> " riportata di seguito.</p>
-<p>Sono disponibili tre modalità di compattazione "Force Merge":</p>
+    </button></h3><p>You trigger Force Merge compaction by calling <code translate="no">compact()</code> with the <code translate="no">target_size</code> parameter. For parameter details, see <a href="#parameter-reference">Parameter reference</a> below.</p>
+<p>Three force merge compaction modes are available:</p>
 <pre><code translate="no" class="language-plaintext">compact(&quot;my_collection&quot;, target_size=?)
 │
 ├─ Mode 1: target_size = 0 (or omitted)
@@ -180,8 +179,8 @@ beta: Milvus 3.0.x
    Auto-calculates optimal size based on
    segment distribution and node memory
 <button class="copy-code-btn"></button></code></pre>
-<p>Di seguito sono riportati alcuni esempi che illustrano come utilizzare ciascuna modalità di compattazione "Force Merge".</p>
-<h4 id="Default-standard-compaction" class="common-anchor-header">Predefinita (compattazione standard)</h4><pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
+<p>The following are examples to show how to use each force merge compaction mode.</p>
+<h4 id="Default-standard-compaction" class="common-anchor-header">Default (standard compaction)</h4><pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
     uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
@@ -191,13 +190,13 @@ client = MilvusClient(
 <span class="hljs-comment"># Standard compaction — uses config maxSize (default 1024 MB)</span>
 job_id = client.compact(<span class="hljs-string">&quot;target_collection&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="Explicit-target-size" class="common-anchor-header">Dimensione di destinazione esplicita</h4><pre><code translate="no" class="language-python"><span class="hljs-comment"># Merge segments to approximately 2 GB each</span>
+<h4 id="Explicit-target-size" class="common-anchor-header">Explicit target size</h4><pre><code translate="no" class="language-python"><span class="hljs-comment"># Merge segments to approximately 2 GB each</span>
 job_id = client.compact(
     <span class="hljs-string">&quot;target_collection&quot;</span>,
     target_size=<span class="hljs-string">&quot;2048&quot;</span>  <span class="hljs-comment"># The unit is MB</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="Automatic-size-calculation" class="common-anchor-header">Calcolo automatico della dimensione</h4><pre><code translate="no" class="language-python"><span class="hljs-comment"># Let Milvus determine the optimal segment size</span>
+<h4 id="Automatic-size-calculation" class="common-anchor-header">Automatic size calculation</h4><pre><code translate="no" class="language-python"><span class="hljs-comment"># Let Milvus determine the optimal segment size</span>
 max_int64 = (<span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">63</span>) - <span class="hljs-number">1</span>
 job_id = client.compact(
     <span class="hljs-string">&quot;target_collection&quot;</span>,
@@ -205,28 +204,28 @@ job_id = client.compact(
 )
 <button class="copy-code-btn"></button></code></pre>
 <p><a id="parameter-reference"></a></p>
-<h4 id="Parameter-reference" class="common-anchor-header">Riferimento ai parametri</h4><p>La tabella seguente illustra i parametri.</p>
+<h4 id="Parameter-reference" class="common-anchor-header">Parameter reference</h4><p>The following table explains the parameters.</p>
 <table>
    <tr>
-     <th><p><strong>Parametro</strong></p></th>
-     <th><p><strong>Tipo</strong></p></th>
-     <th><p><strong>Descrizione</strong></p></th>
+     <th><p><strong>Parameter</strong></p></th>
+     <th><p><strong>Type</strong></p></th>
+     <th><p><strong>Description</strong></p></th>
    </tr>
    <tr>
      <td><p><code translate="no">collection_name</code></p></td>
      <td><p>str</p></td>
-     <td><p>Obbligatorio. Il nome della raccolta da compattare.</p></td>
+     <td><p>Required. The name of the collection to compact.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">target_size</code></p></td>
      <td><p>int</p></td>
-     <td><p>Facoltativo. La dimensione del segmento di destinazione in MB. Sono disponibili 3 opzioni per il valore del parametro:</p><ul><li><p><strong>0 o omesso</strong>: utilizza l'<code translate="no">dataCoord.segment.maxSize</code> e configurato (impostazione predefinita: 1024 MB). Equivalente alla compattazione standard.</p></li><li><p><strong>Valore esplicito</strong>: unisce i segmenti fino a raggiungere approssimativamente la dimensione specificata in MB (ad es. 2048). Deve essere maggiore o uguale all’ <code translate="no">dataCoord.segment.maxSize</code> configurato.</p></li><li><p><strong>max_int64 ((1 &lt;&lt; 63) - 1)</strong>: calcola automaticamente la dimensione ottimale in base alla distribuzione attuale dei segmenti e alle risorse disponibili del nodo.</p></li></ul></td>
+     <td><p>Optional. The target segment size in MB. There are 3 options of the parameter value:</p><ul><li><p><strong>0 or omitted</strong>: Uses the configured <code translate="no">dataCoord.segment.maxSize</code> (default: 1024 MB). Equivalent to standard compaction.</p></li><li><p><strong>Explicit value</strong> : Merges segments to approximately the specified size in MB (eg. 2048). Must be greater than or equal to the configured <code translate="no">dataCoord.segment.maxSize</code>.</p></li><li><p><strong>max_int64 ((1 << 63) - 1)</strong>: Automatically calculates the optimal size based on current segment distribution and available node resources.</p></li></ul></td>
    </tr>
 </table>
 <div class="alert note">
-<p>Se l’ <code translate="no">target_size</code> specificato è inferiore al valore configurato per <code translate="no">dataCoord.segment.maxSize</code>, la richiesta viene respinta con un errore.</p>
+<p>If the specified <code translate="no">target_size</code> is less than the configured <code translate="no">dataCoord.segment.maxSize</code>, the request is rejected with an error.</p>
 </div>
-<h3 id="Check-Compaction-Progress" class="common-anchor-header">Verifica dello stato di avanzamento della compattazione<button data-href="#Check-Compaction-Progress" class="anchor-icon" translate="no">
+<h3 id="Check-Compaction-Progress" class="common-anchor-header">Check Compaction Progress<button data-href="#Check-Compaction-Progress" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -241,12 +240,12 @@ job_id = client.compact(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>La compattazione Force Merge viene eseguita in modo asincrono. Utilizzare l’ID del processo restituito per verificare lo stato di avanzamento:</p>
+    </button></h3><p>Force Merge compaction runs asynchronously. Use the returned job ID to check progress:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Check compaction state</span>
 state = client.get_compaction_state(job_id)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;State: <span class="hljs-subst">{state}</span>&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Best-practices" class="common-anchor-header">Migliori pratiche<button data-href="#Best-practices" class="anchor-icon" translate="no">
+<h2 id="Best-practices" class="common-anchor-header">Best practices<button data-href="#Best-practices" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -262,13 +261,13 @@ state = client.get_compaction_state(job_id)
         ></path>
       </svg>
     </button></h2><ul>
-<li><p><strong>Non utilizzare la compattazione "Force Merge" in ambienti di produzione.</strong></p></li>
-<li><p><strong>Nella maggior parte dei casi, utilizzare la modalità di calcolo automatico delle dimensioni.</strong> Impostando ` <code translate="no">target_size</code> ` su ` <code translate="no">max_int64</code> `, Milvus analizza la distribuzione dei segmenti e le risorse dei nodi per determinare la dimensione ottimale. Questo è l'approccio consigliato, a meno che non si abbiano requisiti specifici in termini di dimensioni.</p></li>
-<li><p><strong>Valutare il compromesso in termini di prestazioni.</strong> La compattazione con unione forzata è un'operazione che richiede molte risorse. Legge, unisce e riscrive i dati dei segmenti. Pianificarla durante i periodi di traffico ridotto per ridurre al minimo l'impatto sulla latenza delle query.</p></li>
-<li><p><strong>Monitorate il numero di segmenti prima e dopo l’operazione.</strong> Utilizzate <code translate="no">get_compaction_state()</code> e <code translate="no">list_persistent_segments</code> per verificare che la compattazione abbia prodotto un numero inferiore di segmenti più grandi, come previsto.</p></li>
+<li><p><strong>Do not use force merge compaction in production environments.</strong></p></li>
+<li><p><strong>Use automatic size calculation mode for most cases.</strong> Setting <code translate="no">target_size</code> to <code translate="no">max_int64</code> lets Milvus analyze your segment distribution and node resources to determine the best size. This is the recommended approach unless you have specific sizing requirements.</p></li>
+<li><p><strong>Consider the performance trade-off.</strong> Force Merge compaction is a resource-intensive operation. It reads, merges, and rewrites segment data. Schedule it during low-traffic periods to minimize impact on query latency.</p></li>
+<li><p><strong>Monitor segment count before and after.</strong> Use <code translate="no">get_compaction_state()</code> and <code translate="no">list_persistent_segments</code> to verify that the compaction produced fewer, larger segments as expected.</p></li>
 </ul>
 <p><a id="faq"></a></p>
-<h2 id="FAQ" class="common-anchor-header">Domande frequenti<button data-href="#FAQ" class="anchor-icon" translate="no">
+<h2 id="FAQ" class="common-anchor-header">FAQ<button data-href="#FAQ" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -283,88 +282,88 @@ state = client.get_compaction_state(job_id)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><strong>In che modo la compattazione "Force Merge" differisce dalla compattazione standard?</strong></p>
-<p>Questi due tipi di operazioni di compattazione hanno scopi diversi.</p>
+    </button></h2><p><strong>How is Force Merge different from standard compaction?</strong></p>
+<p>These two types of compaction operations serve different purposes.</p>
 <ul>
-<li><p>La compattazione standard (targetSize=0 o omessa) è un percorso di pulizia incrementale "best-effort".</p></li>
-<li><p>La fusione forzata (targetSize&gt;0) è un percorso di ricomposizione a livello di raccolta volto a produrre un numero minore di segmenti più grandi, vicini al valore target.</p></li>
+<li><p>Standard compaction (targetSize=0 or omitted) is a best-effort, incremental cleanup path.</p></li>
+<li><p>Force merge (targetSize>0) is a collection-level repacking path to produce fewer, larger, near-target segments.</p></li>
 </ul>
-<p>La differenza fondamentale sta nella forma della fusione: la compattazione standard è effettivamente m → 1 per attività, mentre la fusione forzata è m → n tra gli input raggruppati. Ecco perché la fusione forzata può risolvere layout di segmenti che la compattazione standard non è in grado di gestire. La tabella seguente mette a confronto i due tipi di operazioni.</p>
+<p>The key difference is merge shape: standard compaction is effectively m → 1 per task, while force merge is m → n across grouped inputs. This is why force merge can solve segment layouts that standard compaction cannot. The following table compares the 2 types of operations.</p>
 <table>
    <tr>
-     <th><p><strong>Dimensione</strong></p></th>
-     <th><p><strong>Compattazione standard (impostazione predefinita)</strong></p></th>
-     <th><p><strong>Unione forzata</strong></p></th>
+     <th><p><strong>Dimension</strong></p></th>
+     <th><p><strong>Standard compaction (default)</strong></p></th>
+     <th><p><strong>Force merge</strong></p></th>
    </tr>
    <tr>
-     <td><p>Trigger API</p></td>
-     <td><p>targetSize=0 (o non impostato), nessun flag Major/L0</p></td>
-     <td><p>targetSize &gt; 0 (MB)</p></td>
+     <td><p>API trigger</p></td>
+     <td><p>targetSize=0 (or not set), no Major/L0 flag</p></td>
+     <td><p>targetSize&gt;0 (MB)</p></td>
    </tr>
    <tr>
-     <td><p>Obiettivo principale</p></td>
-     <td><p>Pulizia incrementale dei frammenti evidenti; manutenzione ordinaria</p></td>
-     <td><p>Consolidamento a livello di intera collezione per la ricerca e il bilanciamento</p></td>
+     <td><p>Primary goal</p></td>
+     <td><p>Incremental cleanup of obvious fragments; routine maintenance</p></td>
+     <td><p>Collection-wide consolidation for search and balance</p></td>
    </tr>
    <tr>
-     <td><p>Fonte della dimensione del segmento</p></td>
-     <td><p>Fissata su dataCoord.segment.maxSize (configurazione del server)</p></td>
-     <td><p>Valore targetSize specificato dall’utente, poi limitato in sicurezza da maxSafeSize</p></td>
+     <td><p>Segment size source</p></td>
+     <td><p>Fixed dataCoord.segment.maxSize (server config)</p></td>
+     <td><p>User targetSize, then safety-clamped by maxSafeSize</p></td>
    </tr>
    <tr>
-     <td><p>Validità del parametro</p></td>
-     <td><p>Nessuna regolazione della dimensione da parte dell'utente</p></td>
-     <td><p>Il valore targetSize specificato dall'utente deve essere &gt;= dataCoord.segment.maxSize; in caso contrario viene rifiutato</p></td>
+     <td><p>Parameter validity</p></td>
+     <td><p>No user size tuning</p></td>
+     <td><p>User targetSize must be &gt;= dataCoord.segment.maxSize; otherwise rejected</p></td>
    </tr>
    <tr>
-     <td><p>Limite superiore di sicurezza</p></td>
-     <td><p>Solo limite di configurazione</p></td>
-     <td><p>maxSafeSize = min(memoria del nodo di query, memoria del nodo dati) / fattore di memoria (in modalità standalone senza pooling: ulteriormente dimezzato)</p></td>
+     <td><p>Safety upper bound</p></td>
+     <td><p>Config cap only</p></td>
+     <td><p>maxSafeSize = min(QueryNode mem, DataNode mem) / memory_factor (standalone non-pooling: further halved)</p></td>
    </tr>
    <tr>
-     <td><p>Forma di unione</p></td>
-     <td><p>da m a 1 per attività, output ≤ configMaxSize</p></td>
-     <td><p>m → n, output vicini a targetSize</p></td>
+     <td><p>Merge shape</p></td>
+     <td><p>m → 1 per task, output &lt;= configMaxSize</p></td>
+     <td><p>m → n, outputs near targetSize</p></td>
    </tr>
    <tr>
-     <td><p>Comportamento del segmento medio</p></td>
-     <td><p>Può bloccarsi in modo permanente (ad esempio, due segmenti al 60% non possono legalmente diventare un unico segmento al 120%)</p></td>
-     <td><p>Il raggruppamento + la suddivisione funzionano; non si verifica il modello “bloccato al 60%”</p></td>
+     <td><p>Medium-segment behavior</p></td>
+     <td><p>Can get stuck permanently (for example, two 60% segments cannot legally become one 120% segment)</p></td>
+     <td><p>Repack + split works; no “stuck at 60%” pattern</p></td>
    </tr>
    <tr>
-     <td><p>Capacità di appiattimento delle collezioni</p></td>
-     <td><p>Limitata; esecuzioni ripetute possono comunque lasciare molti segmenti medi</p></td>
-     <td><p>Elevata; progettata per ridurre il numero di segmenti e aumentare il grado di riempimento</p></td>
+     <td><p>Collection flattening ability</p></td>
+     <td><p>Limited; repeated runs may still leave many medium segments</p></td>
+     <td><p>Strong; designed to reduce segment count and push fullness higher</p></td>
    </tr>
    <tr>
-     <td><p>Consapevolezza della topologia</p></td>
-     <td><p>Nessuna</p></td>
-     <td><p>Sì; utilizza il layout di QueryNode/replica/shard</p></td>
+     <td><p>Topology awareness</p></td>
+     <td><p>None</p></td>
+     <td><p>Yes; uses QueryNode/replica/shard layout</p></td>
    </tr>
    <tr>
-     <td><p>Ottimizzazione del parallelismo del percorso di lettura</p></td>
-     <td><p>Nessuna</p></td>
-     <td><p>Regola il numero di output utilizzando queryNodeCount / (repliche × shard) quando valido</p></td>
+     <td><p>Read-path parallelism tuning</p></td>
+     <td><p>None</p></td>
+     <td><p>Adjusts output count using queryNodeCount / (replicas × shards) when valid</p></td>
    </tr>
    <tr>
-     <td><p>Caso d'uso tipico</p></td>
-     <td><p>Pulizia giornaliera ad alto turnover dopo operazioni di scrittura/cancellazione</p></td>
-     <td><p>Preparazione dei benchmark, ottimizzazione delle ricerche, allineamento del parallelismo di carico</p></td>
+     <td><p>Typical use case</p></td>
+     <td><p>High-churn daily cleanup after writes/deletes</p></td>
+     <td><p>Benchmark prep, search optimization, load-parallelism alignment</p></td>
    </tr>
    <tr>
-     <td><p>Previsioni relative all'ambito</p></td>
-     <td><p>Non aspettarsi un repack dell’intera collezione</p></td>
-     <td><p>Destinato a un risultato di ricompilazione a livello di collezione</p></td>
+     <td><p>Scope expectation</p></td>
+     <td><p>Do not expect full-collection repack</p></td>
+     <td><p>Intended for collection-level repack outcome</p></td>
    </tr>
 </table>
-<p><strong>Linee guida per la selezione:</strong></p>
+<p><strong>Selection guidance:</strong></p>
 <ul>
-<li><p>Scegliere la compattazione standard per una pulizia incrementale a basso rischio.</p></li>
-<li><p>Scegliere la fusione forzata quando si desidera esplicitamente riorganizzare la collezione in un numero minore di segmenti più grandi, in linea con il comportamento di ricerca e caricamento.</p></li>
+<li><p>Choose standard compaction for low-risk, incremental cleanup.</p></li>
+<li><p>Choose force merge when you explicitly want to reshape the collection into fewer, larger segments aligned with search and loading behavior.</p></li>
 </ul>
-<p><strong>In che modo la fusione forzata differisce dalla compattazione per clustering?</strong></p>
-<p>La compattazione a cluster (<code translate="no">is_clustering=True</code>) riorganizza i dati all’interno dei segmenti in base a una chiave di clustering per migliorare il pruning della ricerca. La fusione forzata (<code translate="no">target_size=N</code>) ottimizza le dimensioni dei segmenti senza modificare la distribuzione dei dati. Servono a scopi diversi e possono essere utilizzate insieme: eseguire prima la compattazione a cluster per organizzare i dati, quindi la fusione forzata per consolidare i segmenti risultanti.</p>
-<p><strong>È possibile eseguire Force Merge su una collezione su cui sono in corso delle query?</strong></p>
-<p>Sì. Force Merge viene eseguito in modo asincrono e non blocca le query. Tuttavia, consuma risorse di DataNode e I/O su disco, pertanto la latenza delle query potrebbe aumentare durante la compattazione. Per ottenere risultati ottimali, pianificare l’esecuzione di Force Merge durante i periodi di traffico ridotto.</p>
-<p><strong>Cosa succede se imposto un `target_size` inferiore a `maxSize`?</strong></p>
-<p>La richiesta viene rifiutata con un errore. La dimensione target deve essere maggiore o uguale al valore configurato per ` <code translate="no">dataCoord.segment.maxSize</code>`.</p>
+<p><strong>How is Force Merge different from clustering compaction?</strong></p>
+<p>Clustering compaction (<code translate="no">is_clustering=True</code>) reorganizes data within segments based on a clustering key to improve search pruning. Force Merge (<code translate="no">target_size=N</code>) optimizes segment sizes without changing data distribution. They serve different purposes and can be used together — run clustering compaction first to organize data, then Force Merge to consolidate the resulting segments.</p>
+<p><strong>Can I run Force Merge on a collection that is being queried?</strong></p>
+<p>Yes. Force Merge runs asynchronously and does not block queries. However, it consumes DataNode and disk I/O resources, so query latency may increase during compaction. Schedule Force Merge during low-traffic periods for best results.</p>
+<p><strong>What happens if I set a target_size smaller than maxSize?</strong></p>
+<p>The request is rejected with an error. The target size must be greater than or equal to the configured <code translate="no">dataCoord.segment.maxSize</code>.</p>

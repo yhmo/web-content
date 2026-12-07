@@ -2,12 +2,10 @@
 id: install_standalone-docker-compose-gpu.md
 label: Standalone (Docker Compose)
 related_key: Docker Compose
-summary: >-
-  Pelajari cara menginstal Milvus versi mandiri dengan dukungan GPU menggunakan
-  Docker Compose.
-title: Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose
+summary: Learn how to install Milvus standalone with GPU support using Docker Compose.
+title: Run Milvus with GPU Support Using Docker Compose
 ---
-<h1 id="Run-Milvus-with-GPU-Support-Using-Docker-Compose" class="common-anchor-header">Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose<button data-href="#Run-Milvus-with-GPU-Support-Using-Docker-Compose" class="anchor-icon" translate="no">
+<h1 id="Run-Milvus-with-GPU-Support-Using-Docker-Compose" class="common-anchor-header">Run Milvus with GPU Support Using Docker Compose<button data-href="#Run-Milvus-with-GPU-Support-Using-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -22,8 +20,8 @@ title: Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Halaman ini menjelaskan cara menjalankan instance Milvus dengan dukungan GPU menggunakan Docker Compose.</p>
-<h2 id="Prerequisites" class="common-anchor-header">Persyaratan<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+    </button></h1><p>This page illustrates how to start a Milvus instance with GPU support using Docker Compose.</p>
+<h2 id="Prerequisites" class="common-anchor-header">Prerequisites<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -39,13 +37,13 @@ title: Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose
         ></path>
       </svg>
     </button></h2><ul>
-<li><a href="https://docs.docker.com/get-docker/">Instal Docker</a>.</li>
-<li><a href="/docs/id/prerequisite-gpu.md">Periksa persyaratan perangkat keras dan perangkat lunak</a> sebelum melakukan instalasi.</li>
+<li><a href="https://docs.docker.com/get-docker/">Install Docker</a>.</li>
+<li><a href="/docs/id/prerequisite-gpu.md">Check the requirements for hardware and software</a> prior to your installation.</li>
 </ul>
 <div class="alert note">
-<p>Jika Anda mengalami masalah saat menarik gambar, hubungi kami di <a href="mailto:community@zilliz.com">community@zilliz.com</a> dengan detail mengenai masalah tersebut, dan kami akan memberikan dukungan yang diperlukan.</p>
+<p>If you encounter any issues pulling the image, contact us at <a href="mailto:community@zilliz.com">community@zilliz.com</a> with details about the problem, and we’ll provide you with the necessary support.</p>
 </div>
-<h2 id="Install-Milvus" class="common-anchor-header">Instal Milvus<button data-href="#Install-Milvus" class="anchor-icon" translate="no">
+<h2 id="Install-Milvus" class="common-anchor-header">Install Milvus<button data-href="#Install-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -60,8 +58,8 @@ title: Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Untuk menginstal Milvus dengan dukungan GPU menggunakan Docker Compose, ikuti langkah-langkah berikut.</p>
-<h3 id="1-Download-and-configure-the-YAML-file" class="common-anchor-header">1. Unduh dan konfigurasikan berkas YAML<button data-href="#1-Download-and-configure-the-YAML-file" class="anchor-icon" translate="no">
+    </button></h2><p>To install Milvus with GPU support using Docker Compose, follow these steps.</p>
+<h3 id="1-Download-and-configure-the-YAML-file" class="common-anchor-header">1. Download and configure the YAML file<button data-href="#1-Download-and-configure-the-YAML-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -76,17 +74,17 @@ title: Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Unduh <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> dan simpan sebagai docker-compose.yml secara manual, atau dengan perintah berikut.</p>
+    </button></h3><p>Download <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> and save it as docker-compose.yml manually, or with the following command.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Untuk memeriksa unduhan, bandingkan hasil perintah berikut dengan ringkasan (digest) <code translate="no">sha256</code> yang tercantum untuk <code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> di <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">halaman rilis</a>:</p>
+<p>To check the download, compare the output of the following command with the <code translate="no">sha256</code> digest listed for <code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> on the <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">release page</a>:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sha256sum</span> docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Anda dapat mengubah perangkat GPU yang ditetapkan ke Milvus di bagian ` <code translate="no">deploy</code> ` dari layanan ` <code translate="no">standalone</code> ` dalam berkas YAML sebagai berikut:</p>
+<p>You can change the GPU devices assigned to Milvus in the <code translate="no">deploy</code> section of the <code translate="no">standalone</code> service in the YAML file as follows:</p>
 <ul>
-<li>Untuk menetapkan perangkat GPU tertentu ke Milvus, cari bidang ` <code translate="no">deploy.resources.reservations.devices[0].device_ids</code> ` dalam definisi layanan ` <code translate="no">standalone</code> ` dan ganti nilainya dengan ID GPU yang diinginkan. Anda dapat menggunakan alat ` <code translate="no">nvidia-smi</code> `, yang disertakan dalam driver tampilan GPU NVIDIA, untuk menentukan ID perangkat GPU. Milvus mendukung beberapa perangkat GPU.</li>
+<li>To assign a specific GPU device to Milvus, locate the <code translate="no">deploy.resources.reservations.devices[0].device_ids</code> field in the definition of the <code translate="no">standalone</code> service and replace its value with the ID of the desired GPU. You can use the <code translate="no">nvidia-smi</code> tool, included with NVIDIA GPU display drivers, to determine the ID of a GPU device. Milvus supports multiple GPU devices.</li>
 </ul>
-<p>Menetapkan satu perangkat GPU ke Milvus:</p>
+<p>Assign a single GPU device to Milvus:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">...</span>
 <span class="hljs-attr">standalone:</span>
   <span class="hljs-string">...</span>
@@ -99,7 +97,7 @@ title: Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose
             <span class="hljs-attr">device_ids:</span> [<span class="hljs-string">&quot;0&quot;</span>]
 <span class="hljs-string">...</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Menetapkan beberapa perangkat GPU ke Milvus:</p>
+<p>Assign multiple GPU devices to Milvus:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">...</span>
 <span class="hljs-attr">standalone:</span>
   <span class="hljs-string">...</span>
@@ -112,7 +110,7 @@ title: Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose
             <span class="hljs-attr">device_ids:</span> [<span class="hljs-string">&#x27;0&#x27;</span>, <span class="hljs-string">&#x27;1&#x27;</span>]
 <span class="hljs-string">...</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="2-Start-Milvus" class="common-anchor-header">2. Jalankan Milvus<button data-href="#2-Start-Milvus" class="anchor-icon" translate="no">
+<h3 id="2-Start-Milvus" class="common-anchor-header">2. Start Milvus<button data-href="#2-Start-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -127,43 +125,43 @@ title: Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Di direktori yang berisi berkas `docker-compose.yml`, jalankan Milvus dengan perintah berikut:</p>
+    </button></h3><p>In the directory that holds docker-compose.yml, start Milvus by running:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Jika Anda gagal menjalankan perintah di atas, periksa apakah sistem Anda telah menginstal Docker Compose V1. Jika demikian, Anda disarankan untuk beralih ke Docker Compose V2 sesuai dengan catatan pada <a href="https://docs.docker.com/compose/">halaman ini</a>.</p>
+<p>If you failed to run the above command, check whether your system has Docker Compose V1 installed. If this is the case, you are advised to migrate to Docker Compose V2 due to the notes on <a href="https://docs.docker.com/compose/">this page</a>.</p>
 </div>
-<p>Setelah Milvus dimulai,</p>
+<p>After starting up Milvus,</p>
 <ul>
-<li>Kontainer bernama <strong>milvus-standalone</strong>, <strong>milvus-minio</strong>, dan <strong>milvus-etcd</strong> sudah aktif.
+<li>Containers named <strong>milvus-standalone</strong>, <strong>milvus-minio</strong>, and <strong>milvus-etcd</strong> are up.
 <ul>
-<li>Kontainer <strong>milvus-etcd</strong> tidak mengekspos port apa pun ke host dan memetakan datanya ke <strong>volumes/etcd</strong> di folder saat ini.</li>
-<li>Kontainer <strong>milvus-minio</strong> melayani port <strong>9000</strong> dan <strong>9001</strong> dengan kredensial otentikasi default dan memetakan datanya ke <strong>volumes/minio</strong> di folder saat ini.</li>
-<li>Kontainer <strong>milvus-standalone</strong> melayani port <strong>19530</strong> dan <strong>9091</strong> dengan pengaturan default dan memetakan datanya ke <strong>volumes/milvus</strong> di folder saat ini.</li>
+<li>The <strong>milvus-etcd</strong> container does not expose any ports to the host and maps its data to <strong>volumes/etcd</strong> in the current folder.</li>
+<li>The <strong>milvus-minio</strong> container serves ports <strong>9000</strong> and <strong>9001</strong> with the default authentication credentials and maps its data to <strong>volumes/minio</strong> in the current folder.</li>
+<li>The <strong>milvus-standalone</strong> container serves ports <strong>19530</strong> and <strong>9091</strong> with the default settings and maps its data to <strong>volumes/milvus</strong> in the current folder.</li>
 </ul></li>
 </ul>
-<p>Layanan ` <code translate="no">standalone</code> ` menetapkan ` <code translate="no">security_opt: seccomp:unconfined</code>`, sehingga kontainer Milvus berjalan tanpa profil seccomp Docker default.</p>
+<p>The <code translate="no">standalone</code> service sets <code translate="no">security_opt: seccomp:unconfined</code>, so the Milvus container runs without the default Docker seccomp profile.</p>
 <div class="alert warning">
 <blockquote>
-<p>Berkas Compose mempublikasikan port-port ini tanpa alamat IP host, sehingga Docker mengikatnya ke semua antarmuka jaringan host, dan mesin lain yang dapat menjangkau host ini dapat terhubung ke Milvus dan MinIO. MinIO menggunakan kunci akses dan kunci rahasia <code translate="no">minioadmin</code>, yang ditetapkan dalam berkas Compose. Untuk mempublikasikan port hanya pada alamat loopback, tambahkan <code translate="no">127.0.0.1:</code> ke entri <code translate="no">ports</code> pada layanan <code translate="no">minio</code> dan <code translate="no">standalone</code> di <code translate="no">docker-compose.yml</code>, misalnya <code translate="no">&quot;127.0.0.1:19530:19530&quot;</code>, lalu jalankan <code translate="no">sudo docker compose up -d</code> kembali. Untuk detailnya, lihat <a href="https://docs.docker.com/engine/network/port-publishing/">Publikasi dan Pemetaan Port</a>. Untuk menggunakan kredensial MinIO lainnya, ubah <code translate="no">MINIO_ACCESS_KEY</code> dan <code translate="no">MINIO_SECRET_KEY</code> pada layanan <code translate="no">minio</code>, lalu tetapkan nilai yang sama pada <code translate="no">minio.accessKeyID</code> dan <code translate="no">minio.secretAccessKey</code> dalam konfigurasi Milvus. Untuk mewajibkan nama pengguna dan kata sandi pada koneksi klien ke Milvus, lihat <a href="/docs/id/authenticate.md">Otentikasi Akses Pengguna</a>.</p>
+<p>The Compose file publishes these ports without a host IP, so Docker binds them to all network interfaces of the host, and other machines that can reach this host can connect to Milvus and MinIO. MinIO uses the access key and secret key <code translate="no">minioadmin</code>, which are set in the Compose file. To publish the ports on the loopback address only, add <code translate="no">127.0.0.1:</code> to the <code translate="no">ports</code> entries of the <code translate="no">minio</code> and <code translate="no">standalone</code> services in <code translate="no">docker-compose.yml</code>, for example <code translate="no">&quot;127.0.0.1:19530:19530&quot;</code>, and run <code translate="no">sudo docker compose up -d</code> again. For details, see <a href="https://docs.docker.com/engine/network/port-publishing/">Port publishing and mapping</a>. To use other MinIO credentials, change <code translate="no">MINIO_ACCESS_KEY</code> and <code translate="no">MINIO_SECRET_KEY</code> of the <code translate="no">minio</code> service, and set the same values in <code translate="no">minio.accessKeyID</code> and <code translate="no">minio.secretAccessKey</code> of the Milvus configuration. To require a user name and password for client connections to Milvus, see <a href="/docs/id/authenticate.md">Authenticate User Access</a>.</p>
 </blockquote>
 </div>
-<p>Anda dapat memeriksa apakah kontainer-kontainer tersebut aktif dan berjalan menggunakan perintah berikut:</p>
+<p>You can check if the containers are up and running using the following command:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose ps</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Secara default, perintah ini hanya menampilkan kontainer yang sedang berjalan. Pastikan hasil keluaran mencantumkan kontainer <strong>milvus-etcd</strong>, <strong>milvus-minio</strong>, dan <strong>milvus-standalone</strong>, serta kolom ` <code translate="no">STATUS</code> ` pada masing-masing kontainer tersebut dimulai dengan ` <code translate="no">Up</code>`.</p>
-<p>Anda juga dapat mengakses Milvus WebUI di <code translate="no">http://127.0.0.1:9091/webui/</code> untuk mempelajari lebih lanjut tentang instance Milvus Anda. Untuk detailnya, lihat <a href="/docs/id/milvus-webui.md">Milvus WebUI</a>.</p>
-<p>Untuk mengubah perangkat GPU yang digunakan Milvus setelah layanan dimulai, edit bidang ` <code translate="no">device_ids</code> ` di bawah ` <code translate="no">deploy.resources.reservations.devices</code> ` pada layanan ` <code translate="no">standalone</code> ` dalam berkas `docker-compose.yml` seperti yang ditunjukkan pada langkah 1, lalu jalankan perintah berikut. Karena konfigurasi layanan telah berubah, ` <code translate="no">docker compose up</code> ` akan berhenti dan membuat ulang kontainer <strong>`milvus-standalone</strong> `. Untuk detailnya, lihat <a href="https://docs.docker.com/compose/how-tos/gpu-support/">Menjalankan layanan Docker Compose dengan akses GPU</a>.</p>
+<p>By default, the command lists only running containers. Check that the output lists the <strong>milvus-etcd</strong>, <strong>milvus-minio</strong>, and <strong>milvus-standalone</strong> containers, and that the <code translate="no">STATUS</code> column of each of them starts with <code translate="no">Up</code>.</p>
+<p>You can also access Milvus WebUI at <code translate="no">http://127.0.0.1:9091/webui/</code> to learn more about the your Milvus instance. For details, refer to <a href="/docs/id/milvus-webui.md">Milvus WebUI</a>.</p>
+<p>To change the GPU devices that Milvus uses after it has started, edit the <code translate="no">device_ids</code> field under <code translate="no">deploy.resources.reservations.devices</code> of the <code translate="no">standalone</code> service in docker-compose.yml as shown in step 1, and then run the following command. Because the service configuration has changed, <code translate="no">docker compose up</code> stops and recreates the <strong>milvus-standalone</strong> container. For details, see <a href="https://docs.docker.com/compose/how-tos/gpu-support/">Run Docker Compose services with GPU access</a>.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Anda dapat menghentikan dan menghapus kontainer ini sebagai berikut.</p>
+<p>You can stop and delete this container as follows.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_"># </span><span class="language-bash">Stop Milvus</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose down</span>
 <span class="hljs-meta prompt_">
 # </span><span class="language-bash">Delete service data</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> <span class="hljs-built_in">rm</span> -rf volumes</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Configure-memory-pool" class="common-anchor-header">Konfigurasi pool memori<button data-href="#Configure-memory-pool" class="anchor-icon" translate="no">
+<h2 id="Configure-memory-pool" class="common-anchor-header">Configure memory pool<button data-href="#Configure-memory-pool" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -178,22 +176,22 @@ title: Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Setelah Milvus aktif dan berjalan, Anda dapat menyesuaikan pool memori dengan mengubah pengaturan ` <code translate="no">initMemSize</code> ` dan ` <code translate="no">maxMemSize</code> ` di bagian ` <code translate="no">gpu</code> ` dalam konfigurasi Milvus.</p>
+    </button></h2><p>After Milvus is up and running, you can customize the memory pool by changing the <code translate="no">initMemSize</code> and <code translate="no">maxMemSize</code> settings in the <code translate="no">gpu</code> section of the Milvus configuration.</p>
 <div class="alert note">
-<p>Berkas ` <code translate="no">milvus.yaml</code> ` terletak di direktori ` <code translate="no">/milvus/configs/</code> ` di dalam kontainer Milvus. Pengaturan dalam berkas ` <code translate="no">user.yaml</code> ` di direktori yang sama akan menggantikan nilai-nilai di ` <code translate="no">milvus.yaml</code>`.</p>
+<p>The <code translate="no">milvus.yaml</code> file is located in the <code translate="no">/milvus/configs/</code> directory inside the Milvus container. Settings in a <code translate="no">user.yaml</code> file in the same directory override the values in <code translate="no">milvus.yaml</code>.</p>
 </div>
-<p>Untuk mempertahankan pengaturan Anda saat kontainer dibuat ulang, simpan pengaturan tersebut dalam berkas ` <code translate="no">user.yaml</code> ` di host dan pasang (mount) berkas tersebut ke dalam kontainer sebagai berikut.</p>
+<p>To keep your settings when the container is recreated, store them in a <code translate="no">user.yaml</code> file on the host and mount the file into the container as follows.</p>
 <ol>
-<li><p>Di direktori yang menyimpan `docker-compose.yml`, buat berkas bernama ` <code translate="no">user.yaml</code> ` dengan pengaturan yang ingin Anda ubah. Contoh berikut menunjukkan bagian ` <code translate="no">gpu</code> ` beserta nilai defaultnya. Gantilah nilai-nilai tersebut dengan ukuran yang Anda butuhkan:</p>
+<li><p>In the directory that holds docker-compose.yml, create a file named <code translate="no">user.yaml</code> with the settings you want to change. The following example shows the <code translate="no">gpu</code> section with its default values. Replace them with the sizes you need:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">gpu:</span>
   <span class="hljs-attr">initMemSize:</span> <span class="hljs-number">2048</span>
   <span class="hljs-attr">maxMemSize:</span> <span class="hljs-number">4096</span>
 <button class="copy-code-btn"></button></code></pre>
 <ul>
-<li><code translate="no">initMemSize</code>: Ukuran awal pool memori, dalam MB. Nilai defaultnya adalah 2048.</li>
-<li><code translate="no">maxMemSize</code>: Ukuran maksimum pool memori, dalam MB. Nilai defaultnya adalah 4096.</li>
+<li><code translate="no">initMemSize</code>: Initial size of the memory pool, in MB. Defaults to 2048.</li>
+<li><code translate="no">maxMemSize</code>: Maximum size of the memory pool, in MB. Defaults to 4096.</li>
 </ul></li>
-<li><p>Di docker-compose.yml, tambahkan berkas <code translate="no">user.yaml</code> ke daftar <code translate="no">volumes</code> pada layanan <code translate="no">standalone</code>:</p>
+<li><p>In docker-compose.yml, add the <code translate="no">user.yaml</code> file to the <code translate="no">volumes</code> list of the <code translate="no">standalone</code> service:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">...</span>
 <span class="hljs-attr">standalone:</span>
   <span class="hljs-string">...</span>
@@ -202,17 +200,17 @@ title: Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose
     <span class="hljs-bullet">-</span> <span class="hljs-string">./user.yaml:/milvus/configs/user.yaml</span>
 <span class="hljs-string">...</span>
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Buat ulang kontainer Milvus untuk menerapkan perubahan:</p>
+<li><p>Recreate the Milvus container to apply the changes:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre></li>
 </ol>
-<p>Setelah berkas dipasang, mulai ulang layanan ` <code translate="no">standalone</code> ` untuk menerapkan perubahan selanjutnya pada ` <code translate="no">user.yaml</code>`:</p>
+<p>After the file is mounted, restart the <code translate="no">standalone</code> service to apply later changes to <code translate="no">user.yaml</code>:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose restart standalone</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Storage V3 dinonaktifkan secara default. Aktifkan fitur ini sebelum menggunakan fitur-fitur yang bergantung padanya. Untuk persyaratan dan pertimbangan kompatibilitas, lihat <a href="/docs/id/storage-v3.md">Storage V3</a>.</p>
+<p>Storage V3 is disabled by default. Enable it before using features that depend on it. For requirements and compatibility considerations, see <a href="/docs/id/storage-v3.md">Storage V3</a>.</p>
 </div>
-<h2 id="Whats-next" class="common-anchor-header">Langkah selanjutnya<button data-href="#Whats-next" class="anchor-icon" translate="no">
+<h2 id="Whats-next" class="common-anchor-header">What’s next<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -227,30 +225,30 @@ title: Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Setelah menginstal Milvus di Docker, Anda dapat:</p>
+    </button></h2><p>Having installed Milvus in Docker, you can:</p>
 <ul>
-<li><p>Lihat <a href="/docs/id/quickstart.md">Panduan Cepat</a> untuk mengetahui apa saja yang dapat dilakukan Milvus.</p></li>
-<li><p>Lihat <a href="/docs/id/milvus-webui.md">Milvus WebUI</a> untuk mempelajari lebih lanjut tentang instance Milvus.</p></li>
-<li><p>Pelajari operasi dasar Milvus:</p>
+<li><p>Check <a href="/docs/id/quickstart.md">Quickstart</a> to see what Milvus can do.</p></li>
+<li><p>Check <a href="/docs/id/milvus-webui.md">Milvus WebUI</a> to learn more about the Milvus instance.</p></li>
+<li><p>Learn the basic operations of Milvus:</p>
 <ul>
-<li><a href="/docs/id/manage_databases.md">Mengelola Basis Data</a></li>
-<li><a href="/docs/id/manage-collections.md">Mengelola Koleksi</a></li>
-<li><a href="/docs/id/manage-partitions.md">Mengelola Partisi</a></li>
-<li><a href="/docs/id/insert-update-delete.md">Sisipkan, Upsert, dan Hapus</a></li>
-<li><a href="/docs/id/single-vector-search.md">Pencarian Vektor Tunggal</a></li>
-<li><a href="/docs/id/multi-vector-search.md">Pencarian Hibrida</a></li>
+<li><a href="/docs/id/manage_databases.md">Manage Databases</a></li>
+<li><a href="/docs/id/manage-collections.md">Manage Collections</a></li>
+<li><a href="/docs/id/manage-partitions.md">Manage Partitions</a></li>
+<li><a href="/docs/id/insert-update-delete.md">Insert, Upsert & Delete</a></li>
+<li><a href="/docs/id/single-vector-search.md">Single-Vector Search</a></li>
+<li><a href="/docs/id/multi-vector-search.md">Hybrid Search</a></li>
 </ul></li>
-<li><p><a href="/docs/id/upgrade_milvus_standalone-docker.md">Tingkatkan Milvus Standalone dengan Docker Compose</a>. Halaman tersebut menampilkan tag gambar CPU. Untuk penyebaran GPU ini, pertahankan sufiks " <code translate="no">-gpu</code> " (<code translate="no">milvusdb/milvus:v3.0.7-gpu</code>) dan pertahankan pengaturan " <code translate="no">deploy</code> " serta " <code translate="no">user.yaml</code> " Anda.</p></li>
-<li><p><a href="/docs/id/scaleout.md">Skalakan kluster Milvus</a> di Kubernetes. Prosedur tersebut menggunakan Helm dan tidak berlaku untuk penyebaran Docker ini.</p></li>
-<li><p>Deploy kluster Milvus Anda di cloud:</p>
+<li><p><a href="/docs/id/upgrade_milvus_standalone-docker.md">Upgrade Milvus Standalone with Docker Compose</a>. That page shows the CPU image tag. For this GPU deployment, keep the <code translate="no">-gpu</code> suffix (<code translate="no">milvusdb/milvus:v3.0.7-gpu</code>) and keep your <code translate="no">deploy</code> and <code translate="no">user.yaml</code> settings.</p></li>
+<li><p><a href="/docs/id/scaleout.md">Scale a Milvus cluster</a> on Kubernetes. That procedure uses Helm and does not apply to this Docker deployment.</p></li>
+<li><p>Deploy your Milvu cluster on clouds:</p>
 <ul>
 <li><a href="/docs/id/eks.md">Amazon EKS</a></li>
 <li><a href="/docs/id/gcp.md">Google Cloud</a></li>
 <li><a href="/docs/id/azure.md">Microsoft Azure</a></li>
 </ul></li>
-<li><p>Jelajahi <a href="/docs/id/milvus-webui.md">Milvus WebUI</a>, antarmuka web intuitif untuk pemantauan dan pengelolaan Milvus.</p></li>
-<li><p>Jelajahi <a href="/docs/id/milvus_backup_overview.md">Milvus Backup</a>, alat sumber terbuka untuk pencadangan data Milvus.</p></li>
-<li><p>Jelajahi <a href="/docs/id/birdwatcher_overview.md">Birdwatcher</a>, alat sumber terbuka untuk debugging Milvus dan pembaruan konfigurasi dinamis.</p></li>
-<li><p>Jelajahi <a href="https://github.com/zilliztech/attu">Attu</a>, alat GUI sumber terbuka untuk pengelolaan Milvus yang intuitif.</p></li>
-<li><p><a href="/docs/id/monitor.md">Pantau Milvus dengan Prometheus</a>.</p></li>
+<li><p>Explore <a href="/docs/id/milvus-webui.md">Milvus WebUI</a>, an intuitive web interface for Milvus observability and management.</p></li>
+<li><p>Explore <a href="/docs/id/milvus_backup_overview.md">Milvus Backup</a>, an open-source tool for Milvus data backups.</p></li>
+<li><p>Explore <a href="/docs/id/birdwatcher_overview.md">Birdwatcher</a>, an open-source tool for debugging Milvus and dynamic configuration updates.</p></li>
+<li><p>Explore <a href="https://github.com/zilliztech/attu">Attu</a>, an open-source GUI tool for intuitive Milvus management.</p></li>
+<li><p><a href="/docs/id/monitor.md">Monitor Milvus with Prometheus</a>.</p></li>
 </ul>

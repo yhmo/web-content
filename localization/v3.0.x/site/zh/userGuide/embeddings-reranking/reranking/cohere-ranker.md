@@ -2,8 +2,10 @@
 id: cohere-ranker.md
 title: Cohere RankerCompatible with Milvus 2.6.x
 summary: >-
-  Cohere Ranker 利用 Cohere 强大的重新排序模型，通过语义重新排序来提升搜索相关性。它提供企业级重新排序功能，配备了稳健的 API
-  基础设施，并针对生产环境进行了性能优化。
+  The Cohere Ranker leverages Cohere's powerful rerank models to enhance search
+  relevance through semantic reranking. It provides enterprise-grade reranking
+  capabilities with robust API infrastructure and optimized performance for
+  production environments.
 beta: Milvus 2.6.x
 ---
 <h1 id="Cohere-Ranker" class="common-anchor-header">Cohere Ranker<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.x</span><button data-href="#Cohere-Ranker" class="anchor-icon" translate="no">
@@ -21,15 +23,15 @@ beta: Milvus 2.6.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Cohere Ranker 利用<a href="https://cohere.com/">Cohere</a>强大的重新排序模型，通过语义重新排序来提升搜索相关性。它提供企业级重新排序功能，配备稳健的 API 基础设施，并针对生产环境进行了性能优化。</p>
-<p>对于需要以下功能的应用程序而言，Cohere Ranker 尤为宝贵：</p>
+    </button></h1><p>The Cohere Ranker leverages <a href="https://cohere.com/">Cohere’s</a> powerful rerank models to enhance search relevance through semantic reranking. It provides enterprise-grade reranking capabilities with robust API infrastructure and optimized performance for production environments.</p>
+<p>Cohere Ranker is particularly valuable for applications requiring:</p>
 <ul>
-<li><p>借助最先进的重新排序模型实现高质量的语义理解</p></li>
-<li><p>面向生产工作负载的企业级可靠性和可扩展性</p></li>
-<li><p>跨多种内容类型的多语言重新排序能力</p></li>
-<li><p>内置速率限制和错误处理功能，确保 API 性能稳定</p></li>
+<li><p>High-quality semantic understanding with state-of-the-art rerank models</p></li>
+<li><p>Enterprise-grade reliability and scalability for production workloads</p></li>
+<li><p>Multilingual reranking capabilities across diverse content types</p></li>
+<li><p>Consistent API performance with built-in rate limiting and error handling</p></li>
 </ul>
-<h2 id="Prerequisites" class="common-anchor-header">先决条件<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+<h2 id="Prerequisites" class="common-anchor-header">Prerequisites<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -44,16 +46,16 @@ beta: Milvus 2.6.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在 Milvus 中部署 Cohere Ranker 之前，请确保您已具备：</p>
+    </button></h2><p>Before implementing Cohere Ranker in Milvus, ensure you have:</p>
 <ul>
-<li><p>一个 Milvus Collection，其中包含名为 `<code translate="no">VARCHAR</code> ` 的字段，该字段包含待重新排序的文本</p></li>
-<li><p>一个具有重新排序模型访问权限的有效 Cohere API 密钥。请在<a href="https://dashboard.cohere.com/">Cohere 平台</a>注册以获取 API 凭据。您可以通过以下任一方式操作：</p>
+<li><p>A Milvus collection with a <code translate="no">VARCHAR</code> field containing the text to be reranked</p></li>
+<li><p>A valid Cohere API key with access to reranking models. Sign up at <a href="https://dashboard.cohere.com/">Cohere’s platform</a> to obtain your API credentials. You can either:</p>
 <ul>
-<li><p>设置<code translate="no">COHERE_API_KEY</code> 环境变量，或</p></li>
-<li><p>在<a href="/docs/zh/cohere-ranker.md#Create-a-Cohere-ranker-function">排名器配置</a>的<code translate="no">credential</code> 字段中直接指定API密钥</p></li>
+<li><p>Set the <code translate="no">COHERE_API_KEY</code> environment variable, or</p></li>
+<li><p>Specify the API key directly in the <code translate="no">credential</code> of the <a href="/docs/zh/cohere-ranker.md#Create-a-Cohere-ranker-function">ranker configuration</a></p></li>
 </ul></li>
 </ul>
-<h2 id="Create-a-Cohere-ranker-function" class="common-anchor-header">创建一个 Cohere 排序器函数<button data-href="#Create-a-Cohere-ranker-function" class="anchor-icon" translate="no">
+<h2 id="Create-a-Cohere-ranker-function" class="common-anchor-header">Create a Cohere ranker function<button data-href="#Create-a-Cohere-ranker-function" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -68,13 +70,13 @@ beta: Milvus 2.6.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>要在您的 Milvus 应用程序中使用 Cohere Ranker，请创建一个 Function 对象，用于指定重新排序的操作方式。该函数将传递给 Milvus 搜索操作，以优化结果排序。</p>
+    </button></h2><p>To use Cohere Ranker in your Milvus application, create a Function object that specifies how the reranking should operate. This function will be passed to Milvus search operations to enhance result ranking.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, Function, FunctionType
 
@@ -224,7 +226,7 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Cohere-ranker-specific-parameters" class="common-anchor-header">Cohere 排序器专用的参数<button data-href="#Cohere-ranker-specific-parameters" class="anchor-icon" translate="no">
+<h3 id="Cohere-ranker-specific-parameters" class="common-anchor-header">Cohere ranker-specific parameters<button data-href="#Cohere-ranker-specific-parameters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -239,61 +241,61 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>以下参数专用于 Cohere 排序器：</p>
+    </button></h3><p>The following parameters are specific to the Cohere ranker:</p>
 <table>
    <tr>
-     <th><p><strong>参数</strong></p></th>
-     <th><p><strong>必填？</strong></p></th>
-     <th><p><strong>描述</strong></p></th>
-     <th><p><strong>值 / 示例</strong></p></th>
+     <th><p><strong>Parameter</strong></p></th>
+     <th><p><strong>Required?</strong></p></th>
+     <th><p><strong>Description</strong></p></th>
+     <th><p><strong>Value / Example</strong></p></th>
    </tr>
    <tr>
      <td><p><code translate="no">reranker</code></p></td>
-     <td><p>是</p></td>
-     <td><p>必须设置为<code translate="no">"model"</code> 才能启用模型重新排序。</p></td>
+     <td><p>Yes</p></td>
+     <td><p>Must be set to <code translate="no">"model"</code> to enable model reranking.</p></td>
      <td><p><code translate="no">"model"</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">provider</code></p></td>
-     <td><p>是</p></td>
-     <td><p>用于重新排序的模型服务提供商。</p></td>
+     <td><p>Yes</p></td>
+     <td><p>The model service provider to use for reranking.</p></td>
      <td><p><code translate="no">"cohere"</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">model_name</code></p></td>
-     <td><p>是</p></td>
-     <td><p>从 Cohere 平台支持的模型中选择要使用的 Cohere 重新排序模型。</p><p>有关可用重新排序模型的列表，请参阅<a href="https://docs.cohere.com/docs/rerank">Cohere 文档</a>。</p></td>
-     <td><p><code translate="no">"rerank-english-v3.0"</code>,<code translate="no">"rerank-multilingual-v3.0"</code></p></td>
+     <td><p>Yes</p></td>
+     <td><p>The Cohere rerank model to use from supported models on Cohere platform.</p><p>For a list of rerank models available, refer to <a href="https://docs.cohere.com/docs/rerank">Cohere documentation</a>.</p></td>
+     <td><p><code translate="no">"rerank-english-v3.0"</code>, <code translate="no">"rerank-multilingual-v3.0"</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">queries</code></p></td>
-     <td><p>是</p></td>
-     <td><p>重新排序模型用于计算相关性得分的查询字符串列表。查询字符串的数量必须与搜索操作中的查询数量完全一致（即使使用查询向量代替文本），否则将报告错误。</p></td>
-     <td><p><em>["搜索查询"]</em></p></td>
+     <td><p>Yes</p></td>
+     <td><p>List of query strings used by the rerank model to calculate relevance scores. The number of query strings must match exactly the number of queries in your search operation (even when using query vectors instead of text), otherwise an error will be reported.</p></td>
+     <td><p><em>["search query"]</em></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">max_client_batch_size</code></p></td>
-     <td><p>否</p></td>
-     <td><p>由于模型服务可能无法一次性处理所有数据，此参数用于设置分批访问模型服务时的批次大小。</p></td>
-     <td><p><code translate="no">128</code> (默认)</p></td>
+     <td><p>No</p></td>
+     <td><p>Since model services may not process all data at once, this sets the batch size for accessing the model service in multiple requests.</p></td>
+     <td><p><code translate="no">128</code> (default)</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">max_tokens_per_doc</code></p></td>
-     <td><p>否</p></td>
-     <td><p>每个文档的最大令牌数。长文档将自动截断为指定数量的令牌。</p></td>
-     <td><p><code translate="no">4096</code> (默认)</p></td>
+     <td><p>No</p></td>
+     <td><p>Maximum number of tokens per document. Long documents will be automatically truncated to the specified number of tokens.</p></td>
+     <td><p><code translate="no">4096</code> (default)</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">credential</code></p></td>
-     <td><p>否</p></td>
-     <td><p>用于访问 Cohere API 服务的身份验证凭据。若未指定，系统将查找<code translate="no">COHERE_API_KEY</code> 环境变量。</p></td>
+     <td><p>No</p></td>
+     <td><p>Authentication credential for accessing Cohere API services. If not specified, the system will look for the <code translate="no">COHERE_API_KEY</code> environment variable.</p></td>
      <td><p><em>"your-cohere-api-key"</em></p></td>
    </tr>
 </table>
 <div class="alert note">
-<p>有关所有模型排序器共用的通用参数（例如<code translate="no">provider</code> 、<code translate="no">queries</code> ），请参阅《<a href="/docs/zh/model-ranker-overview.md#Create-a-model-ranker">创建模型排序器</a>》。</p>
+<p>For general parameters shared across all model rankers (e.g., <code translate="no">provider</code>, <code translate="no">queries</code>), refer to <a href="/docs/zh/model-ranker-overview.md#Create-a-model-ranker">Create a model ranker</a>.</p>
 </div>
-<h2 id="Apply-to-standard-vector-search" class="common-anchor-header">应用于标准向量搜索<button data-href="#Apply-to-standard-vector-search" class="anchor-icon" translate="no">
+<h2 id="Apply-to-standard-vector-search" class="common-anchor-header">Apply to standard vector search<button data-href="#Apply-to-standard-vector-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -308,13 +310,13 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>要将 Cohere Ranker 应用于标准向量搜索：</p>
+    </button></h2><p>To apply Cohere Ranker to a standard vector search:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#go">   Go</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#go">Go</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Execute search with Cohere reranking</span>
 results = client.search(

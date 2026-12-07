@@ -1,12 +1,12 @@
 ---
 id: rerank-with-xgboost.md
-title: إعادة الترتيب باستخدام XGBoostCompatible with Milvus 3.0.0+
+title: Rerank with XGBoostCompatible with Milvus 3.0.0+
 summary: >-
-  قم بتسجيل نموذج UBJ XGBoost المدرب كمورد ملف واستخدمه في سلسلة الدوال لإعادة
-  ترتيب المرشحين للبحث في QueryNode.
+  Register a trained UBJ XGBoost model as a file resource and use it in a
+  Function Chain to rerank search candidates on QueryNode.
 beta: Milvus 3.0.0+
 ---
-<h1 id="Rerank-with-XGBoost" class="common-anchor-header">إعادة الترتيب باستخدام XGBoost<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Rerank-with-XGBoost" class="anchor-icon" translate="no">
+<h1 id="Rerank-with-XGBoost" class="common-anchor-header">Rerank with XGBoost<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Rerank-with-XGBoost" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -21,9 +21,9 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>غالبًا ما تستدعي مسارات التوصية والتعلم من أجل الترتيب المرشحين بناءً على تشابه المتجهات، ثم تُقيّمهم باستخدام نموذج شجرة القرار المعززة بالتدرج الجدولي استنادًا إلى سمات الأعمال القياسية مثل السعر أو معدل النقر أو الشعبية. باستخدام Function Chain، يقوم Milvus بتقييم نموذج XGBoost المدرب الخاص بك مباشرةً داخل QueryNode أثناء البحث، مما يتجنب الحاجة إلى إعادة الاستعلام الخارجي وعملية إعادة الترتيب ذهابًا وإيابًا.</p>
-<p>يوضح هذا الدليل كيفية تصدير نموذج XGBoost بتنسيق UBJ، وتسجيله <a href="/docs/ar/manage-file-resources.md">كمورد ملف</a>، واستخدامه لإعادة ترتيب نتائج البحث المرشحة.</p>
-<h2 id="Limits" class="common-anchor-header">القيود<button data-href="#Limits" class="anchor-icon" translate="no">
+    </button></h1><p>Recommendation and learning-to-rank pipelines often recall candidates by vector similarity and then score them with a tabular gradient-boosted decision tree model over scalar business features such as price, click-through rate, or popularity. With Function Chain, Milvus evaluates your trained XGBoost model directly inside QueryNode during search, avoiding an external re-query and rerank round trip.</p>
+<p>This guide shows how to export an XGBoost model in UBJ format, register it as a <a href="/docs/ar/manage-file-resources.md">file resource</a>, and use it to rerank search candidates.</p>
+<h2 id="Limits" class="common-anchor-header">Limits<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -38,15 +38,15 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>قبل نشر نموذج XGBoost لإعادة ترتيب Function Chain، تأكد من أن نموذجك ومخططك يستوفيان القيود التالية:</p>
+    </button></h2><p>Before deploying an XGBoost model for Function Chain reranking, verify that your model and schema satisfy the following constraints:</p>
 <ul>
-<li><strong>تنسيق النموذج</strong>: Universal Binary JSON (<strong>UBJ</strong>، <code translate="no">.ubj</code>) فقط. لا يتم دعم تنسيقات JSON وتنسيقات XGBoost الثنائية القديمة.</li>
-<li><strong>المعززات والأشجار</strong>: يدعم <code translate="no">gbtree</code> مع <code translate="no">num_parallel_tree=1</code> وتقسيمات السمات الرقمية فقط. يتم رفض التقسيمات التصنيفية و <code translate="no">gblinear</code> و <code translate="no">dart</code>.</li>
-<li><strong>الأهداف المدعومة</strong>: يدعم <code translate="no">reg:squarederror</code> و <code translate="no">binary:logistic</code> فقط.</li>
-<li><strong>حقول السمات</strong>: حقول عددية موضعية فقط (<code translate="no">INT8</code> ، <code translate="no">INT16</code> ، <code translate="no">INT32</code> ، <code translate="no">INT64</code> ، <code translate="no">FLOAT</code> ، <code translate="no">DOUBLE</code>). يجب أن يتطابق عدد الحجج وترتيبها مع النموذج المدرب. لا يتم دعم الحجج الحرفية. يتم تقييم قيم السمات <code translate="no">NULL</code> على أنها مفقودة (<code translate="no">NaN</code>) وتتبع اتجاه التقسيم الافتراضي المدرب لكل عقدة.</li>
-<li><strong>توافر المرحلة</strong>: يتم تشغيل « <code translate="no">fn.xgboost(...)</code> » على « <code translate="no">L0_RERANK</code> » (تقييم كل مقطع على «QueryNode») ولا تتوفر على « <code translate="no">L2_RERANK</code> » لأن «Proxy» لا يقوم بمزامنة موارد الملفات. إذا كنت جديدًا على مراحل L0 وL1 وL2، فراجع <a href="/docs/ar/function-chain-overview.md">«نظرة عامة على سلسلة الوظائف</a>».</li>
+<li><strong>Model format</strong>: Universal Binary JSON (<strong>UBJ</strong>, <code translate="no">.ubj</code>) only. JSON and legacy binary XGBoost formats are not supported.</li>
+<li><strong>Booster and trees</strong>: Supports <code translate="no">gbtree</code> with <code translate="no">num_parallel_tree=1</code> and numeric feature splits only. Categorical splits, <code translate="no">gblinear</code>, and <code translate="no">dart</code> are rejected.</li>
+<li><strong>Supported objectives</strong>: Supports <code translate="no">reg:squarederror</code> and <code translate="no">binary:logistic</code> only.</li>
+<li><strong>Feature fields</strong>: Positional numeric scalar fields only (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>). Argument count and order must match the trained model. Literal arguments are not supported. <code translate="no">NULL</code> feature values are evaluated as missing (<code translate="no">NaN</code>) and follow each node’s trained default split direction.</li>
+<li><strong>Stage availability</strong>: <code translate="no">fn.xgboost(...)</code> runs at <code translate="no">L0_RERANK</code> (per-segment scoring on QueryNode) and is unavailable at <code translate="no">L2_RERANK</code> because Proxy does not synchronize file resources. If you are new to L0, L1, and L2 stages, see <a href="/docs/ar/function-chain-overview.md">Function Chain Overview</a>.</li>
 </ul>
-<h2 id="Prerequisites" class="common-anchor-header">المتطلبات الأساسية<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+<h2 id="Prerequisites" class="common-anchor-header">Prerequisites<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -61,14 +61,14 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>قم بإعداد التكوين التالي لتصدير ملف النموذج وتسجيله:</p>
+    </button></h2><p>Prepare the following setup for exporting and registering the model file:</p>
 <ul>
-<li>تخزين كائنات عن بُعد مُهيأ <a href="/docs/ar/manage-file-resources.md">لموارد الملفات</a>، إلى جانب اسم الحاوية الخاصة بك وبادئة <code translate="no">rootPath</code> (على سبيل المثال، <code translate="no">minio.bucketName</code> و <code translate="no">minio.rootPath</code>).</li>
-<li>حزم Python لتدريب نموذج UBJ نموذجي، وتحميله إلى S3/MinIO، واستدعاء SDK العميل:</li>
+<li>Remote object storage configured for <a href="/docs/ar/manage-file-resources.md">file resources</a>, along with your bucket name and <code translate="no">rootPath</code> prefix (for example, <code translate="no">minio.bucketName</code> and <code translate="no">minio.rootPath</code>).</li>
+<li>Python packages for training a sample UBJ model, uploading it to S3/MinIO, and calling the client SDK:</li>
 </ul>
 <pre><code translate="no" class="language-bash">python -m pip install -U pymilvus xgboost minio numpy
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Train-and-export-a-UBJ-model" class="common-anchor-header">تدريب نموذج UBJ وتصديره<button data-href="#Train-and-export-a-UBJ-model" class="anchor-icon" translate="no">
+<h2 id="Train-and-export-a-UBJ-model" class="common-anchor-header">Train and export a UBJ model<button data-href="#Train-and-export-a-UBJ-model" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -83,7 +83,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>تدريب نموذج XGBoost صغير من <code translate="no">binary:logistic</code> على ميزتين رقميتين (<code translate="no">price_score</code> و <code translate="no">popularity</code>) وحفظه بتنسيق <code translate="no">.ubj</code>. يحدد ترتيب الميزات المستخدم أثناء التدريب (<code translate="no">[price_score, popularity]</code>) الترتيب الموضعي الدقيق الذي تمرره إلى <code translate="no">fn.xgboost(...)</code> في وقت البحث:</p>
+    </button></h2><p>Train a small <code translate="no">binary:logistic</code> XGBoost model over two numeric features (<code translate="no">price_score</code> and <code translate="no">popularity</code>) and save it in <code translate="no">.ubj</code> format. The feature order used during training (<code translate="no">[price_score, popularity]</code>) defines the exact positional order you pass to <code translate="no">fn.xgboost(...)</code> at search time:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 <span class="hljs-keyword">import</span> xgboost <span class="hljs-keyword">as</span> xgb
 
@@ -118,7 +118,7 @@ booster = xgb.train(
 
 <span class="highlighted-wrapper-line">booster.save_model(<span class="hljs-string">&quot;product_ranker.ubj&quot;</span>)</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Upload-and-register-the-model-as-a-file-resource" class="common-anchor-header">قم بتحميل النموذج وتسجيله كمورد ملف<button data-href="#Upload-and-register-the-model-as-a-file-resource" class="anchor-icon" translate="no">
+<h2 id="Upload-and-register-the-model-as-a-file-resource" class="common-anchor-header">Upload and register the model as a file resource<button data-href="#Upload-and-register-the-model-as-a-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -133,8 +133,8 @@ booster = xgb.train(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>قم بتحميل <code translate="no">product_ranker.ubj</code> إلى دلو تخزين الكائنات الذي يستخدمه Milvus، ثم قم بتسجيل مفتاح الكائن باستخدام <code translate="no">add_file_resource()</code>.</p>
-<p>استبدل نقطة نهاية MinIO وبيانات الاعتماد واسم الحاوية وبادئة <code translate="no">remote_path</code> (<code translate="no">file/...</code>) لتتوافق مع تكوين تخزين الكائنات في النشر الخاص بك (انظر <a href="/docs/ar/manage-file-resources.md">إدارة موارد الملفات</a> لمعرفة قواعد بادئة مفتاح الكائن):</p>
+    </button></h2><p>Upload <code translate="no">product_ranker.ubj</code> to the object store bucket used by Milvus, then register the object key with <code translate="no">add_file_resource()</code>.</p>
+<p>Replace the MinIO endpoint, credentials, bucket name, and <code translate="no">remote_path</code> prefix (<code translate="no">file/...</code>) to match your deployment’s object-storage configuration (see <a href="/docs/ar/manage-file-resources.md">Manage File Resources</a> for object-key prefix rules):</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 <span class="hljs-keyword">from</span> minio <span class="hljs-keyword">import</span> Minio
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
@@ -163,8 +163,8 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
 <span class="highlighted-comment-line">    path=remote_path,</span>
 <span class="highlighted-comment-line">)</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">add_file_resource()</code> يتحقق بشكل متزامن من وجود الكائن على <code translate="no">remote_path</code> في الحاوية المُعدة. تقوم QueryNodes بتحميل نموذج UBJ بشكل مؤجل إلى ذاكرة التخزين المؤقتة عند أول طلب بحث يشير إلى <code translate="no">product_xgb_ranker</code>.</p>
-<h2 id="Run-L0-reranking-with-fnxgboost" class="common-anchor-header">قم بتشغيل إعادة الترتيب L0 باستخدام <code translate="no">fn.xgboost</code><button data-href="#Run-L0-reranking-with-fnxgboost" class="anchor-icon" translate="no">
+<p><code translate="no">add_file_resource()</code> validates synchronously that the object exists at <code translate="no">remote_path</code> in the configured bucket. QueryNodes lazily load the UBJ model into an in-memory cache on the first search request that references <code translate="no">product_xgb_ranker</code>.</p>
+<h2 id="Run-L0-reranking-with-fnxgboost" class="common-anchor-header">Run L0 reranking with <code translate="no">fn.xgboost</code><button data-href="#Run-L0-reranking-with-fnxgboost" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -179,8 +179,8 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>لنفترض وجود كتالوج مكون من أربعة منتجات، حيث يتطابق المنتج <code translate="no">1</code> (<code translate="no">Budget cable</code>) تمامًا مع متجه الاستعلام <code translate="no">[1.0, 0.0]</code> ، ولكنه يتمتع بدرجات منخفضة في كل من « <code translate="no">price_score</code> » (<code translate="no">0.15</code>) و« <code translate="no">popularity</code> » (<code translate="no">0.20</code>)، في حين أن المنتجين <code translate="no">2</code> (<code translate="no">Flagship headphones</code>) و <code translate="no">4</code> (<code translate="no">Studio microphone</code>) يتمتعان بدرجات ميزات أعلى بكثير، ويقع المنتج <code translate="no">3</code> (<code translate="no">Travel adapter</code>) في الوسط.</p>
-<p>قم بإنشاء المجموعة، وأدخل المنتجات الأربعة، وأعد ترتيب المرشحين المسترجعين على الرابط <code translate="no">L0_RERANK</code>:</p>
+    </button></h2><p>Consider a four-product catalog where product <code translate="no">1</code> (<code translate="no">Budget cable</code>) matches the query vector <code translate="no">[1.0, 0.0]</code> exactly but has low <code translate="no">price_score</code> (<code translate="no">0.15</code>) and <code translate="no">popularity</code> (<code translate="no">0.20</code>), whereas products <code translate="no">2</code> (<code translate="no">Flagship headphones</code>) and <code translate="no">4</code> (<code translate="no">Studio microphone</code>) have much higher feature scores and product <code translate="no">3</code> (<code translate="no">Travel adapter</code>) sits in the middle.</p>
+<p>Create the collection, insert the four products, and rerank the recalled candidates at <code translate="no">L0_RERANK</code>:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -238,20 +238,20 @@ results = client.search(
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>النتيجة المتوقعة (المطابقة لاحتمالات <code translate="no">binary:logistic</code> المحلية):</p>
+<p>Expected output (matching the local <code translate="no">binary:logistic</code> probabilities):</p>
 <pre><code translate="no" class="language-plaintext">2 0.7982 Flagship headphones
 4 0.7754 Studio microphone
 3 0.4066 Travel adapter
 1 0.1912 Budget cable
 <button class="copy-code-btn"></button></code></pre>
-<p>ينخفض المنتج <code translate="no">1</code> من المركز الأول (بناءً على تشابه المتجهات البحت) إلى المركز الرابع، بينما ينتقل المنتجان <code translate="no">2</code> و <code translate="no">4</code> إلى المركزين الأولين بناءً على احتمالات <code translate="no">binary:logistic</code> المتوقعة.</p>
-<p>نظرًا لأن <code translate="no">xgb_chain</code> يعمل على <code translate="no">L0_RERANK</code> ، يقوم Milvus تلقائيًا بفرز المرشحين لكل مقطع حسب الترتيب التنازلي لـ <code translate="no">$score</code> المتنبأ به بواسطة XGBoost (مع استخدام <code translate="no">$id</code> بالترتيب التصاعدي كمعيار فاصل في حالة التعادل) قبل تقليص المقاطع. لا تضيف عامل <code translate="no">sort</code> في L0.</p>
+<p>Product <code translate="no">1</code> drops from first place (on pure vector similarity) to fourth, while products <code translate="no">2</code> and <code translate="no">4</code> move to the top two based on their predicted <code translate="no">binary:logistic</code> probabilities.</p>
+<p>Because <code translate="no">xgb_chain</code> runs at <code translate="no">L0_RERANK</code>, Milvus automatically sorts each segment’s candidates by the XGBoost-predicted <code translate="no">$score</code> descending (with <code translate="no">$id</code> ascending as tie-breaker) before segment reduction. You do not add a <code translate="no">sort</code> operator at L0.</p>
 <div class="alert note">
 <blockquote>
-<p>يمكنك أيضًا تمرير <code translate="no">col(&quot;$score&quot;)</code> كإحدى السمات الموضعية إلى <code translate="no">fn.xgboost(...)</code> إذا تم تدريب نموذجك باستخدام درجة تشابه المتجهات كسمة إدخال. حافظ على الموضع الدقيق للسمة المستخدم أثناء التدريب.</p>
+<p>You can also pass <code translate="no">col(&quot;$score&quot;)</code> as one of the positional features to <code translate="no">fn.xgboost(...)</code> if your model was trained with the vector similarity score as an input feature. Keep the exact feature position used during training.</p>
 </blockquote>
 </div>
-<h2 id="Choose-between-default-and-raw-output" class="common-anchor-header">اختر بين مخرجات « <code translate="no">default</code> » و« <code translate="no">raw</code> »<button data-href="#Choose-between-default-and-raw-output" class="anchor-icon" translate="no">
+<h2 id="Choose-between-default-and-raw-output" class="common-anchor-header">Choose between <code translate="no">default</code> and <code translate="no">raw</code> output<button data-href="#Choose-between-default-and-raw-output" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -266,17 +266,17 @@ results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>اضبط المعلمة <code translate="no">output</code> بناءً على ما إذا كان التقييم اللاحق يتوقع احتمالات محولة أم هوامش شجرة أولية:</p>
+    </button></h2><p>Set the <code translate="no">output</code> parameter based on whether downstream scoring expects transformed probabilities or raw tree margins:</p>
 <table>
 <thead>
 <tr><th style="text-align:left"><code translate="no">output</code></th><th style="text-align:left"><code translate="no">binary:logistic</code></th><th style="text-align:left"><code translate="no">reg:squarederror</code></th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">&quot;default&quot;</code> (الافتراضي)</td><td style="text-align:left">يطبق التحويل السيغمويدي ويعيد احتمالية في <code translate="no">(0, 1)</code>.</td><td style="text-align:left">يعيد التنبؤ الأولي بالانحدار.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;raw&quot;</code></td><td style="text-align:left">يعيد هامش الاحتمالات اللوغاريتمي الخام قبل التحويل السيغمويدي.</td><td style="text-align:left">يعيد التنبؤ الأولي بالانحدار.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;default&quot;</code> (default)</td><td style="text-align:left">Applies the sigmoid transform and returns a probability in <code translate="no">(0, 1)</code>.</td><td style="text-align:left">Returns the raw regression prediction.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;raw&quot;</code></td><td style="text-align:left">Returns the raw log-odds margin before sigmoid.</td><td style="text-align:left">Returns the raw regression prediction.</td></tr>
 </tbody>
 </table>
-<p>لفحص هوامش الشجرة الأولية بدلاً من احتمالات سيغمويد، قم بتعيين <code translate="no">output=&quot;raw&quot;</code>:</p>
+<p>To inspect raw tree margins instead of sigmoid probabilities, set <code translate="no">output=&quot;raw&quot;</code>:</p>
 <pre><code translate="no" class="language-python">xgb_raw_chain = FunctionChain(FunctionChainStage.L0_RERANK, name=<span class="hljs-string">&quot;xgb_raw_margin&quot;</span>).<span class="hljs-built_in">map</span>(
     <span class="hljs-string">&quot;$score&quot;</span>,
     fn.xgboost(
@@ -300,14 +300,14 @@ raw_results = client.search(
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> raw_results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>الناتج المتوقع (هوامش لوغاريتم الاحتمالات الأولية قبل تطبيق التحويل السيغمويدي):</p>
+<p>Expected output (raw log-odds margins before sigmoid):</p>
 <pre><code translate="no" class="language-plaintext">2 1.3752 Flagship headphones
 4 1.2390 Studio microphone
 3 -0.3780 Travel adapter
 1 -1.4422 Budget cable
 <button class="copy-code-btn"></button></code></pre>
-<p>يظل ترتيب التصنيف كما هو لأن دالة سيغمويد أحادية الاتجاه، بينما تعكس الدرجات المُرجعة هامش اللوغاريتمي الأولي (موجب للمنتجات ذات الترتيب الأعلى، وسالب للمنتجات ذات الترتيب الأدنى).</p>
-<h2 id="Update-or-remove-a-model-resource" class="common-anchor-header">تحديث أو إزالة مورد نموذج<button data-href="#Update-or-remove-a-model-resource" class="anchor-icon" translate="no">
+<p>The ranking order stays identical because sigmoid is monotonic, while the returned scores reflect raw log-odds margins (positive for higher-ranked products, negative for lower-ranked ones).</p>
+<h2 id="Update-or-remove-a-model-resource" class="common-anchor-header">Update or remove a model resource<button data-href="#Update-or-remove-a-model-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -322,11 +322,11 @@ raw_results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>لنشر نموذج UBJ الذي تمت إعادة تدريبه دون إعادة تشغيل QueryNodes، قم بتحميل كائن <code translate="no">.ubj</code> الجديد إلى مفتاح كائن جديد وقم بتسجيله تحت اسم <code translate="no">model_resource</code> جديد (أو قم بإزالة اسم المورد وإعادة إضافته). تقوم QueryNodes بإزالة معالجات النماذج المخزنة مؤقتًا القديمة تلقائيًا عند مزامنة موارد الملفات.</p>
-<p>إزالة مورد نموذج بعد أن لا تشير إليه أي عمليات بحث نشطة:</p>
+    </button></h2><p>To roll out a retrained UBJ model without restarting QueryNodes, upload the new <code translate="no">.ubj</code> object to a new object key and register it under a new <code translate="no">model_resource</code> name (or remove and re-add the resource name). QueryNodes evict stale cached model handles automatically when file resources synchronize.</p>
+<p>Remove a model resource after no active searches reference it:</p>
 <pre><code translate="no" class="language-python">client.remove_file_resource(name=resource_name)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Clean-up" class="common-anchor-header">التنظيف<button data-href="#Clean-up" class="anchor-icon" translate="no">
+<h2 id="Clean-up" class="common-anchor-header">Clean up<button data-href="#Clean-up" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -341,11 +341,11 @@ raw_results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>قم بإسقاط مجموعة العينات وإزالة مورد ملف العينات عند الانتهاء:</p>
+    </button></h2><p>Drop the sample collection and remove the sample file resource when finished:</p>
 <pre><code translate="no" class="language-python">client.drop_collection(collection_name)
 client.remove_file_resource(name=resource_name)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Next-steps" class="common-anchor-header">الخطوات التالية<button data-href="#Next-steps" class="anchor-icon" translate="no">
+<h2 id="Next-steps" class="common-anchor-header">Next steps<button data-href="#Next-steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -361,7 +361,7 @@ client.remove_file_resource(name=resource_name)
         ></path>
       </svg>
     </button></h2><ul>
-<li>راجع جميع معلمات <code translate="no">fn.xgboost</code> وقواعد المراحل في <a href="/docs/ar/function-chain-reference.md">مرجع سلسلة الوظائف</a>.</li>
-<li>دمج تقييم L0 XGBoost مع الدمج عالي المستوى في " <a href="/docs/ar/rerank-hybrid-search-with-function-chain.md">إعادة ترتيب البحث الهجين باستخدام سلسلة الوظائف</a>".</li>
-<li>قم بإدارة موارد الملفات عن بُعد عبر عمليات النشر في <a href="/docs/ar/manage-file-resources.md">"إدارة موارد الملفات</a>".</li>
+<li>Review all <code translate="no">fn.xgboost</code> parameters and stage rules in <a href="/docs/ar/function-chain-reference.md">Function Chain Reference</a>.</li>
+<li>Combine L0 XGBoost scoring with top-level fusion in <a href="/docs/ar/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search with Function Chain</a>.</li>
+<li>Manage remote file resources across deployments in <a href="/docs/ar/manage-file-resources.md">Manage File Resources</a>.</li>
 </ul>

@@ -1,15 +1,12 @@
 ---
 id: rerank-hybrid-search-with-function-chain.md
-title: >-
-  Ricerca ibrida con riclassificazione tramite catena di funzioniCompatible with
-  Milvus 3.0.3+
+title: Rerank Hybrid Search with Function ChainCompatible with Milvus 3.0.3+
 summary: >-
-  Unire i risultati della ricerca ibrida multivettoriale con Function Chain,
-  applicare un riordino multisegnale post-fusione e ricalcolare il punteggio dei
-  singoli percorsi di richiamo.
+  Fuse multi-vector hybrid search results with Function Chain, apply post-fusion
+  multi-signal reranking, and rescore individual recall paths.
 beta: Milvus 3.0.3+
 ---
-<h1 id="Rerank-Hybrid-Search-with-Function-Chain" class="common-anchor-header">Ricerca ibrida con riclassificazione tramite catena di funzioni<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.3+</span><button data-href="#Rerank-Hybrid-Search-with-Function-Chain" class="anchor-icon" translate="no">
+<h1 id="Rerank-Hybrid-Search-with-Function-Chain" class="common-anchor-header">Rerank Hybrid Search with Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.3+</span><button data-href="#Rerank-Hybrid-Search-with-Function-Chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -24,9 +21,9 @@ beta: Milvus 3.0.3+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Nella <a href="/docs/it/multi-vector-search.md">ricerca ibrida</a>, ogni ricerca secondaria recupera i candidati da un campo vettoriale diverso. I sistemi di classificazione autonomi, come Weighted Ranker o RRF Ranker, possono fondere tali insiemi di candidati, ma non sono in grado di applicare ulteriori passaggi di valutazione dopo la fusione né di ricalcolare il punteggio dei singoli percorsi di richiamo prima della fusione.</p>
-<p>Questa guida illustra come utilizzare la catena di funzioni nella ricerca ibrida per unire i candidati tra le ricerche secondarie, ricalcolare la classifica dei risultati uniti in base a segnali aziendali quali l’attualità e la popolarità e, facoltativamente, ricalcolare il punteggio dei singoli percorsi di recupero prima dell’unione.</p>
-<h2 id="Limits" class="common-anchor-header">Limiti<button data-href="#Limits" class="anchor-icon" translate="no">
+    </button></h1><p>In <a href="/docs/it/multi-vector-search.md">hybrid search</a>, each sub-search retrieves candidates from a different vector field. Standalone rankers such as Weighted Ranker or RRF Ranker can fuse those candidate sets, but they cannot apply additional scoring steps after fusion or rescore individual recall paths before fusion.</p>
+<p>This guide shows how to use Function Chain in hybrid search to fuse candidates across sub-searches, rerank the fused results with business signals such as freshness and popularity, and optionally rescore individual recall paths before fusion.</p>
+<h2 id="Limits" class="common-anchor-header">Limits<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -41,13 +38,13 @@ beta: Milvus 3.0.3+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Prima di configurare Function Chain per la ricerca ibrida, consultare le seguenti regole (se non si ha familiarità con le fasi L0, L1 e L2, consultare <a href="/docs/it/function-chain-overview.md">Panoramica su Function Chain</a>):</p>
+    </button></h2><p>Before configuring Function Chain for hybrid search, review the following rules (if you are new to L0, L1, and L2 stages, see <a href="/docs/it/function-chain-overview.md">Function Chain Overview</a>):</p>
 <ul>
-<li><strong>Catena di primo livello (<code translate="no">L2_RERANK</code>, fusione post-richiamo in Proxy)</strong>: <code translate="no">hybrid_search()</code> accetta al massimo una catena di primo livello <code translate="no">L2_RERANK</code> e il suo primo (e unico) operatore <code translate="no">merge</code> deve apparire nel nodo di indice <code translate="no">0</code>.</li>
-<li><strong>Catene di ricerca secondarie (<code translate="no">L0_RERANK</code> / <code translate="no">L1_RERANK</code>, punteggio per singolo richiamo su QueryNode)</strong>: Ogni <code translate="no">AnnSearchRequest</code> accetta solo catene <code translate="no">L0_RERANK</code> e/o <code translate="no">L1_RERANK</code> (<code translate="no">L2_RERANK</code> e <code translate="no">merge</code> vengono rifiutate all’interno delle ricerche secondarie). Le variabili intermedie non vengono trasferite tra le ricerche secondarie né nella catena L2 di primo livello.</li>
-<li><strong>Esclusione reciproca</strong>: le catene di livello superiore <code translate="no">function_chains</code> non possono essere combinate con le catene legacy <code translate="no">ranker</code> o <code translate="no">function_score</code>. Le catene L0/L1 per singola ricerca secondaria possono coesistere con una catena legacy di livello superiore <code translate="no">ranker</code> o con una catena di livello superiore L2 <code translate="no">function_chains</code>, ma non con una catena di livello superiore <code translate="no">function_score</code>.</li>
+<li><strong>Top-level chain (<code translate="no">L2_RERANK</code>, post-recall fusion in Proxy)</strong>: <code translate="no">hybrid_search()</code> accepts at most one top-level <code translate="no">L2_RERANK</code> chain, and its first (and only) <code translate="no">merge</code> operator must appear at index <code translate="no">0</code>.</li>
+<li><strong>Sub-search chains (<code translate="no">L0_RERANK</code> / <code translate="no">L1_RERANK</code>, per-recall scoring on QueryNode)</strong>: Each <code translate="no">AnnSearchRequest</code> accepts <code translate="no">L0_RERANK</code> and/or <code translate="no">L1_RERANK</code> chains only (<code translate="no">L2_RERANK</code> and <code translate="no">merge</code> are rejected inside sub-searches). Intermediate variables do not carry across sub-searches or into the top-level L2 chain.</li>
+<li><strong>Mutual exclusion</strong>: Top-level <code translate="no">function_chains</code> cannot be combined with a legacy <code translate="no">ranker</code> or <code translate="no">function_score</code>. Per-sub-search L0/L1 chains can coexist with a legacy top-level <code translate="no">ranker</code> or a top-level L2 <code translate="no">function_chains</code>, but not with top-level <code translate="no">function_score</code>.</li>
 </ul>
-<h2 id="Prepare-a-multi-vector-collection" class="common-anchor-header">Preparare una raccolta multivettoriale<button data-href="#Prepare-a-multi-vector-collection" class="anchor-icon" translate="no">
+<h2 id="Prepare-a-multi-vector-collection" class="common-anchor-header">Prepare a multi-vector collection<button data-href="#Prepare-a-multi-vector-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -62,15 +59,15 @@ beta: Milvus 3.0.3+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Si consideri una ricerca di articoli che recupera i candidati in due campi vettoriali —<code translate="no">title_vec</code> (semantica dei titoli) e <code translate="no">body_vec</code> (semantica del testo completo) — memorizzando al contempo <code translate="no">published_at</code> e un punteggio normalizzato <code translate="no">popularity</code> in <code translate="no">[0, 1]</code>.</p>
-<p>Nel campione di quattro articoli riportato di seguito:</p>
+    </button></h2><p>Consider an article search that retrieves candidates across two vector fields—<code translate="no">title_vec</code> (headline semantics) and <code translate="no">body_vec</code> (full-text semantics)—while also storing <code translate="no">published_at</code> and a normalized <code translate="no">popularity</code> score in <code translate="no">[0, 1]</code>.</p>
+<p>In the four-article sample below:</p>
 <ul>
-<li>L’articolo <code translate="no">101</code> corrisponde esattamente alla query <code translate="no">title_vec</code> (<code translate="no">[1.0, 0.0]</code>), ma presenta una corrispondenza debole per <code translate="no">body_vec</code>, risale a 60 giorni fa e ha una popolarità bassa (<code translate="no">0.20</code>).</li>
-<li>L'articolo <code translate="no">102</code> è forte su entrambi i vettori, è stato pubblicato su <code translate="no">REFERENCE_TIME</code> ed è molto popolare (<code translate="no">0.90</code>).</li>
-<li>L'articolo <code translate="no">103</code> è equilibrato su entrambi i vettori, risale a 15 giorni fa ed è popolare (<code translate="no">0.80</code>).</li>
-<li>L'articolo <code translate="no">104</code> corrisponde esattamente alla query <code translate="no">body_vec</code> (<code translate="no">[1.0, 0.0]</code>), è stato pubblicato 5 giorni fa e ha la popolarità più alta (<code translate="no">0.95</code>).</li>
+<li>Article <code translate="no">101</code> matches the <code translate="no">title_vec</code> query exactly (<code translate="no">[1.0, 0.0]</code>), but has a weak <code translate="no">body_vec</code> match, is 60 days old, and has low popularity (<code translate="no">0.20</code>).</li>
+<li>Article <code translate="no">102</code> is strong on both vectors, published at <code translate="no">REFERENCE_TIME</code>, and highly popular (<code translate="no">0.90</code>).</li>
+<li>Article <code translate="no">103</code> is balanced across both vectors, 15 days old, and popular (<code translate="no">0.80</code>).</li>
+<li>Article <code translate="no">104</code> matches the <code translate="no">body_vec</code> query exactly (<code translate="no">[1.0, 0.0]</code>), is 5 days old, and has the highest popularity (<code translate="no">0.95</code>).</li>
 </ul>
-<p>Connettiti a Milvus, crea la raccolta e inserisci i quattro articoli:</p>
+<p>Connect to Milvus, create the collection, and insert the four articles:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> datetime <span class="hljs-keyword">import</span> datetime, timedelta, timezone
 
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, MilvusClient
@@ -151,7 +148,7 @@ articles = [
 client.insert(collection_name=collection_name, data=articles)
 client.load_collection(collection_name=collection_name)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Fuse-sub-searches-and-apply-post-fusion-reranking" class="common-anchor-header">Unire le ricerche secondarie e applicare il riordino post-fusione<button data-href="#Fuse-sub-searches-and-apply-post-fusion-reranking" class="anchor-icon" translate="no">
+<h2 id="Fuse-sub-searches-and-apply-post-fusion-reranking" class="common-anchor-header">Fuse sub-searches and apply post-fusion reranking<button data-href="#Fuse-sub-searches-and-apply-post-fusion-reranking" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -166,7 +163,7 @@ client.load_collection(collection_name=collection_name)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Definire due sotto-ricerche <code translate="no">AnnSearchRequest</code> — una su <code translate="no">title_vec</code> e una su <code translate="no">body_vec</code>— e passare una catena <code translate="no">L2_RERANK</code> di primo livello che inizi con <code translate="no">merge</code> e incorpori poi la freschezza e la popolarità:</p>
+    </button></h2><p>Define two <code translate="no">AnnSearchRequest</code> sub-searches—one over <code translate="no">title_vec</code> and one over <code translate="no">body_vec</code>—and pass a top-level <code translate="no">L2_RERANK</code> chain that starts with <code translate="no">merge</code> and then incorporates freshness and popularity:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> AnnSearchRequest, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -227,25 +224,25 @@ results = client.hybrid_search(
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>Risultato atteso:</p>
+<p>Expected output:</p>
 <pre><code translate="no" class="language-plaintext">102 0.9767 Hybrid search with function chains
 104 0.8892 Production indexing checklist
 103 0.8787 Multi-signal ranking patterns
 <button class="copy-code-btn"></button></code></pre>
-<p>L'articolo <code translate="no">102</code> si classifica al primo posto perché combina una forte rilevanza del titolo e del corpo del testo con la massima attualità e un'elevata popolarità. L'articolo <code translate="no">104</code> supera <code translate="no">103</code> grazie alla sua attualità di 5 giorni e alla popolarità più elevata (<code translate="no">0.95</code>), mentre l'articolo <code translate="no">101</code>—nonostante una corrispondenza esatta con <code translate="no">title_vec</code> — esce dalla top 3 perché risale a 60 giorni fa e ha una popolarità bassa.</p>
-<p>La catena viene eseguita in ordine dopo il completamento di entrambe le sotto-ricerche:</p>
+<p>Article <code translate="no">102</code> ranks first because it combines strong title/body relevance with maximum freshness and high popularity. Article <code translate="no">104</code> climbs ahead of <code translate="no">103</code> due to its 5-day recency and highest popularity (<code translate="no">0.95</code>), while article <code translate="no">101</code>—despite an exact <code translate="no">title_vec</code> match—drops out of the top three because it is 60 days old and has low popularity.</p>
+<p>The chain executes in order after both sub-searches complete:</p>
 <ol>
-<li><code translate="no">merge(&quot;weighted&quot;, weights=[0.6, 0.4], norm_score=True)</code> deduplica i candidati tra <code translate="no">req_title</code> e <code translate="no">req_body</code> e scrive il punteggio fuso iniziale su <code translate="no">$score</code>.</li>
-<li>Il primo <code translate="no">map</code> calcola <code translate="no">freshness</code> a partire da <code translate="no">published_at</code>.</li>
-<li>Il secondo <code translate="no">map</code> combina i valori fusi <code translate="no">$score</code>, <code translate="no">freshness</code> e <code translate="no">popularity</code>, mentre il terzo <code translate="no">map</code> arrotonda <code translate="no">$score</code> a quattro cifre decimali.</li>
-<li><code translate="no">sort</code> ordina i candidati in base al valore finale di <code translate="no">$score</code> in ordine decrescente (in caso di parità, in base a <code translate="no">$id</code> in ordine crescente), mentre <code translate="no">limit(3)</code> conserva i primi tre risultati.</li>
+<li><code translate="no">merge(&quot;weighted&quot;, weights=[0.6, 0.4], norm_score=True)</code> deduplicates candidates across <code translate="no">req_title</code> and <code translate="no">req_body</code> and writes the initial fused score to <code translate="no">$score</code>.</li>
+<li>The first <code translate="no">map</code> computes <code translate="no">freshness</code> from <code translate="no">published_at</code>.</li>
+<li>The second <code translate="no">map</code> combines the fused <code translate="no">$score</code>, <code translate="no">freshness</code>, and <code translate="no">popularity</code>, and the third <code translate="no">map</code> rounds <code translate="no">$score</code> to four decimal places.</li>
+<li><code translate="no">sort</code> orders candidates by the final <code translate="no">$score</code> descending (tie-broken by <code translate="no">$id</code> ascending), and <code translate="no">limit(3)</code> retains the top three results.</li>
 </ol>
 <div class="alert note">
 <blockquote>
-<p>Se si omette <code translate="no">limit(...)</code> da una catena L2 ibrida di primo livello, Milvus applica <code translate="no">limit</code> e <code translate="no">offset</code> da <code translate="no">hybrid_search()</code>. Quando si include un L2 esplicito <code translate="no">limit(...)</code>, tale operatore controlla l'impaginazione finale.</p>
+<p>If you omit <code translate="no">limit(...)</code> from a top-level hybrid L2 chain, Milvus applies the <code translate="no">limit</code> and <code translate="no">offset</code> from <code translate="no">hybrid_search()</code>. When you include an explicit L2 <code translate="no">limit(...)</code>, that operator controls final pagination.</p>
 </blockquote>
 </div>
-<h2 id="Choose-a-merge-strategy" class="common-anchor-header">Scegliere una strategia di unione<button data-href="#Choose-a-merge-strategy" class="anchor-icon" translate="no">
+<h2 id="Choose-a-merge-strategy" class="common-anchor-header">Choose a merge strategy<button data-href="#Choose-a-merge-strategy" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -260,18 +257,18 @@ results = client.hybrid_search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Selezionare la strategia « <code translate="no">merge</code> » (Migliore tra due) in base al fatto che le ricerche secondarie presentino distribuzioni dei punteggi comparabili:</p>
+    </button></h2><p>Select the <code translate="no">merge</code> strategy based on whether your sub-searches share comparable score distributions:</p>
 <table>
 <thead>
-<tr><th style="text-align:left">Strategia</th><th style="text-align:left">Quando sceglierla</th></tr>
+<tr><th style="text-align:left">Strategy</th><th style="text-align:left">When to choose it</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">&quot;rrf&quot;</code></td><td style="text-align:left">Le ricerche secondarie utilizzano metriche diverse o scale di punteggio incompatibili (come l'<code translate="no">COSINE</code> denso e l'<code translate="no">BM25</code> sparso), in cui la posizione in classifica è più importante dell'entità del punteggio grezzo.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">I punteggi di similarità grezzi sono significativi e si desiderano pesi espliciti per ogni percorso.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code>, <code translate="no">&quot;sum&quot;</code>, <code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">Si desidera un'aggregazione dei punteggi con pesi uguali tra le ricerche secondarie senza pesi per percorso.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;rrf&quot;</code></td><td style="text-align:left">Sub-searches use different metrics or incompatible score scales (such as dense <code translate="no">COSINE</code> and sparse <code translate="no">BM25</code>) where rank position matters more than raw score magnitude.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">Raw similarity scores are meaningful and you want explicit per-path weights.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code>, <code translate="no">&quot;sum&quot;</code>, <code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">You want equal-weight score aggregation across sub-searches without per-path weights.</td></tr>
 </tbody>
 </table>
-<p>Ad esempio, passare alla Reciprocal Rank Fusion basata sul rango senza segnali aziendali post-fusione modifica drasticamente la classifica:</p>
+<p>For example, switching to rank-based Reciprocal Rank Fusion without post-fusion business signals changes the ranking dramatically:</p>
 <pre><code translate="no" class="language-python">rrf_chain = (
     FunctionChain(FunctionChainStage.L2_RERANK, name=<span class="hljs-string">&quot;hybrid_rrf&quot;</span>)
 <span class="highlighted-wrapper-line">    .merge(<span class="hljs-string">&quot;rrf&quot;</span>, k=<span class="hljs-number">60</span>, weights=[<span class="hljs-number">0.7</span>, <span class="hljs-number">0.3</span>])</span>
@@ -291,14 +288,14 @@ rrf_results = client.hybrid_search(
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> rrf_results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>Risultato atteso:</p>
+<p>Expected output:</p>
 <pre><code translate="no" class="language-plaintext">101 0.0162 Vector search basics
 102 0.0161 Hybrid search with function chains
 103 0.0159 Multi-signal ranking patterns
 <button class="copy-code-btn"></button></code></pre>
-<p>Senza aggiustamenti di freschezza o popolarità, la RRF basata sul ranking riporta l’articolo <code translate="no">101</code> al primo posto poiché si classifica al primo posto nel percorso <code translate="no">title_vec</code>, a cui è assegnato un peso maggiore (<code translate="no">0.7</code>).</p>
-<p>Per gli intervalli completi dei parametri e i valori predefiniti per ogni strategia di " <code translate="no">merge</code> ", consultare <a href="/docs/it/function-chain-reference.md">il Riferimento alla catena di funzioni</a>.</p>
-<h2 id="Rescore-individual-sub-searches-at-L0-or-L1" class="common-anchor-header">Ricalcolare il punteggio delle singole sotto-ricerche a L0 o L1<button data-href="#Rescore-individual-sub-searches-at-L0-or-L1" class="anchor-icon" translate="no">
+<p>Without freshness or popularity adjustments, rank-based RRF puts article <code translate="no">101</code> back in first place because it ranks #1 in the higher-weighted <code translate="no">title_vec</code> path (<code translate="no">0.7</code>).</p>
+<p>For full parameter ranges and defaults for every <code translate="no">merge</code> strategy, see <a href="/docs/it/function-chain-reference.md">Function Chain Reference</a>.</p>
+<h2 id="Rescore-individual-sub-searches-at-L0-or-L1" class="common-anchor-header">Rescore individual sub-searches at L0 or L1<button data-href="#Rescore-individual-sub-searches-at-L0-or-L1" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -313,8 +310,8 @@ rrf_results = client.hybrid_search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Quando un percorso di richiamo necessita di una propria valutazione preliminare o di una selezione dei candidati prima della fusione, collegare una catena di " <code translate="no">L0_RERANK</code> " o " <code translate="no">L1_RERANK</code> " direttamente a quel <code translate="no">AnnSearchRequest</code>.</p>
-<p>L'esempio riportato di seguito integra <code translate="no">popularity</code> in <code translate="no">req_title</code> a <code translate="no">L0_RERANK</code> lasciando inalterato <code translate="no">req_body</code>, quindi fonde entrambi i percorsi a livello superiore <code translate="no">L2_RERANK</code> senza fasi di <code translate="no">map</code> successive alla fusione:</p>
+    </button></h2><p>When one recall path needs its own early scoring or candidate trimming before fusion, attach an <code translate="no">L0_RERANK</code> or <code translate="no">L1_RERANK</code> chain directly to that <code translate="no">AnnSearchRequest</code>.</p>
+<p>The example below folds <code translate="no">popularity</code> into <code translate="no">req_title</code> at <code translate="no">L0_RERANK</code> while leaving <code translate="no">req_body</code> unchanged, then fuses both paths at top-level <code translate="no">L2_RERANK</code> with no post-fusion <code translate="no">map</code> steps:</p>
 <pre><code translate="no" class="language-python"><span class="highlighted-comment-line">title_l0_chain = FunctionChain(FunctionChainStage.L0_RERANK, name=<span class="hljs-string">&quot;title_popularity_l0&quot;</span>).<span class="hljs-built_in">map</span>(</span>
 <span class="highlighted-comment-line">    <span class="hljs-string">&quot;$score&quot;</span>,</span>
 <span class="highlighted-comment-line">    fn.num_combine(</span>
@@ -351,14 +348,14 @@ sub_chain_results = client.hybrid_search(
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> sub_chain_results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>Risultato atteso:</p>
+<p>Expected output:</p>
 <pre><code translate="no" class="language-plaintext">102 0.8401 Hybrid search with function chains
 103 0.8174 Multi-signal ranking patterns
 104 0.8127 Production indexing checklist
 <button class="copy-code-btn"></button></code></pre>
-<p>Il punteggio <code translate="no">req_title</code> assegnato da <code translate="no">popularity</code> a L0 abbassa l'articolo <code translate="no">101</code> prima ancora che la fusione venga eseguita, facendolo uscire dalla top 3 senza aggiungere alcun operatore post-fusione <code translate="no">map</code>. Poiché in questo caso non viene applicato alcun decadimento di freschezza post-fusione, l'articolo <code translate="no">103</code> rimane davanti a <code translate="no">104</code>.</p>
-<p>Quando una catena di ricerca secondaria riscrive <code translate="no">$score</code>, Milvus conserva il punteggio riscritto nella fusione di primo livello anziché rinormalizzarlo come metrica di distanza non modificata. Le variabili intermedie create in una catena di ricerca secondaria non vengono trasferite ad altre ricerche secondarie né alla catena L2 di primo livello.</p>
-<h2 id="Clean-up" class="common-anchor-header">Pulizia<button data-href="#Clean-up" class="anchor-icon" translate="no">
+<p>Scoring <code translate="no">req_title</code> by <code translate="no">popularity</code> at L0 lowers article <code translate="no">101</code> before fusion even runs, dropping it out of the top three without adding any post-fusion <code translate="no">map</code> operator. Because no post-fusion freshness decay is applied here, article <code translate="no">103</code> stays ahead of <code translate="no">104</code>.</p>
+<p>When a sub-search chain rewrites <code translate="no">$score</code>, Milvus preserves the rewritten score into top-level fusion rather than re-normalizing it as an unmodified distance metric. Intermediate variables created in a sub-search chain do not carry over to other sub-searches or to the top-level L2 chain.</p>
+<h2 id="Clean-up" class="common-anchor-header">Clean up<button data-href="#Clean-up" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -373,10 +370,10 @@ sub_chain_results = client.hybrid_search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Eliminare la raccolta di campioni al termine:</p>
+    </button></h2><p>Drop the sample collection when finished:</p>
 <pre><code translate="no" class="language-python">client.drop_collection(collection_name)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Next-steps" class="common-anchor-header">Prossimi passi<button data-href="#Next-steps" class="anchor-icon" translate="no">
+<h2 id="Next-steps" class="common-anchor-header">Next steps<button data-href="#Next-steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -392,7 +389,7 @@ sub_chain_results = client.hybrid_search(
         ></path>
       </svg>
     </button></h2><ul>
-<li>Esaminare tutte le strategie di <code translate="no">merge</code>, le matrici di fase e i limiti nella <a href="/docs/it/function-chain-reference.md">Guida di riferimento alla catena di funzioni</a>.</li>
-<li>Scopri come assegnare un punteggio ai candidati con un modello addestrato a livello L0 in " <a href="/docs/it/rerank-with-xgboost.md">Rerank with XGBoost</a>".</li>
-<li>Confronta gli approcci e converti le pipeline autonome di " <code translate="no">WeightedRanker</code> " o " <code translate="no">RRFRanker</code> " in " <a href="/docs/it/choose-between-function-chain-and-rerank-functions.md">Scegli tra Function Chain e Rerank Functions</a>".</li>
+<li>Review all <code translate="no">merge</code> strategies, stage matrices, and limits in <a href="/docs/it/function-chain-reference.md">Function Chain Reference</a>.</li>
+<li>Learn how to score candidates with a trained model at L0 in <a href="/docs/it/rerank-with-xgboost.md">Rerank with XGBoost</a>.</li>
+<li>Compare approaches and convert standalone <code translate="no">WeightedRanker</code> or <code translate="no">RRFRanker</code> pipelines in <a href="/docs/it/choose-between-function-chain-and-rerank-functions.md">Choose Between Function Chain and Rerank Functions</a>.</li>
 </ul>

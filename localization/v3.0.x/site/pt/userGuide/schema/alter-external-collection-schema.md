@@ -1,12 +1,12 @@
 ---
 id: alter-external-collection-schema.md
-title: Alterar o esquema de uma coleção externaCompatible with Milvus 3.0.x
+title: Alter External Collection SchemaCompatible with Milvus 3.0.x
 summary: >-
-  Saiba como expor um campo adicional proveniente de uma fonte de dados externa
-  numa coleção externa já existente.
+  Learn how to expose an additional field from an external data source in an
+  existing external collection.
 beta: Milvus 3.0.x
 ---
-<h1 id="Alter-External-Collection-Schema" class="common-anchor-header">Alterar o esquema de uma coleção externa<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Alter-External-Collection-Schema" class="anchor-icon" translate="no">
+<h1 id="Alter-External-Collection-Schema" class="common-anchor-header">Alter External Collection Schema<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Alter-External-Collection-Schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -21,9 +21,9 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>As fontes de dados externas evoluem frequentemente após a criação de uma coleção externa. Por exemplo, uma tabela do «lakehouse» que já armazena embeddings pode vir a incluir posteriormente um novo campo escalar, como uma pontuação, uma categoria ou um carimbo de data/hora, que se pretenda apresentar nos resultados das consultas ou utilizar em filtros.</p>
-<p>Em vez de recriar a coleção externa ou copiar os dados de origem para o Milvus, adicione um campo do Milvus que corresponda ao campo existente na fonte de dados externa. Após adicionar o campo, atualize a coleção externa para que o novo campo possa ser utilizado em consultas e pesquisas.</p>
-<h2 id="Limits" class="common-anchor-header">Limites<button data-href="#Limits" class="anchor-icon" translate="no">
+    </button></h1><p>External data sources often evolve after you create an external collection. For example, a lakehouse table that already stores embeddings might later include a new scalar field, such as a score, category, or timestamp, that you want to return in query results or use in filters.</p>
+<p>Instead of recreating the external collection or copying the source data into Milvus, add a Milvus field that maps to the existing field in the external data source. After adding the field, refresh the external collection so the new field can be used in queries and searches.</p>
+<h2 id="Limits" class="common-anchor-header">Limits<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -39,13 +39,13 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><ul>
-<li>Atualmente, as coleções externas suportam a adição de campos após a criação. Outras alterações no esquema, tais como eliminar campos, renomear campos, alterar tipos de dados de campos, alterar dimensões vetoriais ou remapear um <code translate="no">external_field</code>, não são suportadas.</li>
-<li>Só é possível adicionar um campo que já exista na fonte de dados externa. Esta operação mapeia um campo externo existente para um campo do Milvus. Não cria um novo campo na fonte de dados externa nem preenche retroativamente os dados da fonte.</li>
-<li>A adição de campos « <code translate="no">SPARSE_FLOAT_VECTOR</code> » a uma coleção externa existente não é suportada.</li>
-<li>A adição de campos StructArray a uma coleção externa existente só é suportada em coleções que utilizem o formato <code translate="no">milvus-table</code>, a partir do Milvus 3.0.7. Pode adicionar um campo StructArray completo ou adicionar um subcampo a um campo StructArray existente. O campo já deve existir no esquema do instantâneo de origem. As coleções externas noutros formatos não suportam a adição de campos StructArray: defina-os no esquema da coleção ao criá-la. Para mais detalhes, consulte <a href="#Add-a-StructArray-field">Adicionar um campo StructArray</a>.</li>
-<li>Para campos StructArray existentes, a adição de um subcampo segue as mesmas regras que nas coleções geridas: utilize o caminho <code translate="no">structArray[subfield]</code> como nome do campo, declare o subcampo como nulo e mapeie-o para o elemento filho de origem com o mesmo nome. A renomeação de subcampos não é suportada.</li>
+<li>External collections currently support adding fields after creation. Other schema changes, such as dropping fields, renaming fields, changing field data types, changing vector dimensions, or remapping <code translate="no">external_field</code>, are not supported.</li>
+<li>You can only add a field that already exists in the external data source. This operation maps an existing external field to a Milvus field. It does not create a new field in the external data source or backfill source data.</li>
+<li>Adding <code translate="no">SPARSE_FLOAT_VECTOR</code> fields to an existing external collection is not supported.</li>
+<li>Adding StructArray fields to an existing external collection is supported only in collections that use the <code translate="no">milvus-table</code> format, starting in Milvus 3.0.7. You can add a whole StructArray field or add a subfield to an existing StructArray field. The field must already exist in the source snapshot schema. External collections in other formats do not support adding StructArray fields: define them in the collection schema when you create the collection. For details, see <a href="#Add-a-StructArray-field">Add a StructArray field</a>.</li>
+<li>For existing StructArray fields, adding a subfield follows the same rules as in managed collections: use the <code translate="no">structArray[subfield]</code> path as the field name, declare the subfield nullable, and map it to the source child with the same name. Subfield renaming is not supported.</li>
 </ul>
-<h2 id="Add-a-field" class="common-anchor-header">Adicionar um campo<button data-href="#Add-a-field" class="anchor-icon" translate="no">
+<h2 id="Add-a-field" class="common-anchor-header">Add a field<button data-href="#Add-a-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -60,9 +60,9 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Antes de adicionar um campo a uma coleção externa, verifique se o campo já existe na fonte de dados externa. Em seguida, chame ` <code translate="no">add_collection_field()</code> ` para expor esse campo no Milvus, definindo ` <code translate="no">external_field</code> ` como o nome do campo na fonte de dados externa. Defina ` <code translate="no">data_type</code> ` como o tipo de dados do Milvus que corresponde ao campo na fonte de dados externa. Por exemplo, se o campo mapeado armazenar valores de precisão dupla, utilize ` <code translate="no">DataType.DOUBLE</code>`.</p>
-<p>Ao contrário das coleções geridas, os valores do campo adicionado são lidos a partir da fonte de dados externa após atualizar a coleção externa.</p>
-<h3 id="Add-a-scalar-field" class="common-anchor-header">Adicionar um campo escalar<button data-href="#Add-a-scalar-field" class="anchor-icon" translate="no">
+    </button></h2><p>Before adding a field to an external collection, verify that the field already exists in the external data source. Then call <code translate="no">add_collection_field()</code> to expose that field in Milvus by setting <code translate="no">external_field</code> to the field name in the external data source. Set <code translate="no">data_type</code> to the Milvus data type that matches the field in the external data source. For example, if the mapped field stores double-precision values, use <code translate="no">DataType.DOUBLE</code>.</p>
+<p>Unlike managed collections, values for the added field are read from the external data source after you refresh the external collection.</p>
+<h3 id="Add-a-scalar-field" class="common-anchor-header">Add a scalar field<button data-href="#Add-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -77,16 +77,16 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Utilize <code translate="no">add_collection_field()</code> para adicionar um campo escalar quando pretender devolver o campo nos resultados da consulta ou utilizá-lo em filtros. O exemplo seguinte adiciona um campo <code translate="no">score</code> que é mapeado para o campo <code translate="no">score</code> na fonte de dados externa.</p>
+    </button></h3><p>Use <code translate="no">add_collection_field()</code> to add a scalar field when you want to return the field in query results or use it in filters. The following example adds a <code translate="no">score</code> field that maps to the <code translate="no">score</code> field in the external data source.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 ```python
 from pymilvus import DataType, MilvusClient
@@ -99,7 +99,7 @@ collection_name="product_embeddings",
 field_name="score",
 data_type=DataType.DOUBLE,
 nullable=True,
-# destacar a linha seguinte
+# highlight-next-line
 external_field="score",
 )</p>
 <pre><code translate="no">
@@ -167,8 +167,8 @@ client.<span class="hljs-title function_ invoke__">add_collection_field</span>(
 <span class="hljs-comment"># POST /v2/vectordb/collections/struct_fields/add instead. See</span>
 <span class="hljs-comment"># Add a StructArray field for details.</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Neste exemplo, « <code translate="no">score</code> » é o nome do campo no Milvus e « <code translate="no">external_field=&quot;score&quot;</code> » mapeia-o para o campo « <code translate="no">score</code> » na fonte de dados externa. Defina « <code translate="no">nullable=True</code> », uma vez que o campo é adicionado depois de a coleção já ter sido criada.</p>
-<h3 id="Add-a-vector-field" class="common-anchor-header">Adicionar um campo vetorial<button data-href="#Add-a-vector-field" class="anchor-icon" translate="no">
+<p>In this example, <code translate="no">score</code> is the Milvus field name and <code translate="no">external_field=&quot;score&quot;</code> maps it to the <code translate="no">score</code> field in the external data source. Set <code translate="no">nullable=True</code> because the field is added after the collection has already been created.</p>
+<h3 id="Add-a-vector-field" class="common-anchor-header">Add a vector field<button data-href="#Add-a-vector-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -183,17 +183,17 @@ client.<span class="hljs-title function_ invoke__">add_collection_field</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Também é possível adicionar um campo vetorial se a fonte de dados externa já contiver os valores vetoriais. Defina o vetor <code translate="no">data_type</code> e <code translate="no">dim</code> de forma a corresponderem ao campo vetorial na fonte de dados externa.</p>
-<p>O exemplo seguinte adiciona um campo vetorial denso denominado <code translate="no">image_embedding_v2</code>.</p>
+    </button></h3><p>You can also add a vector field if the external data source already contains the vector values. Set the vector <code translate="no">data_type</code> and <code translate="no">dim</code> to match the vector field in the external data source.</p>
+<p>The following example adds a dense vector field named <code translate="no">image_embedding_v2</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 ```python
 client.add_collection_field(
@@ -252,16 +252,16 @@ client.add_collection_field(
 <span class="hljs-comment"># AlterCollectionSchema, which rejects external collections). This applies</span>
 <span class="hljs-comment"># to external collections in formats other than milvus-table.</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Se pretender efetuar uma pesquisa vetorial no campo vetorial adicionado, crie um índice para esse campo antes de atualizar a coleção externa.</p>
+<p>If you plan to run vector search on the added vector field, create an index for the field before refreshing the external collection.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 ```python
 index_params = client.prepare_index_params()
@@ -377,9 +377,9 @@ curl --request POST \
 }&#x27;</span> 
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Se a coleção externa estiver carregada, descarregue-a e volte a carregá-la após a atualização estar concluída, para que o campo adicionado passe a estar disponível para consulta.</p>
+<p>If the external collection is loaded, release and reload it after the refresh completes so the added field becomes queryable.</p>
 </div>
-<h2 id="Add-a-StructArray-field" class="common-anchor-header">Adicionar um campo StructArray<button data-href="#Add-a-StructArray-field" class="anchor-icon" translate="no">
+<h2 id="Add-a-StructArray-field" class="common-anchor-header">Add a StructArray field<button data-href="#Add-a-StructArray-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -394,15 +394,15 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Numa coleção externa do tipo « <code translate="no">milvus-table</code> », é possível adicionar campos «StructArray» após a criação, a partir da versão 3.0.7 do Milvus. Estão disponíveis duas operações:</p>
+    </button></h2><p>In a <code translate="no">milvus-table</code> external collection, you can add StructArray fields after creation, starting in Milvus 3.0.7. Two operations are available:</p>
 <ul>
-<li><strong>Adicione um campo StructArray completo</strong>, mapeando-o para um campo StructArray no esquema do instantâneo de origem através de « <code translate="no">external_field</code> ».</li>
-<li><strong>Adicionar um subcampo a um campo StructArray existente</strong>, utilizando o caminho <code translate="no">structArray[subfield]</code> como nome do campo. O subcampo é mapeado para o elemento filho de origem com o mesmo nome e deve ser nulo.</li>
+<li><strong>Add a whole StructArray field</strong> by mapping it to a StructArray field in the source snapshot schema through <code translate="no">external_field</code>.</li>
+<li><strong>Add a subfield to an existing StructArray field</strong> by using the <code translate="no">structArray[subfield]</code> path as the field name. The subfield maps to the source child with the same name and must be nullable.</li>
 </ul>
-<p>O campo que adicionar deve já existir no esquema do instantâneo de origem. Após a adição do campo, atualize a coleção externa e, em seguida, liberte-a e recarregue-a, conforme descrito acima.</p>
-<p>O exemplo seguinte adiciona um campo StructArray completo denominado « <code translate="no">extra</code> », que é mapeado para o campo « <code translate="no">extra</code> » no instantâneo de origem.</p>
+<p>The field you add must already exist in the source snapshot schema. After the field is added, refresh the external collection and release and reload it, as described above.</p>
+<p>The following example adds a whole StructArray field named <code translate="no">extra</code> that maps to the <code translate="no">extra</code> field in the source snapshot.</p>
 <div class="multipleCode">
-   <a href="#bash">cURL</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-bash">curl --request POST \
 --url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/collections/struct_fields/add&quot;</span> \
@@ -422,9 +422,9 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>O exemplo seguinte adiciona um subcampo « <code translate="no">tag</code> » ao campo « <code translate="no">metadata</code> » do StructArray já existente.</p>
+<p>The following example adds a <code translate="no">tag</code> subfield to the existing <code translate="no">metadata</code> StructArray field.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
+    <a href="#python">Python</a>
 </div>
 <pre><code translate="no" class="language-python">client.add_collection_field(
     collection_name=<span class="hljs-string">&quot;snapshot_external_collection&quot;</span>,
@@ -434,4 +434,4 @@ curl --request POST \
     nullable=<span class="hljs-literal">True</span>,
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Para formatos de « <code translate="no">external_source</code> » que não sejam « <code translate="no">milvus-table</code> », não é suportada a adição de campos ou subcampos «StructArray» a uma coleção externa existente. Defina os campos «StructArray» no esquema da coleção quando criar a coleção. Para mais detalhes, consulte <a href="/docs/pt/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">«Utilizar um campo StructArray numa coleção externa</a>».</p>
+<p>For <code translate="no">external_source</code> formats other than <code translate="no">milvus-table</code>, adding StructArray fields or subfields to an existing external collection is not supported. Define StructArray fields in the collection schema when you create the collection. For details, see <a href="/docs/pt/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">Use a StructArray field in an external collection</a>.</p>

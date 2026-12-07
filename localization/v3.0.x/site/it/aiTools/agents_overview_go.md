@@ -1,10 +1,9 @@
 ---
 id: agents_overview_go.md
-title: AGENTS.md per Milvus (Go)
+title: AGENTS.md for Milvus (Go)
 summary: >-
-  Regole e modelli per agenti di programmazione basati sull'intelligenza
-  artificiale che generano, revisionano o eseguono il debug del codice del
-  database vettoriale Milvus utilizzando l'SDK Go.
+  Rules and patterns for AI coding agents that generate, review, or debug Milvus
+  vector database code using the Go SDK.
 ---
 <h1 id="AGENTSmd-Go" class="common-anchor-header">AGENTS.md (Go)<button data-href="#AGENTSmd-Go" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -21,8 +20,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus è un database vettoriale open source per la ricerca per somiglianza, la ricerca ibrida e il RAG. In Go, è possibile interagire con esso tramite il pacchetto <code translate="no">milvusclient</code> del modulo <code translate="no">github.com/milvus-io/milvus/client/v3</code>. Copia il prompt completo riportato di seguito nel tuo strumento di IA per applicare automaticamente queste regole. Per prompt dettagliati specifici per ogni attività, consulta <a href="/docs/it/milvus_for_agents.md">la sezione Prompt IA</a>.</p>
-<h2 id="How-to-use-this-prompt" class="common-anchor-header">Come utilizzare questo prompt<button data-href="#How-to-use-this-prompt" class="anchor-icon" translate="no">
+    </button></h1><p>Milvus is an open-source vector database for similarity search, hybrid search, and RAG. In Go, you interact with it through the <code translate="no">milvusclient</code> package of the <code translate="no">github.com/milvus-io/milvus/client/v3</code> module. Copy the full prompt below into your AI tool to apply these rules automatically. For detailed task-specific prompts, see <a href="/docs/it/milvus_for_agents.md">AI Prompts</a>.</p>
+<h2 id="How-to-use-this-prompt" class="common-anchor-header">How to use this prompt<button data-href="#How-to-use-this-prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -38,12 +37,12 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ol>
-<li><strong>Copia</strong> il prompt completo dalla sezione " <a href="#full-prompt">Prompt completo</a> " qui sotto.</li>
-<li><strong>Salvatelo</strong> nella posizione prevista dal vostro strumento di IA — consultate la <a href="/docs/it/milvus_for_agents.md">tabella dell’ambiente</a> per i dettagli sul posizionamento.</li>
-<li>Il tuo assistente AI applicherà automaticamente queste regole durante la generazione o la revisione del codice Milvus.</li>
+<li><strong>Copy</strong> the full prompt from the <a href="#full-prompt">Full prompt</a> section below.</li>
+<li><strong>Save</strong> it to the location your AI tool expects — see the <a href="/docs/it/milvus_for_agents.md">environment table</a> for placement details.</li>
+<li>Your AI assistant will automatically apply these rules when generating or reviewing Milvus code.</li>
 </ol>
-<p>Per gli utenti <strong>di Cursor</strong>: copia il prompt dalla sezione " <a href="#full-prompt">Prompt completo</a> " e salvalo in ` <code translate="no">.cursor/rules/</code> ` all’interno del tuo progetto.</p>
-<h2 id="Full-prompt" class="common-anchor-header">Prompt completo<button data-href="#Full-prompt" class="anchor-icon" translate="no">
+<p>For <strong>Cursor</strong> users: copy the prompt from the <a href="#full-prompt">Full prompt</a> section and save it under <code translate="no">.cursor/rules/</code> in your project.</p>
+<h2 id="Full-prompt" class="common-anchor-header">Full prompt<button data-href="#Full-prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

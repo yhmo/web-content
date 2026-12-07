@@ -1,12 +1,11 @@
 ---
 id: rbac.md
-title: Spiegazione dell'RBAC
+title: RBAC Explained
 summary: >-
-  Il modello RBAC (Role-Based Access Control, controllo degli accessi basato sui
-  ruoli) regola le operazioni che gli utenti possono eseguire a livello di
-  raccolta, database e istanza in base ai ruoli.
+  RBAC (Role-Based Access Control) controls the operations users can perform at
+  the collection, database, and instance levels based on roles.
 ---
-<h1 id="RBAC-Explained" class="common-anchor-header">Spiegazione dell'RBAC<button data-href="#RBAC-Explained" class="anchor-icon" translate="no">
+<h1 id="RBAC-Explained" class="common-anchor-header">RBAC Explained<button data-href="#RBAC-Explained" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -21,10 +20,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>L'RBAC (Role-Based Access Control, controllo degli accessi basato sui ruoli) è un metodo di controllo degli accessi basato sui ruoli. Con l'RBAC è possibile controllare con precisione le operazioni che gli utenti possono eseguire a livello di raccolta, database e istanza, migliorando la sicurezza dei dati.</p>
-<p>A differenza dei modelli tradizionali di controllo degli accessi degli utenti, l’RBAC introduce il concetto di <strong>ruolo</strong>. Nel modello RBAC, si  concedono privilegi ai ruoli e poi si assegnano tali ruoli agli utenti. In questo modo gli utenti possono ottenere i privilegi.</p>
-<p>Il modello RBAC può migliorare l’efficienza della gestione del controllo degli accessi. Ad esempio, se più utenti necessitano dello stesso insieme di privilegi, non è necessario impostare manualmente i privilegi per ciascun utente. È invece possibile creare un ruolo e assegnarlo agli utenti. Se si desidera modificare i privilegi di questi utenti, è sufficiente modificare i privilegi del ruolo e la modifica verrà applicata a tutti gli utenti con quel ruolo.</p>
-<h2 id="RBAC-key-concepts" class="common-anchor-header">Concetti chiave dell’RBAC<button data-href="#RBAC-key-concepts" class="anchor-icon" translate="no">
+    </button></h1><p>RBAC (Role-Based Access Control) is an access control method based on roles. With RBAC, you can finely control the operations users can perform at the collection, database, and instance levels, enhancing data security.</p>
+<p>Unlike traditional user access control models, RBAC introduces the concept of <strong>roles</strong>. In the RBAC model, you  grant privileges to roles and then grant those roles to users. Then users can obtain privileges.</p>
+<p>The RBAC model can improve the efficiency of access control management. For example, if multiple users require the same set of privileges, you do not need to manually set the privileges for each user. Instead, you can create a role and assign the role to users. If you want to adjust the privileges of these users, you can just adjust the role privileges and the modification will be applied to all users with this role.</p>
+<h2 id="RBAC-key-concepts" class="common-anchor-header">RBAC key concepts<button data-href="#RBAC-key-concepts" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -39,21 +38,21 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/users-roles-privileges.png" alt="Users Roles Privileges" class="doc-image" id="users-roles-privileges" /> 
-   <span>Utenti Ruoli Privilegi</span>
-  
- </span></p>
-<p>Il modello RBAC si compone di cinque elementi principali.</p>
+    </button></h2><p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/users-roles-privileges.png" alt="Users Roles Privileges" class="doc-image" id="users-roles-privileges" />
+    <span>Users Roles Privileges</span>
+  </span>
+</p>
+<p>There are five major components in the RBAC model.</p>
 <ul>
-<li><p><strong>Risorsa:</strong> l’entità a cui è possibile accedere. In Milvus esistono tre livelli di risorse: istanza, database e raccolta.</p></li>
-<li><p><strong>Privilegio:</strong> l’autorizzazione a eseguire determinate operazioni sulle risorse di Milvus (ad es. creare collezioni, inserire dati, ecc.).</p></li>
-<li><p><strong>Gruppo di privilegi:</strong> un insieme di più privilegi.</p></li>
-<li><p><strong>Ruolo:</strong> un ruolo è costituito da due parti: privilegi e risorse. I privilegi definiscono il tipo di operazioni che un ruolo può eseguire, mentre le risorse definiscono le risorse di destinazione su cui è possibile eseguire tali operazioni. Ad esempio, il ruolo di amministratore del database può eseguire operazioni di lettura, scrittura e gestione su determinati database.</p></li>
-<li><p><strong>Utente:</strong> un utente è una persona che utilizza Milvus. Ogni utente possiede un ID univoco e gli viene assegnato uno o più ruoli.</p></li>
+<li><p><strong>Resource:</strong> The resource entity that can be accessed. There are three levels of resources in Milvus - instance, database, and collection.</p></li>
+<li><p><strong>Privilege:</strong> The permission to perform certain operations on Milvus resources (eg. create collections, insert data, etc).</p></li>
+<li><p><strong>Privilege group:</strong> A group of multiple privileges.</p></li>
+<li><p><strong>Role:</strong> A role consists of two parts-privileges and resources. Privileges define the type of operations that a role can perform while resources define the target resources that the operations can be performed on. For example, the database administrator role can perform read, write, and manage operations on certain databases.</p></li>
+<li><p><strong>User:</strong> A user is someone who uses Milvus. Each user has a unique ID and is granted a role or multiple roles.</p></li>
 </ul>
-<h2 id="Procedures" class="common-anchor-header">Procedure<button data-href="#Procedures" class="anchor-icon" translate="no">
+<h2 id="Procedures" class="common-anchor-header">Procedures<button data-href="#Procedures" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -68,11 +67,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Per implementare il controllo degli accessi tramite RBAC, è necessario seguire i passaggi riportati di seguito:</p>
+    </button></h2><p>To achieve access control via RBAC, you need to follow the steps below:</p>
 <ol>
-<li><p><strong><a href="/docs/it/users_and_roles.md#Create-a-user">Creare un utente</a></strong>: oltre all’utente predefinito <code translate="no">root</code> in Milvus, è possibile creare nuovi utenti e impostare password per garantire la sicurezza dei dati.</p></li>
-<li><p><strong><a href="/docs/it/users_and_roles.md#Create-a-role">Creare un ruolo</a></strong>: è possibile creare ruoli personalizzati in base alle proprie esigenze. Le funzionalità specifiche di un ruolo sono determinate dai suoi privilegi.</p></li>
-<li><p><strong><a href="/docs/it/privilege_group.md">Creare un gruppo di privilegi</a></strong>: combinare più privilegi in un unico gruppo di privilegi per semplificare il processo di assegnazione dei privilegi a un ruolo.</p></li>
-<li><p><strong><a href="/docs/it/grant_privileges.md">Assegnare privilegi o gruppi di privilegi a un ruolo</a></strong>: definire le funzionalità di un ruolo assegnandogli privilegi o gruppi di privilegi.</p></li>
-<li><p><strong><a href="/docs/it/grant_roles.md">Assegnare ruoli agli utenti</a></strong>: assegnare ruoli con determinati privilegi agli utenti in modo che questi possano disporre dei privilegi di un ruolo. Un singolo ruolo può essere assegnato a più utenti.</p></li>
+<li><p><strong><a href="/docs/it/users_and_roles.md#Create-a-user">Create a user</a></strong>: In addition to the default user <code translate="no">root</code> in Milvus, you can create new users and set passwords to protect data security.</p></li>
+<li><p><strong><a href="/docs/it/users_and_roles.md#Create-a-role">Create a role</a></strong>: You can create customized roles based on your needs. The specific capabilities of a role are determined by its privileges.</p></li>
+<li><p><strong><a href="/docs/it/privilege_group.md">Create a privilege group</a></strong>: Combine multiple privileges into one privilege group to streamline the process of granting privileges to a role.</p></li>
+<li><p><strong><a href="/docs/it/grant_privileges.md">Grant privileges or privilege groups to a role</a></strong>: Define the capabilities of a role be granting privileges or privilege groups to this role.</p></li>
+<li><p><strong><a href="/docs/it/grant_roles.md">Grant roles to users</a></strong>: Grant roles with certain privileges to users so that users can have the privileges of a role. A single role can be granted to multiple users.</p></li>
 </ol>

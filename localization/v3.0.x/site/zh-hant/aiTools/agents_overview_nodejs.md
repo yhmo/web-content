@@ -1,7 +1,9 @@
 ---
 id: agents_overview_nodejs.md
-title: Milvus 的 AGENTS.md（Node.js）
-summary: 適用於使用 Node.js SDK 來生成、審查或除錯 Milvus 向量資料庫程式碼的人工智慧編碼代理程式之規則與模式。
+title: AGENTS.md for Milvus (Node.js)
+summary: >-
+  Rules and patterns for AI coding agents that generate, review, or debug Milvus
+  vector database code using the Node.js SDK.
 ---
 <h1 id="AGENTSmd-Nodejs" class="common-anchor-header">AGENTS.md (Node.js)<button data-href="#AGENTSmd-Nodejs" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -18,8 +20,8 @@ summary: 適用於使用 Node.js SDK 來生成、審查或除錯 Milvus 向量�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus 是一個用於相似性搜尋、混合搜尋及 RAG 的開源向量資料庫。在 JavaScript 或 TypeScript 中，您可以透過<code translate="no">@zilliz/milvus2-sdk-node</code> 套件中的<code translate="no">MilvusClient</code> 與其互動。請將下方的完整提示語複製到您的 AI 工具中，以自動套用這些規則。有關詳細的特定任務提示語，請參閱<a href="/docs/zh-hant/milvus_for_agents.md">AI 提示語</a>。</p>
-<h2 id="How-to-use-this-prompt" class="common-anchor-header">如何使用此提示語<button data-href="#How-to-use-this-prompt" class="anchor-icon" translate="no">
+    </button></h1><p>Milvus is an open-source vector database for similarity search, hybrid search, and RAG. In JavaScript or TypeScript, you interact with it through <code translate="no">MilvusClient</code> from the <code translate="no">@zilliz/milvus2-sdk-node</code> package. Copy the full prompt below into your AI tool to apply these rules automatically. For detailed task-specific prompts, see <a href="/docs/zh-hant/milvus_for_agents.md">AI Prompts</a>.</p>
+<h2 id="How-to-use-this-prompt" class="common-anchor-header">How to use this prompt<button data-href="#How-to-use-this-prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -35,12 +37,12 @@ summary: 適用於使用 Node.js SDK 來生成、審查或除錯 Milvus 向量�
         ></path>
       </svg>
     </button></h2><ol>
-<li>請從下方的「完整<a href="#full-prompt">提示</a>」區段<strong>複製</strong> <a href="#full-prompt">完整的提示</a>。</li>
-<li><strong>將</strong>其<strong>儲存</strong>至您的 AI 工具所預期的位置 — 請參閱<a href="/docs/zh-hant/milvus_for_agents.md">環境表</a>以了解放置細節。</li>
-<li>您的 AI 助理在生成或審查 Milvus 程式碼時，將會自動套用這些規則。</li>
+<li><strong>Copy</strong> the full prompt from the <a href="#full-prompt">Full prompt</a> section below.</li>
+<li><strong>Save</strong> it to the location your AI tool expects — see the <a href="/docs/zh-hant/milvus_for_agents.md">environment table</a> for placement details.</li>
+<li>Your AI assistant will automatically apply these rules when generating or reviewing Milvus code.</li>
 </ol>
-<p>針對<strong>Cursor</strong>使用者：請從「<a href="#full-prompt">完整提示</a>」區段複製提示，並將其儲存至專案中的 `<code translate="no">.cursor/rules/</code> ` 目錄下。</p>
-<h2 id="Full-prompt" class="common-anchor-header">完整提示語<button data-href="#Full-prompt" class="anchor-icon" translate="no">
+<p>For <strong>Cursor</strong> users: copy the prompt from the <a href="#full-prompt">Full prompt</a> section and save it under <code translate="no">.cursor/rules/</code> in your project.</p>
+<h2 id="Full-prompt" class="common-anchor-header">Full prompt<button data-href="#Full-prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

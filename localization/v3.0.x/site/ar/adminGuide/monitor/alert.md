@@ -1,10 +1,10 @@
 ---
 id: alert.md
-title: إنشاء تنبيه
+title: Create an alert
 related_key: monitor and alert.
-summary: تعرف على كيفية إنشاء تنبيه لخدمات Milvus في Grafana.
+summary: Learn how to create an alert for Milvus services in Grafana.
 ---
-<h1 id="Create-an-Alert-for-Milvus-Services" class="common-anchor-header">إنشاء تنبيه لخدمات Milvus<button data-href="#Create-an-Alert-for-Milvus-Services" class="anchor-icon" translate="no">
+<h1 id="Create-an-Alert-for-Milvus-Services" class="common-anchor-header">Create an Alert for Milvus Services<button data-href="#Create-an-Alert-for-Milvus-Services" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,10 +19,10 @@ summary: تعرف على كيفية إنشاء تنبيه لخدمات Milvus ف
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>يقدم هذا الموضوع آلية التنبيهات لخدمات Milvus ويشرح سبب إنشاء التنبيهات في Milvus ومتى وكيف يتم ذلك.</p>
-<p>من خلال إنشاء التنبيهات، يمكنك تلقي إشعارات عندما تتجاوز قيمة مقياس معين الحد الذي حددته مسبقًا.</p>
-<p>على سبيل المثال، يمكنك إنشاء تنبيه وتعيين 80 ميغابايت كحد أقصى لاستخدام الذاكرة من قبل مكونات Milvus. إذا تجاوز الاستخدام الفعلي الرقم المحدد مسبقًا، فستتلقى تنبيهات تذكرك بأن استخدام الذاكرة من قبل مكونات Milvus يتجاوز 80 ميغابايت. عند تلقي التنبيه، يمكنك بعد ذلك تعديل تخصيص الموارد وفقًا لذلك وفي الوقت المناسب لضمان توفر الخدمة.</p>
-<h2 id="Scenarios-for-creating-alerts" class="common-anchor-header">سيناريوهات إنشاء التنبيهات<button data-href="#Scenarios-for-creating-alerts" class="anchor-icon" translate="no">
+    </button></h1><p>This topic introduces the alert mechanism for Milvus services and explains why, when, and how to create alerts in Milvus.</p>
+<p>By creating alerts, you can receive notifications when the value of a specific metric exceeds the threshold you have predefined.</p>
+<p>For example, you create an alert and set 80 MB as the maximum value for memory usage by Milvus components. If the actual usage exceeds the predefined number, you will receive alerts reminding you that the memory usage by Milvus component surpasses 80 MB. Upon the alert, you can then adjust the allocation of resources accordingly and timely to ensure service availability.</p>
+<h2 id="Scenarios-for-creating-alerts" class="common-anchor-header">Scenarios for creating alerts<button data-href="#Scenarios-for-creating-alerts" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -37,26 +37,26 @@ summary: تعرف على كيفية إنشاء تنبيه لخدمات Milvus ف
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>فيما يلي بعض السيناريوهات الشائعة التي تحتاج فيها إلى إنشاء تنبيه.</p>
+    </button></h2><p>Below are some common scenarios where you need to create an alert for.</p>
 <ul>
-<li>استخدام وحدة المعالجة المركزية (CPU) أو الذاكرة من قبل مكونات Milvus مرتفع جدًا.</li>
-<li>تقل مساحة القرص المتوفرة في بودات مكونات Milvus.</li>
-<li>تتم إعادة تشغيل حاويات مكونات Milvus بشكل متكرر للغاية.</li>
+<li>CPU or memory usage by Milvus components is too high.</li>
+<li>Milvus component pods are running low on disk space.</li>
+<li>Milvus component pods are restarting too frequently.</li>
 </ul>
-<p>المقاييس التالية متاحة لتكوين التنبيهات:</p>
+<p>The following metrics are available for alerting configuration:</p>
 <table>
 <thead>
-<tr><th>المقياس</th><th>الوصف</th><th>وحدة القياس</th></tr>
+<tr><th>Metric</th><th>Description</th><th>Unit of measure</th></tr>
 </thead>
 <tbody>
-<tr><td>استخدام وحدة المعالجة المركزية</td><td>استخدام وحدة المعالجة المركزية (CPU) من قبل مكونات Milvus، والذي يُشار إليه بوقت تشغيل وحدة المعالجة المركزية (CPU).</td><td>ثانية</td></tr>
-<tr><td>الذاكرة</td><td>موارد الذاكرة التي تستهلكها مكونات Milvus.</td><td>ميجابايت</td></tr>
-<tr><td>غوروتينات</td><td>الأنشطة التي يتم تنفيذها بشكل متزامن بلغة GO.</td><td>/</td></tr>
-<tr><td>خيوط نظام التشغيل</td><td>الخيوط، أو العمليات الخفيفة في نظام التشغيل.</td><td>/</td></tr>
-<tr><td>مؤشرات الملفات المفتوحة للعمليات</td><td>العدد الحالي لموصِّفات الملفات المستخدمة.</td><td>/</td></tr>
+<tr><td>CPU Usage</td><td>CPU usage by Milvus components that is indicated by the running time of CPU.</td><td>Second</td></tr>
+<tr><td>Memory</td><td>Memory resources consumed by Milvus components.</td><td>MB</td></tr>
+<tr><td>Goroutines</td><td>Concurrent executing activities in GO language.</td><td>/</td></tr>
+<tr><td>OS Threads</td><td>Threads, or lightweight processes in an operating system.</td><td>/</td></tr>
+<tr><td>Process Opened Fds</td><td>The current number of used file descriptors.</td><td>/</td></tr>
 </tbody>
 </table>
-<h2 id="Set-up-alerts" class="common-anchor-header">إعداد التنبيهات<button data-href="#Set-up-alerts" class="anchor-icon" translate="no">
+<h2 id="Set-up-alerts" class="common-anchor-header">Set up alerts<button data-href="#Set-up-alerts" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -71,8 +71,8 @@ summary: تعرف على كيفية إنشاء تنبيه لخدمات Milvus ف
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يستند هذا الدليل إلى مثال إنشاء تنبيه لاستخدام الذاكرة لمكونات Milvus. لإنشاء أنواع أخرى من التنبيهات، يرجى تعديل الأوامر وفقًا لذلك. إذا واجهت أي مشاكل أثناء العملية، فلا تتردد في طرح سؤالك في <a href="https://discuss.milvus.io/">منتدى Milvus</a> أو بدء مناقشة على <a href="https://discord.com/invite/8uyFbECzPX">Discord</a>.</p>
-<h3 id="Prerequisites" class="common-anchor-header">المتطلبات<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+    </button></h2><p>This guide takes the example of creating an alert for the memory usage of Milvus components. To create other types of alerts, please adjust your commands accordingly. If you encounter any problems during the process, feel free to ask in the <a href="https://discuss.milvus.io/">Milvus forum</a> or initiate a discussion on <a href="https://discord.com/invite/8uyFbECzPX">Discord</a>.</p>
+<h3 id="Prerequisites" class="common-anchor-header">Prerequisites<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -87,8 +87,8 @@ summary: تعرف على كيفية إنشاء تنبيه لخدمات Milvus ف
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يفترض هذا البرنامج التعليمي أن Grafana مثبت ومهيأ لديك. إذا لم يكن الأمر كذلك، نوصي بقراءة <a href="/docs/ar/monitor.md">دليل المراقبة</a>.</p>
-<h3 id="1-Add-a-new-query" class="common-anchor-header">1. إضافة استعلام جديد<button data-href="#1-Add-a-new-query" class="anchor-icon" translate="no">
+    </button></h3><p>This tutorial assumes that you have Grafana installed and configured. If not, we recommend reading the <a href="/docs/ar/monitor.md">monitoring guide</a>.</p>
+<h3 id="1-Add-a-new-query" class="common-anchor-header">1. Add a new query<button data-href="#1-Add-a-new-query" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -103,14 +103,14 @@ summary: تعرف على كيفية إنشاء تنبيه لخدمات Milvus ف
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>لإضافة تنبيه لاستخدام الذاكرة لمكونات Milvus، قم بتحرير لوحة الذاكرة (Memory). ثم أضف استعلامًا جديدًا بالمقياس التالي: <code translate="no">process_resident_memory_bytes{app_kubernetes_io_name=&quot;milvus&quot;, app_kubernetes_io_instance=~&quot;my-release&quot;, namespace=&quot;default&quot;}</code></p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/alert_metric.png" alt="Alert_metric" class="doc-image" id="alert_metric" /> 
-   <span>Alert_metric</span>
-  
- </span></p>
-<h3 id="2-Save-the-dashboard" class="common-anchor-header">2. احفظ لوحة المعلومات<button data-href="#2-Save-the-dashboard" class="anchor-icon" translate="no">
+    </button></h3><p>To add an alert for the memory usage of Milvus components, edit the Memory panel. Then, add a new query with the metric: <code translate="no">process_resident_memory_bytes{app_kubernetes_io_name=&quot;milvus&quot;, app_kubernetes_io_instance=~&quot;my-release&quot;, namespace=&quot;default&quot;}</code></p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/alert_metric.png" alt="Alert_metric" class="doc-image" id="alert_metric" />
+    <span>Alert_metric</span>
+  </span>
+</p>
+<h3 id="2-Save-the-dashboard" class="common-anchor-header">2. Save the dashboard<button data-href="#2-Save-the-dashboard" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -125,21 +125,21 @@ summary: تعرف على كيفية إنشاء تنبيه لخدمات Milvus ف
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>احفظ لوحة المعلومات، وانتظر بضع دقائق حتى تظهر التنبيهات.</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/alert_dashboard.png" alt="Alert_dashboard" class="doc-image" id="alert_dashboard" /> 
-   <span>Alert_dashboard</span>
-  
- </span></p>
-<p>لا يدعم استعلام التنبيه في Grafana متغيرات القوالب. لذلك، يجب إضافة استعلام ثانٍ بدون أي متغيرات قوالب في التسميات. يُسمى الاستعلام الثاني «A» افتراضيًا. يمكنك إعادة تسميته بالنقر فوق القائمة المنسدلة.</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/alert_query.png" alt="Alert_query" class="doc-image" id="alert_query" /> 
-   <span>استعلام_التنبيه</span>
-  
- </span></p>
-<h3 id="3-Add-alert-notifications" class="common-anchor-header">3. إضافة إخطارات التنبيهات<button data-href="#3-Add-alert-notifications" class="anchor-icon" translate="no">
+    </button></h3><p>Save the dashboard, and wait for a few minutes to see the alert.</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/alert_dashboard.png" alt="Alert_dashboard" class="doc-image" id="alert_dashboard" />
+    <span>Alert_dashboard</span>
+  </span>
+</p>
+<p>Grafana alert query does not support template variables. Therefore, you should add a second query without any template variables in the labels. The second query is named as “A” by default. You can rename it by clicking on the dropdown.</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/alert_query.png" alt="Alert_query" class="doc-image" id="alert_query" />
+    <span>Alert_query</span>
+  </span>
+</p>
+<h3 id="3-Add-alert-notifications" class="common-anchor-header">3. Add alert notifications<button data-href="#3-Add-alert-notifications" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -154,28 +154,28 @@ summary: تعرف على كيفية إنشاء تنبيه لخدمات Milvus ف
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>لتلقي إشعارات التنبيهات، قم بإنشاء نقطة اتصال. في Grafana، انتقل إلى <strong>«Alerts &amp; IRM</strong> » &gt; <strong>«Alerting»</strong> &gt; <strong>«Notification configuration</strong>»، وحدد علامة التبويب <strong>«Contact points</strong> »، ثم انقر على <strong> «+ New contact point</strong>». بعد ذلك، في قسم <strong>«Configure notifications</strong> » الخاص بقاعدة التنبيه، حدد نقطة الاتصال، أو قم بتوجيه الإشعارات عبر سياسات الإشعارات.</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/alert_notification.png" alt="Alert_notification" class="doc-image" id="alert_notification" /> 
-   <span>Alert_notification</span>
-  
- </span></p>
-<p>إذا تم إنشاء التنبيه وتشغيله بنجاح، فستتلقى الإشعار كما هو موضح في لقطة الشاشة أدناه.</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/notification_message.png" alt="Notification_message" class="doc-image" id="notification_message" /> 
-   <span>رسالة_الإشعار</span>
-  
- </span></p>
-<p>لحذف تنبيه، انتقل إلى لوحة «التنبيهات» وانقر على زر الحذف.</p>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/delete_alert.png" alt="Delete_alert" class="doc-image" id="delete_alert" /> 
-   <span>حذف_التنبيه</span>
-  
- </span></p>
-<h2 id="Whats-next" class="common-anchor-header">الخطوة التالية<button data-href="#Whats-next" class="anchor-icon" translate="no">
+    </button></h3><p>To receive alert notifications, create a contact point. In Grafana, go to <strong>Alerts & IRM</strong> > <strong>Alerting</strong> > <strong>Notification configuration</strong>, select the <strong>Contact points</strong> tab, and click <strong>+ New contact point</strong>. Then, in the <strong>Configure notifications</strong> section of the alert rule, select the contact point, or route the notifications through notification policies.</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/alert_notification.png" alt="Alert_notification" class="doc-image" id="alert_notification" />
+    <span>Alert_notification</span>
+  </span>
+</p>
+<p>If the alert is successfully created and triggered, you will receive the notification as shown in the screenshot below.</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/notification_message.png" alt="Notification_message" class="doc-image" id="notification_message" />
+    <span>Notification_message</span>
+  </span>
+</p>
+<p>To delete an alert, go to the “Alert” panel and click the delete button.</p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/delete_alert.png" alt="Delete_alert" class="doc-image" id="delete_alert" />
+    <span>Delete_alert</span>
+  </span>
+</p>
+<h2 id="Whats-next" class="common-anchor-header">What’s next<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -191,17 +191,17 @@ summary: تعرف على كيفية إنشاء تنبيه لخدمات Milvus ف
         ></path>
       </svg>
     </button></h2><ul>
-<li>إذا كنت بحاجة إلى بدء مراقبة خدمات Milvus:
+<li>If you need to start monitoring services for Milvus:
 <ul>
-<li>اقرأ <a href="/docs/ar/monitor.md">دليل المراقبة</a></li>
-<li>تعرف على كيفية <a href="/docs/ar/visualize.md">عرض مقاييس المراقبة</a></li>
+<li>Read the <a href="/docs/ar/monitor.md">monitoring guide</a></li>
+<li>Learn how to <a href="/docs/ar/visualize.md">visualize monitoring metrics</a></li>
 </ul></li>
-<li>إذا كنت قد أنشأت تنبيهات لاستخدام الذاكرة من قبل مكونات Milvus:
+<li>If you have created alerts for memory usage by Milvus components:
 <ul>
-<li>تعرف على كيفية <a href="/docs/ar/allocate.md#standalone">تخصيص الموارد</a></li>
+<li>Learn how to <a href="/docs/ar/allocate.md#standalone">allocate resources</a></li>
 </ul></li>
-<li>إذا كنت تبحث عن معلومات حول كيفية توسيع نطاق مجموعة Milvus:
+<li>If you are looking for information about how to scale a Milvus cluster:
 <ul>
-<li>تعرف على <a href="/docs/ar/scaleout.md">كيفية توسيع نطاق مجموعة Milvus</a></li>
+<li>Learn <a href="/docs/ar/scaleout.md">scale a Milvus cluster</a></li>
 </ul></li>
 </ul>

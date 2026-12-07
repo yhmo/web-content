@@ -1,11 +1,11 @@
 ---
 id: configure_grafana_loki.md
-title: Mengonfigurasi Grafana Loki
+title: Configure Grafana Loki
 summary: >-
-  Topik ini menjelaskan cara mengumpulkan log menggunakan Loki dan melakukan
-  kueri terhadap log pada kluster Milvus menggunakan Grafana.
+  This topic describes how to collect logs using Loki and query logs for a
+  Milvus cluster using Grafana.
 ---
-<h1 id="Configure-Grafana-Loki" class="common-anchor-header">Mengonfigurasi Grafana Loki<button data-href="#Configure-Grafana-Loki" class="anchor-icon" translate="no">
+<h1 id="Configure-Grafana-Loki" class="common-anchor-header">Configure Grafana Loki<button data-href="#Configure-Grafana-Loki" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,16 +20,16 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Panduan ini memberikan petunjuk tentang cara mengonfigurasi Loki untuk mengumpulkan log dan Grafana untuk menelusuri serta menampilkan log pada kluster Milvus.</p>
-<p>Dalam panduan ini, Anda akan mempelajari cara:</p>
+    </button></h1><p>This guide provides instructions on how to configure Loki to collect logs and Grafana to query and display logs for a Milvus cluster.</p>
+<p>In this guide, you will learn how to:</p>
 <ul>
-<li>Menerapkan <a href="https://grafana.com/docs/loki/latest/get-started/overview/">Loki</a> dan <a href="https://grafana.com/docs/alloy/latest/">Alloy</a> pada kluster Milvus menggunakan Helm.</li>
-<li>Mengonfigurasi penyimpanan objek untuk Loki.</li>
-<li>Mencari log menggunakan Grafana.</li>
+<li>Deploy <a href="https://grafana.com/docs/loki/latest/get-started/overview/">Loki</a> and <a href="https://grafana.com/docs/alloy/latest/">Alloy</a> on a Milvus cluster using Helm.</li>
+<li>Configure object storage for Loki.</li>
+<li>Query logs using Grafana.</li>
 </ul>
-<p>Sebagai referensi, <a href="https://grafana.com/docs/loki/latest/send-data/promtail/#promtail-agent">Promtail</a> telah mencapai akhir masa pakai (EOL) pada 2 Maret 2026.
-Panduan ini menggunakan Alloy, yang direkomendasikan oleh Grafana Labs sebagai agen untuk mengumpulkan log Kubernetes dan meneruskannya ke Loki.</p>
-<h2 id="Prerequisites" class="common-anchor-header">Prasyarat<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+<p>For reference, <a href="https://grafana.com/docs/loki/latest/send-data/promtail/#promtail-agent">Promtail</a> reached end of life (EOL) on March 2, 2026.
+This guide uses Alloy, which Grafana Labs recommends as the agent to collect Kubernetes logs and forward them to Loki.</p>
+<h2 id="Prerequisites" class="common-anchor-header">Prerequisites<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -45,8 +45,8 @@ Panduan ini menggunakan Alloy, yang direkomendasikan oleh Grafana Labs sebagai a
         ></path>
       </svg>
     </button></h2><ul>
-<li>Anda telah <a href="/docs/id/install_cluster-helm.md">menginstal klaster Milvus di K8s</a>.</li>
-<li>Anda telah menginstal alat yang diperlukan, termasuk <a href="https://helm.sh/docs/intro/install/">Helm</a> dan <a href="https://kubernetes.io/docs/tasks/tools/">Kubectl</a>.</li>
+<li>You have <a href="/docs/id/install_cluster-helm.md">installed a Milvus cluster on K8s</a>.</li>
+<li>You have installed necessary tools, including <a href="https://helm.sh/docs/intro/install/">Helm</a> and <a href="https://kubernetes.io/docs/tasks/tools/">Kubectl</a>.</li>
 </ul>
 <h2 id="Deploy-Loki" class="common-anchor-header">Deploy Loki<button data-href="#Deploy-Loki" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -63,8 +63,8 @@ Panduan ini menggunakan Alloy, yang direkomendasikan oleh Grafana Labs sebagai a
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Loki adalah sistem agregasi log yang terinspirasi oleh Prometheus. Deploy Loki menggunakan Helm untuk mengumpulkan log dari kluster Milvus Anda.</p>
-<h3 id="1-Add-Grafanas-Helm-Chart-Repository" class="common-anchor-header">1. Tambahkan Repositori Helm Chart Grafana<button data-href="#1-Add-Grafanas-Helm-Chart-Repository" class="anchor-icon" translate="no">
+    </button></h2><p>Loki is a log aggregation system inspired by Prometheus. Deploy Loki using Helm to collect logs from your Milvus cluster.</p>
+<h3 id="1-Add-Grafanas-Helm-Chart-Repository" class="common-anchor-header">1. Add Grafana’s Helm Chart Repository<button data-href="#1-Add-Grafanas-Helm-Chart-Repository" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -79,11 +79,11 @@ Panduan ini menggunakan Alloy, yang direkomendasikan oleh Grafana Labs sebagai a
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Tambahkan repositori chart Grafana ke Helm dan perbarui:</p>
+    </button></h3><p>Add Grafana’s chart repository to Helm and update it:</p>
 <pre><code translate="no">helm repo <span class="hljs-keyword">add</span> grafana https:<span class="hljs-comment">//grafana.github.io/helm-charts</span>
 helm repo update
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="2-Configure-Object-Storage-for-Loki" class="common-anchor-header">2. Konfigurasikan Penyimpanan Objek untuk Loki<button data-href="#2-Configure-Object-Storage-for-Loki" class="anchor-icon" translate="no">
+<h3 id="2-Configure-Object-Storage-for-Loki" class="common-anchor-header">2. Configure Object Storage for Loki<button data-href="#2-Configure-Object-Storage-for-Loki" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -98,9 +98,9 @@ helm repo update
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Pilih salah satu opsi penyimpanan berikut dan buat berkas konfigurasi ` <code translate="no">loki.yaml</code> `:</p>
+    </button></h3><p>Choose one of the following storage options and create a <code translate="no">loki.yaml</code> configuration file:</p>
 <ul>
-<li><p>Opsi 1: Menggunakan MinIO sebagai penyimpanan</p>
+<li><p>Option 1: Using MinIO for storage</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">loki:</span>
   <span class="hljs-attr">commonConfig:</span>
     <span class="hljs-attr">replication_factor:</span> <span class="hljs-number">1</span>
@@ -109,8 +109,8 @@ helm repo update
 <span class="hljs-attr">minio:</span>
   <span class="hljs-attr">enabled:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Opsi 2: Menggunakan AWS S3 sebagai penyimpanan</p>
-<p>Dalam contoh berikut, ganti <code translate="no">&lt;accessKey&gt;</code> dan <code translate="no">&lt;keyId&gt;</code> dengan kunci akses dan ID S3 Anda sendiri, <code translate="no">s3.endpoint</code> dengan titik akhir S3, dan <code translate="no">s3.region</code> dengan wilayah S3.</p>
+<li><p>Option 2: Using AWS S3 for storage</p>
+<p>In the following example, replace <code translate="no">&lt;accessKey&gt;</code> and <code translate="no">&lt;keyId&gt;</code> with your own S3 access key and ID, <code translate="no">s3.endpoint</code> with the S3 endpoint, and <code translate="no">s3.region</code> with the S3 region.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">loki:</span>
   <span class="hljs-attr">commonConfig:</span>
     <span class="hljs-attr">replication_factor:</span> <span class="hljs-number">1</span>
@@ -128,7 +128,7 @@ helm repo update
       <span class="hljs-attr">accessKeyId:</span> <span class="hljs-string">&lt;keyId&gt;</span>
 <button class="copy-code-btn"></button></code></pre></li>
 </ul>
-<h3 id="3-Install-Loki" class="common-anchor-header">3. Instal Loki<button data-href="#3-Install-Loki" class="anchor-icon" translate="no">
+<h3 id="3-Install-Loki" class="common-anchor-header">3. Install Loki<button data-href="#3-Install-Loki" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -143,7 +143,7 @@ helm repo update
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Jalankan perintah berikut untuk menginstal Loki:</p>
+    </button></h3><p>Run the following commands to install Loki:</p>
 <pre><code translate="no" class="language-shell">kubectl create ns loki
 helm install --values loki.yaml loki grafana/loki -n loki
 <button class="copy-code-btn"></button></code></pre>
@@ -162,8 +162,8 @@ helm install --values loki.yaml loki grafana/loki -n loki
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Kami akan menunjukkan <a href="https://grafana.com/docs/alloy/latest/configure/">Konfigurasi</a> Alloy kepada Anda.</p>
-<h3 id="1-Create-Alloy-Configuration" class="common-anchor-header">1. Buat Konfigurasi Alloy<button data-href="#1-Create-Alloy-Configuration" class="anchor-icon" translate="no">
+    </button></h2><p>We will show you Alloy <a href="https://grafana.com/docs/alloy/latest/configure/">Configuration</a>.</p>
+<h3 id="1-Create-Alloy-Configuration" class="common-anchor-header">1. Create Alloy Configuration<button data-href="#1-Create-Alloy-Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -178,7 +178,7 @@ helm install --values loki.yaml loki grafana/loki -n loki
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Kami akan menggunakan <code translate="no">alloy.yaml</code> berikut untuk mengumpulkan log dari semua pod Kubernetes &amp; mengirimkannya ke Loki melalui loki-gateway:</p>
+    </button></h3><p>We will use the following <code translate="no">alloy.yaml</code> to collect logs of all Kubernetes pods & send them to Loki via loki-gateway:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">alloy:</span>
   <span class="hljs-attr">enableReporting:</span> <span class="hljs-literal">false</span>
   <span class="hljs-attr">resources:</span> {}
@@ -258,7 +258,7 @@ helm install --values loki.yaml loki grafana/loki -n loki
         }
       }
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="2-Install-Alloy" class="common-anchor-header">2. Instal Alloy<button data-href="#2-Install-Alloy" class="anchor-icon" translate="no">
+<h3 id="2-Install-Alloy" class="common-anchor-header">2. Install Alloy<button data-href="#2-Install-Alloy" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -275,7 +275,7 @@ helm install --values loki.yaml loki grafana/loki -n loki
       </svg>
     </button></h3><pre><code translate="no" class="language-shell">helm install --values alloy.yaml alloy grafana/alloy -n loki
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Query-Logs-with-Grafana" class="common-anchor-header">Mencari Log dengan Grafana<button data-href="#Query-Logs-with-Grafana" class="anchor-icon" translate="no">
+<h2 id="Query-Logs-with-Grafana" class="common-anchor-header">Query Logs with Grafana<button data-href="#Query-Logs-with-Grafana" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -290,7 +290,7 @@ helm install --values loki.yaml loki grafana/loki -n loki
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Deploy Grafana dan konfigurasikan agar terhubung ke Loki untuk melakukan kueri log.</p>
+    </button></h2><p>Deploy Grafana and configure it to connect to Loki for querying logs.</p>
 <h3 id="1-Deploy-Grafana" class="common-anchor-header">1. Deploy Grafana<button data-href="#1-Deploy-Grafana" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -306,18 +306,18 @@ helm install --values loki.yaml loki grafana/loki -n loki
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Instal Grafana menggunakan perintah berikut:</p>
+    </button></h3><p>Install Grafana using the following commands:</p>
 <pre><code translate="no" class="language-shell">kubectl create ns monitoring
 helm install my-grafana grafana/grafana --namespace monitoring
 <button class="copy-code-btn"></button></code></pre>
-<p>Sebelum Anda dapat mengakses Grafana, Anda perlu mengambil kata sandi <code translate="no">admin</code>:</p>
+<p>Before you can access Grafana, you need to retrieve the <code translate="no">admin</code> password:</p>
 <pre><code translate="no" class="language-shell">kubectl get secret --namespace monitoring my-grafana -o jsonpath=&quot;{.data.admin-password}&quot; | base64 --decode ; echo
 <button class="copy-code-btn"></button></code></pre>
-<p>Kemudian, lakukan port forwarding port Grafana ke mesin lokal Anda:</p>
+<p>Then, forward the Grafana port to your local machine:</p>
 <pre><code translate="no" class="language-shell">export POD_NAME=$(kubectl get pods --namespace monitoring -l &quot;app.kubernetes.io/name=grafana,app.kubernetes.io/instance=my-grafana&quot; -o jsonpath=&quot;{.items[0].metadata.name}&quot;)
 kubectl --namespace monitoring port-forward $POD_NAME 3000
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="2-Add-Loki-as-a-Data-Source-in-Grafana" class="common-anchor-header">2. Tambahkan Loki sebagai Sumber Data di Grafana<button data-href="#2-Add-Loki-as-a-Data-Source-in-Grafana" class="anchor-icon" translate="no">
+<h3 id="2-Add-Loki-as-a-Data-Source-in-Grafana" class="common-anchor-header">2. Add Loki as a Data Source in Grafana<button data-href="#2-Add-Loki-as-a-Data-Source-in-Grafana" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -332,20 +332,20 @@ kubectl --namespace monitoring port-forward $POD_NAME 3000
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Setelah Grafana berjalan, Anda perlu menambahkan Loki sebagai sumber data untuk menganalisis log.</p>
+    </button></h3><p>Once Grafana is running, you need to add Loki as a data source to query logs.</p>
 <ol>
-<li>Buka peramban web dan buka <code translate="no">127.0.0.1:3000</code>. Masuk menggunakan nama pengguna <code translate="no">admin</code> dan kata sandi yang diperoleh sebelumnya.</li>
-<li>Di menu sebelah kiri, pilih <strong>Connections</strong> &gt; <strong>Add new connection</strong>.</li>
-<li>Pada halaman yang muncul, pilih <strong>Loki</strong> sebagai jenis sumber data. Anda dapat mengetikkan <strong>loki</strong> di bilah pencarian untuk menemukan sumber data tersebut.</li>
-<li>Di pengaturan sumber data Loki, tentukan <strong>Nama</strong> dan <strong>URL</strong>, lalu klik <strong>Simpan &amp; uji</strong>.</li>
+<li>Open a web browser and navigate to <code translate="no">127.0.0.1:3000</code>. Log in using the username <code translate="no">admin</code> and the password obtained earlier.</li>
+<li>In the left-side menu, choose <strong>Connections</strong> > <strong>Add new connection</strong>.</li>
+<li>On the page that appears, choose <strong>Loki</strong> as the data source type. You can enter <strong>loki</strong> in the search bar to find the data source.</li>
+<li>In the Loki data source settings, specify the <strong>Name</strong> and <strong>URL</strong>, and then click <strong>Save & test</strong>.</li>
 </ol>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/datasource.jpg" alt="DataSource" class="doc-image" id="datasource" /> 
-   <span>Sumber Data</span>
-  
- </span></p>
-<h3 id="3-Query-Milvus-Logs" class="common-anchor-header">3. Melakukan Kueri Log Milvus<button data-href="#3-Query-Milvus-Logs" class="anchor-icon" translate="no">
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/datasource.jpg" alt="DataSource" class="doc-image" id="datasource" />
+    <span>DataSource</span>
+  </span>
+</p>
+<h3 id="3-Query-Milvus-Logs" class="common-anchor-header">3. Query Milvus Logs<button data-href="#3-Query-Milvus-Logs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -360,15 +360,15 @@ kubectl --namespace monitoring port-forward $POD_NAME 3000
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Setelah menambahkan Loki sebagai sumber data, lakukan kueri log Milvus di Grafana:</p>
+    </button></h3><p>After adding Loki as a data source, query Milvus logs in Grafana:</p>
 <ol>
-<li>Di menu sebelah kiri, klik <strong>Jelajahi</strong>.</li>
-<li>Di sudut kiri atas halaman, pilih sumber data loki.</li>
-<li>Gunakan <strong>Label browser</strong> untuk memilih label dan melakukan kueri log.</li>
+<li>In the left-side menu, click <strong>Explore</strong>.</li>
+<li>In the upper-left corner of the page, choose the loki data source.</li>
+<li>Use <strong>Label browser</strong> to select labels and query logs.</li>
 </ol>
-<p><span class="img-wrapper">
-  
-   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/milvuslog.jpg" alt="Query" class="doc-image" id="query" /> 
-   <span>Pencarian</span>
-  
- </span></p>
+<p>
+  <span class="img-wrapper">
+    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/milvuslog.jpg" alt="Query" class="doc-image" id="query" />
+    <span>Query</span>
+  </span>
+</p>

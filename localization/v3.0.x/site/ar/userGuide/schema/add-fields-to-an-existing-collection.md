@@ -2,8 +2,8 @@
 id: add-fields-to-an-existing-collection.md
 title: Alter Collection Schema
 summary: >-
-  قم بتعديل مخطط مجموعة موجود عن طريق إضافة أو حذف حقول محددة من قبل المستخدم أو
-  وظائف مع الحقول المتجهة الناتجة عنها.
+  Alter an existing collection schema by adding or dropping user-defined fields
+  or Functions with their generated vector fields.
 ---
 <h1 id="Alter-Collection-Schema" class="common-anchor-header">Alter Collection Schema<button data-href="#Alter-Collection-Schema" class="anchor-icon" translate="no">
       <svg translate="no"

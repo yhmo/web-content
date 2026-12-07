@@ -1,9 +1,9 @@
 ---
 id: tls.md
-title: التشفير أثناء النقل
-summary: تعرف على كيفية تمكين وكيل TLS في Milvus.
+title: Encryption in Transit
+summary: Learn how to enable TLS proxy in Milvus.
 ---
-<h1 id="Encryption-in-Transit" class="common-anchor-header">التشفير أثناء النقل<button data-href="#Encryption-in-Transit" class="anchor-icon" translate="no">
+<h1 id="Encryption-in-Transit" class="common-anchor-header">Encryption in Transit<button data-href="#Encryption-in-Transit" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -18,12 +18,12 @@ summary: تعرف على كيفية تمكين وكيل TLS في Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>TLS (أمان طبقة النقل) هو بروتوكول تشفير يضمن أمان الاتصالات. يستخدم وكيل Milvus المصادقة أحادية الاتجاه وثنائية الاتجاه عبر TLS.</p>
-<p>يصف هذا الموضوع كيفية تمكين TLS في وكيل Milvus لكل من حركة مرور gRPC وRESTful.</p>
+    </button></h1><p>TLS (Transport Layer Security) is an encryption protocol to ensure communication security. Milvus proxy uses TLS one-way and two-way authentication.</p>
+<p>This topic describes how to enable TLS in Milvus proxy for both gRPC and RESTful traffics.</p>
 <div class="alert note">
-<p>يُعد كل من TLS ومصادقة المستخدم نهجين أمنيين مختلفين. إذا قمت بتمكين كل من مصادقة المستخدم وTLS في نظام Milvus الخاص بك، فستحتاج إلى توفير اسم المستخدم وكلمة المرور ومسارات ملفات الشهادات. للحصول على معلومات حول كيفية تمكين مصادقة المستخدم، راجع <a href="/docs/ar/authenticate.md">«مصادقة وصول المستخدم</a>».</p>
+<p>TLS and user authentication are two distinct security approaches. If you have enabled both user authentication and TLS in your Milvus system, you will need to provide a username, password, and certificate file paths. For information on how to enable user authentication, refer to <a href="/docs/ar/authenticate.md">Authenticate User Access</a>.</p>
 </div>
-<h2 id="Create-your-own-certificate" class="common-anchor-header">إنشاء شهادتك الخاصة<button data-href="#Create-your-own-certificate" class="anchor-icon" translate="no">
+<h2 id="Create-your-own-certificate" class="common-anchor-header">Create your own certificate<button data-href="#Create-your-own-certificate" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -38,7 +38,7 @@ summary: تعرف على كيفية تمكين وكيل TLS في Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Prerequisites" class="common-anchor-header">المتطلبات الأساسية<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Prerequisites" class="common-anchor-header">Prerequisites<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -53,13 +53,13 @@ summary: تعرف على كيفية تمكين وكيل TLS في Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>تأكد من تثبيت OpenSSL. إذا لم تكن قد قمت بتثبيته، <a href="https://github.com/openssl/openssl/blob/master/INSTALL.md">فقم بإنشاء</a> OpenSSL <a href="https://github.com/openssl/openssl/blob/master/INSTALL.md">وتثبيته</a> أولاً.</p>
+    </button></h3><p>Make sure OpenSSL is installed. If you have not installed it, <a href="https://github.com/openssl/openssl/blob/master/INSTALL.md">build and install</a> OpenSSL first.</p>
 <pre><code translate="no" class="language-shell">openssl version
 <button class="copy-code-btn"></button></code></pre>
-<p>إذا لم يكن OpenSSL مثبتًا، فيمكن تثبيته باستخدام الأمر التالي في Ubuntu.</p>
+<p>If OpenSSL is not installed. It can be installed with the following command in Ubuntu.</p>
 <pre><code translate="no" class="language-shell">sudo apt install openssl
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Create-files" class="common-anchor-header">إنشاء الملفات<button data-href="#Create-files" class="anchor-icon" translate="no">
+<h3 id="Create-files" class="common-anchor-header">Create files<button data-href="#Create-files" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -75,15 +75,15 @@ summary: تعرف على كيفية تمكين وكيل TLS في Milvus.
         ></path>
       </svg>
     </button></h3><ol>
-<li>أنشئ ملف <code translate="no">gen.sh</code>.</li>
+<li>Create the <code translate="no">gen.sh</code> file.</li>
 </ol>
 <pre><code translate="no" class="language-shell">mkdir cert &amp;&amp; cd cert
 touch gen.sh
 <button class="copy-code-btn"></button></code></pre>
 <ol start="2">
-<li>انسخ البرنامج النصي التالي إلى ملف <code translate="no">gen.sh</code>.</li>
+<li>Copy the following script into the <code translate="no">gen.sh</code>.</li>
 </ol>
-<p>من الضروري تكوين ملف <code translate="no">CommonName</code> في ملف <code translate="no">gen.sh</code>. يشير <code translate="no">CommonName</code> إلى اسم الخادم الذي يجب على العميل تحديده أثناء الاتصال.</p>
+<p>It is necessary to configure the <code translate="no">CommonName</code> in the <code translate="no">gen.sh</code> file. The <code translate="no">CommonName</code> refers to the server name that the client should specify while connecting.</p>
 <p><details><summary><code translate="no">gen.sh</code></summary></p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">#</span><span class="language-bash">!/usr/bin/env sh</span>
 <span class="hljs-meta prompt_"># </span><span class="language-bash">your variables</span>
@@ -132,8 +132,8 @@ openssl req -new -key client.key\
 
 <button class="copy-code-btn"></button></code></pre>
 <p></details></p>
-<p>تعد المتغيرات الموجودة في ملف <code translate="no">gen.sh</code> حاسمة في عملية إنشاء ملف طلب توقيع الشهادة. المتغيرات الخمسة الأولى هي معلومات التوقيع الأساسية، بما في ذلك البلد، والولاية، والموقع، والمؤسسة، ووحدة المؤسسة. يجب توخي الحذر عند تكوين <code translate="no">CommonName</code> حيث سيتم التحقق منه أثناء الاتصال بين العميل والخادم.</p>
-<h3 id="Run-gensh-to-generate-certificate" class="common-anchor-header">قم بتشغيل ملف <code translate="no">gen.sh</code> لإنشاء الشهادة<button data-href="#Run-gensh-to-generate-certificate" class="anchor-icon" translate="no">
+<p>The variables in the <code translate="no">gen.sh</code> file are crucial to the process of creating a certificate signing request file. The first five variables are the basic signing information, including country, state, location, organization, organization unit. Caution is needed when configuring <code translate="no">CommonName</code> as it will be verified during client-server communication.</p>
+<h3 id="Run-gensh-to-generate-certificate" class="common-anchor-header">Run <code translate="no">gen.sh</code> to generate certificate<button data-href="#Run-gensh-to-generate-certificate" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -148,13 +148,13 @@ openssl req -new -key client.key\
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>قم بتشغيل ملف <code translate="no">gen.sh</code> لإنشاء الشهادة.</p>
+    </button></h3><p>Run the <code translate="no">gen.sh</code> file to create certificate.</p>
 <pre><code translate="no"><span class="hljs-built_in">chmod</span> +x gen.sh
 ./gen.sh
 <button class="copy-code-btn"></button></code></pre>
-<p>سيتم إنشاء الملفات السبعة التالية: <code translate="no">ca.key</code> ، و <code translate="no">ca.pem</code> ، و <code translate="no">ca.srl</code> ، و <code translate="no">server.key</code> ، و <code translate="no">server.pem</code> ، و <code translate="no">client.key</code> ، و <code translate="no">client.pem</code>.</p>
-<p>تأكد من الحفاظ على أمان ملفات <code translate="no">ca.key</code> و <code translate="no">ca.pem</code> و <code translate="no">ca.srl</code> حتى تتمكن من تجديد شهاداتك لاحقًا. يستخدم الخادم ملفات <code translate="no">server.key</code> و <code translate="no">server.pem</code> ، بينما يستخدم العميل ملفات <code translate="no">client.key</code> و <code translate="no">client.pem</code>.</p>
-<h3 id="Renew-certificates-optional" class="common-anchor-header">تجديد الشهادات (اختياري)<button data-href="#Renew-certificates-optional" class="anchor-icon" translate="no">
+<p>The following seven files will be created: <code translate="no">ca.key</code>, <code translate="no">ca.pem</code>, <code translate="no">ca.srl</code>, <code translate="no">server.key</code>, <code translate="no">server.pem</code>, <code translate="no">client.key</code>, <code translate="no">client.pem</code>.</p>
+<p>Be sure to keep the <code translate="no">ca.key</code>, <code translate="no">ca.pem</code>, <code translate="no">ca.srl</code> secure in order to renew your certificates later. The <code translate="no">server.key</code> and <code translate="no">server.pem</code> files are used by the server, and the <code translate="no">client.key</code> and <code translate="no">client.pem</code> files are used by the client.</p>
+<h3 id="Renew-certificates-optional" class="common-anchor-header">Renew certificates (optional)<button data-href="#Renew-certificates-optional" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -169,8 +169,8 @@ openssl req -new -key client.key\
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>إذا كنت ترغب في تجديد الشهادات في بعض الحالات، على سبيل المثال إذا كانت ستنتهي صلاحيتها قريبًا، فيمكنك استخدام البرنامج النصي التالي.</p>
-<p>تحتاج إلى وجود الملفات <code translate="no">ca.key</code> و <code translate="no">ca.pem</code> و <code translate="no">ca.srl</code> في دليل العمل الخاص بك.</p>
+    </button></h3><p>If you want to renew the certificates in some cases, for example if they will soon expire. you can use the following script.</p>
+<p>You need <code translate="no">ca.key</code>, <code translate="no">ca.pem</code>, <code translate="no">ca.srl</code> in your working directory.</p>
 <p><details><summary><code translate="no">renew.sh</code></summary></p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">#</span><span class="language-bash">!/usr/bin/env sh</span>
 <span class="hljs-meta prompt_"># </span><span class="language-bash">your variables</span>
@@ -213,11 +213,11 @@ openssl req -new -key client.key\
     -extfile ./openssl.cnf -extensions v3_client
 <button class="copy-code-btn"></button></code></pre>
 <p></details></p>
-<p>قم بتشغيل ملف <code translate="no">renew.sh</code> لإنشاء الشهادة.</p>
+<p>Run the <code translate="no">renew.sh</code> file to create certificate.</p>
 <pre><code translate="no"><span class="hljs-built_in">chmod</span> +x renew.sh
 ./renew.sh
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Set-up-a-Milvus-server-with-TLS" class="common-anchor-header">إعداد خادم Milvus باستخدام TLS<button data-href="#Set-up-a-Milvus-server-with-TLS" class="anchor-icon" translate="no">
+<h2 id="Set-up-a-Milvus-server-with-TLS" class="common-anchor-header">Set up a Milvus server with TLS<button data-href="#Set-up-a-Milvus-server-with-TLS" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -232,8 +232,8 @@ openssl req -new -key client.key\
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يوضح هذا القسم الخطوات اللازمة لتكوين خادم Milvus باستخدام تشفير TLS.</p>
-<h3 id="Setup-for-Docker-Compose" class="common-anchor-header">الإعداد لـ Docker Compose<button data-href="#Setup-for-Docker-Compose" class="anchor-icon" translate="no">
+    </button></h2><p>This section outlines the steps to configure a Milvus server with TLS encryption.</p>
+<h3 id="Setup-for-Docker-Compose" class="common-anchor-header">Setup for Docker Compose<button data-href="#Setup-for-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -248,7 +248,7 @@ openssl req -new -key client.key\
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><h4 id="1-Modify-the-Milvus-server-configuration" class="common-anchor-header">1. تعديل تكوين خادم Milvus</h4><p>لتمكين TLS الخارجي، أضف التكوينات التالية في ملف <code translate="no">milvus.yaml</code>:</p>
+    </button></h3><h4 id="1-Modify-the-Milvus-server-configuration" class="common-anchor-header">1. Modify the Milvus server configuration</h4><p>To enable external TLS, add the following configurations in the <code translate="no">milvus.yaml</code> file:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">proxy:</span>
   <span class="hljs-attr">http:</span>
     <span class="hljs-comment"># for now milvus do not support config restful on same port with grpc</span>
@@ -263,18 +263,18 @@ openssl req -new -key client.key\
   <span class="hljs-attr">security:</span>
     <span class="hljs-attr">tlsMode:</span> <span class="hljs-number">1</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>المعلمات:</p>
+<p>Parameters:</p>
 <ul>
-<li><code translate="no">serverPemPath</code>: المسار إلى ملف شهادة الخادم.</li>
-<li><code translate="no">serverKeyPath</code>: المسار إلى ملف مفتاح الخادم.</li>
-<li><code translate="no">caPemPath</code>: المسار إلى ملف شهادة CA.</li>
-<li><code translate="no">tlsMode</code>: وضع TLS للخدمة الخارجية. القيم الصالحة:
+<li><code translate="no">serverPemPath</code>: The path to the server certificate file.</li>
+<li><code translate="no">serverKeyPath</code>: The path to the server key file.</li>
+<li><code translate="no">caPemPath</code>: The path to the CA certificate file.</li>
+<li><code translate="no">tlsMode</code>: The TLS mode for external service. Valid values:
 <ul>
-<li><code translate="no">1</code>: المصادقة أحادية الاتجاه، حيث لا يتطلب سوى الخادم شهادة ويقوم العميل بالتحقق منها. يتطلب هذا الوضع استخدام <code translate="no">server.pem</code> و <code translate="no">server.key</code> من جانب الخادم، و <code translate="no">server.pem</code> من جانب العميل.</li>
-<li><code translate="no">2</code>: المصادقة ثنائية الاتجاه، حيث يحتاج كل من الخادم والعميل إلى شهادات لإنشاء اتصال آمن. يتطلب هذا الوضع ملفات <code translate="no">server.pem</code> و <code translate="no">server.key</code> و <code translate="no">ca.pem</code> من جانب الخادم، وملفات <code translate="no">client.pem</code> و <code translate="no">client.key</code> و <code translate="no">ca.pem</code> من جانب العميل.</li>
+<li><code translate="no">1</code>: One-way authentication, where only the server requires a certificate and the client verifies it. This mode requires <code translate="no">server.pem</code> and <code translate="no">server.key</code> from the server side, and <code translate="no">server.pem</code> from the client side.</li>
+<li><code translate="no">2</code>: Two-way authentication, where both the server and the client require certificates to establish a secure connection. This mode requires <code translate="no">server.pem</code>, <code translate="no">server.key</code>, and <code translate="no">ca.pem</code> from the server side, and <code translate="no">client.pem</code>, <code translate="no">client.key</code>, and <code translate="no">ca.pem</code> from the client side.</li>
 </ul></li>
 </ul>
-<p>لتمكين TLS الداخلي، أضف التكوينات التالية في ملف <code translate="no">milvus.yaml</code>:</p>
+<p>To enable internal TLS, add the following configurations in the <code translate="no">milvus.yaml</code> file:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">internaltls:</span>
   <span class="hljs-attr">serverPemPath:</span> <span class="hljs-string">/milvus/tls/server.pem</span>
   <span class="hljs-attr">serverKeyPath:</span> <span class="hljs-string">/milvus/tls/server.key</span>
@@ -284,19 +284,19 @@ openssl req -new -key client.key\
   <span class="hljs-attr">security:</span>
     <span class="hljs-attr">internaltlsEnabled:</span> <span class="hljs-literal">true</span> 
 <button class="copy-code-btn"></button></code></pre>
-<p>المعلمات:</p>
+<p>Parameters:</p>
 <ul>
-<li><code translate="no">serverPemPath</code>: المسار إلى ملف شهادة الخادم.</li>
-<li><code translate="no">serverKeyPath</code>: المسار إلى ملف مفتاح الخادم.</li>
-<li><code translate="no">caPemPath</code>: المسار إلى ملف شهادة CA.</li>
-<li><code translate="no">internaltlsEnabled</code>: تحديد ما إذا كان سيتم تمكين TLS الداخلي أم لا. في الوقت الحالي، لا يُدعم سوى TLS أحادي الاتجاه.</li>
+<li><code translate="no">serverPemPath</code>: The path to the server certificate file.</li>
+<li><code translate="no">serverKeyPath</code>: The path to the server key file.</li>
+<li><code translate="no">caPemPath</code>: The path to the CA certificate file.</li>
+<li><code translate="no">internaltlsEnabled</code>: Whether to enable internal TLS. For now only one-way tls is supported.</li>
 </ul>
 <div class="alert note">
 <blockquote>
-<p>بشكل افتراضي، يشير المساران <code translate="no">tls</code> و <code translate="no">internaltls</code> في <code translate="no">milvus.yaml</code> إلى ملفات الشهادات والمفاتيح النموذجية الموجودة في <code translate="no">configs/cert</code>. يتم نشر هذه الملفات، بما في ذلك مفاتيحها الخاصة، في مستودع مصدر Milvus. لا تستخدمها في عملية النشر الخاصة بك. قم بتعيين <code translate="no">serverPemPath</code> و <code translate="no">serverKeyPath</code> و <code translate="no">caPemPath</code> إلى الملفات التي قمت بإنشائها.</p>
+<p>By default, the <code translate="no">tls</code> and <code translate="no">internaltls</code> paths in <code translate="no">milvus.yaml</code> point to the sample certificate and key files under <code translate="no">configs/cert</code>. These files, including their private keys, are published in the Milvus source repository. Do not use them in your deployment. Set <code translate="no">serverPemPath</code>, <code translate="no">serverKeyPath</code>, and <code translate="no">caPemPath</code> to the files that you generated.</p>
 </blockquote>
 </div>
-<h4 id="2-Map-certificate-files-to-the-container" class="common-anchor-header">2. ربط ملفات الشهادات بالحاوية</h4><h5 id="Prepare-certificate-files" class="common-anchor-header">تحضير ملفات الشهادات</h5><p>أنشئ مجلدًا جديدًا باسم <code translate="no">tls</code> في نفس الدليل الذي يوجد فيه ملف <code translate="no">docker-compose.yaml</code>. انسخ ملفات <code translate="no">server.pem</code> و <code translate="no">server.key</code> و <code translate="no">ca.pem</code> إلى مجلد <code translate="no">tls</code>. ضعها في بنية دليل على النحو التالي:</p>
+<h4 id="2-Map-certificate-files-to-the-container" class="common-anchor-header">2. Map certificate files to the container</h4><h5 id="Prepare-certificate-files" class="common-anchor-header">Prepare certificate files</h5><p>Create a new folder named <code translate="no">tls</code> in the same directory as your <code translate="no">docker-compose.yaml</code>. Copy the <code translate="no">server.pem</code>, <code translate="no">server.key</code>, and <code translate="no">ca.pem</code> into the <code translate="no">tls</code> folder. Place them in a directory structure as follows:</p>
 <pre><code translate="no">├── docker-compose.yml
 ├── milvus.yaml
 └── tls
@@ -304,7 +304,7 @@ openssl req -new -key client.key\
      ├── server.key
      └── ca.pem
 </span><button class="copy-code-btn"></button></code></pre>
-<h4 id="Update-Docker-Compose-configuration" class="common-anchor-header">تحديث تكوين Docker Compose</h4><p>قم بتحرير ملف <code translate="no">docker-compose.yaml</code> لتعيين مسارات ملفات الشهادات داخل الحاوية كما هو موضح أدناه:</p>
+<h4 id="Update-Docker-Compose-configuration" class="common-anchor-header">Update Docker Compose configuration</h4><p>Edit the <code translate="no">docker-compose.yaml</code> file to map the certificate file paths inside the container as shown below:</p>
 <pre><code translate="no" class="language-yaml">  <span class="hljs-attr">standalone:</span>
     <span class="hljs-attr">container_name:</span> <span class="hljs-string">milvus-standalone</span>
     <span class="hljs-attr">image:</span> <span class="hljs-string">milvusdb/milvus:latest</span>
@@ -319,10 +319,10 @@ openssl req -new -key client.key\
       <span class="hljs-bullet">-</span> <span class="hljs-string">${DOCKER_VOLUME_DIRECTORY:-.}/tls:/milvus/tls</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">${DOCKER_VOLUME_DIRECTORY:-.}/milvus.yaml:/milvus/configs/milvus.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<h5 id="Deploy-Milvus-using-Docker-Compose" class="common-anchor-header">نشر Milvus باستخدام Docker Compose</h5><p>قم بتنفيذ الأمر التالي لنشر Milvus:</p>
+<h5 id="Deploy-Milvus-using-Docker-Compose" class="common-anchor-header">Deploy Milvus using Docker Compose</h5><p>Execute the following command to deploy Milvus:</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Setup-for-Milvus-Operator" class="common-anchor-header">إعداد Milvus Operator<button data-href="#Setup-for-Milvus-Operator" class="anchor-icon" translate="no">
+<h3 id="Setup-for-Milvus-Operator" class="common-anchor-header">Setup for Milvus Operator<button data-href="#Setup-for-Milvus-Operator" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -337,16 +337,16 @@ openssl req -new -key client.key\
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>ضع ملفات الشهادات في دليل العمل الخاص بك. يجب أن تبدو بنية الدليل كما يلي:</p>
+    </button></h3><p>Put the certificate files in your working directory. The directory structure should look like this:</p>
 <pre><code translate="no">├── milvus.yaml (<span class="hljs-keyword">to</span> be created later)
 ├── server.pem
 ├── server.<span class="hljs-keyword">key</span>
 └── ca.pem
 <button class="copy-code-btn"></button></code></pre>
-<p>قم بإنشاء سر باستخدام ملفات الشهادات:</p>
+<p>Create a secret with the certificate files:</p>
 <pre><code translate="no" class="language-bash">kubectl create secret generic certs --from-file=server.pem --from-file=server.key --from-file=ca.pem
 <button class="copy-code-btn"></button></code></pre>
-<p>لتمكين TLS الخارجي، أضف التكوينات التالية في ملف <code translate="no">milvus.yaml</code>:</p>
+<p>To enable external TLS, add the following configurations in the <code translate="no">milvus.yaml</code> file:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -376,8 +376,8 @@ openssl req -new -key client.key\
         <span class="hljs-attr">mountPath:</span> <span class="hljs-string">/certs</span>
         <span class="hljs-attr">readOnly:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>لتمكين TLS الداخلي، أضف التكوينات التالية في ملف <code translate="no">milvus.yaml</code>:</p>
-<p>تذكر استبدال حقل <code translate="no">internaltls.sni</code> بـ CommonName الموجود في شهاداتك.</p>
+<p>To enable internal TLS, add the following configurations in the <code translate="no">milvus.yaml</code> file:</p>
+<p>Remember to replace the <code translate="no">internaltls.sni</code> field with the CommonName in your certificates.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -409,10 +409,10 @@ openssl req -new -key client.key\
         <span class="hljs-attr">mountPath:</span> <span class="hljs-string">/certs</span>
         <span class="hljs-attr">readOnly:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>قم بإنشاء CR Milvus:</p>
+<p>create the Milvus CR:</p>
 <pre><code translate="no" class="language-bash">kubectl create -f milvus.yaml
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="setup-for-Milvus-Helm" class="common-anchor-header">إعداد Milvus Helm<button data-href="#setup-for-Milvus-Helm" class="anchor-icon" translate="no">
+<h3 id="setup-for-Milvus-Helm" class="common-anchor-header">setup for Milvus Helm<button data-href="#setup-for-Milvus-Helm" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -427,16 +427,16 @@ openssl req -new -key client.key\
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>ضع ملفات الشهادات في دليل العمل الخاص بك. يجب أن تبدو بنية الدليل كما يلي:</p>
+    </button></h3><p>Put the certificate files in your working directory. The directory structure should look like this:</p>
 <pre><code translate="no">├── values.yaml (<span class="hljs-keyword">to</span> be created later)
 ├── server.pem
 ├── server.<span class="hljs-keyword">key</span>
 └── ca.pem
 <button class="copy-code-btn"></button></code></pre>
-<p>قم بإنشاء سر باستخدام ملفات الشهادات:</p>
+<p>Create a secret with the certificate files:</p>
 <pre><code translate="no" class="language-bash">kubectl create secret generic certs --from-file=server.pem --from-file=server.key --from-file=ca.pem
 <button class="copy-code-btn"></button></code></pre>
-<p>لتمكين TLS الخارجي، أضف التكوينات التالية في ملف <code translate="no">values.yaml</code>:</p>
+<p>To enable external TLS, add the following configurations in the <code translate="no">values.yaml</code> file:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
     proxy:
@@ -462,8 +462,8 @@ openssl req -new -key client.key\
     <span class="hljs-attr">mountPath:</span> <span class="hljs-string">/certs</span>
     <span class="hljs-attr">readOnly:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>لتمكين TLS الداخلي، أضف التكوينات التالية في ملف <code translate="no">values.yaml</code>:</p>
-<p>تذكر استبدال الحقل <code translate="no">internaltls.sni</code> بـ CommonName الموجود في شهاداتك.</p>
+<p>To enable internal TLS, add the following configurations in the <code translate="no">values.yaml</code> file:</p>
+<p>Remember to replace the <code translate="no">internaltls.sni</code> field with the CommonName in your certificates.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
     common:
@@ -485,12 +485,12 @@ openssl req -new -key client.key\
     <span class="hljs-attr">mountPath:</span> <span class="hljs-string">/certs</span>
     <span class="hljs-attr">readOnly:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>قم بإنشاء إصدار milvus:</p>
+<p>Create the milvus release:</p>
 <pre><code translate="no" class="language-bash">helm repo add zilliztech https://zilliztech.github.io/milvus-helm/
 helm repo update zilliztech
 helm install my-release zilliztech/milvus --version 5.0.22 -f values.yaml
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Verify-Internal-TLS-enabled" class="common-anchor-header">تحقق من تمكين TLS الداخلي<button data-href="#Verify-Internal-TLS-enabled" class="anchor-icon" translate="no">
+<h2 id="Verify-Internal-TLS-enabled" class="common-anchor-header">Verify Internal TLS enabled<button data-href="#Verify-Internal-TLS-enabled" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -505,11 +505,11 @@ helm install my-release zilliztech/milvus --version 5.0.22 -f values.yaml
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>من الصعب التحقق من TLS الداخلي مباشرةً. يمكنك التحقق من سجل Milvus لمعرفة ما إذا كان TLS الداخلي ممكّنًا أم لا.</p>
-<p>في سجل Milvus، سترى الرسالة التالية إذا كان TLS الداخلي ممكّنًا:</p>
+    </button></h2><p>It’s difficult to verify internal TLS directly. You can check the Milvus log to see if internal TLS is enabled.</p>
+<p>In the Milvus log, you should see the following message if internal TLS is enabled:</p>
 <pre><code translate="no"><span class="hljs-selector-attr">[...date time...]</span> <span class="hljs-selector-attr">[INFO]</span> <span class="hljs-selector-attr">[utils/util.go:56]</span> <span class="hljs-selector-attr">[<span class="hljs-string">&quot;Internal TLS Enabled&quot;</span>]</span> <span class="hljs-selector-attr">[value=true]</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Connect-to-the-Milvus-server-with-TLS" class="common-anchor-header">الاتصال بخادم Milvus باستخدام TLS<button data-href="#Connect-to-the-Milvus-server-with-TLS" class="anchor-icon" translate="no">
+<h2 id="Connect-to-the-Milvus-server-with-TLS" class="common-anchor-header">Connect to the Milvus server with TLS<button data-href="#Connect-to-the-Milvus-server-with-TLS" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -524,8 +524,8 @@ helm install my-release zilliztech/milvus --version 5.0.22 -f values.yaml
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>بالنسبة لتفاعلات SDK، استخدم الإعدادات التالية وفقًا لوضع TLS.</p>
-<h3 id="One-way-TLS-connection" class="common-anchor-header">اتصال TLS أحادي الاتجاه<button data-href="#One-way-TLS-connection" class="anchor-icon" translate="no">
+    </button></h2><p>For SDK interactions, use the following setups depending on the TLS mode.</p>
+<h3 id="One-way-TLS-connection" class="common-anchor-header">One-way TLS connection<button data-href="#One-way-TLS-connection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -540,7 +540,7 @@ helm install my-release zilliztech/milvus --version 5.0.22 -f values.yaml
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>أدخل المسار إلى <code translate="no">server.pem</code> وتأكد من أن <code translate="no">server_name</code> يتطابق مع <code translate="no">CommonName</code> المُعد في الشهادة.</p>
+    </button></h3><p>Provide the path to <code translate="no">server.pem</code> and ensure the <code translate="no">server_name</code> matches the <code translate="no">CommonName</code> configured in the certificate.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -550,7 +550,7 @@ client = MilvusClient(
     server_name=<span class="hljs-string">&quot;localhost&quot;</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Two-way-TLS-connection" class="common-anchor-header">اتصال TLS ثنائي الاتجاه<button data-href="#Two-way-TLS-connection" class="anchor-icon" translate="no">
+<h3 id="Two-way-TLS-connection" class="common-anchor-header">Two-way TLS connection<button data-href="#Two-way-TLS-connection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -565,7 +565,7 @@ client = MilvusClient(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>قم بتوفير المسارات إلى <code translate="no">client.pem</code> و <code translate="no">client.key</code> و <code translate="no">ca.pem</code> ، وتأكد من أن <code translate="no">server_name</code> يتطابق مع <code translate="no">CommonName</code> المُعد في الشهادة.</p>
+    </button></h3><p>Provide paths to <code translate="no">client.pem</code>, <code translate="no">client.key</code>, and <code translate="no">ca.pem</code>, and ensure the <code translate="no">server_name</code> matches the <code translate="no">CommonName</code> configured in the certificate.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -577,8 +577,8 @@ client = MilvusClient(
     server_name=<span class="hljs-string">&quot;localhost&quot;</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>انظر <a href="https://github.com/milvus-io/pymilvus/blob/master/examples/cert/example_tls1.py">example_tls1.py</a> و <a href="https://github.com/milvus-io/pymilvus/blob/master/examples/cert/example_tls2.py">example_tls2.py</a> لمزيد من المعلومات.</p>
-<h2 id="Connect-to-the-Milvus-RESTful-server-with-TLS" class="common-anchor-header">الاتصال بخادم Milvus RESTful باستخدام TLS<button data-href="#Connect-to-the-Milvus-RESTful-server-with-TLS" class="anchor-icon" translate="no">
+<p>See <a href="https://github.com/milvus-io/pymilvus/blob/master/examples/cert/example_tls1.py">example_tls1.py</a> and <a href="https://github.com/milvus-io/pymilvus/blob/master/examples/cert/example_tls2.py">example_tls2.py</a> for more information.</p>
+<h2 id="Connect-to-the-Milvus-RESTful-server-with-TLS" class="common-anchor-header">Connect to the Milvus RESTful server with TLS<button data-href="#Connect-to-the-Milvus-RESTful-server-with-TLS" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -593,8 +593,8 @@ client = MilvusClient(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>بالنسبة لواجهات برمجة التطبيقات (API) RESTful، يمكنك التحقق من TLS باستخدام الأمر <code translate="no">curl</code>.</p>
-<h3 id="One-way-TLS-connection" class="common-anchor-header">اتصال TLS أحادي الاتجاه<button data-href="#One-way-TLS-connection" class="anchor-icon" translate="no">
+    </button></h2><p>For RESTful APIs, you can check tls by using the <code translate="no">curl</code> command.</p>
+<h3 id="One-way-TLS-connection" class="common-anchor-header">One-way TLS connection<button data-href="#One-way-TLS-connection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -613,7 +613,7 @@ client = MilvusClient(
   -H <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
   https://localhost:8080/v2/vectordb/collections/list
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Two-way-TLS-connection" class="common-anchor-header">اتصال TLS ثنائي الاتجاه<button data-href="#Two-way-TLS-connection" class="anchor-icon" translate="no">
+<h3 id="Two-way-TLS-connection" class="common-anchor-header">Two-way TLS connection<button data-href="#Two-way-TLS-connection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

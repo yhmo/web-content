@@ -4,11 +4,11 @@ label: Docker Compose
 order: 2
 group: upgrade_milvus_standalone-operator.md
 related_key: upgrade Milvus Standalone
-summary: 了解如何使用 Docker Compose 升级 Milvus Standalone。
-title: 使用 Docker Compose 升级 Milvus Standalone
+summary: Learn how to upgrade Milvus standalone with Docker Compose.
+title: Upgrade Milvus Standalone with Docker Compose
 ---
-<div class="tab-wrapper"><a href="/docs/zh/upgrade_milvus_standalone-operator.md" class=''>Milvus</a><a href="/docs/zh/upgrade_milvus_standalone-docker.md" class='active '>Operator</a>、Helm、Docker<a href="/docs/zh/upgrade_milvus_standalone-docker.md" class='active '>Compose</a></div>
-<h1 id="Upgrade-Milvus-Standalone-with-Docker-Compose" class="common-anchor-header">使用 Docker Compose 升级 Milvus Standalone<button data-href="#Upgrade-Milvus-Standalone-with-Docker-Compose" class="anchor-icon" translate="no">
+<div class="tab-wrapper"><a href="/docs/zh/upgrade_milvus_standalone-operator.md" class=''>Milvus Operator</a><a href="/docs/zh/upgrade_milvus_standalone-helm.md" class=''>Helm</a><a href="/docs/zh/upgrade_milvus_standalone-docker.md" class='active '>Docker Compose</a></div>
+<h1 id="Upgrade-Milvus-Standalone-with-Docker-Compose" class="common-anchor-header">Upgrade Milvus Standalone with Docker Compose<button data-href="#Upgrade-Milvus-Standalone-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -23,11 +23,11 @@ title: 使用 Docker Compose 升级 Milvus Standalone
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>本指南介绍了如何使用 Docker Compose 将 Milvus 2.6.x Standalone 部署升级至 v3.0.7。</p>
+    </button></h1><p>This guide describes how to upgrade a Milvus 2.6.x standalone deployment to v3.0.7 with Docker Compose.</p>
 <div class="alert note">
-<p>此流程已针对官方 Milvus 2.6.20 独立部署的 Docker Compose 配置进行了验证，当时仅对镜像进行了更改。步骤 2 还额外添加了 v3.0.7 Compose 配置中的数据目录所有权服务，而上述验证并未涵盖该内容。</p>
+<p>This procedure was validated with the official Milvus 2.6.20 standalone Docker Compose configuration with an image-only change. Step 2 additionally adds the data directory ownership service from the v3.0.7 Compose configuration, which that validation did not cover.</p>
 </div>
-<h2 id="Prerequisites" class="common-anchor-header">先决条件<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+<h2 id="Prerequisites" class="common-anchor-header">Prerequisites<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -43,18 +43,18 @@ title: 使用 Docker Compose 升级 Milvus Standalone
         ></path>
       </svg>
     </button></h2><ul>
-<li>Docker Engine 和 Docker Compose V2</li>
-<li>由 Docker Compose 管理的现有 Milvus 2.6.x Standalone 部署</li>
-<li>用于现有部署的 Docker Compose 文件和配置</li>
-<li>Milvus 元数据和持久化数据的最新备份</li>
+<li>Docker Engine and Docker Compose V2</li>
+<li>An existing Milvus 2.6.x standalone deployment managed by Docker Compose</li>
+<li>The Docker Compose file and configuration used for the existing deployment</li>
+<li>A current backup of Milvus metadata and persistent data</li>
 </ul>
-<p><strong>消息队列限制</strong>：升级至 Milvus v3.0.7 时，必须保留当前的消息队列选择。升级过程中不支持在不同的消息队列系统之间切换。未来版本将支持更改消息队列系统。</p>
+<p><strong>Message Queue limitations</strong>: When upgrading to Milvus v3.0.7, you must maintain your current message queue choice. Switching between different message queue systems during the upgrade is not supported. Support for changing message queue systems will be available in future versions.</p>
 <div class="alert warning">
-<p>请勿在此过程中替换当前的 Compose 文件或更改依赖项版本。请保留现有的 etcd、对象存储、消息队列、卷和配置。更新 Milvus 镜像标签，并添加步骤 2 中描述的数据目录所有权服务。</p>
-<p>如果您的 Compose 文件使用<code translate="no">minio/minio:RELEASE.2024-12-18T13-15-44Z</code> 且 Docker 无法拉取该镜像，请将其更改为<code translate="no">milvusdb/minio:RELEASE.2024-12-18T13-15-44Z</code> （这是 v3.0.7 Compose 配置所使用的镜像）。请保留相同的发布标签。</p>
-<p>此流程不支持通过将 Milvus 镜像降级回 2.6.x 版本来执行降级或回滚。 在 v3.0.7 写入数据后，仅回滚镜像的操作可能无法读取更新后的状态。如果升级失败，请停止写入操作，并采用恢复方案来还原升级前的元数据和持久化数据备份。请先在非生产环境中验证该恢复方案。</p>
+<p>Do not replace your current Compose file or change dependency versions as part of this procedure. Keep the existing etcd, object storage, message queue, volumes, and configuration. Update the Milvus image tag and add the data directory ownership service described in Step 2.</p>
+<p>If your Compose file uses <code translate="no">minio/minio:RELEASE.2024-12-18T13-15-44Z</code> and Docker cannot pull this image, change it to <code translate="no">milvusdb/minio:RELEASE.2024-12-18T13-15-44Z</code>, which the v3.0.7 Compose configuration uses. Keep the same release tag.</p>
+<p>This procedure does not validate a downgrade or rollback by changing the Milvus image back to 2.6.x. After v3.0.7 writes data, an image-only rollback can fail to read the updated state. If the upgrade fails, stop writes and use a recovery plan that restores the pre-upgrade metadata and persistent data backups. Validate the recovery plan in a non-production environment first.</p>
 </div>
-<h2 id="Upgrade-process" class="common-anchor-header">升级流程<button data-href="#Upgrade-process" class="anchor-icon" translate="no">
+<h2 id="Upgrade-process" class="common-anchor-header">Upgrade process<button data-href="#Upgrade-process" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -69,7 +69,7 @@ title: 使用 Docker Compose 升级 Milvus Standalone
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Step-1-Back-up-the-current-configuration" class="common-anchor-header">步骤 1：备份当前配置<button data-href="#Step-1-Back-up-the-current-configuration" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Step-1-Back-up-the-current-configuration" class="common-anchor-header">Step 1: Back up the current configuration<button data-href="#Step-1-Back-up-the-current-configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -84,13 +84,13 @@ title: 使用 Docker Compose 升级 Milvus Standalone
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>保存当前 Compose 文件以及所有已挂载的 Milvus 配置文件的副本：</p>
+    </button></h3><p>Save a copy of the current Compose file and any mounted Milvus configuration files:</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">cp</span> docker-compose.yml docker-compose-before-upgrade.yml
 <button class="copy-code-btn"></button></code></pre>
-<p>在开始升级前，请确认当前容器状态正常：</p>
+<p>Confirm that the current containers are healthy before starting the upgrade:</p>
 <pre><code translate="no" class="language-bash">docker compose ps
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Step-2-Update-the-Milvus-image" class="common-anchor-header">步骤 2：更新 Milvus 镜像<button data-href="#Step-2-Update-the-Milvus-image" class="anchor-icon" translate="no">
+<h3 id="Step-2-Update-the-Milvus-image" class="common-anchor-header">Step 2: Update the Milvus image<button data-href="#Step-2-Update-the-Milvus-image" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -105,7 +105,7 @@ title: 使用 Docker Compose 升级 Milvus Standalone
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>在现有的 Compose 文件中，更新<code translate="no">standalone</code> 服务的镜像，将其<code translate="no">depends_on</code> 条目替换为以下内容，并添加<code translate="no">milvus-volume-init</code> 服务。两项服务均使用相同的镜像，并挂载与<code translate="no">standalone</code> 服务在<code translate="no">/var/lib/milvus</code> 处挂载的相同主机目录。保留<code translate="no">standalone</code> 服务的其他设置：</p>
+    </button></h3><p>In the existing Compose file, update the image of the <code translate="no">standalone</code> service, replace its <code translate="no">depends_on</code> entries with the ones below, and add the <code translate="no">milvus-volume-init</code> service. Use the same image for both services, and mount the same host directory that the <code translate="no">standalone</code> service mounts at <code translate="no">/var/lib/milvus</code>. Keep the other settings of the <code translate="no">standalone</code> service:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">services:</span>
   <span class="hljs-attr">milvus-volume-init:</span>
     <span class="hljs-attr">image:</span> <span class="hljs-string">milvusdb/milvus:v3.0.7</span>
@@ -139,13 +139,13 @@ title: 使用 Docker Compose 升级 Milvus Standalone
       <span class="hljs-attr">minio:</span>
         <span class="hljs-attr">condition:</span> <span class="hljs-string">service_started</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Milvus v3.0.7 镜像以非 root 用户<code translate="no">milvus</code> 运行 Milvus，而 Milvus 2.6.x 镜像则未设置用户，而是以<code translate="no">root</code> 运行 Milvus。<code translate="no">milvus-volume-init</code> 服务源自 v3.0.7 的 Compose 配置。 该服务会在 Milvus 启动前以<code translate="no">root</code> 身份运行一次，并将<code translate="no">/var/lib/milvus</code> 及其内容的所有者更改为<code translate="no">milvus</code> 用户和组，以便 Milvus 能够向 2.6.x 部署生成的文件中写入数据。随后，它会在<code translate="no">/var/lib/milvus</code> 写入一个<code translate="no">.milvus-volume-owner-&lt;uid&gt;-&lt;gid&gt;</code> 标记文件，并在后续运行中（只要该标记文件存在）不再进行任何更改。 如果您后续将归属于其他用户的文件恢复到数据目录中，请删除该标记文件，以便服务能够再次运行。</p>
-<p>拉取目标镜像并重新创建 Milvus 容器。由于<code translate="no">standalone</code> 服务依赖于<code translate="no">milvus-volume-init</code> ，Docker Compose 会在启动新的 Milvus 容器之前，先运行<code translate="no">milvus-volume-init</code> 并等待其完成：</p>
+<p>Milvus v3.0.7 images run Milvus as the non-root <code translate="no">milvus</code> user, while Milvus 2.6.x images do not set a user and run Milvus as <code translate="no">root</code>. The <code translate="no">milvus-volume-init</code> service comes from the v3.0.7 Compose configuration. It runs once as <code translate="no">root</code> before Milvus starts and changes the owner of <code translate="no">/var/lib/milvus</code> and its contents to the <code translate="no">milvus</code> user and group, so that Milvus can write to the files that the 2.6.x deployment created. It then writes a <code translate="no">.milvus-volume-owner-&lt;uid&gt;-&lt;gid&gt;</code> marker file to <code translate="no">/var/lib/milvus</code> and makes no changes on later runs while the marker file exists. If you later restore files owned by a different user into the data directory, remove the marker file so that the service runs again.</p>
+<p>Pull the target image and recreate the Milvus container. Because the <code translate="no">standalone</code> service depends on <code translate="no">milvus-volume-init</code>, Docker Compose runs <code translate="no">milvus-volume-init</code> to completion before it starts the new Milvus container:</p>
 <pre><code translate="no" class="language-bash">docker compose pull standalone
 docker compose up --detach standalone
 <button class="copy-code-btn"></button></code></pre>
-<p>Docker Compose 会保持现有的 etcd 和 object-storage 容器继续运行，并复用已配置的数据目录。如果您更改了某个依赖项（例如 MinIO 镜像）的配置，Compose 会重新创建该容器，并保留其已挂载的卷。</p>
-<h2 id="Verify-the-upgrade" class="common-anchor-header">验证升级<button data-href="#Verify-the-upgrade" class="anchor-icon" translate="no">
+<p>Docker Compose keeps the existing etcd and object-storage containers running and reuses the configured data directories. If you changed the configuration of a dependency, for example the MinIO image, Compose recreates that container and keeps its mounted volumes.</p>
+<h2 id="Verify-the-upgrade" class="common-anchor-header">Verify the upgrade<button data-href="#Verify-the-upgrade" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -160,14 +160,14 @@ docker compose up --detach standalone
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>检查容器状态以及 Milvus 容器所使用的镜像：</p>
+    </button></h2><p>Check the container status and the image used by the Milvus container:</p>
 <pre><code translate="no" class="language-bash">docker compose ps
 
 docker compose images standalone
 
 docker compose logs --<span class="hljs-built_in">tail</span> 100 standalone
 <button class="copy-code-btn"></button></code></pre>
-<p>确认<code translate="no">standalone</code> 服务状态正常，其镜像为<code translate="no">milvusdb/milvus:v3.0.7</code> ，且现有Collection仍可进行查询和搜索。在启用任何 v3.0.7 专属功能之前，请先完成这些检查。</p>
+<p>Verify that the <code translate="no">standalone</code> service is healthy, its image is <code translate="no">milvusdb/milvus:v3.0.7</code>, and the existing collections remain queryable and searchable. Complete these checks before you enable any v3.0.7-specific feature.</p>
 <div class="alert note">
-<p>升级到 Milvus 3.0 不会启用 Storage V3。在验证升级成功后，请先了解<a href="/docs/zh/storage-v3.md">Storage V3，</a>然后再启用依赖于它的功能。一旦 Milvus 写入了 Storage V3 数据，就不支持降级到无法读取 Storage V3 的旧版 Milvus。</p>
+<p>Upgrading to Milvus 3.0 does not enable Storage V3. After you verify the upgrade, review <a href="/docs/zh/storage-v3.md">Storage V3</a> before enabling features that depend on it. Once Milvus writes Storage V3 data, downgrading to an older Milvus version that cannot read Storage V3 is not supported.</p>
 </div>

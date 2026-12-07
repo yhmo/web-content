@@ -1,9 +1,11 @@
 ---
 id: milvus_for_agents.md
-title: AIエージェント向けMilvus
-summary: AIエージェントが、RAG、セマンティック検索、長期記憶のために、Milvusをベクトルデータベースとして活用する方法について学びましょう。
+title: Milvus for AI Agents
+summary: >-
+  Learn how AI agents can use Milvus as a vector database for RAG, semantic
+  search, and long-term memory.
 ---
-<h1 id="Milvus-for-AI-Agents" class="common-anchor-header">AIエージェント向けMilvus<button data-href="#Milvus-for-AI-Agents" class="anchor-icon" translate="no">
+<h1 id="Milvus-for-AI-Agents" class="common-anchor-header">Milvus for AI Agents<button data-href="#Milvus-for-AI-Agents" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -18,8 +20,8 @@ summary: AIエージェントが、RAG、セマンティック検索、長期記
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvusは、AIコーディングエージェントや自律型エージェントシステムが、プログラムを通じてベクトルデータベースとやり取りできるようにする、エージェント向けのインターフェースを提供します。RAGパイプライン、セマンティック検索、エージェントのメモリシステムのいずれを構築する場合でも、Milvusはエージェントが接続し、動作するための複数の方法を提供します。</p>
-<h2 id="Agent-tools" class="common-anchor-header">エージェント向けツール<button data-href="#Agent-tools" class="anchor-icon" translate="no">
+    </button></h1><p>Milvus provides agent-friendly interfaces that allow AI coding agents and autonomous agent systems to interact with vector databases programmatically. Whether you are building RAG pipelines, semantic search, or agent memory systems, Milvus offers multiple ways for agents to connect and operate.</p>
+<h2 id="Agent-tools" class="common-anchor-header">Agent tools<button data-href="#Agent-tools" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -37,24 +39,24 @@ summary: AIエージェントが、RAG、セマンティック検索、長期記
     </button></h2><div class="card-wrapper">
 <div class="start_card_container">
   <a href="https://github.com/zilliztech/milvus-skill" style="text-decoration: none; color: inherit;">
-    <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">Milvusスキル</p>
-    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">Claude Code向けのエージェントスキルで、LLMにPyMilvusを使用したベクトルデータベース操作を学習させます。</p>
+    <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">Milvus Skill</p>
+    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">An agent skill for Claude Code that teaches LLMs to use PyMilvus for vector database operations.</p>
   </a>
 </div>
 <div class="start_card_container">
   <a href="https://github.com/zilliztech/mcp-server-milvus" style="text-decoration: none; color: inherit;">
-    <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">MCPサーバー</p>
-    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">MCP（Model Context Protocol）サーバー。MCP互換のエージェントであれば、どれでもMilvusと直接やり取りできるようにします。</p>
+    <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">MCP Server</p>
+    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">Model Context Protocol server that lets any MCP-compatible agent interact with Milvus directly.</p>
   </a>
 </div>
 <div class="start_card_container">
   <a href="https://github.com/zilliztech/claude-context" style="text-decoration: none; color: inherit;">
     <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">Claude Context MCP</p>
-    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">Claude Code向けに設計されたMCPサーバーで、コンテキストに応じたMilvusドキュメントへのアクセスを提供します。</p>
+    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">MCP server designed for Claude Code, providing context-aware Milvus documentation access.</p>
   </a>
 </div>
 </div>
-<h2 id="AI-prompts" class="common-anchor-header">AIプロンプト<button data-href="#AI-prompts" class="anchor-icon" translate="no">
+<h2 id="AI-prompts" class="common-anchor-header">AI prompts<button data-href="#AI-prompts" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -69,14 +71,14 @@ summary: AIエージェントが、RAG、セマンティック検索、長期記
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>AIコーディングアシスタントが正しいMilvusコードを記述できるよう支援する、厳選されたプロンプトです。各プロンプトには、最もよくあるミスを防ぐためのルールやパターンが組み込まれています。</p>
-<p><strong>使用方法：</strong></p>
+    </button></h2><p>Curated prompts that help AI coding assistants write correct Milvus code. Each prompt encodes the rules and patterns that prevent the most common mistakes.</p>
+<p><strong>How to use:</strong></p>
 <ol>
-<li>任意のプロンプトページの「完全なプロンプト」セクションからプロンプトを<strong>コピーします</strong>。</li>
-<li>AIツールが指定する形式のファイルに<strong>保存してください</strong>（以下の<a href="#use-in-different-environments">環境一覧表を</a>参照）。</li>
-<li>AIアシスタントは、Milvusコードを生成またはレビューする際に、自動的にこれらのルールを適用します。</li>
+<li><strong>Copy</strong> a prompt from the “Full prompt” section on any prompt page.</li>
+<li><strong>Save</strong> it to the file your AI tool expects (see <a href="#use-in-different-environments">environments table</a> below).</li>
+<li>Your AI assistant will automatically apply the rules when it generates or reviews Milvus code.</li>
 </ol>
-<h3 id="Prompt-pages" class="common-anchor-header">プロンプトページ<button data-href="#Prompt-pages" class="anchor-icon" translate="no">
+<h3 id="Prompt-pages" class="common-anchor-header">Prompt pages<button data-href="#Prompt-pages" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -95,39 +97,39 @@ summary: AIエージェントが、RAG、セマンティック検索、長期記
 <div class="start_card_container">
   <a href="/docs/ja/agents_overview.md" style="text-decoration: none; color: inherit;">
     <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">AGENTS.md</p>
-    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">あらゆるAIコーディングエージェント向けの最上位ルールです。ファイルを1つだけ作成したい場合は、ここから始めてください。</p>
+    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">Top-level rules for any AI coding agent. Start here if you only want one file.</p>
   </a>
 </div>
 <div class="start_card_container">
   <a href="/docs/ja/python_sdk.md" style="text-decoration: none; color: inherit;">
     <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">Python SDK</p>
-    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">正しい接続パターン、MilvusClientの使用方法、およびORM APIの使用禁止について。</p>
+    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">Correct connection patterns, MilvusClient usage, and ORM API prohibition.</p>
   </a>
 </div>
 <div class="start_card_container">
   <a href="/docs/ja/schema_design.md" style="text-decoration: none; color: inherit;">
-    <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">スキーマ設計</p>
-    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">フィールド型、主キー、スキーマの不変性、およびBM25の設定。</p>
+    <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">Schema Design</p>
+    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">Field types, primary keys, schema immutability, and BM25 configuration.</p>
   </a>
 </div>
 </div>
 <div class="card-wrapper">
 <div class="start_card_container">
   <a href="/docs/ja/search_patterns.md" style="text-decoration: none; color: inherit;">
-    <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">検索パターン</p>
-    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">重要な制約ルールを伴うANN検索、ハイブリッド検索、および全文検索。</p>
+    <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">Search Patterns</p>
+    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">ANN, hybrid, and full-text search with critical constraint rules.</p>
   </a>
 </div>
 <div class="start_card_container">
   <a href="/docs/ja/index_selection.md" style="text-decoration: none; color: inherit;">
-    <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">インデックスの選択</p>
-    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">AUTOINDEX、HNSW、DiskANN、およびIVF_FLAT用の決定木。</p>
+    <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">Index Selection</p>
+    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">Decision tree for AUTOINDEX, HNSW, DiskANN, and IVF_FLAT.</p>
   </a>
 </div>
 <div class="start_card_container">
   <a href="/docs/ja/rag_pipeline.md" style="text-decoration: none; color: inherit;">
-    <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">RAGパイプライン</p>
-    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">Milvusを用いたエンドツーエンドの検索増強生成フロー。</p>
+    <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">RAG Pipeline</p>
+    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">End-to-end retrieval-augmented generation flow with Milvus.</p>
   </a>
 </div>
 </div>
@@ -135,36 +137,36 @@ summary: AIエージェントが、RAG、セマンティック検索、長期記
 <div class="start_card_container">
   <a href="/docs/ja/nodejs_sdk.md" style="text-decoration: none; color: inherit;">
     <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">Node.js SDK</p>
-    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">MilvusClient メソッドの呼び出し、フィールド定義、レスポンスステータスの確認、および検索結果のシェイプ。</p>
+    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">MilvusClient method calls, field definitions, response status checks, and search result shapes.</p>
   </a>
 </div>
 <div class="start_card_container">
   <a href="/docs/ja/go_sdk.md" style="text-decoration: none; color: inherit;">
     <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">Go SDK</p>
-    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">Go SDK v3のモジュールパス、接続タイムアウト、コレクションの読み込み、および検索結果セット。</p>
+    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">Go SDK v3 module paths, connection timeouts, collection loading, and search result sets.</p>
   </a>
 </div>
 <div class="start_card_container">
   <a href="/docs/ja/restful_api.md" style="text-decoration: none; color: inherit;">
     <p class="link-btn" style="font-size: 1rem; white-space: nowrap;">RESTful API v2</p>
-    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">v2エンドポイント、camelCase形式のリクエストフィールド、レスポンスコードの確認、およびロード状態のポーリング。</p>
+    <p style="font-size: 0.875rem; font-weight: 400; color: #555;">v2 endpoints, camelCase request fields, response code checks, and load state polling.</p>
   </a>
 </div>
 </div>
-<p>AGENTS.md および 4 つのトピック・プロンプトのカードをクリックすると、Python バージョンが開きます。それぞれに、Node.js、Go、および RESTful API v2 バージョンも用意されています：</p>
+<p>The cards for AGENTS.md and the four topic prompts open the Python version. Each of them also has a Node.js, Go, and RESTful API v2 version:</p>
 <table>
 <thead>
-<tr><th>プロンプト</th><th>Python</th><th>Node.js</th><th>Go</th><th>RESTful API v2</th></tr>
+<tr><th>Prompt</th><th>Python</th><th>Node.js</th><th>Go</th><th>RESTful API v2</th></tr>
 </thead>
 <tbody>
 <tr><td>AGENTS.md</td><td><a href="/docs/ja/agents_overview.md">Python</a></td><td><a href="/docs/ja/agents_overview_nodejs.md">Node.js</a></td><td><a href="/docs/ja/agents_overview_go.md">Go</a></td><td><a href="/docs/ja/agents_overview_restful.md">RESTful API v2</a></td></tr>
-<tr><td>スキーマ設計</td><td><a href="/docs/ja/schema_design.md">Python</a></td><td><a href="/docs/ja/schema_design_nodejs.md">Node.js</a></td><td><a href="/docs/ja/schema_design_go.md">Go</a></td><td><a href="/docs/ja/schema_design_restful.md">RESTful API v2</a></td></tr>
-<tr><td>検索パターン</td><td><a href="/docs/ja/search_patterns.md">Python</a></td><td><a href="/docs/ja/search_patterns_nodejs.md">Node.js</a></td><td><a href="/docs/ja/search_patterns_go.md">Go</a></td><td><a href="/docs/ja/search_patterns_restful.md">RESTful API v2</a></td></tr>
-<tr><td>インデックスの選択</td><td><a href="/docs/ja/index_selection.md">Python</a></td><td><a href="/docs/ja/index_selection_nodejs.md">Node.js</a></td><td><a href="/docs/ja/index_selection_go.md">Go</a></td><td><a href="/docs/ja/index_selection_restful.md">RESTful API v2</a></td></tr>
-<tr><td>RAGパイプライン</td><td><a href="/docs/ja/rag_pipeline.md">Python</a></td><td><a href="/docs/ja/rag_pipeline_nodejs.md">Node.js</a></td><td><a href="/docs/ja/rag_pipeline_go.md">Go</a></td><td><a href="/docs/ja/rag_pipeline_restful.md">RESTful API v2</a></td></tr>
+<tr><td>Schema Design</td><td><a href="/docs/ja/schema_design.md">Python</a></td><td><a href="/docs/ja/schema_design_nodejs.md">Node.js</a></td><td><a href="/docs/ja/schema_design_go.md">Go</a></td><td><a href="/docs/ja/schema_design_restful.md">RESTful API v2</a></td></tr>
+<tr><td>Search Patterns</td><td><a href="/docs/ja/search_patterns.md">Python</a></td><td><a href="/docs/ja/search_patterns_nodejs.md">Node.js</a></td><td><a href="/docs/ja/search_patterns_go.md">Go</a></td><td><a href="/docs/ja/search_patterns_restful.md">RESTful API v2</a></td></tr>
+<tr><td>Index Selection</td><td><a href="/docs/ja/index_selection.md">Python</a></td><td><a href="/docs/ja/index_selection_nodejs.md">Node.js</a></td><td><a href="/docs/ja/index_selection_go.md">Go</a></td><td><a href="/docs/ja/index_selection_restful.md">RESTful API v2</a></td></tr>
+<tr><td>RAG Pipeline</td><td><a href="/docs/ja/rag_pipeline.md">Python</a></td><td><a href="/docs/ja/rag_pipeline_nodejs.md">Node.js</a></td><td><a href="/docs/ja/rag_pipeline_go.md">Go</a></td><td><a href="/docs/ja/rag_pipeline_restful.md">RESTful API v2</a></td></tr>
 </tbody>
 </table>
-<h3 id="Use-in-different-environments" class="common-anchor-header">さまざまな環境での利用<button data-href="#Use-in-different-environments" class="anchor-icon" translate="no">
+<h3 id="Use-in-different-environments" class="common-anchor-header">Use in different environments<button data-href="#Use-in-different-environments" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -181,19 +183,19 @@ summary: AIエージェントが、RAG、セマンティック検索、長期記
       </svg>
     </button></h3><table>
 <thead>
-<tr><th>環境</th><th>プロンプトの配置場所</th><th>操作手順</th></tr>
+<tr><th>Environment</th><th>Where to put prompt</th><th>Instructions</th></tr>
 </thead>
 <tbody>
-<tr><td>カーソル</td><td><code translate="no">.cursor/rules/*.md</code></td><td><a href="https://docs.cursor.com/en/context/rules">プロジェクトルールの設定</a></td></tr>
-<tr><td>GitHub Copilot</td><td><code translate="no">.github/copilot-instructions.md</code></td><td><a href="https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions">カスタム指示</a></td></tr>
-<tr><td>Claude Code</td><td><code translate="no">CLAUDE.md</code></td><td><a href="https://docs.anthropic.com/en/docs/claude-code/overview">Claude Codeのドキュメント</a></td></tr>
-<tr><td>JetBrains IDE</td><td><code translate="no">guidelines.md</code></td><td><a href="https://www.jetbrains.com/help/junie/customize-guidelines.html">ガイドラインのカスタマイズ</a></td></tr>
-<tr><td>Gemini CLI</td><td><code translate="no">GEMINI.md</code></td><td><a href="https://codelabs.developers.google.com/gemini-cli-hands-on">Gemini CLI コードラボ</a></td></tr>
-<tr><td>VS Code</td><td><code translate="no">.instructions.md</code></td><td><a href="https://code.visualstudio.com/docs/copilot/copilot-customization">.instructions.md の設定</a></td></tr>
-<tr><td>Windsurf</td><td><code translate="no">guidelines.md</code></td><td><a href="https://docs.windsurf.com/windsurf/customize">guidelines.md の設定</a></td></tr>
+<tr><td>Cursor</td><td><code translate="no">.cursor/rules/*.md</code></td><td><a href="https://docs.cursor.com/en/context/rules">Configure project rules</a></td></tr>
+<tr><td>GitHub Copilot</td><td><code translate="no">.github/copilot-instructions.md</code></td><td><a href="https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions">Custom instructions</a></td></tr>
+<tr><td>Claude Code</td><td><code translate="no">CLAUDE.md</code></td><td><a href="https://docs.anthropic.com/en/docs/claude-code/overview">Claude Code docs</a></td></tr>
+<tr><td>JetBrains IDEs</td><td><code translate="no">guidelines.md</code></td><td><a href="https://www.jetbrains.com/help/junie/customize-guidelines.html">Customize guidelines</a></td></tr>
+<tr><td>Gemini CLI</td><td><code translate="no">GEMINI.md</code></td><td><a href="https://codelabs.developers.google.com/gemini-cli-hands-on">Gemini CLI codelab</a></td></tr>
+<tr><td>VS Code</td><td><code translate="no">.instructions.md</code></td><td><a href="https://code.visualstudio.com/docs/copilot/copilot-customization">Configure .instructions.md</a></td></tr>
+<tr><td>Windsurf</td><td><code translate="no">guidelines.md</code></td><td><a href="https://docs.windsurf.com/windsurf/customize">Configure guidelines.md</a></td></tr>
 </tbody>
 </table>
-<h2 id="Recommended-deployment-for-agents" class="common-anchor-header">エージェント向けの推奨デプロイ方法<button data-href="#Recommended-deployment-for-agents" class="anchor-icon" translate="no">
+<h2 id="Recommended-deployment-for-agents" class="common-anchor-header">Recommended deployment for agents<button data-href="#Recommended-deployment-for-agents" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -208,18 +210,18 @@ summary: AIエージェントが、RAG、セマンティック検索、長期記
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>適切な Milvus のデプロイ方法の選択は、開発の段階によって異なります。</p>
+    </button></h2><p>Choosing the right Milvus deployment depends on your development stage.</p>
 <table>
 <thead>
-<tr><th>段階</th><th>デプロイメント</th><th>理由</th></tr>
+<tr><th>Stage</th><th>Deployment</th><th>Why</th></tr>
 </thead>
 <tbody>
-<tr><td>プロトタイピング</td><td><a href="/docs/ja/milvus_lite.md">Milvus Lite</a></td><td>設定不要、インプロセス。Pythonが動作する環境ならどこでも実行可能 — エージェントのプロトタイピングを迅速に行うのに最適です。</td></tr>
-<tr><td>開発</td><td><a href="/docs/ja/install_standalone-docker.md">Milvus Standalone</a></td><td>シングルノードのDockerデプロイ。現実的なデータ量を用いたローカル開発やテストに適しています。</td></tr>
-<tr><td>本番環境</td><td><a href="https://cloud.zilliz.com/signup">Zilliz Cloud</a></td><td>フルマネージドのサーバーレス Milvus。インフラの管理は不要で、エージェントを接続するだけで動作します。</td></tr>
-<tr><td>セルフホスト型本番環境</td><td><a href="/docs/ja/install_cluster-helm.md">Milvus Distributed</a></td><td>インフラストラクチャを完全に制御する必要があるチーム向けの、マルチノードKubernetesデプロイメント。</td></tr>
+<tr><td>Prototyping</td><td><a href="/docs/ja/milvus_lite.md">Milvus Lite</a></td><td>Zero-config, in-process. Runs anywhere Python runs — ideal for rapid agent prototyping.</td></tr>
+<tr><td>Development</td><td><a href="/docs/ja/install_standalone-docker.md">Milvus Standalone</a></td><td>Single-node Docker deployment. Good for local development and testing with realistic data volumes.</td></tr>
+<tr><td>Production</td><td><a href="https://cloud.zilliz.com/signup">Zilliz Cloud</a></td><td>Fully managed, serverless Milvus. No infrastructure to manage — agents just connect and operate.</td></tr>
+<tr><td>Self-hosted production</td><td><a href="/docs/ja/install_cluster-helm.md">Milvus Distributed</a></td><td>Multi-node Kubernetes deployment for teams that need full control over their infrastructure.</td></tr>
 </tbody>
 </table>
 <div class="alert note">
-<p>エージェントのワークロードについては、本番環境での利用には<strong><a href="https://zilliz.com/cloud">Zilliz Cloudを</a></strong>推奨します。エージェントは通常、インフラを管理しないため、サーバーレス展開により運用上のオーバーヘッドを排除し、自動スケーリングを実現します。</p>
+<p>For agent workloads, <strong><a href="https://zilliz.com/cloud">Zilliz Cloud</a></strong> is recommended for production use. Agents typically do not manage infrastructure, so a serverless deployment eliminates operational overhead and provides automatic scaling.</p>
 </div>

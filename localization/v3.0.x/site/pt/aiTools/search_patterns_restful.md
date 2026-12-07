@@ -1,12 +1,11 @@
 ---
 id: search_patterns_restful.md
-title: 'Instruções: Padrões de pesquisa do Milvus (API RESTful v2)'
+title: 'Prompt: Milvus Search Patterns (RESTful API v2)'
 summary: >-
-  Regras para os assistentes de programação de IA implementarem a pesquisa, a
-  pesquisa híbrida e a pesquisa de texto completo no Milvus utilizando a API
-  RESTful v2.
+  Rules for AI coding assistants to implement search, hybrid search, and
+  full-text search in Milvus using the RESTful API v2.
 ---
-<h1 id="Search-Patterns-RESTful-API-v2" class="common-anchor-header">Padrões de pesquisa (API RESTful v2)<button data-href="#Search-Patterns-RESTful-API-v2" class="anchor-icon" translate="no">
+<h1 id="Search-Patterns-RESTful-API-v2" class="common-anchor-header">Search Patterns (RESTful API v2)<button data-href="#Search-Patterns-RESTful-API-v2" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -21,8 +20,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Regras para implementar a pesquisa por semelhança, a pesquisa híbrida, a pesquisa filtrada e a pesquisa de texto completo no Milvus através de HTTP com a API RESTful v2 do Milvus, incluindo restrições às solicitações de pesquisa híbrida e a utilização do «reranker». Copie o prompt completo abaixo para a sua ferramenta de IA para aplicar estas regras automaticamente. Para uma visão geral de todos os prompts, consulte <a href="/docs/pt/milvus_for_agents.md">Prompts de IA</a>.</p>
-<h2 id="How-to-use-this-prompt" class="common-anchor-header">Como utilizar este prompt<button data-href="#How-to-use-this-prompt" class="anchor-icon" translate="no">
+    </button></h1><p>Rules for implementing similarity search, hybrid search, filtered search, and full-text search in Milvus over HTTP with the Milvus RESTful API v2, including hybrid search request constraints and reranker usage. Copy the full prompt below into your AI tool to apply these rules automatically. For an overview of all prompts, see <a href="/docs/pt/milvus_for_agents.md">AI Prompts</a>.</p>
+<h2 id="How-to-use-this-prompt" class="common-anchor-header">How to use this prompt<button data-href="#How-to-use-this-prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -38,12 +37,12 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ol>
-<li><strong>Copie</strong> o prompt completo da secção <a href="#full-prompt">«Prompt completo</a> » abaixo.</li>
-<li><strong>Guarde</strong> -o no local indicado pela sua ferramenta de IA — consulte a <a href="/docs/pt/milvus_for_agents.md">tabela de ambientes</a> para obter detalhes sobre a localização.</li>
-<li>O seu assistente de IA aplicará automaticamente estas regras ao gerar ou rever código do Milvus.</li>
+<li><strong>Copy</strong> the full prompt from the <a href="#full-prompt">Full prompt</a> section below.</li>
+<li><strong>Save</strong> it to the location your AI tool expects — see the <a href="/docs/pt/milvus_for_agents.md">environment table</a> for placement details.</li>
+<li>Your AI assistant will automatically apply these rules when generating or reviewing Milvus code.</li>
 </ol>
-<p>Para utilizadores <strong>do Cursor</strong>: copie o prompt da secção <a href="#full-prompt">«Prompt completo»</a> e guarde-o em « <code translate="no">.cursor/rules/</code> » no seu projeto.</p>
-<h2 id="Full-prompt" class="common-anchor-header">Prompt completo<button data-href="#Full-prompt" class="anchor-icon" translate="no">
+<p>For <strong>Cursor</strong> users: copy the prompt from the <a href="#full-prompt">Full prompt</a> section and save it under <code translate="no">.cursor/rules/</code> in your project.</p>
+<h2 id="Full-prompt" class="common-anchor-header">Full prompt<button data-href="#Full-prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

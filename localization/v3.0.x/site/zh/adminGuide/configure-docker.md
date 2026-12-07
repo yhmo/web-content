@@ -2,10 +2,10 @@
 id: configure-docker.md
 label: Docker Compose
 related_key: configure
-summary: 使用 Docker Compose 配置 Milvus。
-title: 使用 Docker Compose 配置 Milvus
+summary: Configure Milvus with Docker Compose.
+title: Configure Milvus with Docker Compose
 ---
-<h1 id="Configure-Milvus-with-Docker-Compose" class="common-anchor-header">使用 Docker Compose 配置 Milvus<button data-href="#Configure-Milvus-with-Docker-Compose" class="anchor-icon" translate="no">
+<h1 id="Configure-Milvus-with-Docker-Compose" class="common-anchor-header">Configure Milvus with Docker Compose<button data-href="#Configure-Milvus-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,11 +20,11 @@ title: 使用 Docker Compose 配置 Milvus
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>本节介绍如何使用 Docker Compose 配置 Milvus 组件及其第三方依赖项。</p>
+    </button></h1><p>This topic describes how to configure Milvus components and its third-party dependencies with Docker Compose.</p>
 <div class="alert note">
-某些参数可在 Milvus 运行时进行修改。详情请参阅《<a href="/docs/zh/dynamic_config.md">动态配置 Milvus</a>》。若要应用其他参数的更改，请重启 Milvus。
+Some parameters can be changed while Milvus is running. For details, see <a href="/docs/zh/dynamic_config.md">Configure Milvus on the Fly</a>. To apply changes to other parameters, restart Milvus.
 </div>
-<h2 id="Download-a-configuration-file" class="common-anchor-header">下载配置文件<button data-href="#Download-a-configuration-file" class="anchor-icon" translate="no">
+<h2 id="Download-a-configuration-file" class="common-anchor-header">Download a configuration file<button data-href="#Download-a-configuration-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -39,10 +39,10 @@ title: 使用 Docker Compose 配置 Milvus
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>可直接<a href="https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml">下载</a> <code translate="no">milvus.yaml</code> ，或使用以下命令<a href="https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml">进行下载</a>。</p>
+    </button></h2><p><a href="https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml">Download</a> <code translate="no">milvus.yaml</code> directly or with the following command.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Modify-the-configuration-file" class="common-anchor-header">修改配置文件<button data-href="#Modify-the-configuration-file" class="anchor-icon" translate="no">
+<h2 id="Modify-the-configuration-file" class="common-anchor-header">Modify the configuration file<button data-href="#Modify-the-configuration-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -57,21 +57,21 @@ title: 使用 Docker Compose 配置 Milvus
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在<code translate="no">user.yaml</code> 文件中配置您的Milvus实例，以适应您的应用场景。仅添加您需要更改的参数，并参考下载的<code translate="no">milvus.yaml</code> 文件中的参数名称和默认值。Milvus会先读取<code translate="no">milvus.yaml</code> ，再读取<code translate="no">user.yaml</code> ，因此<code translate="no">user.yaml</code> 中的值将覆盖默认值。以下示例演示了如何更改日志级别：</p>
+    </button></h2><p>Configure your Milvus instance to suit your application scenarios in a <code translate="no">user.yaml</code> file. Add only the parameters that you want to change, and use the downloaded <code translate="no">milvus.yaml</code> file as a reference for their names and default values. Milvus reads <code translate="no">user.yaml</code> after <code translate="no">milvus.yaml</code>, so the values in <code translate="no">user.yaml</code> override the defaults. The following example changes the log level:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">log:</span>
   <span class="hljs-attr">level:</span> <span class="hljs-string">warn</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>有关各参数的更多信息，请查阅以下链接。</p>
-<p>按以下标准排序：</p>
+<p>Check the following links for more information about each parameter.</p>
+<p>Sorted by:</p>
 <div class="filter">
-<a href="#component">组件或依赖项</a> <a href="#purpose">配置目的</a>
+<a href="#component">Components or dependencies</a> <a href="#purpose">Configuration purposes</a> 
 </div>
 <div class="filter-component table-wrapper">
 <table id="component">
 <thead>
   <tr>
-    <th>依赖项</th>
-    <th>组件</th>
+    <th>Dependencies</th>
+    <th>Components</th>
   </tr>
 </thead>
 <tbody>
@@ -79,7 +79,7 @@ title: 使用 Docker Compose 配置 Milvus
     <td>
         <ul>
             <li><a href="/docs/zh/configure_etcd.md">etcd</a></li>
-            <li><a href="/docs/zh/configure_minio.md">MinIO 或 S3</a></li>
+            <li><a href="/docs/zh/configure_minio.md">MinIO or S3</a></li>
             <li><a href="/docs/zh/configure_pulsar.md">Pulsar</a></li>
             <li><a href="/docs/zh/configure_rocksmq.md">RocksMQ</a></li>
         </ul>
@@ -87,24 +87,24 @@ title: 使用 Docker Compose 配置 Milvus
     <td>
         <ul>
             <li><a href="/docs/zh/configure_rootcoord.md">Root coord</a></li>
-            <li><a href="/docs/zh/configure_proxy.md">代理</a></li>
+            <li><a href="/docs/zh/configure_proxy.md">Proxy</a></li>
             <li><a href="/docs/zh/configure_querycoord.md">Query coord</a></li>
-            <li><a href="/docs/zh/configure_querynode.md">查询节点</a></li>
-            <li><a href="/docs/zh/configure_indexnode.md">索引节点（旧版）</a></li>
+            <li><a href="/docs/zh/configure_querynode.md">Query node</a></li>
+            <li><a href="/docs/zh/configure_indexnode.md">Index node (legacy)</a></li>
             <li><a href="/docs/zh/configure_datacoord.md">Data coord</a></li>
-            <li><a href="/docs/zh/configure_datanode.md">数据节点</a></li>
-            <li><a href="/docs/zh/configure_localstorage.md">本地存储</a></li>
-            <li><a href="/docs/zh/configure_log.md">日志</a></li>
-            <li><a href="/docs/zh/configure_msgchannel.md">消息通道</a></li>
-            <li><a href="/docs/zh/configure_common.md">通用</a></li>
+            <li><a href="/docs/zh/configure_datanode.md">Data node</a></li>
+            <li><a href="/docs/zh/configure_localstorage.md">Local storage</a></li>
+            <li><a href="/docs/zh/configure_log.md">Log</a></li>
+            <li><a href="/docs/zh/configure_msgchannel.md">Message channel</a></li>
+            <li><a href="/docs/zh/configure_common.md">Common</a></li>
             <li><a href="/docs/zh/configure_gpu.md">GPU</a></li>
             <li><a href="/docs/zh/configure_grpc.md">GRPC</a></li>
-            <li><a href="/docs/zh/configure_indexcoord.md">索引坐标（旧版）</a></li>
-            <li><a href="/docs/zh/configure_metastore.md">元数据存储库</a></li>
-            <li><a href="/docs/zh/configure_mq.md">消息队列</a></li>
+            <li><a href="/docs/zh/configure_indexcoord.md">Index coord (legacy)</a></li>
+            <li><a href="/docs/zh/configure_metastore.md">Metastore</a></li>
+            <li><a href="/docs/zh/configure_mq.md">Message Queue</a></li>
             <li><a href="/docs/zh/configure_tikv.md">Tikv</a></li>
             <li><a href="/docs/zh/configure_trace.md">Trace</a></li>
-            <li><a href="/docs/zh/configure_quotaandlimits.md">配额与限制</a></li>
+            <li><a href="/docs/zh/configure_quotaandlimits.md">Quota and Limits</a></li>
         </ul>
     </td>
   </tr>
@@ -115,13 +115,13 @@ title: 使用 Docker Compose 配置 Milvus
 <table id="purpose">
 <thead>
   <tr>
-    <th>目的</th>
-    <th>参数</th>
+    <th>Purpose</th>
+    <th>Parameters</th>
   </tr>
 </thead>
 <tbody>
   <tr>
-    <td>性能调优</td>
+    <td>Performance tuning</td>
     <td>
         <ul>
             <li><a href="/docs/zh/configure_common.md#commongracefulTime"><code translate="no">common.gracefulTime</code></a></li>
@@ -135,7 +135,7 @@ title: 使用 Docker Compose 配置 Milvus
     </td>
   </tr>
   <tr>
-    <td>数据和元数据</td>
+    <td>Data and meta</td>
     <td>
         <ul>
             <li><a href="/docs/zh/configure_rocksmq.md#rocksmqretentionTimeInMinutes"><code translate="no">rocksmq.retentionTimeInMinutes</code></a></li>
@@ -146,7 +146,7 @@ title: 使用 Docker Compose 配置 Milvus
     </td>
   </tr>
   <tr>
-    <td>管理</td>
+    <td>Administration</td>
     <td>
         <ul>
             <li><a href="/docs/zh/configure_log.md#loglevel"><code translate="no">log.level</code></a></li>
@@ -158,7 +158,7 @@ title: 使用 Docker Compose 配置 Milvus
     </td>
   </tr>
   <tr>
-    <td>配额与限制</td>
+    <td>Quota and Limits</td>
     <td>
         <ul>
             <li><a href="/docs/zh/configure_quotaandlimits.md#quotaAndLimitsddlenabled"><code translate="no">quotaAndLimits.ddl.enabled</code></a></li>
@@ -193,7 +193,7 @@ title: 使用 Docker Compose 配置 Milvus
 </tbody>
 </table>
 </div>
-<h2 id="Download-an-installation-file" class="common-anchor-header">下载安装文件<button data-href="#Download-an-installation-file" class="anchor-icon" translate="no">
+<h2 id="Download-an-installation-file" class="common-anchor-header">Download an installation file<button data-href="#Download-an-installation-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -208,12 +208,12 @@ title: 使用 Docker Compose 配置 Milvus
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>下载 Milvus<a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml">Standalone</a> 安装文件，并将其保存为<code translate="no">docker-compose.yml</code> 。</p>
-<p>您也可以直接运行以下命令。</p>
+    </button></h2><p>Download the installation file for Milvus <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml">standalone</a>, and save it as <code translate="no">docker-compose.yml</code>.</p>
+<p>You can also simply run the following command.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_"># </span><span class="language-bash">For Milvus standalone</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Modify-the-installation-file" class="common-anchor-header">修改安装文件<button data-href="#Modify-the-installation-file" class="anchor-icon" translate="no">
+<h2 id="Modify-the-installation-file" class="common-anchor-header">Modify the installation file<button data-href="#Modify-the-installation-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -228,7 +228,7 @@ title: 使用 Docker Compose 配置 Milvus
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在<code translate="no">docker-compose.yml</code> 中，将本地路径映射到您的<code translate="no">user.yaml</code> 文件，并将其映射到<code translate="no">standalone</code> 服务中<code translate="no">volumes</code> 部分的<code translate="no">/milvus/configs/user.yaml</code> 。保留现有的卷条目以及该服务的其他设置，例如镜像、环境变量、健康检查和依赖项：</p>
+    </button></h2><p>In <code translate="no">docker-compose.yml</code>, map the local path to your <code translate="no">user.yaml</code> file onto <code translate="no">/milvus/configs/user.yaml</code> in the <code translate="no">volumes</code> section of the <code translate="no">standalone</code> service. Keep the existing volume entries and the other settings of the service, such as the image, environment variables, health check, and dependencies:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">services:</span>
   <span class="hljs-attr">standalone:</span>
     <span class="hljs-attr">volumes:</span>
@@ -236,9 +236,9 @@ title: 使用 Docker Compose 配置 Milvus
       <span class="hljs-bullet">-</span> <span class="hljs-string">/local/path/to/your/user.yaml:/milvus/configs/user.yaml</span>   <span class="hljs-comment"># Map the local path to the container path</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-数据将根据<code translate="no">docker-compose.yml</code> 中的默认配置存储在<code translate="no">./volumes</code> 文件夹中。若要更改数据存储文件夹，请编辑<code translate="no">docker-compose.yml</code> 或运行<code translate="no">$ export DOCKER_VOLUME_DIRECTORY=</code> 。
+Data are stored in the <code translate="no">./volumes</code> folder according to the default configuration in <code translate="no">docker-compose.yml</code>. To change the folder to store data, edit <code translate="no">docker-compose.yml</code> or run <code translate="no">$ export DOCKER_VOLUME_DIRECTORY=</code>.
 </div>
-<h2 id="Start-Milvus" class="common-anchor-header">启动 Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
+<h2 id="Start-Milvus" class="common-anchor-header">Start Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -253,10 +253,10 @@ title: 使用 Docker Compose 配置 Milvus
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>完成对配置文件和安装文件的修改后，即可启动 Milvus。</p>
+    </button></h2><p>Having finished modifying the configuration file and installation file, you can then start Milvus.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Whats-next" class="common-anchor-header">下一步<button data-href="#Whats-next" class="anchor-icon" translate="no">
+<h2 id="Whats-next" class="common-anchor-header">What’s next<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -272,10 +272,10 @@ title: 使用 Docker Compose 配置 Milvus
         ></path>
       </svg>
     </button></h2><ul>
-<li>了解如何使用 Docker Compose 或 Helm 管理以下 Milvus 依赖项：
+<li>Learn how to manage the following Milvus dependencies with Docker Compose or Helm:
 <ul>
-<li><a href="/docs/zh/deploy_s3.md">使用 Docker Compose 或 Helm 配置对象存储</a></li>
-<li><a href="/docs/zh/deploy_etcd.md">使用 Docker Compose 或 Helm 配置元数据存储</a></li>
-<li><a href="/docs/zh/deploy_pulsar.md">使用 Docker Compose 或 Helm 配置消息存储</a></li>
+<li><a href="/docs/zh/deploy_s3.md">Configure Object Storage with Docker Compose or Helm</a></li>
+<li><a href="/docs/zh/deploy_etcd.md">Configure Meta Storage with Docker Compose or Helm</a></li>
+<li><a href="/docs/zh/deploy_pulsar.md">Configure Message Storage with Docker Compose or Helm</a></li>
 </ul></li>
 </ul>
